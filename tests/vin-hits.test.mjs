@@ -39,7 +39,7 @@ test('każdy link historii ma licznik z API albo udokumentowany powód braku lic
   assert.equal(new Set(links.map(l => l.id)).size, links.length);
   for (const l of links) assert.ok(l.count || NOT_COUNTABLE_REASON[l.reason], l.id);
   assert.deepEqual(links.filter(l => l.count).map(l => l.count), ['nhtsaRecalls', 'nhtsaComplaints']);
-  assert.ok(links.some(l => l.href === 'https://cararam.com/en/vin/1GCEK14K6SZ199684'));
+  assert.ok(links.some(l => l.href === '/przekieruj/cararam?vin=1GCEK14K6SZ199684'));
 });
 
 test('API /api/vin-hits: VIN przez POST, bez cache odpowiedzi, timeouty, błąd → null (nie 0)', () => {

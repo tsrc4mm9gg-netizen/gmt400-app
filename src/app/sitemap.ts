@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/dla-wlasciciela`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/porady-wlasciciela`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     ...GUIDES.map(guide => ({ url: `${BASE}/dla-wlasciciela/${guide.slug}`, lastModified: UPDATED, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    { url: `${BASE}/polityka-prywatnosci`, lastModified: UPDATED, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE}/narzedzia`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/narzedzia/rpo`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/narzedzia/diagnostyka`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.5 },

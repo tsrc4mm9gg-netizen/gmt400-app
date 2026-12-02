@@ -49,7 +49,7 @@ export default function VinHistoryHits({ vin, variant = 'section', preloaded }: 
           const text = badgeText(c);
           const zero = text === '0';
           const loading = hits.state === 'loading' && l.count;
-          const internal = l.href.startsWith('/');
+          const internal = l.href.startsWith('/') && !l.href.startsWith('/przekieruj/');
           const badge = loading
             ? <span className="inline-flex h-7 w-16 shrink-0 animate-pulse items-center justify-center border border-white/10 bg-white/10 text-xs text-neutral-400" aria-label="liczę…">…</span>
             : text !== null

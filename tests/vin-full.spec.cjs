@@ -85,7 +85,7 @@ test('VIN: liczniki przed linkami historii — tylko po otwarciu, 0 przygaszone,
   await expect(items.last()).toContainText('skargi'); // zera na końcu
   await expect(items.last()).toHaveClass(/opacity-60/);
   await expect(hist.getByTestId('vin-hits-scope')).toContainText('C/K, K1500');
-  await expect(hist.getByRole('link', { name: /cararam\.com/ })).toHaveAttribute('href', 'https://cararam.com/en/vin/1GCEK14K6SZ199684');
+  await expect(hist.getByRole('link', { name: /cararam\.com/ })).toHaveAttribute('href', '/przekieruj/cararam?vin=1GCEK14K6SZ199684');
   const heights = await items.evaluateAll(els => els.map(e => e.getBoundingClientRect().height));
   expect(Math.max(...heights)).toBeLessThan(90);
   await expect(hist.locator('img')).toHaveCount(0);
