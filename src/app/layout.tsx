@@ -13,6 +13,9 @@ import { ModelSelectionProvider } from "./ModelSelectionContext";
 import MobileTabBar from "./MobileTabBar";
 import ServiceWorkerRegister from "./pwa/ServiceWorkerRegister";
 import IosInstallHint from "./pwa/IosInstallHint";
+import GoogleAnalytics from "./analytics/GoogleAnalytics";
+import { shouldRenderAnalytics } from "../lib/analytics.mjs";
+import { shouldEnableGaConsent } from "../lib/ga-consent.mjs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -63,13 +66,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const renderAnalytics = shouldRenderAnalytics(process.env.NEXT_PUBLIC_DISABLE_ANALYTICS);
+  const enableGaConsent = shouldEnableGaConsent({
+    disableFlag: process.env.NEXT_PUBLIC_DISABLE_ANALYTICS,
+    testModeFlag: process.env.NEXT_PUBLIC_GA_TEST_MODE,
+    nodeEnv: process.env.NODE_ENV,
+    isTestEnv: Boolean(
+      process.env.VITEST || process.env.PLAYWRIGHT_TEST || process.env.NODE_TEST_CONTEXT,
+    ),
+  });
   return (
     <html lang="pl">
       <body className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}>
-        <Script id="vercel-va-init" strategy="afterInteractive">
-          {`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}
-        </Script>
-        <Script id="vercel-va-script" src="/_vercel/insights/script.js" strategy="afterInteractive" />
+        {renderAnalytics && (
+          <>
+            <Script id="vercel-va-init" strategy="afterInteractive">
+              {`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}
+            </Script>
+            <Script id="vercel-va-script" src="/_vercel/insights/script.js" strategy="afterInteractive" />
+          </>
+        )}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-silver-600 focus:px-4 focus:py-2 focus:font-semibold focus:text-neutral-950"
@@ -84,11 +100,15 @@ export default function RootLayout({
               <VehicleProfileProvider>{children}</VehicleProfileProvider>
             </main>
           </div>
-          <SiteFooter />
+          <SiteFooter showCookieSettings={enableGaConsent} />
           <ToolsLauncher />
           <BackToTop />
           <MobileTabBar />
           <IosInstallHint />
+          <GoogleAnalytics
+            enabled={enableGaConsent}
+            measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
+          />
           <ServiceWorkerRegister />
         </ModelSelectionProvider>
       </body>

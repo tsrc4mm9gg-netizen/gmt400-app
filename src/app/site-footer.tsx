@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookieSettingsButton from './analytics/CookieSettingsButton';
 
 const links = [
   { href: '/', label: 'Strona główna' },
@@ -13,9 +14,10 @@ const links = [
   { href: '/eksploatacja', label: 'Eksploatacja' },
   { href: '/polecane', label: 'Polecane' },
   { href: '/szukaj', label: 'Szukaj' },
+  { href: '/polityka-prywatnosci', label: 'Polityka prywatności' },
 ];
 
-export default function SiteFooter() {
+export default function SiteFooter({ showCookieSettings = false }: { showCookieSettings?: boolean }) {
   return (
     <footer className="mt-auto border-t border-white/10 bg-black text-neutral-300">
       <div className="mx-auto max-w-6xl px-4 py-8">
@@ -31,6 +33,11 @@ export default function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {showCookieSettings ? (
+              <li>
+                <CookieSettingsButton />
+              </li>
+            ) : null}
           </ul>
         </nav>
         <p className="mt-5 max-w-3xl text-xs leading-relaxed text-neutral-400">

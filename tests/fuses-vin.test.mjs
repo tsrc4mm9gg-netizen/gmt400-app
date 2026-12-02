@@ -117,12 +117,13 @@ test('VIN: tabele pozycji mają lata 1988–2000, rodzaj źródła i istniejące
   assert.equal(profileFromVin(decodeVin('ABC')), null);
 });
 
-test('VIN: linki „Zdjęcia i historia” to tylko wyszukiwania / strony startowe (https, bez obrazków)', () => {
+test('VIN: linki „Zdjęcia i historia” to bezpieczne przekierowania / strony startowe (bez bezpośrednich linków z VIN i bez obrazków)', () => {
   const links = vinHistoryLinks('1GCEK19R9VE112233');
   assert.ok(links.length >= 8);
-  for (const l of links) { assert.match(l.href, /^(https:\/\/|\/narzedzia\/)/); assert.doesNotMatch(l.href, /\.(jpe?g|png|webp)(\?|$)/i); }
-  assert.ok(links.some(l => l.href.includes('tbm=isch') && l.href.includes(encodeURIComponent('"1GCEK19R9VE112233"'))));
-  assert.ok(links.filter(l => l.href.startsWith('https://www.google.com/search')).every(l => l.href.includes('1GCEK19R9VE112233')));
+  for (const l of links) { assert.match(l.href, /^(https:\/\/|\/narzedzia\/|\/przekieruj\/)/); assert.doesNotMatch(l.href, /\.(jpe?g|png|webp)(\?|$)/i); }
+  assert.ok(links.some(l => l.href === '/przekieruj/google-images?vin=1GCEK19R9VE112233'));
+  assert.ok(links.filter(l => l.href.startsWith('/przekieruj/')).every(l => l.href.endsWith('?vin=1GCEK19R9VE112233')));
+  assert.equal(links.filter(l => l.href.startsWith('https://')).some(l => l.href.includes('1GCEK19R9VE112233')), false);
 });
 
 test('Ford (1F…) i inne marki nie są mapowane na Chevroleta/GMC (profileFromVin + pole 3)', () => {
