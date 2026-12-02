@@ -53,6 +53,7 @@ type NodeBase = {
   /** Zawsze pusta w etapie 1. */
   parts: unknown[];
   safety?: FlowSafety;
+  details?: string;
   /** Komunikat zatrzymania (stop), pokazywany po odpowiedzi z `stop: true`. Wymaga źródła. */
   stop?: FlowSafety;
 };
