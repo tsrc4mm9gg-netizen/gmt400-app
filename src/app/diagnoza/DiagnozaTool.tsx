@@ -164,7 +164,7 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
 
   const symptom: Symptom | undefined = useMemo(() => SYMPTOMS.find(s => s.id === symptomId), [symptomId]);
   const ranked = useMemo(() => (symptom ? rankCauses(symptom, answers) : []), [symptom, answers]);
-  const flow = symptom ? flowForSymptom(symptom.id) : undefined;
+  const flow = symptom ? flowForSymptom(symptom.id, answers) : undefined;
   const metaState: 'ok' | 'loading' | 'error' = meta ? 'ok' : metaError ? 'error' : 'loading';
 
   const choose = useCallback((id: string | null) => {
@@ -222,7 +222,7 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
             <button type="button" data-testid="symptom-change" onClick={() => choose(null)} className="min-h-11 shrink-0 rounded-xl border border-white/20 bg-neutral-950 px-4 text-sm font-semibold text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Zmień</button>
           </div>
 
-          {flow && <FlowRunner flow={flow} />}
+          {flow && <FlowRunner key={flow.id} flow={flow} />}
           <>
           {flow && <p className="mt-6 !mb-0 text-sm font-bold text-white" data-testid="legacy-heading">Dotychczasowa lista możliwych przyczyn (bez prowadzenia krok po kroku)</p>}
           <div className="mt-4 space-y-4" data-testid="questions">

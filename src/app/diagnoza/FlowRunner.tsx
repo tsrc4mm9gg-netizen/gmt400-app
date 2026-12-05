@@ -54,6 +54,10 @@ function writeUrl(answers: string[]) {
  * Bez potwierdzonej wersji auta działają tylko kroki jawnie oznaczone jako niezależne od wersji.
  */
 export default function FlowRunner({ flow }: { flow: Flow }) {
+  return <FlowRunnerInner key={flow.id} flow={flow} />;
+}
+
+function FlowRunnerInner({ flow }: { flow: Flow }) {
   const garage = useStoredVehicleProfile();
   const [override, setOverride] = useState<Override>({});
   const [mode, setMode] = useState<Mode>('wybór');

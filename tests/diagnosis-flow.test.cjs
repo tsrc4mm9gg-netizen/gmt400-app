@@ -119,11 +119,16 @@ test('przejścia: następny węzeł według odpowiedzi, wynik nie ma następnika
   assert.equal(F.nextNodeId(flow.nodes.r1, 'a'), null);
 });
 
-test('rejestr produkcyjny ma jedną ścieżkę (nie-odpala-kreci), pozostałe objawy bez ścieżki', () => {
-  const R = load('src/lib/diagnosis-flows.ts', () => ({ FLOW_NIE_ODPALA_KRECI: load('src/lib/flows/nie-odpala-kreci-5-7-1999.ts', () => F).FLOW_NIE_ODPALA_KRECI }));
-  assert.equal(R.FLOWS.length, 1);
+test('rejestr produkcyjny ma dwie ścieżki (nie-odpala-kreci i nie-odpala-rozrusznik), pozostałe objawy bez ścieżki', () => {
+  const R = load('src/lib/diagnosis-flows.ts', () => ({
+    FLOW_NIE_ODPALA_KRECI: load('src/lib/flows/nie-odpala-kreci-5-7-1999.ts', () => F).FLOW_NIE_ODPALA_KRECI,
+    FLOW_NIE_ODPALA_ROZRUSZNIK: load('src/lib/flows/nie-odpala-rozrusznik-5-7-1999.ts', () => F).FLOW_NIE_ODPALA_ROZRUSZNIK,
+  }));
+  assert.equal(R.FLOWS.length, 2);
   const D = load('src/lib/diagnosis.ts');
-  for (const s of D.SYMPTOMS) assert.equal(R.flowForSymptom(s.id) !== undefined, s.id === R.FLOWS[0].symptomId, s.id);
+  for (const s of D.SYMPTOMS) assert.equal(R.flowForSymptom(s.id) !== undefined, s.id === 'nie-odpala', s.id);
+  assert.equal(R.flowForSymptom('nie-odpala').id, 'nie-odpala-kreci-5-7-1999');
+  assert.equal(R.flowForSymptom('nie-odpala', { rozrusznik: 'slabo' }).id, 'nie-odpala-rozrusznik-5-7-1999');
 });
 
 // ---- Bramki runtime (dane testowe): stosowalność źródła, wersja auta, niezależność od wersji, unieważnianie, stop, wykluczenia ----
@@ -365,4 +370,115 @@ test('ścieżka nie-odpala: dotychczasowa lista przyczyn zostaje widoczna pod ś
   const tool = fs.readFileSync('src/app/diagnoza/DiagnozaTool.tsx', 'utf8');
   assert.doesNotMatch(tool, /\{!flow && \(<>/);
   assert.match(tool, /data-testid="legacy-heading"/);
+  assert.match(tool, /flowForSymptom\(symptom\.id,\s*answers\)/);
+  assert.match(tool, /key=\{flow\.id\}/);
+});
+
+// ===== Ścieżka produkcyjna: nie-odpala-rozrusznik-5-7-1999 (1999, 5.7 L31) =====
+const STARTER = load('src/lib/flows/nie-odpala-rozrusznik-5-7-1999.ts').FLOW_NIE_ODPALA_ROZRUSZNIK;
+const walkStarter = (answers, profile = realCar(), facts = {}) => {
+  const r = F.replayPath(STARTER, profile, facts, answers);
+  return { r, n: STARTER.nodes[r.currentId] };
+};
+
+test('ścieżka nie-odpala-rozrusznik: walidator bez błędów, puste parts, limity długości i zasięg wszystkich węzłów', () => {
+  assert.deepEqual(F.validateFlow(STARTER), []);
+  assert.equal(F.flowHasVersionIndependent(STARTER), false);
+  const reachable = new Set();
+  const q = [STARTER.start];
+  while (q.length) {
+    const id = q.shift();
+    if (reachable.has(id)) continue;
+    reachable.add(id);
+    const n = STARTER.nodes[id];
+    if (n.kind !== 'result') for (const a of n.answers) if (!a.stop && a.next) q.push(a.next);
+  }
+  assert.equal(reachable.size, Object.keys(STARTER.nodes).length);
+  for (const n of Object.values(STARTER.nodes)) {
+    assert.deepEqual(n.parts, [], n.id);
+    assert.ok(n.text.length <= 420, `${n.id} za długi tekst: ${n.text.length}`);
+    assert.doesNotMatch(n.text, /330\s*[-–]\s*360\s*A|15\s*Nm/i, `${n.id} niepotwierdzona liczba`);
+    if (n.kind === 'result') {
+      assert.notEqual(n.outcome, 'wskazanie-przyczyny', n.id);
+      assert.ok(n.notChecked.length > 0, `${n.id} pusty notChecked`);
+    }
+    if (n.safety) assert.equal(n.safety.form, 'parafraza źródła', n.id);
+    if (n.stop) assert.equal(n.stop.form, 'parafraza źródła', n.id);
+    for (const src of n.sources) {
+      assert.doesNotMatch(src.label + ' ' + src.applicabilityNote, /Battery Temperature Vs Voltage Drop/i);
+      assert.doesNotMatch(src.applicabilityNote, /drzwi/i);
+    }
+  }
+});
+
+test('ścieżka nie-odpala-rozrusznik: dopasowanie wersji 1999 L31 i brak dopasowania dla innych lat/silników', () => {
+  for (const [model, drive] of [
+    ['Suburban 1500', '2WD'], ['Suburban 1500', '4WD'],
+    ['Suburban 2500', '2WD'], ['Suburban 2500', '4WD'],
+    ['Tahoe 2-door', '2WD'], ['Tahoe 4-door', '4WD'],
+    ['Yukon 2-door', '2WD'], ['Yukon 4-door', '4WD'],
+  ]) {
+    assert.equal(F.matchVehicle(realCar({ model, drive }), STARTER).status, 'pasuje', `${model} ${drive}`);
+    assert.equal(F.nodeAvailability(STARTER.nodes.s1, realCar({ model, drive }), {}, STARTER).available, true, `${model} ${drive}`);
+  }
+  assert.equal(F.matchVehicle(realCar({ year: 1998 }), STARTER).status, 'brak');
+  assert.equal(F.matchVehicle(realCar({ year: 2000 }), STARTER).status, 'brak');
+  assert.equal(F.matchVehicle(realCar({ engine: 'L29' }), STARTER).status, 'brak');
+  assert.equal(F.nodeAvailability(STARTER.nodes.s1, realCar({ year: 1998 }), {}, STARTER).available, false);
+});
+
+test('ścieżka nie-odpala-rozrusznik: wymaganie skrzyni blokuje wyłącznie s5 i odblokowuje po podaniu A/T lub M/T', () => {
+  const pNoTrans = realCar({ transmission: '' });
+  for (const id of ['s1', 's2', 's3', 's4', 's3_load', 's3k', 's6', 's7']) {
+    assert.equal(F.nodeAvailability(STARTER.nodes[id], pNoTrans, {}, STARTER).available, true, id);
+  }
+  const avMissing = F.nodeAvailability(STARTER.nodes.s5, pNoTrans, {}, STARTER);
+  assert.deepEqual(avMissing, { available: false, reason: 'brak-danych', missing: STARTER.nodes.s5.requires, missingVersion: [] });
+  assert.equal(F.nodeAvailability(STARTER.nodes.s5, pNoTrans, { skrzynia: 'automatyczna' }, STARTER).available, true);
+  assert.equal(F.nodeAvailability(STARTER.nodes.s5, pNoTrans, { skrzynia: 'manualna' }, STARTER).available, true);
+  // profil z 4L60-E nie pasuje dokładnie do opcji i dalej pyta o skrzynię na s5
+  assert.equal(F.nodeAvailability(STARTER.nodes.s5, realCar({ transmission: '4L60-E' }), {}, STARTER).reason, 'brak-danych');
+});
+
+test('ścieżka nie-odpala-rozrusznik: gałęzie s1-s4, rozdzielenie 9,5 V / 0,5 V od klika oraz niespójności CKT w s7', () => {
+  // s1 zatrzymania i odgałęzienia wstępne
+  assert.equal(walkStarter(['zolte-oczko']).n.id, 'r_akumulator_hydrometr');
+  assert.equal(walkStarter(['ciemne-oczko']).n.id, 'r_ciemne_oczko');
+  assert.equal(walkStarter(['klemy-luzne']).n.id, 'r_klemy');
+  assert.equal(walkStarter(['nie-robie']).r.stopped, true);
+
+  // s2 -> hałas i wolno
+  assert.equal(walkStarter(['zielone-i-ok', 'halas']).n.id, 'r_halas');
+  assert.equal(walkStarter(['zielone-i-ok', 'wolno', 'powyzej-9-5', 'minus-ponad-0-5']).n.id, 'r_kabel_minus');
+  assert.equal(walkStarter(['zielone-i-ok', 'wolno', 'powyzej-9-5', 'plus-ponad-0-5']).n.id, 'r_kabel_plus');
+  assert.equal(walkStarter(['zielone-i-ok', 'wolno', 'powyzej-9-5', 'oba-ok']).n.id, 'r_rozrusznik_wolno');
+  assert.equal(walkStarter(['zielone-i-ok', 'wolno', 'ponizej-9-5', 'akumulator-zly']).n.id, 'r_akumulator_wymiana');
+  assert.equal(walkStarter(['zielone-i-ok', 'wolno', 'ponizej-9-5', 'akumulator-ok']).n.id, 'r_rozrusznik_po_tescie');
+
+  // Poprawka A: w s3/s4 źródłem jest Engine Cranks/Cranks Slowly (nie Starter Solenoid Clicks), a w klika odwrotnie i brak liczb 9,5/0,5
+  assert.ok(STARTER.nodes.s3.sources.every(s => s.label.includes('Engine Cranks/Cranks Slowly')));
+  assert.ok(STARTER.nodes.s4.sources.every(s => s.label.includes('Engine Cranks/Cranks Slowly') || s.label.includes('Battery Cable Testing')));
+  for (const id of ['s3k', 'r_klika_silnik', 'r_klika_zasilanie', 'r_klika_rozrusznik']) {
+    const kn = STARTER.nodes[id];
+    assert.ok(kn.sources.every(s => s.label.includes('Starter Solenoid Clicks')), id);
+    assert.doesNotMatch(kn.text, /9[.,]5\s*V|0[.,]5\s*V/, id);
+  }
+  assert.equal(walkStarter(['zielone-i-ok', 'klika', 'blokada-silnika']).n.id, 'r_klika_silnik');
+  assert.equal(walkStarter(['zielone-i-ok', 'klika', 'sprawdzono-zasilanie']).n.id, 'r_klika_zasilanie');
+  assert.equal(walkStarter(['zielone-i-ok', 'klika', 'masa-lub-rozrusznik']).n.id, 'r_klika_rozrusznik');
+
+  // gałąź cisza + Poprawka C i D
+  assert.equal(walkStarter(['zielone-i-ok', 'cisza', 'dziala-poza'], realCar(), { skrzynia: 'automatyczna' }).n.id, 'r_pn_switch');
+  assert.equal(STARTER.nodes.r_pn_switch.title, 'Do sprawdzenia w warsztacie: wyłącznik P/N lub sprzęgła');
+  assert.equal(walkStarter(['zielone-i-ok', 'cisza', 'cisza-wszedzie', 'jest-napiecie'], realCar(), { skrzynia: 'manualna' }).n.id, 'r_solenoid_zacisk_s');
+  assert.equal(walkStarter(['zielone-i-ok', 'cisza', 'cisza-wszedzie', 'brak-napiecia', 'przekaznik-lub-styk30'], realCar(), { skrzynia: 'automatyczna' }).n.id, 'r_przekaznik_obwod');
+  assert.equal(walkStarter(['zielone-i-ok', 'cisza', 'cisza-wszedzie', 'brak-napiecia', 'obwod-bezpieczenstwa'], realCar(), { skrzynia: 'automatyczna' }).n.id, 'r_obwod_pn_cpp');
+  assert.equal(walkStarter(['zielone-i-ok', 'cisza', 'cisza-wszedzie', 'brak-napiecia', 'stacyjka-i-crank'], realCar(), { skrzynia: 'automatyczna' }).n.id, 'r_stacyjka');
+  assert.match(STARTER.nodes.s7.details, /CKT 244/);
+  assert.match(STARTER.nodes.s7.details, /CKT 242/);
+  assert.match(STARTER.nodes.s7.details, /CKT 1035/);
+
+  // odesłania w r_inny i r_warunki działającej ścieżki
+  assert.match(REAL.nodes.r_inny.text, /Kręci wolno, klika lub nie kręci/);
+  assert.match(REAL.nodes.r_warunki.text, /Kręci wolno, klika lub nie kręci/);
 });

@@ -244,3 +244,61 @@ test('/diagnoza: karta kroku po zmianie odpowiedzi — otwarta jest tylko najlep
   }
   expect(errors).toEqual([]);
 });
+
+test('/diagnoza: „Kręci wolno, klika lub nie kręci” przełącza ścieżkę na rozrusznik 1999 L31 i pyta o skrzynię tylko na s5', async ({ page }) => {
+  const errors = await guard(page);
+  await open(page, '?objaw=nie-odpala');
+  await expect(page.getByTestId('flow-confirm')).toBeVisible();
+  await expect(page.getByTestId('legacy-heading')).toBeVisible();
+
+  await page.getByTestId('option-rozrusznik-slabo').click();
+  await expect(page).toHaveURL(/rozrusznik=slabo/);
+  await page.getByTestId('flow-field-model').selectOption('Tahoe 4-door');
+  await page.getByTestId('flow-field-year').selectOption('1999');
+  await page.getByTestId('flow-field-drive').selectOption('4WD');
+  await page.getByTestId('flow-field-engine').selectOption('L31');
+  await expect(page.getByTestId('flow-coverage')).toContainText('Ścieżka pasuje do tej wersji auta');
+  await page.getByTestId('flow-confirm-yes').click();
+
+  await expect(page.getByTestId('flow-title')).toContainText('System Check - Starting');
+  await expect(page.getByTestId('flow-safety')).toBeVisible();
+  await page.getByTestId('flow-answer-zielone-i-ok').click();
+  await page.getByTestId('flow-answer-cisza').click();
+
+  await expect(page.getByTestId('flow-title')).toHaveText('Potrzebna dana do kroku');
+  await page.getByTestId('flow-unavailable').getByRole('button', { name: 'Automatyczna (A/T)' }).click();
+  await expect(page.getByTestId('flow-safety')).toBeVisible();
+  await page.getByTestId('flow-answer-dziala-poza').click();
+
+  await expect(page.getByTestId('flow-result')).toBeVisible();
+  await expect(page.getByTestId('flow-title')).toHaveText('Do sprawdzenia w warsztacie: wyłącznik P/N lub sprzęgła');
+  await expect(page.getByTestId('cause-list')).toBeVisible();
+  await noHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});
+
+test('/diagnoza: ścieżka rozrusznika — stop „nie robię” oraz gałąź klika bez progów 9,5 V / 0,5 V', async ({ page }) => {
+  const errors = await guard(page);
+  await open(page, '?objaw=nie-odpala&rozrusznik=slabo');
+  await page.getByTestId('flow-field-model').selectOption('Suburban 1500');
+  await page.getByTestId('flow-field-year').selectOption('1999');
+  await page.getByTestId('flow-field-drive').selectOption('2WD');
+  await page.getByTestId('flow-field-engine').selectOption('L31');
+  await page.getByTestId('flow-confirm-yes').click();
+
+  await page.getByTestId('flow-answer-zielone-i-ok').click();
+  await page.getByTestId('flow-answer-wolno').click();
+  await page.getByTestId('flow-answer-nie-robie').click();
+  await expect(page.getByTestId('flow-stop')).toBeVisible();
+
+  await page.getByTestId('flow-back').click();
+  await page.getByTestId('flow-back').click();
+  await page.getByTestId('flow-answer-klika').click();
+  await expect(page.getByTestId('flow-title')).toContainText('Tylko klikanie cewki');
+  await page.getByTestId('flow-answer-sprawdzono-zasilanie').click();
+  await expect(page.getByTestId('flow-result')).toBeVisible();
+  await page.locator('[data-testid=flow-details] summary').click();
+  await expect(page.getByTestId('flow-sources')).toContainText('Starter Solenoid Clicks, Engine Does Not Crank');
+  await noHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});
