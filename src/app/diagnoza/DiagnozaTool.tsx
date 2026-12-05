@@ -6,10 +6,17 @@ import { IconTile } from '../ui/CategoryIcon';
 import { SYMPTOMS, rankCauses, type Answers, type Cause, type DiagLink, type Symptom } from '../../lib/diagnosis';
 import { buildMeta, type EntryMeta, type MetaMap } from '../../lib/diagnosis-meta';
 import { flowForSymptom } from '../../lib/diagnosis-flows';
+import {
+  buildDiagnozaUrl,
+  hasUrlVehicleParams,
+  mergeUrlManualVehicle,
+  parseManualVehicle,
+  readStoredManualVehicle,
+  writeStoredManualVehicle,
+} from '../../lib/diagnosis-manual-vehicle';
 import FlowRunner from './FlowRunner';
 
 const TYPE_LABEL: Record<string, string> = { Usterka: 'Usterka', Porada: 'DIY / porada', 'Kod błędu': 'Kod błędu' };
-const PATH = '/diagnoza';
 
 /** Odczyt stanu z adresu: ?objaw=nie-odpala&silnik=benzyna — link można wysłać znajomemu, a „wstecz” wraca do wyboru objawu. */
 function readUrl(): { symptomId: string | null; answers: Answers } {
@@ -22,12 +29,6 @@ function readUrl(): { symptomId: string | null; answers: Answers } {
     if (value && q.options.some(o => o.id === value)) answers[q.id] = value;
   }
   return { symptomId: symptom.id, answers };
-}
-function urlFor(symptomId: string | null, answers: Answers): string {
-  if (!symptomId) return PATH;
-  const params = new URLSearchParams({ objaw: symptomId });
-  for (const [k, v] of Object.entries(answers)) if (v) params.set(k, v);
-  return `${PATH}?${params.toString()}`;
 }
 
 function LinkRow({ link, meta, metaState, withSteps = false }: { link: DiagLink; meta: MetaMap | null; metaState: 'ok' | 'loading' | 'error'; withSteps?: boolean }) {
@@ -143,7 +144,30 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
 
   // Stan z adresu (po montażu — serwer zawsze renderuje wybór objawów) i obsługa przycisku „wstecz”.
   useEffect(() => {
-    const apply = () => { const s = readUrl(); setSymptomId(s.symptomId); setAnswers(s.answers); };
+    const apply = () => {
+      const urlVehicle = parseManualVehicle(window.location.search);
+      if (hasUrlVehicleParams(urlVehicle)) {
+        writeStoredManualVehicle(mergeUrlManualVehicle(urlVehicle, readStoredManualVehicle()));
+      }
+      const s = readUrl();
+      setSymptomId(s.symptomId);
+      setAnswers(s.answers);
+      if (!hasUrlVehicleParams(urlVehicle)) {
+        const stored = readStoredManualVehicle();
+        if (hasUrlVehicleParams(stored)) {
+          window.history.replaceState(
+            null,
+            '',
+            buildDiagnozaUrl({
+              symptomId: s.symptomId,
+              answers: s.answers,
+              manualVehicle: stored,
+              preserveFromSearch: window.location.search,
+            }),
+          );
+        }
+      }
+    };
     apply();
     window.addEventListener('popstate', apply);
     return () => window.removeEventListener('popstate', apply);
@@ -164,22 +188,45 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
 
   const symptom: Symptom | undefined = useMemo(() => SYMPTOMS.find(s => s.id === symptomId), [symptomId]);
   const ranked = useMemo(() => (symptom ? rankCauses(symptom, answers) : []), [symptom, answers]);
-  const flow = symptom ? flowForSymptom(symptom.id) : undefined;
+  const flow = symptom ? flowForSymptom(symptom.id, answers) : undefined;
   const metaState: 'ok' | 'loading' | 'error' = meta ? 'ok' : metaError ? 'error' : 'loading';
 
   const choose = useCallback((id: string | null) => {
     setSymptomId(id);
     setAnswers({});
-    window.history.pushState(null, '', urlFor(id, {}));
+    const stored = readStoredManualVehicle();
+    window.history.pushState(
+      null,
+      '',
+      buildDiagnozaUrl({
+        symptomId: id,
+        answers: {},
+        flowPath: [],
+        manualVehicle: stored,
+      }),
+    );
     if (id) requestAnimationFrame(() => { headingRef.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); });
   }, []);
   const answer = useCallback((qid: string, oid: string) => {
-    setAnswers(prev => {
-      const next = { ...prev, [qid]: prev[qid] === oid ? undefined : oid };
-      window.history.replaceState(null, '', urlFor(symptomId, next));
-      return next;
-    });
-  }, [symptomId]);
+    const prevFlowId = symptomId ? flowForSymptom(symptomId, answers)?.id : undefined;
+    const next = { ...answers, [qid]: answers[qid] === oid ? undefined : oid };
+    const nextFlowId = symptomId ? flowForSymptom(symptomId, next)?.id : undefined;
+    const flowChanged = prevFlowId !== nextFlowId;
+    const urlVehicle = parseManualVehicle(window.location.search);
+    const currentManual = hasUrlVehicleParams(urlVehicle) ? urlVehicle : readStoredManualVehicle();
+    setAnswers(next);
+    window.history.replaceState(
+      null,
+      '',
+      buildDiagnozaUrl({
+        symptomId,
+        answers: next,
+        flowPath: flowChanged ? [] : undefined,
+        manualVehicle: currentManual,
+        preserveFromSearch: window.location.search,
+      }),
+    );
+  }, [symptomId, answers]);
 
   return (
     <div data-testid="diagnoza-tool" className="mx-auto w-full max-w-5xl px-4 pb-16 pt-5">
@@ -222,7 +269,7 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
             <button type="button" data-testid="symptom-change" onClick={() => choose(null)} className="min-h-11 shrink-0 rounded-xl border border-white/20 bg-neutral-950 px-4 text-sm font-semibold text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Zmień</button>
           </div>
 
-          {flow && <FlowRunner flow={flow} />}
+          {flow && <FlowRunner key={flow.id} flow={flow} />}
           <>
           {flow && <p className="mt-6 !mb-0 text-sm font-bold text-white" data-testid="legacy-heading">Dotychczasowa lista możliwych przyczyn (bez prowadzenia krok po kroku)</p>}
           <div className="mt-4 space-y-4" data-testid="questions">

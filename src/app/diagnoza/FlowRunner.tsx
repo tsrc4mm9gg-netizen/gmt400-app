@@ -1,10 +1,26 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useStoredVehicleProfile } from '../../lib/vehicle-profile-store';
 import { EMPTY_VEHICLE_PROFILE, VEHICLE_CATALOG, type VehicleProfile } from '../../lib/vehicle-profile';
-import { collectExclusions, flowHasVersionIndependent, matchVehicle, nodeAvailability, replayPath, resolveFact, visibleSafety, visibleStop, type Facts, type Flow } from '../../lib/diagnosis-flow';
+import { collectExclusions, flowHasVersionIndependent, matchVehicle, nodeAvailability, replayPath, resolveFact, visibleSafety, visibleStop, type Facts, type Flow, type FlowRequirement } from '../../lib/diagnosis-flow';
+import {
+  buildDiagnozaUrl,
+  hasUrlVehicleParams,
+  isManualVehicleConfirmed,
+  mergeUrlManualVehicle,
+  parseManualVehicle,
+  parseStoredManualVehicle,
+  readFlowPathFromSearch,
+  readStoredManualVehicle,
+  readStoredManualVehicleRaw,
+  subscribeManualVehicle,
+  vehicleSignature,
+  writeStoredManualVehicle,
+  type ManualVehicleField,
+  type ManualVehicleState,
+} from '../../lib/diagnosis-manual-vehicle';
 
 const OUTCOME_LABEL: Record<string, string> = {
   obserwacja: 'Obserwacja',
@@ -37,16 +53,20 @@ const OTHER = 'inny / nie wiem';
 
 const summary = (p: VehicleProfile) => [p.brand, p.model, p.year, p.engine, p.drive, p.transmission].filter(Boolean).join(' · ');
 
-const PARAM = 'sciezka';
 function readPending(): string[] {
   if (typeof window === 'undefined') return [];
-  const raw = new URLSearchParams(window.location.search).get(PARAM);
-  return raw ? raw.split(',').filter(Boolean) : [];
+  return readFlowPathFromSearch(window.location.search);
 }
-function writeUrl(answers: string[]) {
-  const url = new URL(window.location.href);
-  if (answers.length) url.searchParams.set(PARAM, answers.join(',')); else url.searchParams.delete(PARAM);
-  window.history.replaceState(null, '', url.pathname + url.search);
+function writeFlowUrl(flowPath: string[], manualVehicle?: ManualVehicleState | null) {
+  window.history.replaceState(
+    null,
+    '',
+    buildDiagnozaUrl({
+      flowPath,
+      manualVehicle,
+      preserveFromSearch: window.location.search,
+    }),
+  );
 }
 
 /**
@@ -54,28 +74,73 @@ function writeUrl(answers: string[]) {
  * Bez potwierdzonej wersji auta działają tylko kroki jawnie oznaczone jako niezależne od wersji.
  */
 export default function FlowRunner({ flow }: { flow: Flow }) {
+  return <FlowRunnerInner key={flow.id} flow={flow} />;
+}
+
+const MANUAL_FIELDS: ManualVehicleField[] = ['model', 'year', 'drive', 'engine', 'transmission'];
+
+function FlowRunnerInner({ flow }: { flow: Flow }) {
   const garage = useStoredVehicleProfile();
-  const [override, setOverride] = useState<Override>({});
-  const [mode, setMode] = useState<Mode>('wybór');
-  const [facts, setFacts] = useState<Facts>({});
-  const [answers, setAnswers] = useState<string[]>([]);
-  const pending = useRef<string[]>(readPending());
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const storedRaw = useSyncExternalStore(subscribeManualVehicle, readStoredManualVehicleRaw, () => null);
+  const manualState = useMemo<ManualVehicleState>(() => parseStoredManualVehicle(storedRaw), [storedRaw]);
+  const override = useMemo<Override>(() => {
+    const out: Override = {};
+    for (const key of MANUAL_FIELDS) {
+      if (manualState[key] !== undefined) out[key] = manualState[key] as never;
+      else if (manualState.cleared?.includes(key)) out[key] = '' as never;
+    }
+    return out;
+  }, [manualState]);
+  const facts = useMemo<Facts>(() => manualState.facts ?? {}, [manualState.facts]);
 
   const profile = useMemo<VehicleProfile | null>(() => {
     const merged = { ...EMPTY_VEHICLE_PROFILE, ...(garage ?? {}), ...override };
     return merged.model ? merged : null;
   }, [garage, override]);
-  const signature = JSON.stringify(profile ? [profile.model, profile.year, profile.drive, profile.engine, profile.transmission] : null);
+  const signature = vehicleSignature(profile);
+  const isConfirmedMatch = Boolean(
+    isManualVehicleConfirmed(manualState, profile) && matchVehicle(profile, flow).status === 'pasuje',
+  );
+
+  const [mode, setMode] = useState<Mode>(() => (isConfirmedMatch ? 'z-wersją' : 'wybór'));
+  const [answers, setAnswers] = useState<string[]>(() => (isConfirmedMatch ? readPending() : []));
+  const pending = useRef<string[]>(isConfirmedMatch ? [] : readPending());
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // Przy bezpośrednim montażu z adresem z parametrami wersji zsynchronizuj sesję bez nadpisania potwierdzenia tej samej wersji.
+  useEffect(() => {
+    const fromUrl = parseManualVehicle(window.location.search);
+    const stored = readStoredManualVehicle();
+    if (hasUrlVehicleParams(fromUrl)) {
+      const merged = mergeUrlManualVehicle(fromUrl, stored);
+      if (JSON.stringify(merged) !== JSON.stringify(stored)) {
+        writeStoredManualVehicle(merged);
+      }
+    } else if (hasUrlVehicleParams(stored)) {
+      writeFlowUrl(readPending(), stored);
+    }
+  }, []);
+
   const firstSignature = useRef(signature);
   const modeRef = useRef(mode);
-  modeRef.current = mode;
+  useEffect(() => {
+    modeRef.current = mode;
+  }, [mode]);
 
-  // Zmiana wersji auta po potwierdzeniu unieważnia odpowiedzi, dane i wnioski.
+  // Zmiana wersji auta po potwierdzeniu unieważnia potwierdzenie, odpowiedzi, dane i wnioski.
   useEffect(() => {
     if (signature === firstSignature.current) return;
     firstSignature.current = signature;
-    if (modeRef.current !== 'wybór') { setMode('wybór'); setAnswers([]); setFacts({}); }
+    if (modeRef.current !== 'wybór') {
+      const current = readStoredManualVehicle();
+      const nextState: ManualVehicleState = { ...current };
+      delete nextState.confirmed;
+      delete nextState.facts;
+      writeStoredManualVehicle(nextState);
+      setMode('wybór');
+      setAnswers([]);
+      writeFlowUrl([], nextState);
+    }
   }, [signature]);
 
   const activeProfile = mode === 'z-wersją' ? profile : null;
@@ -85,18 +150,84 @@ export default function FlowRunner({ flow }: { flow: Flow }) {
   const node = flow.nodes[replay.currentId];
   const availability = node && mode !== 'wybór' && !replay.stopped ? nodeAvailability(node, activeProfile, facts, flow) : null;
 
-  useEffect(() => { if (mode !== 'wybór') writeUrl(replay.path.map(s => s.answerId)); }, [mode, replay.path]);
+  useEffect(() => {
+    if (mode !== 'wybór') writeFlowUrl(replay.path.map(s => s.answerId), manualState);
+  }, [mode, replay.path, manualState]);
   useEffect(() => { if (mode !== 'wybór') headingRef.current?.focus({ preventScroll: true }); }, [mode, replay.currentId, replay.stopped]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const nextPath = readPending();
+      if (modeRef.current === 'wybór') pending.current = nextPath;
+      else setAnswers(nextPath);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   if (!node) return null;
 
   const start = (next: Mode) => {
+    const current = readStoredManualVehicle();
+    const nextState: ManualVehicleState = { ...current };
+    if (next === 'z-wersją' && signature) {
+      nextState.confirmed = signature;
+    } else {
+      delete nextState.confirmed;
+      delete nextState.facts;
+    }
+    writeStoredManualVehicle(nextState);
     setMode(next);
-    setFacts({});
     setAnswers(pending.current);
     pending.current = [];
   };
-  const backToVersion = () => { setMode('wybór'); setAnswers([]); setFacts({}); };
+  const backToVersion = () => {
+    const current = readStoredManualVehicle();
+    const nextState: ManualVehicleState = { ...current };
+    delete nextState.confirmed;
+    delete nextState.facts;
+    pending.current = [];
+    setMode('wybór');
+    setAnswers([]);
+    writeStoredManualVehicle(nextState);
+    writeFlowUrl([], nextState);
+  };
+  const updateField = (key: ManualVehicleField, value: string) => {
+    const current = readStoredManualVehicle();
+    const cleared = new Set<ManualVehicleField>(current.cleared ?? []);
+    const nextState: ManualVehicleState = { ...current };
+    delete nextState.confirmed;
+    delete nextState.facts;
+    if (value) {
+      nextState[key] = value;
+      cleared.delete(key);
+    } else {
+      delete nextState[key];
+      if (garage && garage[key]) cleared.add(key); else cleared.delete(key);
+    }
+    if (cleared.size > 0) nextState.cleared = [...cleared]; else delete nextState.cleared;
+    pending.current = [];
+    writeStoredManualVehicle(nextState);
+    writeFlowUrl([], nextState);
+  };
+  const updateFact = (key: string, value: string) => {
+    const current = readStoredManualVehicle();
+    const nextFacts: Facts = { ...(current.facts ?? {}), [key]: value };
+    const nextState: ManualVehicleState = { ...current, facts: nextFacts };
+    writeStoredManualVehicle(nextState);
+
+    const splitIdx = replay.path.findIndex(step => {
+      const stepNode = flow.nodes[step.nodeId];
+      return stepNode && stepNode.kind !== 'result' && stepNode.requires?.some(r => r.key === key);
+    });
+    if (splitIdx !== -1 && facts[key] !== value) {
+      const truncated = replay.path.slice(0, splitIdx).map(s => s.answerId);
+      setAnswers(truncated);
+      writeFlowUrl(truncated, nextState);
+      return;
+    }
+    writeFlowUrl(mode !== 'wybór' ? replay.path.map(s => s.answerId) : [], nextState);
+  };
   const choose = (answerId: string) => setAnswers([...replay.path.map(s => s.answerId), answerId]);
   const back = () => setAnswers(replay.path.slice(0, -1).map(s => s.answerId));
 
@@ -107,7 +238,7 @@ export default function FlowRunner({ flow }: { flow: Flow }) {
     const field = (key: keyof Override, label: string, options: string[], withOther = false, labels: Record<string, string> = {}) => (
       <label className="block text-sm text-neutral-200" key={key}>
         <span className="mb-1 block font-semibold text-white">{label}</span>
-        <select className={select} data-testid={`flow-field-${key}`} value={profile ? (profile[key] as string) : ''} onChange={e => setOverride(o => ({ ...o, [key]: e.target.value }))}>
+        <select className={select} data-testid={`flow-field-${key}`} value={profile ? (profile[key] as string) : ''} onChange={e => updateField(key, e.target.value)}>
           <option value="">Wybierz</option>
           {options.map(o => <option key={o} value={o}>{labels[o] ?? o}</option>)}
           {withOther && <option value={OTHER}>Inny / nie wiem</option>}
@@ -143,6 +274,19 @@ export default function FlowRunner({ flow }: { flow: Flow }) {
   const safety = visibleSafety(node);
   const stopText = replay.stopped ? visibleStop(node) : null;
   const unavailable = availability && !availability.available ? availability : null;
+  const activeReqs: FlowRequirement[] = [];
+  if (mode === 'z-wersją') {
+    const seenReq = new Set<string>();
+    for (const n of [...replay.path.map(s => flow.nodes[s.nodeId]), node]) {
+      if (!n || n.kind === 'result' || !n.requires?.length) continue;
+      for (const req of n.requires) {
+        if (!seenReq.has(req.key) && facts[req.key]) {
+          seenReq.add(req.key);
+          activeReqs.push(req);
+        }
+      }
+    }
+  }
 
   return (
     <section aria-label={flow.title} data-testid="flow-step" className="mt-4 rounded-3xl border border-white/15 bg-neutral-900 p-4 pb-28">
@@ -150,6 +294,35 @@ export default function FlowRunner({ flow }: { flow: Flow }) {
         {replay.stopped ? 'Zatrzymaj się na tym kroku' : unavailable ? (unavailable.reason === 'brak-danych' ? 'Potrzebna dana do kroku' : 'Krok niedostępny') : node.title}
       </h2>
       <p className="mt-1 text-xs text-neutral-400" data-testid="flow-mode">{mode === 'bez-wersji' ? 'Bez potwierdzonej wersji: tylko obserwacje niezależne od wersji.' : `Wersja: ${profile ? summary(profile) : ''}`}</p>
+      {mode === 'z-wersją' && Object.keys(override).length > 0 && (
+        <p className="mt-1 text-xs text-neutral-400" data-testid="flow-manual-note">
+          Wersja wybrana ręcznie, to nie jest weryfikacja auta.
+        </p>
+      )}
+      {activeReqs.length > 0 && (
+        <div className="mt-2 space-y-2">
+          {activeReqs.map(req => (
+            <div key={req.key} role="group" aria-label={req.label} className="flex flex-wrap items-center gap-2 text-xs text-neutral-300" data-testid={`flow-fact-${req.key}`}>
+              <span>{req.label}</span>
+              {req.options.map(o => {
+                const active = facts[req.key] === o.id;
+                return (
+                  <button
+                    key={o.id}
+                    type="button"
+                    aria-pressed={active}
+                    data-testid={`flow-fact-${req.key}-${o.id}`}
+                    onClick={() => updateFact(req.key, o.id)}
+                    className={`min-h-11 rounded-full border px-3 py-1 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${active ? 'border-white bg-white text-neutral-950' : 'border-white/20 bg-neutral-950 text-neutral-100 hover:border-silver-500'}`}
+                  >
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      )}
       {exclusions.length > 0 && <p className="mt-2 text-sm text-neutral-200" data-testid="flow-excluded">Co już wykluczono: {exclusions.join(', ')}</p>}
       {replay.stopped ? (
         <div data-testid="flow-stop" className="mt-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100">
@@ -163,7 +336,7 @@ export default function FlowRunner({ flow }: { flow: Flow }) {
                 <p className="!m-0 text-sm font-bold text-white">{req.label}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {req.options.map(o => (
-                    <button key={o.id} type="button" className={btn} aria-pressed={facts[req.key] === o.id} onClick={() => setFacts(f => ({ ...f, [req.key]: o.id }))}>{o.label}</button>
+                    <button key={o.id} type="button" className={btn} aria-pressed={facts[req.key] === o.id} onClick={() => updateFact(req.key, o.id)}>{o.label}</button>
                   ))}
                 </div>
               </div>
