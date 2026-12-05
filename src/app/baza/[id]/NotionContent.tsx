@@ -1,8 +1,20 @@
 import type { ReactNode } from 'react';
 import MaterialImage from '../../MaterialImage';
 import { notionFetch } from '../../../lib/notion-fetch';
+const ROOT_RELATIVE_BASE = 'https://gmt400.invalid';
+
 export function safeUrl(value: unknown): string | null {
   if (typeof value !== 'string') return null;
+  if (value.startsWith('/')) {
+    if (value.startsWith('//') || /[\s\u0000-\u001f\u007f\\]/.test(value)) return null;
+    try {
+      const url = new URL(value, ROOT_RELATIVE_BASE);
+      if (url.origin !== ROOT_RELATIVE_BASE || !url.pathname.startsWith('/') || url.pathname.startsWith('//')) return null;
+      return `${url.pathname}${url.search}${url.hash}`;
+    } catch {
+      return null;
+    }
+  }
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; }
 }
 export async function readNotionBlocks(id: string, token: string): Promise<any[]> {
