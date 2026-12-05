@@ -8,12 +8,15 @@ import { collectExclusions, flowHasVersionIndependent, matchVehicle, nodeAvailab
 import {
   buildDiagnozaUrl,
   hasUrlVehicleParams,
+  isManualVehicleConfirmed,
+  mergeUrlManualVehicle,
   parseManualVehicle,
   parseStoredManualVehicle,
   readFlowPathFromSearch,
   readStoredManualVehicle,
   readStoredManualVehicleRaw,
   subscribeManualVehicle,
+  vehicleSignature,
   writeStoredManualVehicle,
   type ManualVehicleField,
   type ManualVehicleState,
@@ -90,42 +93,48 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
   }, [manualState]);
   const facts = useMemo<Facts>(() => manualState.facts ?? {}, [manualState.facts]);
 
-  const [mode, setMode] = useState<Mode>('wybór');
-  const [answers, setAnswers] = useState<string[]>([]);
-  const pending = useRef<string[]>(readPending());
-  const headingRef = useRef<HTMLHeadingElement>(null);
-
-  // Przy bezpośrednim montażu z adresem z parametrami wersji zapisz je do sesji.
-  useEffect(() => {
-    const fromUrl = parseManualVehicle(window.location.search);
-    if (hasUrlVehicleParams(fromUrl)) {
-      writeStoredManualVehicle(fromUrl);
-    } else {
-      const stored = readStoredManualVehicle();
-      if (hasUrlVehicleParams(stored)) {
-        writeFlowUrl(readPending(), stored);
-      }
-    }
-  }, []);
-
   const profile = useMemo<VehicleProfile | null>(() => {
     const merged = { ...EMPTY_VEHICLE_PROFILE, ...(garage ?? {}), ...override };
     return merged.model ? merged : null;
   }, [garage, override]);
-  const signature = JSON.stringify(profile ? [profile.model, profile.year, profile.drive, profile.engine, profile.transmission] : null);
+  const signature = vehicleSignature(profile);
+  const isConfirmedMatch = Boolean(
+    isManualVehicleConfirmed(manualState, profile) && matchVehicle(profile, flow).status === 'pasuje',
+  );
+
+  const [mode, setMode] = useState<Mode>(() => (isConfirmedMatch ? 'z-wersją' : 'wybór'));
+  const [answers, setAnswers] = useState<string[]>(() => (isConfirmedMatch ? readPending() : []));
+  const pending = useRef<string[]>(isConfirmedMatch ? [] : readPending());
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // Przy bezpośrednim montażu z adresem z parametrami wersji zsynchronizuj sesję bez nadpisania potwierdzenia tej samej wersji.
+  useEffect(() => {
+    const fromUrl = parseManualVehicle(window.location.search);
+    const stored = readStoredManualVehicle();
+    if (hasUrlVehicleParams(fromUrl)) {
+      const merged = mergeUrlManualVehicle(fromUrl, stored);
+      if (JSON.stringify(merged) !== JSON.stringify(stored)) {
+        writeStoredManualVehicle(merged);
+      }
+    } else if (hasUrlVehicleParams(stored)) {
+      writeFlowUrl(readPending(), stored);
+    }
+  }, []);
+
   const firstSignature = useRef(signature);
   const modeRef = useRef(mode);
   useEffect(() => {
     modeRef.current = mode;
   }, [mode]);
 
-  // Zmiana wersji auta po potwierdzeniu unieważnia odpowiedzi, dane i wnioski.
+  // Zmiana wersji auta po potwierdzeniu unieważnia potwierdzenie, odpowiedzi, dane i wnioski.
   useEffect(() => {
     if (signature === firstSignature.current) return;
     firstSignature.current = signature;
     if (modeRef.current !== 'wybór') {
       const current = readStoredManualVehicle();
       const nextState: ManualVehicleState = { ...current };
+      delete nextState.confirmed;
       delete nextState.facts;
       writeStoredManualVehicle(nextState);
       setMode('wybór');
@@ -159,6 +168,15 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
   if (!node) return null;
 
   const start = (next: Mode) => {
+    const current = readStoredManualVehicle();
+    const nextState: ManualVehicleState = { ...current };
+    if (next === 'z-wersją' && signature) {
+      nextState.confirmed = signature;
+    } else {
+      delete nextState.confirmed;
+      delete nextState.facts;
+    }
+    writeStoredManualVehicle(nextState);
     setMode(next);
     setAnswers(pending.current);
     pending.current = [];
@@ -166,6 +184,7 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
   const backToVersion = () => {
     const current = readStoredManualVehicle();
     const nextState: ManualVehicleState = { ...current };
+    delete nextState.confirmed;
     delete nextState.facts;
     pending.current = [];
     setMode('wybór');
@@ -177,6 +196,8 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
     const current = readStoredManualVehicle();
     const cleared = new Set<ManualVehicleField>(current.cleared ?? []);
     const nextState: ManualVehicleState = { ...current };
+    delete nextState.confirmed;
+    delete nextState.facts;
     if (value) {
       nextState[key] = value;
       cleared.delete(key);
@@ -273,6 +294,11 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
         {replay.stopped ? 'Zatrzymaj się na tym kroku' : unavailable ? (unavailable.reason === 'brak-danych' ? 'Potrzebna dana do kroku' : 'Krok niedostępny') : node.title}
       </h2>
       <p className="mt-1 text-xs text-neutral-400" data-testid="flow-mode">{mode === 'bez-wersji' ? 'Bez potwierdzonej wersji: tylko obserwacje niezależne od wersji.' : `Wersja: ${profile ? summary(profile) : ''}`}</p>
+      {mode === 'z-wersją' && Object.keys(override).length > 0 && (
+        <p className="mt-1 text-xs text-neutral-400" data-testid="flow-manual-note">
+          Wersja wybrana ręcznie, to nie jest weryfikacja auta.
+        </p>
+      )}
       {activeReqs.length > 0 && (
         <div className="mt-2 space-y-2">
           {activeReqs.map(req => (

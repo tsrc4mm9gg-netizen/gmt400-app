@@ -587,3 +587,51 @@ test('diagnosis-manual-vehicle: parametry adresu rozłączne z pytaniami objawó
   MV.clearStoredManualVehicle();
   assert.deepEqual(MV.readStoredManualVehicle(), {});
 });
+
+test('diagnosis-manual-vehicle: walidacja pola confirmed, brak wycieku do URL i powiązanie z podpisem wersji', () => {
+  const validSig = MV.vehicleSignature({ model: 'Tahoe 4-door', year: '1999', drive: '4WD', engine: 'L31', transmission: '' });
+  assert.equal(validSig, 'Tahoe 4-door|1999|4WD|L31|');
+
+  // Poprawne potwierdzenie w danych sesji (JSON / obiekt) zostaje zachowane, ale nigdy nie trafia do URL
+  const withConf = { model: 'Tahoe 4-door', year: '1999', drive: '4WD', engine: 'L31', confirmed: validSig };
+  assert.equal(MV.parseStoredManualVehicle(JSON.stringify(withConf), VP.VEHICLE_CATALOG).confirmed, validSig);
+  const qs = MV.serializeManualVehicle(withConf, VP.VEHICLE_CATALOG);
+  assert.equal(qs.toString(), 'wm=Tahoe+4-door&wr=1999&wn=4WD&ws=L31');
+  assert.equal(qs.get('confirmed'), null);
+
+  // Parametr confirmed wstrzyknięty w URL jest zawsze odrzucany (E: potwierdzenie nie przechodzi przez link)
+  const fromUrlWithConf = MV.parseManualVehicle(
+    `?wm=Tahoe+4-door&wr=1999&wn=4WD&ws=L31&confirmed=${encodeURIComponent(validSig)}`,
+    VP.VEHICLE_CATALOG,
+  );
+  assert.equal(fromUrlWithConf.confirmed, undefined);
+  assert.equal(
+    MV.parseManualVehicle(new URLSearchParams({ wm: 'Tahoe 4-door', confirmed: validSig }), VP.VEHICLE_CATALOG).confirmed,
+    undefined,
+  );
+
+  // Złe typy, za długi string, niezgodny format podpisu, nieznany model
+  for (const badConf of [
+    123,
+    true,
+    { sig: validSig },
+    '',
+    'Tahoe 4-door|1999',
+    'Tahoe 4-door|1999|4WD|L31|extra|part',
+    'Ford F-150|1999|4WD|L31|',
+    `Tahoe 4-door|1999|4WD|${'X'.repeat(200)}|`,
+  ]) {
+    const parsed = MV.parseManualVehicle({ model: 'Tahoe 4-door', year: '1999', drive: '4WD', engine: 'L31', confirmed: badConf }, VP.VEHICLE_CATALOG);
+    assert.equal(parsed.confirmed, undefined, String(badConf));
+  }
+
+  // Zgodność podpisu oraz scalanie przy odświeżeniu vs ręcznej zmianie URL
+  assert.equal(MV.isManualVehicleConfirmed({ confirmed: validSig }, { model: 'Tahoe 4-door', year: '1999', drive: '4WD', engine: 'L31', transmission: '' }), true);
+  assert.equal(MV.isManualVehicleConfirmed({ confirmed: validSig }, { model: 'Tahoe 4-door', year: '1999', drive: '2WD', engine: 'L31', transmission: '' }), false);
+
+  const sameUrl = MV.parseManualVehicle('?wm=Tahoe+4-door&wr=1999&wn=4WD&ws=L31', VP.VEHICLE_CATALOG);
+  assert.equal(MV.mergeUrlManualVehicle(sameUrl, withConf).confirmed, validSig);
+
+  const changedUrl = MV.parseManualVehicle('?wm=Tahoe+4-door&wr=1999&wn=2WD&ws=L31', VP.VEHICLE_CATALOG);
+  assert.equal(MV.mergeUrlManualVehicle(changedUrl, withConf).confirmed, undefined);
+});

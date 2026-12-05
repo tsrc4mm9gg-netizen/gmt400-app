@@ -344,16 +344,14 @@ test('/diagnoza: ręcznie wybrana wersja — odświeżenie (reload) oraz otwarci
   await expect(page).toHaveURL(/sciezka=zielone-i-ok/);
   const sharedUrl = page.url();
 
-  // Reload zachowuje wybraną wersję i parametry w adresie, a potwierdzenie odtwarza krok
+  // Reload w tej samej karcie po potwierdzeniu pomija flow-confirm i odtwarza krok z parametru sciezka
   await page.reload();
   await expect(page.getByTestId('diagnoza-tool')).toBeVisible();
-  await hydrated(page.getByTestId('flow-confirm-yes'));
-  await expect(page.getByTestId('flow-field-model')).toHaveValue('Suburban 1500');
-  await expect(page.getByTestId('flow-field-year')).toHaveValue('1999');
-  await expect(page.getByTestId('flow-field-drive')).toHaveValue('2WD');
-  await expect(page.getByTestId('flow-field-engine')).toHaveValue('L31');
-  await page.getByTestId('flow-confirm-yes').click();
+  await hydrated(page.getByTestId('flow-answer-wolno'));
+  await expect(page.getByTestId('flow-confirm')).toHaveCount(0);
+  await expect(page.getByTestId('flow-step')).toBeVisible();
   await expect(page.getByTestId('flow-title')).toContainText('co robi rozrusznik');
+  await expect(page.getByTestId('flow-manual-note')).toContainText('nie jest weryfikacja auta');
 
   // Otwarcie tego samego linku w świeżym kontekście (brak sessionStorage)
   const freshContext = await browser.newContext();
@@ -472,5 +470,124 @@ test('/diagnoza: wersja spoza zakresu oraz tryb bez sessionStorage działają po
   await page.getByTestId('option-rozrusznik-slabo').click();
   await expect(page.getByTestId('flow-field-engine')).toHaveValue('inny / nie wiem');
   await noHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});
+
+test('/diagnoza: po potwierdzeniu zmiana ścieżki w obie strony wchodzi od razu w krok (A, D)', async ({ page }) => {
+  const errors = await guard(page);
+  await open(page);
+  await page.getByTestId('symptom-nie-odpala').click();
+  await page.getByTestId('flow-field-model').selectOption('Tahoe 4-door');
+  await page.getByTestId('flow-field-year').selectOption('1999');
+  await page.getByTestId('flow-field-drive').selectOption('4WD');
+  await page.getByTestId('flow-field-engine').selectOption('L31');
+  await page.getByTestId('flow-confirm-yes').click();
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+
+  // Przełączenie KRECI -> ROZRUSZNIK bez powrotu do Potwierdź auto
+  await page.getByTestId('option-rozrusznik-slabo').click();
+  await expect(page.getByTestId('flow-confirm')).toHaveCount(0);
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+  await expect(page.getByTestId('flow-title')).toContainText('System Check - Starting');
+  await expect(page.getByTestId('flow-mode')).toContainText('Wersja: Tahoe 4-door · 1999 · L31 · 4WD');
+  await expect(page.getByTestId('flow-manual-note')).toContainText('Wersja wybrana ręcznie');
+
+  // Przełączenie ROZRUSZNIK -> KRECI (odkliknięcie „slabo”) również od razu pokazuje krok
+  await page.getByTestId('option-rozrusznik-slabo').click();
+  await expect(page.getByTestId('flow-confirm')).toHaveCount(0);
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+  await expect(page.getByTestId('flow-title')).toContainText('Jak kręci rozrusznik?');
+  await expect(page.getByTestId('flow-manual-note')).toContainText('nie jest weryfikacja auta');
+  await noHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});
+
+test('/diagnoza: potwierdzenie utrzymuje się przy Wstecz/Dalej, powrocie na /diagnoza i w krokach', async ({ page }) => {
+  const errors = await guard(page);
+  await open(page);
+  await page.getByTestId('symptom-nie-odpala').click();
+  await page.getByTestId('flow-field-model').selectOption('Tahoe 4-door');
+  await page.getByTestId('flow-field-year').selectOption('1999');
+  await page.getByTestId('flow-field-drive').selectOption('4WD');
+  await page.getByTestId('flow-field-engine').selectOption('L31');
+  await page.getByTestId('flow-confirm-yes').click();
+
+  await page.getByTestId('option-rozrusznik-slabo').click();
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+  await page.getByTestId('flow-answer-zielone-i-ok').click();
+  await expect(page.getByTestId('flow-title')).toContainText('co robi rozrusznik');
+
+  // Wstecz w obrębie kroków nie pokazuje flow-confirm
+  await page.getByTestId('flow-back').click();
+  await expect(page.getByTestId('flow-confirm')).toHaveCount(0);
+  await expect(page.getByTestId('flow-title')).toContainText('System Check - Starting');
+
+  // „Zmień” -> Wstecz przeglądarki -> Dalej -> Wstecz w tej samej karcie nie wymaga ponownego potwierdzenia
+  await page.getByTestId('symptom-change').click();
+  await expect(page.getByTestId('symptom-picker')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByTestId('flow-confirm')).toHaveCount(0);
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+  await page.goForward();
+  await expect(page.getByTestId('symptom-picker')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+
+  // Ponowne wejście na /diagnoza?objaw=nie-odpala w tej samej karcie omija flow-confirm
+  await page.goto(BASE + '/diagnoza?objaw=nie-odpala');
+  await expect(page.getByTestId('diagnoza-tool')).toBeVisible();
+  await hydrated(page.getByTestId('flow-answer-normalnie'));
+  await expect(page.getByTestId('flow-confirm')).toHaveCount(0);
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('/diagnoza: zmiana wersji po potwierdzeniu, wersja L05/1996 spoza zakresu i manipulacja URL unieważniają potwierdzenie (C, F)', async ({ page }) => {
+  const errors = await guard(page);
+  await open(page);
+  await page.getByTestId('symptom-nie-odpala').click();
+  await page.getByTestId('flow-field-model').selectOption('Tahoe 4-door');
+  await page.getByTestId('flow-field-year').selectOption('1999');
+  await page.getByTestId('flow-field-drive').selectOption('4WD');
+  await page.getByTestId('flow-field-engine').selectOption('L31');
+  await page.getByTestId('flow-confirm-yes').click();
+  await page.getByTestId('option-rozrusznik-slabo').click();
+  await page.getByTestId('flow-answer-zielone-i-ok').click();
+  await page.getByTestId('flow-answer-cisza').click();
+  await page.getByTestId('flow-unavailable').getByRole('button', { name: 'Automatyczna (A/T)' }).click();
+
+  // Zmiana wersji unieważnia potwierdzenie i czyści odpowiedzi oraz fakt skrzyni
+  await page.getByTestId('flow-change-version').click();
+  await expect(page.getByTestId('flow-confirm')).toBeVisible();
+  await expect(page).not.toHaveURL(/sciezka=|wf=/);
+  await page.getByTestId('flow-field-drive').selectOption('2WD');
+  await page.getByTestId('flow-confirm-yes').click();
+  await page.getByTestId('flow-answer-zielone-i-ok').click();
+  await page.getByTestId('flow-answer-cisza').click();
+  await expect(page.getByTestId('flow-title')).toHaveText('Potrzebna dana do kroku');
+
+  // Zmiana silnika na „inny / nie wiem” unieważnia potwierdzenie (brak ścieżki), po powrocie do L31 i potwierdzeniu zmiana ścieżki znów bez klikania
+  await page.getByTestId('flow-change-version').click();
+  await page.getByTestId('flow-field-engine').selectOption('inny / nie wiem');
+  await expect(page.getByTestId('flow-coverage')).toContainText('Brak ścieżki dla tej wersji auta');
+  await expect(page.getByTestId('flow-confirm-yes')).toHaveCount(0);
+  await page.getByTestId('flow-field-engine').selectOption('L31');
+  await page.getByTestId('flow-confirm-yes').click();
+  await page.getByTestId('option-rozrusznik-slabo').click();
+  await expect(page.getByTestId('flow-step')).toBeVisible();
+
+  // Ręczna zmiana parametru w adresie (wn=4WD zamiast 2WD) unieważnia potwierdzenie
+  await page.goto(BASE + '/diagnoza?objaw=nie-odpala&rozrusznik=slabo&wm=Tahoe+4-door&wr=1999&wn=4WD&ws=L31');
+  await expect(page.getByTestId('diagnoza-tool')).toBeVisible();
+  await hydrated(page.getByTestId('flow-confirm-yes'));
+  await expect(page.getByTestId('flow-confirm')).toBeVisible();
+  await expect(page.getByTestId('flow-field-drive')).toHaveValue('4WD');
+
+  // Link z rokiem 1996 / silnikiem L05 pozostaje spoza zakresu bez możliwości przejścia dalej
+  await page.goto(BASE + '/diagnoza?objaw=nie-odpala&rozrusznik=slabo&wm=C1500&wr=1996&wn=2WD&ws=L05');
+  await expect(page.getByTestId('diagnoza-tool')).toBeVisible();
+  await hydrated(page.getByTestId('flow-field-year'));
+  await expect(page.getByTestId('flow-coverage')).toContainText('Brak ścieżki dla tej wersji auta');
+  await expect(page.getByTestId('flow-confirm-yes')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

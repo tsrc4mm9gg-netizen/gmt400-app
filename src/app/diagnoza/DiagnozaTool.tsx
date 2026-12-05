@@ -9,6 +9,7 @@ import { flowForSymptom } from '../../lib/diagnosis-flows';
 import {
   buildDiagnozaUrl,
   hasUrlVehicleParams,
+  mergeUrlManualVehicle,
   parseManualVehicle,
   readStoredManualVehicle,
   writeStoredManualVehicle,
@@ -146,7 +147,7 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
     const apply = () => {
       const urlVehicle = parseManualVehicle(window.location.search);
       if (hasUrlVehicleParams(urlVehicle)) {
-        writeStoredManualVehicle(urlVehicle);
+        writeStoredManualVehicle(mergeUrlManualVehicle(urlVehicle, readStoredManualVehicle()));
       }
       const s = readUrl();
       setSymptomId(s.symptomId);

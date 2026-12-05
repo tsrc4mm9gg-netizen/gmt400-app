@@ -38,6 +38,8 @@ export type ManualVehicleState = {
   facts?: Facts;
   /** Pola świadomie wyczyszczone przez użytkownika (na „Wybierz”), aby nie wracały z garażu. */
   cleared?: ManualVehicleField[];
+  /** Podpis wersji (`model|rok|napęd|silnik|skrzynia`) potwierdzonej w bieżącej karcie (tylko sessionStorage). */
+  confirmed?: string;
 };
 
 const CLEARED_FIELDS: ManualVehicleField[] = ['model', 'year', 'drive', 'engine', 'transmission'];
@@ -107,6 +109,67 @@ function validSkrzyniaFact(value: unknown): string | undefined {
   return SKRZYNIA_SET.has(trimmed) ? trimmed : undefined;
 }
 
+const CONFIRMED_PART_SAFE = /^[A-Za-z0-9 ./-]{0,40}$/;
+
+function validConfirmedSignature(value: unknown, modelSet: Set<string>): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  if (value.length === 0 || value.length > 180) return undefined;
+  if (/[\r\n\0<>]/.test(value)) return undefined;
+  const parts = value.split('|');
+  if (parts.length !== 5) return undefined;
+  const [model, year, drive, engine, transmission] = parts;
+  if (!model || !modelSet.has(model)) return undefined;
+  if (year !== '' && !validYear(year)) return undefined;
+  if (drive !== '' && !validDrive(drive)) return undefined;
+  if (!CONFIRMED_PART_SAFE.test(engine)) return undefined;
+  if (!CONFIRMED_PART_SAFE.test(transmission)) return undefined;
+  return value;
+}
+
+/** Buduje kanoniczny podpis wersji auta (`model|rok|napęd|silnik|skrzynia`). */
+export function vehicleSignature(
+  profile: { model?: string; year?: string; drive?: string; engine?: string; transmission?: string } | null | undefined,
+): string {
+  if (!profile?.model) return '';
+  return [
+    profile.model ?? '',
+    profile.year ?? '',
+    profile.drive ?? '',
+    profile.engine ?? '',
+    profile.transmission ?? '',
+  ].join('|');
+}
+
+export function isManualVehicleConfirmed(
+  state: ManualVehicleState | null | undefined,
+  profile: { model?: string; year?: string; drive?: string; engine?: string; transmission?: string } | null | undefined,
+): boolean {
+  const sig = vehicleSignature(profile);
+  return Boolean(sig && state?.confirmed && state.confirmed === sig);
+}
+
+export function sameManualVehicleFields(a: ManualVehicleState | null | undefined, b: ManualVehicleState | null | undefined): boolean {
+  return (
+    (a?.model ?? '') === (b?.model ?? '') &&
+    (a?.year ?? '') === (b?.year ?? '') &&
+    (a?.drive ?? '') === (b?.drive ?? '') &&
+    (a?.engine ?? '') === (b?.engine ?? '') &&
+    (a?.transmission ?? '') === (b?.transmission ?? '')
+  );
+}
+
+/** Scala parametry wersji z adresu z zapisem sesyjnym: zachowuje potwierdzenie tylko przy tych samych polach wersji. */
+export function mergeUrlManualVehicle(urlState: ManualVehicleState, storedState: ManualVehicleState): ManualVehicleState {
+  if (!hasUrlVehicleParams(urlState)) return storedState;
+  if (!sameManualVehicleFields(urlState, storedState)) {
+    return urlState;
+  }
+  const merged: ManualVehicleState = { ...urlState };
+  if (storedState.confirmed) merged.confirmed = storedState.confirmed;
+  if (!merged.facts && storedState.facts) merged.facts = storedState.facts;
+  return merged;
+}
+
 function readRawParam(source: Record<string, unknown>, shortKey: string, longKey: string): unknown {
   const vShort = Object.prototype.hasOwnProperty.call(source, shortKey) ? source[shortKey] : undefined;
   if (Array.isArray(vShort)) return vShort[0];
@@ -128,6 +191,7 @@ function normalizeManualVehicle(
   const engine = validEngine(state.engine);
   const transmission = validTransmission(state.transmission);
   const skrzynia = validSkrzyniaFact(state.facts?.skrzynia);
+  const confirmed = validConfirmedSignature(state.confirmed, modelSet);
 
   if (model) out.model = model;
   if (year) out.year = year;
@@ -135,6 +199,7 @@ function normalizeManualVehicle(
   if (engine) out.engine = engine;
   if (transmission) out.transmission = transmission;
   if (skrzynia) out.facts = { skrzynia };
+  if (confirmed) out.confirmed = confirmed;
   if (Array.isArray(state.cleared)) {
     const cleared = [...new Set(state.cleared.filter((f): f is ManualVehicleField => CLEARED_FIELDS.includes(f) && out[f] === undefined))];
     if (cleared.length) out.cleared = cleared;
@@ -169,6 +234,7 @@ export function parseManualVehicle(input: unknown, catalog: VehicleCatalog = VEH
         ? (rawFacts as Record<string, unknown>).skrzynia
         : undefined;
     const rawSkrzynia = readRawParam(rec, MANUAL_VEHICLE_PARAMS.skrzynia, 'skrzynia') ?? factSkrzynia;
+    const rawConfirmed = Object.prototype.hasOwnProperty.call(rec, 'confirmed') ? rec.confirmed : undefined;
 
     return normalizeManualVehicle(
       {
@@ -179,6 +245,7 @@ export function parseManualVehicle(input: unknown, catalog: VehicleCatalog = VEH
         transmission: readRawParam(rec, MANUAL_VEHICLE_PARAMS.transmission, 'transmission') as string | undefined,
         facts: typeof rawSkrzynia === 'string' ? { skrzynia: rawSkrzynia } : undefined,
         cleared: Array.isArray(rec.cleared) ? (rec.cleared as ManualVehicleField[]) : undefined,
+        confirmed: rawConfirmed as string | undefined,
       },
       catalog,
     );
@@ -212,7 +279,8 @@ export function hasManualVehicle(state: ManualVehicleState | null | undefined): 
     state.engine ||
     state.transmission ||
     state.facts?.skrzynia ||
-    state.cleared?.length,
+    state.cleared?.length ||
+    state.confirmed,
   );
 }
 
