@@ -482,3 +482,108 @@ test('ścieżka nie-odpala-rozrusznik: gałęzie s1-s4, rozdzielenie 9,5 V / 0,5
   assert.match(REAL.nodes.r_inny.text, /Kręci wolno, klika lub nie kręci/);
   assert.match(REAL.nodes.r_warunki.text, /Kręci wolno, klika lub nie kręci/);
 });
+
+// ===== Ręcznie wybrana wersja auta w /diagnoza (src/lib/diagnosis-manual-vehicle.ts) =====
+const VP = load('src/lib/vehicle-profile.ts');
+const MV = load('src/lib/diagnosis-manual-vehicle.ts', id => (id.includes('vehicle-profile') ? VP : F));
+
+test('diagnosis-manual-vehicle: round trip serialize/parse wszystkich pól i faktu skrzynia', () => {
+  const input = {
+    model: 'Suburban 1500',
+    year: '1999',
+    drive: '2WD',
+    engine: 'L31',
+    transmission: '4L60-E',
+    facts: { skrzynia: 'automatyczna' },
+  };
+  const qs = MV.serializeManualVehicle(input, VP.VEHICLE_CATALOG);
+  assert.equal(qs.get('wm'), 'Suburban 1500');
+  assert.equal(qs.get('wr'), '1999');
+  assert.equal(qs.get('wn'), '2WD');
+  assert.equal(qs.get('ws'), 'L31');
+  assert.equal(qs.get('wt'), '4L60-E');
+  assert.equal(qs.get('wf'), 'automatyczna');
+
+  const parsedFromParams = MV.parseManualVehicle(qs, VP.VEHICLE_CATALOG);
+  assert.deepEqual(parsedFromParams, input);
+
+  const parsedFromString = MV.parseManualVehicle('?' + qs.toString(), VP.VEHICLE_CATALOG);
+  assert.deepEqual(parsedFromString, input);
+
+  const parsedOtherEngine = MV.parseManualVehicle({ wm: 'Tahoe 4-door', wr: '1998', wn: '4WD', ws: 'inny / nie wiem', wf: 'manualna' }, VP.VEHICLE_CATALOG);
+  assert.deepEqual(parsedOtherEngine, {
+    model: 'Tahoe 4-door',
+    year: '1998',
+    drive: '4WD',
+    engine: 'inny / nie wiem',
+    facts: { skrzynia: 'manualna' },
+  });
+});
+
+test('diagnosis-manual-vehicle: odrzucenie nieznanych wartości i brak wyjątku na pustym lub uszkodzonym wejściu', () => {
+  const bad = MV.parseManualVehicle(
+    { wm: 'Ford F-150', wr: '2005', wn: 'AWD', ws: 'LS3', wt: 'TH400', wf: 'cvt' },
+    VP.VEHICLE_CATALOG,
+  );
+  assert.deepEqual(bad, {});
+
+  // Ograniczony katalog przekazywany jako argument odrzuca modele spoza katalogu
+  const onlySuburban = { Chevrolet: { Suburban: ['Suburban 1500'] } };
+  assert.deepEqual(MV.parseManualVehicle({ wm: 'Tahoe 4-door', wr: '1999' }, onlySuburban), { year: '1999' });
+
+  for (const broken of [null, undefined, '', '?wm=%E0%A4%A', 123, [], { wm: ['C1500', 'X'], __proto__: { extra: 1 } }]) {
+    assert.doesNotThrow(() => MV.parseManualVehicle(broken, VP.VEHICLE_CATALOG));
+    assert.doesNotThrow(() => MV.serializeManualVehicle(broken, VP.VEHICLE_CATALOG));
+  }
+  assert.deepEqual(MV.parseStoredManualVehicle('{zly json'), {});
+  assert.deepEqual(MV.parseStoredManualVehicle(null), {});
+});
+
+test('diagnosis-manual-vehicle: parametry adresu rozłączne z pytaniami objawów oraz wspólne budowanie adresu i fallback w pamięci', () => {
+  const D = load('src/lib/diagnosis.ts');
+  const reserved = new Set(Object.values(MV.MANUAL_VEHICLE_PARAMS));
+  assert.equal(reserved.has('objaw'), false);
+  assert.equal(reserved.has('sciezka'), false);
+  for (const s of D.SYMPTOMS) {
+    for (const q of s.questions) assert.equal(reserved.has(q.id), false, q.id);
+  }
+
+  const startUrl = MV.buildDiagnozaUrl({
+    symptomId: 'nie-odpala',
+    answers: { silnik: 'benzyna' },
+    flowPath: ['tak', 'slychac'],
+    manualVehicle: { model: 'Suburban 1500', year: '1999', drive: '2WD', engine: 'L31' },
+  });
+  assert.match(startUrl, /objaw=nie-odpala/);
+  assert.match(startUrl, /silnik=benzyna/);
+  assert.match(startUrl, /sciezka=tak%2Cslychac/);
+  assert.match(startUrl, /wm=Suburban\+1500/);
+
+  // Zachowanie parametrów przy zmianie odpowiedzi bez resetu ścieżki
+  const afterDiag = MV.buildDiagnozaUrl({
+    symptomId: 'nie-odpala',
+    answers: { silnik: 'benzyna', rozrusznik: 'nie-lapie' },
+    preserveFromSearch: startUrl.split('?')[1],
+  });
+  assert.match(afterDiag, /sciezka=tak%2Cslychac/);
+  assert.match(afterDiag, /wm=Suburban\+1500/);
+  assert.match(afterDiag, /rozrusznik=nie-lapie/);
+
+  // Zmiana objawu (Zmień) zachowuje parametry wersji, ale czyści objaw i sciezka
+  const backPicker = MV.buildDiagnozaUrl({
+    symptomId: null,
+    answers: {},
+    flowPath: [],
+    preserveFromSearch: afterDiag.split('?')[1],
+  });
+  assert.doesNotMatch(backPicker, /objaw=/);
+  assert.doesNotMatch(backPicker, /sciezka=/);
+  assert.match(backPicker, /wm=Suburban\+1500/);
+
+  // Fallback w pamięci karty bez window/sessionStorage
+  MV.resetManualVehicleMemoryForTests();
+  assert.equal(MV.writeStoredManualVehicle({ model: 'Yukon 4-door', year: '1999', drive: '4WD', engine: 'L31' }), false);
+  assert.deepEqual(MV.readStoredManualVehicle(), { model: 'Yukon 4-door', year: '1999', drive: '4WD', engine: 'L31' });
+  MV.clearStoredManualVehicle();
+  assert.deepEqual(MV.readStoredManualVehicle(), {});
+});
