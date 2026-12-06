@@ -11,6 +11,7 @@ const mock = page => page.context().route(u => u.pathname.startsWith('/api/notio
 
 test('dolny pasek: 5 zakładek na telefonie (≥44 px), ukryty na komputerze', async ({ page }, info) => {
   await page.goto(BASE + '/');
+  await expect(page.getByTestId('symptom-search')).toHaveCount(0);
   const bar = page.getByTestId('mobile-tabbar');
   if (info.project.name.endsWith('desktop')) { await expect(bar).toBeHidden(); return; }
   await expect(bar).toBeVisible();
@@ -67,32 +68,23 @@ test('offline: odwiedzona strona wpisu i /offline działają bez sieci (Chromium
   await context.setOffline(false);
 });
 
-test('wyszukiwarka objawów na stronie głównej: wyniki na żywo i pusty wynik z linkiem do /usterki', async ({ page }) => {
+test('wyszukiwarka objawów na /szukaj: wyniki na żywo i pusty wynik z linkiem do /usterki', async ({ page }) => {
   await mock(page);
-  await page.goto(BASE + '/');
+  await page.goto(BASE + '/szukaj');
   const box = page.getByTestId('symptom-search');
   await expect(box.getByRole('heading', { name: 'Co się dzieje z moim autem?' })).toBeVisible();
-  // pod karuzelą
-  const [carousel, sym] = await Promise.all([page.getByTestId('model-carousel').first().boundingBox(), box.boundingBox()]);
-  if (carousel) expect(sym.y).toBeGreaterThan(carousel.y);
   const input = box.getByPlaceholder('Opisz objaw, np. stuka przy hamowaniu');
   await input.fill('stuka przy hamowaniu');
   await expect(box.getByTestId('symptom-faults').getByRole('link').first()).toHaveText(/Hamulce — pisk/);
   await expect(box.getByTestId('symptom-diy').getByRole('link')).toHaveText([/Wymiana klocków/]);
   await expect(box.getByTestId('symptom-faults').getByRole('link').first()).toHaveAttribute('href', `/baza/${ID(1)}`);
+  await input.fill('piszczy hamulec');
+  await expect(box.getByTestId('symptom-faults').getByRole('link').first()).toHaveText(/Hamulce/);
   await input.fill('nie pali');
   await expect(box.getByTestId('symptom-faults').getByRole('link').first()).toHaveText(/nie odpala/);
   await input.fill('qwerty zzz');
   await expect(box.getByTestId('symptom-empty')).toBeVisible();
   await expect(box.getByTestId('symptom-empty').getByRole('link', { name: 'wszystkie usterki' })).toHaveAttribute('href', '/usterki');
-});
-
-test('wyszukiwarka objawów na /szukaj', async ({ page }) => {
-  await mock(page);
-  await page.goto(BASE + '/szukaj');
-  const box = page.getByTestId('symptom-search');
-  await box.getByPlaceholder('Opisz objaw, np. stuka przy hamowaniu').fill('piszczy hamulec');
-  await expect(box.getByTestId('symptom-faults').getByRole('link').first()).toHaveText(/Hamulce/);
 });
 
 test('kafelek DIY: zdjęcie poglądowe z podpisem autora i licencji', async ({ page }) => {

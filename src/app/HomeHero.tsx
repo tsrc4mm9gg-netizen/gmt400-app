@@ -16,7 +16,6 @@ import { findBody } from '../lib/body-styles';
 import RecentlyViewed from './RecentlyViewed';
 import HomeTorque from './HomeTorque';
 import HomeFAQ from './HomeFAQ';
-import SymptomSearch from './SymptomSearch';
 import AffiliateBox from './ui/AffiliateBox';
 import SearchWithSuggestions from './ui/SearchWithSuggestions';
 
