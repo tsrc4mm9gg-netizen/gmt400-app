@@ -3,6 +3,7 @@
 // widok ogólny bez auta; lista kontrolna kupującego z odhaczaniem w localStorage i kafel na stronie głównej.
 const { test, expect } = require('@playwright/test');
 const { hydrated } = require('./helpers/hydration.cjs');
+const { openAccordion } = require('./helpers/accordion.cjs');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
 const KEY = 'gmt400_vehicle_profile_v2';
 const CAR = { brand: 'Chevrolet', platform: 'C/K', model: 'K1500', year: '1997', engine: 'L31', drive: '4WD', transmission: '4L60E', rpoCodes: [] };
@@ -96,9 +97,10 @@ test('Moje auto prowadzi do harmonogramu, sw.js ma obie trasy', async ({ page, r
 test('poradnik kupującego: kafel na home, odhaczanie zostaje po odświeżeniu, linki do VIN i importu', async ({ page }) => {
   const errors = watch(page);
   await page.goto(BASE + '/');
+  await openAccordion(page, 'Poradniki PL');
   const tile = page.getByTestId('home-buyer-guide');
   await expect(tile).toBeVisible();
-  const carousel = await page.getByTestId('home-main-entries').boundingBox();
+  const carousel = await page.getByTestId('model-carousel').boundingBox();
   const tileBox = await tile.boundingBox();
   expect(tileBox.y).toBeGreaterThan(carousel.y);
   expect(tileBox.height).toBeGreaterThanOrEqual(44);

@@ -1,5 +1,6 @@
 // Dla właściciela: dane (źródła/daty/liczby), kalkulator, strony, wyszukiwarka, strona główna, układ 390/768/1280.
 const { test, expect } = require('@playwright/test');
+const { openAccordion } = require('./helpers/accordion.cjs');
 const { GUIDES, getGuide } = require('../src/lib/guides/index.ts');
 const { SOURCES, getSource } = require('../src/lib/guides/sources.ts');
 const { calculateImport, IMPORT_RATES } = require('../src/lib/import-calc.ts');
@@ -112,7 +113,27 @@ test('kalkulator: pickup bez akcyzy, UE bez cła/VAT, zabytek 8% VAT, przecinek 
 for (const slug of SLUGS) {
   test(`/dla-wlasciciela/${slug}: render, stan na, podsumowanie, źródła, brak błędów konsoli`, async ({ page }) => {
     const errors = [];
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    // Lokalny i CI `next start` bez edge proxy Vercel i bez NEXT_PUBLIC_DISABLE_ANALYTICS=1 zwraca 404 dla /_vercel/insights/script.js.
+    let vercelInsights404 = 0;
+    page.on('response', r => {
+      if (r.status() < 400) return;
+      let path = '';
+      try { path = new URL(r.url()).pathname; } catch {}
+      if (r.status() === 404 && path === '/_vercel/insights/script.js') vercelInsights404 += 1;
+      else errors.push(`HTTP ${r.status()}: ${r.url()}`);
+    });
+    page.on('console', m => {
+      if (m.type() !== 'error') return;
+      const locUrl = m.location()?.url || '';
+      let locPath = '';
+      try { if (locUrl) locPath = new URL(locUrl).pathname; } catch {}
+      if (locPath === '/_vercel/insights/script.js') return;
+      if (/Failed to load resource.*404/.test(m.text()) && vercelInsights404 > 0) {
+        vercelInsights404 -= 1;
+        return;
+      }
+      errors.push(m.text());
+    });
     page.on('pageerror', e => errors.push(String(e)));
     const res = await page.goto(`${BASE}/dla-wlasciciela/${slug}`);
     expect(res.status()).toBe(200);
@@ -166,6 +187,7 @@ test('/dla-wlasciciela: hub linkuje 4 poradniki; menu nagłówka ma „Dla wła�
 test('strona główna: wyróżniona kategoria „Najważniejsze dla właściciela w PL” z 4 linkami', async ({ page }) => {
   await page.route('**/api/notion', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) }));
   await page.goto(BASE + '/');
+  await openAccordion(page, 'Poradniki PL');
   const sec = page.getByTestId('owner-essentials');
   await expect(sec).toBeVisible();
   await expect(sec.getByRole('heading', { name: 'Najważniejsze dla właściciela w PL' })).toBeVisible();

@@ -2,6 +2,7 @@
 // Chromium + WebKit; telefon 390, 768 i komputer 1280.
 const { test, expect } = require('@playwright/test');
 const { hydrated } = require('./helpers/hydration.cjs');
+const { openAccordion } = require('./helpers/accordion.cjs');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
 const STACYJKA = '404d7bf1-c139-81cc-bc2b-fd3bf56e2ef7'; // wpis z jawnym „Czas robocizny wg GM” (fixture notion-ssr.json)
 
@@ -19,8 +20,9 @@ for (const width of [390, 768, 1280]) {
     const errors = await guard(page);
     await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
     await page.goto(BASE + '/');
+    await openAccordion(page, 'Najczęstsze problemy');
     const section = page.getByTestId('home-problems');
-    await expect(section.getByRole('heading', { name: 'Najczęstsze problemy' })).toBeVisible();
+    await expect(section).toBeVisible();
     const tiles = section.locator('ul > li > a');
     const n = await tiles.count();
     expect(n).toBeGreaterThanOrEqual(3);
@@ -35,11 +37,12 @@ for (const width of [390, 768, 1280]) {
       expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
       expect(await tile.getAttribute('href')).toMatch(/^\/diagnoza\?objaw=[a-z-]+(&[a-z]+=[a-z0-9-]+)*$/);
     }
-    // kolejność: karuzela modeli → właściciel → problemy → wyszukiwarka
+    // kolejność po przebudowie strony głównej: karuzela modeli → wyszukiwarka → problemy → poradniki PL
+    await openAccordion(page, 'Poradniki PL');
     const y = async sel => (await page.locator(sel).first().boundingBox()).y;
-    expect(await y('[data-testid=owner-essentials]')).toBeLessThan(await y('[data-testid=home-problems]'));
-    expect(await y('h2:has-text("Wybierz model")')).toBeLessThan(await y('[data-testid=owner-essentials]'));
-    expect(await y('[data-testid=home-problems]')).toBeLessThan(await y('#home-search'));
+    expect(await y('h2:has-text("Wybierz model")')).toBeLessThan(await y('#home-search'));
+    expect(await y('#home-search')).toBeLessThan(await y('[data-testid=home-problems]'));
+    expect(await y('[data-testid=home-problems]')).toBeLessThan(await y('[data-testid=owner-essentials]'));
     await noHorizontalScroll(page);
     expect(errors).toEqual([]);
   });
@@ -48,9 +51,10 @@ for (const width of [390, 768, 1280]) {
 test('home: każdy kafel „Najczęstsze problemy” otwiera gotowy wynik /diagnoza (z przyczynami i linkami do wpisów)', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/');
+  await openAccordion(page, 'Najczęstsze problemy');
   const hrefs = await page.getByTestId('home-problems').locator('ul > li > a').evaluateAll(as => as.map(a => a.getAttribute('href')));
   expect(hrefs.length).toBeGreaterThanOrEqual(3);
-  await hydrated(page.getByTestId('home-vin-cta'));
+  await hydrated(page.getByTestId('home-problems').locator('ul > li > a').first());
   await page.getByTestId('home-problems').locator('ul > li > a').first().click();
   await expect(page).toHaveURL(BASE + hrefs[0]);
   await expect(page.getByTestId('diagnoza-tool')).toBeVisible();
@@ -69,6 +73,7 @@ test('home: każdy kafel „Najczęstsze problemy” otwiera gotowy wynik /diagn
 
 test('home: paleta „Najczęstsze problemy” — brak czerwieni, bursztynu, żółci i zieleni', async ({ page }) => {
   await page.goto(BASE + '/');
+  await openAccordion(page, 'Najczęstsze problemy');
   const bad = await page.evaluate(() => {
     const parse = value => { const m = value.match(/rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+))?/); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
     const found = [];
