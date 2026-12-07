@@ -12,7 +12,15 @@ async function guard(page) {
   page.on('pageerror', error => { if (!benign(error.message)) errors.push('pageerror: ' + error.message); });
   page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text()) && !benign(message.text())) errors.push('console: ' + message.text()); });
   // /api/notion jest podmieniane fixture'em; w CI nie ma tokenu Notion, a WebKit potrafi puścić pojedyncze żądanie obok mocka — treść Notion sprawdzają osobne testy.
-  page.on('response', response => { const url = response.url(); if (url.startsWith(BASE) && response.status() >= 400 && !url.includes('/_next/image') && !new URL(url).pathname.startsWith('/api/notion')) errors.push(response.status() + ' ' + url); });
+  // Lokalny i CI `next start` bez edge proxy Vercel zwraca 404 dla /_vercel/insights/script.js.
+  page.on('response', response => {
+    const url = response.url();
+    if (!url.startsWith(BASE) || response.status() < 400 || url.includes('/_next/image')) return;
+    const { pathname } = new URL(url);
+    if (pathname.startsWith('/api/notion')) return;
+    if (response.status() === 404 && pathname === '/_vercel/insights/script.js') return;
+    errors.push(response.status() + ' ' + url);
+  });
   await page.context().route(url => url.pathname.startsWith('/api/notion'), route => route.fulfill({ path: FIXTURE, contentType: 'application/json' }));
   return errors;
 }
