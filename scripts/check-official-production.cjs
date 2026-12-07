@@ -20,15 +20,26 @@ const query = p => '/api/official-vehicle?' + new URLSearchParams(p);
 const list = p => p && Array.isArray(p.data) && typeof p.source === 'string' && p.data.every(row => typeof row.text === 'string' && typeof row.value === 'string');
 const records = p => p && Array.isArray(p.data) && typeof p.source === 'string';
 function skipped(name, reason) { checks.push({ name, passed: false, skipped: true, reason }); }
+/** Select a NHTSA GMT400 model option, preferring Tahoe/Suburban then falling back to C/K Pickups. */
+function selectNhtsaGmt400Model(rows) {
+ if (!Array.isArray(rows)) return null;
+ const validRows = rows.filter(row => row && typeof row.value === 'string');
+ return (
+  validRows.find(row => /tahoe|suburban/i.test(row.value)) ||
+  validRows.find(row => /^c\/k\s*pickups?$/i.test(row.value.trim())) ||
+  null
+ );
+}
 async function main() {
+ checks.length = 0;
  await probe('Official data tool page', '/narzedzia/dane-pojazdu', html => html.includes('Oficjalne dane pojazdu'), true);
  for (const currency of ['USD', 'EUR']) await probe('NBP ' + currency, '/api/exchange-rate?currency=' + currency, p => p.currency === currency && typeof p.rate === 'number' && Number.isFinite(p.rate) && p.rate > 0 && /^\d{4}-\d{2}-\d{2}$/.test(p.effectiveDate) && typeof p.tableNumber === 'string' && p.source?.startsWith('https://api.nbp.pl/'));
  const base = { make: 'Chevrolet', year: '1999' };
  for (const [action, kind] of [['recallModels', 'recalls'], ['complaintModels', 'complaints']]) {
   const models = await probe('NHTSA ' + kind + ' model list', query({ ...base, action }), list);
-  const model = models?.data.find(row => /tahoe|suburban/i.test(row.value));
+  const model = selectNhtsaGmt400Model(models?.data);
   if (model) await probe('NHTSA ' + kind + ' sample records', query({ ...base, action: kind, model: model.value }), records);
-  else skipped('NHTSA ' + kind + ' sample records', models ? 'no_tahoe_or_suburban_option' : 'model_list_unavailable');
+  else skipped('NHTSA ' + kind + ' sample records', models ? 'no_gmt400_model_option' : 'model_list_unavailable');
  }
  const models = await probe('EPA model list', query({ ...base, action: 'epaModels' }), list);
  const model = models?.data.find(row => /tahoe|suburban/i.test(row.value));
@@ -44,4 +55,5 @@ async function main() {
  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## Public production API diagnostics\n\n' + checks.map(row => '- ' + (row.passed ? 'PASS' : row.skipped ? 'NOT CHECKED' : 'FAIL') + ': ' + row.name + ' — ' + row.reason + (row.status ? ' (HTTP ' + row.status + ')' : '')).join('\n') + '\n\nNo VIN or Notion token was used. A successful audit does not identify the deployed commit.\n');
  if (!passed) process.exitCode = 1;
 }
-main().catch(() => { process.exitCode = 1; });
+module.exports = { selectNhtsaGmt400Model, main };
+if (require.main === module) main().catch(() => { process.exitCode = 1; });
