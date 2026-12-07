@@ -39,7 +39,8 @@ for (const size of SIZES) {
       }
       const hb = await header.boundingBox();
       expect(hb.y).toBeGreaterThanOrEqual(-1);
-      expect(hb.y + hb.height).toBeLessThanOrEqual(size.w < 1024 ? 72 : 90);
+      // Od e11bc78 (header-reflow.css) nawigacja >=1024 px zawija się na 2 wiersze (~117 px) zamiast przewijania poziomego.
+      expect(hb.y + hb.height).toBeLessThanOrEqual(size.w < 1024 ? 72 : 125);
       expect(await noHScroll(page)).toBeLessThanOrEqual(1);
       await page.getByTestId('header-car-badge').click();
       await expect(page).toHaveURL(/\/moj-samochod$/);

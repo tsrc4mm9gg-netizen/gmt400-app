@@ -91,7 +91,7 @@ test('Kupujący: schematy Rdza/Rama (SVG) w całości, bez kadrowania, z powięk
     const trigger = page.getByRole('button', { name: 'Powiększ ilustrację' }).filter({ has: img });
     await hydrated(trigger);
     await trigger.click();
-    const dialog = page.getByRole('dialog');
+    const dialog = page.getByRole('dialog', { name: 'Powiększenie ilustracji' });
     await expect(dialog).toBeVisible();
     await expect(dialog.locator(`img[src="${src}"]`)).toHaveCount(1);
     await page.keyboard.press('Escape');
