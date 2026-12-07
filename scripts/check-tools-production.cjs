@@ -1,11 +1,27 @@
 const fs = require('node:fs');
 const { spawnSync } = require('node:child_process');
 const origin = 'https://www.gmt400.pl';
-const expectedSha = process.env.GITHUB_SHA || null;
+const DEFAULT_WAIT_ATTEMPTS = 30;
+const DEFAULT_WAIT_INTERVAL_MS = 30000;
 const checks = [], catalogChecks = [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
+const isFullSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/i.test(value);
+function parseIntEnv(raw, min, fallback) {
+ const parsed = Number.parseInt(raw ?? '', 10);
+ return Number.isInteger(parsed) && parsed >= min ? parsed : fallback;
+}
+function readWaitConfig(env = process.env) {
+ return {
+  attempts: parseIntEnv(env.DEPLOY_WAIT_ATTEMPTS, 1, DEFAULT_WAIT_ATTEMPTS),
+  intervalMs: parseIntEnv(env.DEPLOY_WAIT_INTERVAL_MS, 0, DEFAULT_WAIT_INTERVAL_MS)
+ };
+}
+function fetchRemoteCommit(sha) {
+ if (!isFullSha(sha)) return;
+ if (spawnSync('git',['cat-file','-e',sha+'^{commit}'],{timeout:10000}).status !== 0) spawnSync('git',['fetch','--no-tags','origin',sha],{timeout:20000,stdio:'ignore'});
+}
 function assessDeployment(expected,deployed,cwd = process.cwd()) {
- if (![expected,deployed].every(value => typeof value === 'string' && /^[a-f0-9]{40}$/i.test(value))) return {passed:false,reason:'deployment_sha_unavailable_or_invalid'};
+ if (![expected,deployed].every(isFullSha)) return {passed:false,reason:'deployment_sha_unavailable_or_invalid'};
  const git = args => spawnSync('git',args,{cwd,encoding:'utf8',timeout:15000});
  for (const sha of [expected,deployed]) if (git(['cat-file','-e',sha+'^{commit}']).status !== 0) return {passed:false,reason:'commit_history_unavailable'};
  if (expected === deployed) return {passed:true,reason:'sha_matched'};
@@ -22,15 +38,62 @@ async function probe(name,path,status,validate) {
  try { const {response,data} = await read(path); row.status = response.status; row.passed = response.status === status && Boolean(validate(data)); row.reason = row.passed ? 'response_contract_passed' : 'unexpected_status_or_payload'; } catch (error) {row.reason = 'network_timeout_or_invalid_json'; row.error = error.message;}
  checks.push(row);
 }
-async function main() {
- let deployedSha = null, version = {passed:false,reason:'deployment_sha_unavailable_or_invalid'};
- for (let attempt=0;attempt<12;attempt++) {
-  try {const {response,data} = await read('/api/status'); deployedSha = response.ok ? data.deployment?.commitSha || null : null;} catch {}
-  if (typeof deployedSha === 'string' && /^[a-f0-9]{40}$/i.test(deployedSha) && spawnSync('git',['cat-file','-e',deployedSha+'^{commit}'],{timeout:10000}).status !== 0) spawnSync('git',['fetch','--no-tags','origin',deployedSha],{timeout:20000,stdio:'ignore'});
-  version = assessDeployment(expectedSha,deployedSha);
-  if (version.passed) break;
-  if (attempt<11) await sleep(10000);
+/** Poll deployment status until expectedSha is included or wait budget expires. */
+async function waitForDeployment({
+ expectedSha = process.env.GITHUB_SHA || null,
+ attempts,
+ intervalMs,
+ readStatus = () => read('/api/status'),
+ fetchCommit = fetchRemoteCommit,
+ assess = assessDeployment,
+ sleepFn = sleep,
+ log = console.log
+} = {}) {
+ const config = readWaitConfig();
+ const maxAttempts = Number.isInteger(attempts) && attempts > 0 ? attempts : config.attempts;
+ const waitMs = Number.isInteger(intervalMs) && intervalMs >= 0 ? intervalMs : config.intervalMs;
+ let deployedSha = null, lastSeenSha = null, version = {passed:false,reason:'deployment_sha_unavailable_or_invalid'};
+ for (let attempt = 0; attempt < maxAttempts; attempt++) {
+  try {
+   const {response,data} = await readStatus();
+   deployedSha = response?.ok ? data?.deployment?.commitSha || null : null;
+   if (deployedSha) lastSeenSha = deployedSha;
+  } catch {
+   deployedSha = null;
+  }
+  await fetchCommit(deployedSha);
+  version = assess(expectedSha,deployedSha);
+  if (version.passed) {
+   log(`[deploy-wait] attempt ${attempt + 1}/${maxAttempts}: verified (${version.reason}, expected=${expectedSha}, deployed=${deployedSha})`);
+   return {deployedSha,version};
+  }
+  if (!isFullSha(expectedSha)) {
+   log(`[deploy-wait] attempt ${attempt + 1}/${maxAttempts}: invalid expected SHA (${version.reason}, expected=${expectedSha || 'none'}, deployed=${deployedSha || 'none'})`);
+   return {deployedSha:deployedSha || lastSeenSha,version:{...version,attempts:attempt + 1}};
+  }
+  if (attempt === 0 || (attempt + 1) % 5 === 0 || attempt === maxAttempts - 1) {
+   log(`[deploy-wait] attempt ${attempt + 1}/${maxAttempts}: waiting (${version.reason}, expected=${expectedSha}, deployed=${deployedSha || 'none'})`);
+  }
+  if (attempt < maxAttempts - 1) await sleepFn(waitMs);
  }
+ const finalSha = deployedSha || lastSeenSha;
+ const timeoutReason = version.reason === 'application_or_configuration_changed' ? version.reason : 'deployment_not_reached_within_timeout';
+ return {
+  deployedSha: finalSha,
+  version: {
+   ...version,
+   passed: false,
+   reason: timeoutReason,
+   lastReason: version.reason,
+   attempts: maxAttempts
+  }
+ };
+}
+async function main() {
+ checks.length = 0;
+ catalogChecks.length = 0;
+ const expectedSha = process.env.GITHUB_SHA || null;
+ const {deployedSha,version} = await waitForDeployment({expectedSha});
  checks.push({name:'Deployment contains audited application version',expectedSha,deployedSha,...version});
  const approx = (a,b,tolerance=.051) => typeof a === 'number' && Number.isFinite(a) && Math.abs(a-b)<=tolerance;
  await probe('Pressure conversion','/api/units?type=pressure&value=32',200,p => approx(p.output?.value,32*.0689475729,.000001));
@@ -63,5 +126,5 @@ async function main() {
  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Production application: '+(applicationPassed?'PASS':'FAIL')+'\n### External catalogs: '+(catalogsVerified?'VERIFIED':'WARNINGS — NOT FULLY VERIFIED')+'\n'+[...checks,...catalogChecks].map(row=>'- '+(row.passed?'PASS':'NOT VERIFIED')+': '+row.name+' — '+row.reason).join('\n')+'\nFull audit passed: '+report.passed+'\n');
  if (!applicationPassed) process.exitCode=1;
 }
-module.exports={assessDeployment};
+module.exports={assessDeployment,readWaitConfig,waitForDeployment,main};
 if (require.main === module) main().catch(error=>{console.error(error.message);process.exitCode=1;});
