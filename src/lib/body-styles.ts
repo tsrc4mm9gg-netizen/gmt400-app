@@ -10,7 +10,7 @@ export type BodyStyle = {
 // Zakresy lat wg docs/factual-corrections.md (Blazer GMT400 1992–1994, Yukon 1992–2000 itd.).
 // Zdjęcia: ?v= wymusza pobranie nowej wersji pliku z CDN i z pamięci przeglądarki.
 export const BODY_STYLES: BodyStyle[] = [
-  { id: 'tahoe-4d', name: 'Tahoe 4-drzwi', image: '/carousel-tahoe-gold.jpg?v=4', from: 1995, to: 2000 },
+  { id: 'tahoe-4d', name: 'Tahoe 4-drzwi', image: '/carousel-tahoe-gold.jpg?v=4', from: 1995, to: 2000, note: 'Seryjnie 1995–1999; w 2000 tylko Z71 i Limited' },
   { id: 'tahoe-2d', name: 'Tahoe / Blazer 2-drzwi', image: '/tahoe-2d-red.jpg', from: 1992, to: 1999, note: 'Blazer 1992–1994 · Tahoe 1995–1999' },
   { id: 'suburban', name: 'Suburban', image: '/carousel-suburban-navy.jpg?v=4', from: 1992, to: 1999 },
   { id: 'yukon', name: 'GMC Yukon', image: '/yukon-white.jpg', from: 1992, to: 2000, note: '2-drzwi od 1992, 4-drzwi od 1995' },

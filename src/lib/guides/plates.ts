@@ -15,7 +15,7 @@ export const PLATES_GUIDE: Guide = {
   seoDescription: 'Kiedy Tahoe, Suburban czy Silverado (GMT400) może dostać żółte tablice zabytkowe: kryteria wieku wg województw, procedura krok po kroku, koszty w zł, OC, badania i LPG — z oznaczeniem rozbieżności źródeł.',
   asOf: '24.10.2026',
   bodies: ['ck-reg', 'ck-ext', 'k1500', 'sierra', 'dually', 'suburban', 'tahoe-4d', 'tahoe-2d', 'yukon'],
-  years: '1988–2002',
+  years: '1988–2000 (C3500HD do 2002)',
   summary: [
     'Żółte tablice to nie „wiek 25 lat”: pojazd zabytkowy to taki, który ma wpis do rejestru/ewidencji zabytków (art. 2 pkt 39 PoRD). Decyduje wojewódzki konserwator zabytków na podstawie opinii rzeczoznawcy.',
     'Dla GMT400 problem to wiek: większość urzędów przyjmuje 40 lat (od daty produkcji) dla aut z importu. Czyli rocznik 1988 — dopiero od 2028; 1995 — od 2035; 2000 — od 2040. Młodsze auta tylko wyjątkowo (unikat + opinia rzeczoznawcy).',
