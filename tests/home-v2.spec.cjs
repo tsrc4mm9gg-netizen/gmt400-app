@@ -1,11 +1,14 @@
 const { test, expect } = require('@playwright/test');
 const path = require('node:path');
+const { hydrated } = require('./helpers/hydration.cjs');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
 const FIXTURE = path.join(__dirname, 'fixtures', 'notion-ux.json');
 
 async function setup(page) {
   const errors = [];
-  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  // WebKit zgłasza przerwane w trakcie nawigacji prefetche Next.js (?_rsc=) jako „access control checks” — to nie jest błąd strony.
+  const benign = message => /[?&]_rsc=.*access control checks/.test(message);
+  page.on('pageerror', e => { if (!benign(e.message)) errors.push('pageerror: ' + e.message); });
   await page.context().route(u => u.pathname.startsWith('/api/notion'), r => r.fulfill({ path: FIXTURE, contentType: 'application/json' }));
   return errors;
 }
@@ -79,6 +82,8 @@ test('home: wejście VIN prowadzi do dekodera, a VIN w URL daje wynik', async ({
   await expect(page).toHaveURL(BASE + '/vin');
   await expect(page.getByRole('heading', { level: 1, name: 'Sprawdź swój VIN' })).toBeVisible();
   await page.goto(BASE + '/vin?vin=1GCEK19R9VE112233');
+  // Wstępne wypełnienie z URL robi efekt Reacta po hydratacji — bez czekania wynik może nie zdążyć się pojawić.
+  await hydrated(page.getByTestId('vin-decoder').getByRole('button', { name: 'DEKODUJ VIN' }));
   await expect(page.getByTestId('vin-result')).toBeVisible();
   await expect(page.getByTestId('vin-summary')).toContainText('1997');
   await noHorizontalScroll(page);

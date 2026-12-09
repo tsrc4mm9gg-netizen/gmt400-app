@@ -35,9 +35,9 @@ Ten plik czytasz na początku każdej pracy. Obowiązuje we wszystkich katalogac
 16. Po zmianie kodu uruchom lint, build i testy adekwatne do zmiany. Podaj wynik i kod wyjścia. Jeśli czegoś nie uruchomiono, napisz "nie zweryfikowano".
 17. Zmianę wyglądu sprawdź na szerokości telefonu (390x844) i na desktopie (1280x800).
 18. Zmiana układu strony idzie razem ze zmianą testów układu i UX.
-19. Przed merge do main oba workflow muszą być zielone: Mobile WebKit regression verification (.github/workflows/mobile-webkit.yml) oraz Verify complete instruction rendering (.github/workflows/notion-content.yml).
+19. Przed merge do main muszą być zielone na tym PR: Mobile WebKit regression verification (.github/workflows/mobile-webkit.yml), Verify complete instruction rendering (.github/workflows/notion-content.yml) oraz Quality gate (.github/workflows/quality-gate.yml: testy Vitest, testy jednostkowe, build). Uwaga: `npm run lint` nie jest w gate, bo w repo nie ma pliku konfiguracji ESLint — najpierw trzeba go dodać, inaczej lint kończy się błędem. Gałąź main jest chroniona: merge tylko z PR, bez direct push.
 20. Wyjątki od straży błędów w testach (konsola, pageerror, odpowiedzi HTTP >= 400) mogą być tylko jawne, wąskie i uzasadnione w komentarzu. Dla usług zewnętrznych w testach lokalnych i CI używaj trybu testowego (np. NEXT_PUBLIC_DISABLE_ANALYTICS=1 w buildach testowych).
-21. Lokalny odpowiednik testów UX z CI: npm run verify:ui (scripts/verify-ui.cjs). W środowisku bez WebKit zawęź projekt: PW_PROJECTS=chromium.
+21. Lokalny odpowiednik testów UX z CI: PW_PROJECTS=chromium npx playwright test --config=playwright.ux.config.cjs (bez WebKit; pełny zestaw z WebKit odpala workflow mobile-webkit.yml). Skrypt npm run verify:ui nie istnieje w repo — nie używaj go.
 
 ## 6. Uczciwy raport
 22. Zanim napiszesz "gotowe", pokaż dowód: diff, wynik polecenia albo fragment pliku. Twoje stwierdzenia to twierdzenia, nie dowód.
@@ -46,3 +46,12 @@ Ten plik czytasz na początku każdej pracy. Obowiązuje we wszystkich katalogac
 
 ## 7. Oszczędzanie limitu
 25. Czytaj tylko pliki i fragmenty potrzebne do zadania. Przy długiej sesji użyj /context, a przed /compact zapisz ustalenia w pliku roboczym poza repo.
+
+## 8. Checklista przed mergem
+26. Zanim powiesz, że PR jest gotowy do merga, sprawdź po kolei i zapisz wynik każdego punktu:
+    - diff przeczytany plik po pliku, bez zmian poza zakresem zadania;
+    - każdy fakt z danych ma źródło faktycznie otwarte w tej sesji;
+    - podgląd Vercela z PR sprawdzony na telefonie (390x844) i na desktopie (1280x800), gdy PR zmienia wygląd;
+    - na PR zielone: Mobile WebKit regression verification, Verify complete instruction rendering oraz Quality gate;
+    - jeśli czegoś nie dało się sprawdzić, napisz wprost "nie zweryfikowano" zamiast zgadywać.
+27. Merge tylko po wyraźnym "Merge" od właściciela w tej rozmowie (pkt 6).
