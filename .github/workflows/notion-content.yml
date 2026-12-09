@@ -4,10 +4,16 @@ on:
   push:
     branches: [main]
     paths: ['src/**', 'tests/**', 'package.json', 'package-lock.json', 'next.config.ts', '.github/workflows/notion-content.yml']
+  pull_request:
+    branches: [main]
+    paths: ['src/**', 'tests/**', 'package.json', 'package-lock.json', 'next.config.ts', '.github/workflows/notion-content.yml']
 permissions: {contents: read}
-concurrency: {group: complete-instruction-verification, cancel-in-progress: false}
+concurrency:
+  group: complete-instruction-verification-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  verify:
+  notion-content:
+    name: Verify complete instruction rendering
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
