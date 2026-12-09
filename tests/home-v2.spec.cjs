@@ -6,7 +6,9 @@ const FIXTURE = path.join(__dirname, 'fixtures', 'notion-ux.json');
 
 async function setup(page) {
   const errors = [];
-  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  // WebKit zgłasza przerwane w trakcie nawigacji prefetche Next.js (?_rsc=) jako „access control checks” — to nie jest błąd strony.
+  const benign = message => /[?&]_rsc=.*access control checks/.test(message);
+  page.on('pageerror', e => { if (!benign(e.message)) errors.push('pageerror: ' + e.message); });
   await page.context().route(u => u.pathname.startsWith('/api/notion'), r => r.fulfill({ path: FIXTURE, contentType: 'application/json' }));
   return errors;
 }
