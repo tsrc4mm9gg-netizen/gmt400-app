@@ -121,7 +121,8 @@ export default function ModelHero() {
         <div className="border-t border-white/10 bg-neutral-950 px-2 pb-0.5 pt-2.5 text-white">
           <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2">
             <button type="button" onClick={prev} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-neutral-900 text-2xl leading-none text-white hover:border-silver-500 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500" aria-label="Poprzedni model" data-testid="carousel-prev">‹</button>
-            <div className="min-h-[5rem] min-w-0 text-center">
+            {/* Stała wysokość podpisu: miejsce na nazwę + odznakę + dopisek modelu w 2 linijkach, żeby karuzela nie skakała między slajdami. */}
+            <div className="min-h-[5.5rem] min-w-0 text-center">
               <h3 className="truncate text-xl font-bold sm:text-2xl" style={{ margin: 0 }}>{body.name}</h3>
               <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-neutral-300" style={{ margin: '0.25rem 0 0', maxWidth: 'none' }}>
                 <span data-testid="year-badge" aria-live="polite" className="rounded-full border border-white/25 bg-white/5 px-2.5 py-0.5 font-semibold text-white">{badge}</span>

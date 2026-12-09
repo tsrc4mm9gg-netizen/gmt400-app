@@ -53,6 +53,9 @@ export default async function ModelPage({ params }: Props) {
   if (!body) notFound();
   const engines = enginesForBody(body.id, body.from, body.to);
   const mech = body.to >= 1996 ? mechForRpos(engines.map(e => e.rpo)) : [];
+  // Nagłówek wymienia 6.5 TD tylko wtedy, gdy dane mechaniczne diesla są na tej stronie.
+  // 6.5 TD występował tylko w 2-drzwiowym Tahoe/Yukon 4WD — nie w Tahoe 4-drzwi.
+  const mechHasDiesel = mech.some(m => m.rpo === 'L56');
   const index = BODY_STYLES.findIndex(b => b.id === body.id);
   const prev = BODY_STYLES[(index - 1 + BODY_STYLES.length) % BODY_STYLES.length];
   const next = BODY_STYLES[(index + 1) % BODY_STYLES.length];
@@ -108,7 +111,7 @@ export default async function ModelPage({ params }: Props) {
         </div>
         {mech.length > 0 && (
           <div className="mt-5" data-testid="engine-mech">
-            <h3 className="text-lg font-semibold text-silver-100">Dane mechaniczne silników Vortec i 6.5 TD (instrukcja GM 1998)</h3>
+            <h3 className="text-lg font-semibold text-silver-100">Dane mechaniczne silników {mechHasDiesel ? 'Vortec i 6.5 TD' : 'Vortec'} (instrukcja GM 1998)</h3>
             <p className="mt-1 text-sm text-neutral-400">Wybrane dane ogólne z tabel „Engine Mechanical Specifications”. Dotyczą rocznika 1998 — w latach 1996–97 i 1999 mogą się różnić.</p>
             <div className="mt-3 space-y-2">
               {mech.map(m => (
