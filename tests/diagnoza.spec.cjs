@@ -94,8 +94,20 @@ test('/diagnoza: link do wpisu otwiera /baza/[id]; „Zmień” i przycisk wstec
   await page.goForward();
   const link = page.getByTestId('cause-link').first();
   const href = await link.getAttribute('href');
+  const linkText = await link.innerText();
   await link.click();
-  await expect(page).toHaveURL(BASE + href);
+  // Link prowadzi pod UUID, a strona wpisu przekierowuje stare adresy /baza/<uuid> na czytelny
+  // slug (permanentRedirect w src/app/baza/[id]/page.tsx). Czy przekierowanie nastąpi, zależy
+  // od tego, czy przeglądarka zdążyła pobrać link z wyprzedzeniem (prefetch) przed kliknięciem:
+  // pobranie z wyprzedzeniem zwraca sam wpis, a zwykłe przejście — przekierowanie na slug.
+  // Oba końcowe adresy są poprawne, więc akceptujemy UUID z linku albo slug z canonical.
+  await expect(page).toHaveURL(/\/baza\//);
+  const canonical = await page.locator('link[rel=canonical]').getAttribute('href');
+  const expected = [BASE + href, canonical?.replace('https://www.gmt400.pl', BASE)];
+  expect(expected).toContain(page.url());
+  // Trafiliśmy na właściwy wpis, nie na przypadkową stronę /baza/.
+  const h1 = await page.locator('h1').innerText();
+  expect(linkText).toContain(h1);
 });
 
 test('/diagnoza: głęboki link ?objaw=…&odpowiedzi odtwarza stan; błędna wartość jest ignorowana', async ({ page }) => {

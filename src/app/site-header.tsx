@@ -43,7 +43,7 @@ function CarBadge({ active }: { active: boolean }) {
       className={`inline-flex min-h-12 min-w-12 max-w-[11rem] items-center lg:shrink-0 justify-center lg:max-w-[14rem] gap-2 rounded-full border-2 px-3 text-sm font-bold sm:px-4 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-500 sm:max-w-[18rem] lg:order-2 max-[374px]:px-2 ${saved ? 'border-silver-400 bg-silver-900/60 text-silver-50 hover:border-silver-300 hover:bg-silver-800/70' : 'border-silver-500/50 bg-neutral-900 text-silver-100 hover:border-silver-400 hover:bg-neutral-800'}`}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 16v-4l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4M3.5 16h17M7 16v2M17 16v2" /><circle cx="8" cy="13.5" r=".6" /><circle cx="16" cy="13.5" r=".6" /></svg>
-      <span className="min-w-0 truncate lg:hidden xl:inline">{saved ? short : 'Dodaj auto'}</span>
+      <span className="min-w-0 truncate max-[479px]:hidden lg:hidden xl:inline">{saved ? short : 'Dodaj auto'}</span>
     </Link>
   );
 }
@@ -52,16 +52,34 @@ export default function SiteHeader() {
   const pathname = usePathname();
 
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
   const proxyRef = useRef<HTMLInputElement>(null);
+  const closeMenu = useCallback(() => { setMenuOpen(false); requestAnimationFrame(() => menuToggleRef.current?.focus({ preventScroll: true })); }, []);
+  const openMenu = useCallback(() => { setOpen(false); setMenuOpen(true); }, []);
+  const toggleMenu = useCallback(() => { if (menuOpen) closeMenu(); else openMenu(); }, [menuOpen, closeMenu, openMenu]);
   const openSearch = useCallback(() => {
+    setMenuOpen(false);
     proxyRef.current?.focus({ preventScroll: true });
     prefetchSearch();
     setOpen(true);
   }, []);
   const closeSearch = useCallback(() => { setOpen(false); requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true })); }, []);
   const [lastPath, setLastPath] = useState(pathname);
-  if (lastPath !== pathname) { setLastPath(pathname); setOpen(false); }
+  if (lastPath !== pathname) { setLastPath(pathname); setOpen(false); setMenuOpen(false); }
+  // Escape zamyka menu mobilne, a otwarty panel blokuje przewijanie strony pod spodem.
+  // Zmiana szerokości na desktop zamyka menu, żeby blokada nie została po obróceniu ekranu.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.preventDefault(); closeMenu(); } };
+    const onResize = () => { if (window.innerWidth >= 1024) setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); document.body.style.overflow = previousOverflow; };
+  }, [menuOpen, closeMenu]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -101,7 +119,29 @@ export default function SiteHeader() {
   return (
     <header data-testid="site-header" className="contents lg:sticky lg:top-0 lg:z-40 lg:block lg:border-b lg:border-white/10 lg:bg-black/95 lg:backdrop-blur-md">
       <div className="contents lg:mx-auto lg:flex lg:max-w-7xl lg:flex-nowrap lg:items-center lg:justify-between lg:gap-x-3 lg:px-4 lg:py-3">
-        <div data-testid="site-header-bar" className="sticky top-0 z-40 flex items-center justify-between gap-x-2 border-b border-white/10 bg-black/95 px-4 py-1 text-white backdrop-blur-md max-[374px]:gap-x-1 max-[374px]:px-2 lg:contents">
+        {menuOpen && (
+          <button
+            type="button"
+            data-testid="mobile-menu-backdrop"
+            aria-label="Zamknij menu"
+            onClick={closeMenu}
+            // Tło nad banerem cookies (z-94) i dolnym paskiem (z-95), pod paskiem nagłówka z panelem (z-101) i wyszukiwarką (z-120).
+            className="fixed inset-0 z-[100] block bg-black/60 lg:hidden"
+          />
+        )}
+        <div data-testid="site-header-bar" className={`sticky top-0 ${menuOpen ? 'z-[101]' : 'z-40'} flex items-center justify-between gap-x-2 border-b border-white/10 bg-black/95 px-4 py-1 text-white backdrop-blur-md max-[479px]:gap-x-1 max-[479px]:px-2 lg:contents`}>
+          <button
+            ref={menuToggleRef}
+            type="button"
+            data-testid="header-menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Zamknij menu' : 'Otwórz menu'}
+            onClick={toggleMenu}
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-neutral-900 text-white transition hover:border-silver-400 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-500 lg:hidden"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+          </button>
           <Link
             href="/"
             className="inline-flex min-h-11 shrink-0 items-center rounded text-lg font-bold text-silver-500 underline-offset-4 transition-colors hover:text-silver-400 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-500"
@@ -120,9 +160,34 @@ export default function SiteHeader() {
             <span className="hidden text-xs font-medium sm:inline">Wesprzyj</span>
           </a>
           <div className="min-w-0 flex-1 lg:order-3 lg:flex-none">{search}</div>
+          {menuOpen && (
+            <nav id="mobile-menu" aria-label="Menu mobilne" className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-b border-white/10 bg-black/95 px-2 pb-3 pt-1 text-white shadow-2xl backdrop-blur-md lg:hidden">
+              <ul className="flex flex-col gap-0.5">
+                {links.map(({ href, label }) => {
+                  const active = isActive(pathname, href);
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => setMenuOpen(false)}
+                        className={`flex min-h-12 w-full items-center rounded-lg px-3 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-500 ${
+                          active
+                            ? 'bg-silver-600/20 font-semibold text-silver-200 ring-1 ring-silver-500/50'
+                            : 'text-neutral-200 hover:bg-white/5 hover:text-silver-300'
+                        }`}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          )}
         </div>
 
-        <nav aria-label="Nawigacja główna" className="w-full overflow-x-auto border-b border-white/10 bg-black/95 px-2 text-white lg:w-auto lg:flex-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0">
+        <nav aria-label="Nawigacja główna" className="hidden w-full overflow-x-auto border-b border-white/10 bg-black/95 px-2 text-white lg:block lg:w-auto lg:flex-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0">
           <ul className="flex items-center gap-x-1 whitespace-nowrap text-sm lg:justify-end lg:gap-x-1 xl:gap-x-2">
             {links.map(({ href, label }) => {
               const active = isActive(pathname, href);

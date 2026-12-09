@@ -140,14 +140,28 @@ test('filtr modelu: chip, usuwanie, odświeżenie, wyczyść i przejście do ust
   expect(errors).toEqual([]);
 });
 
-test('menu w nagłówku: każda sekcja się otwiera, aktywna pozycja i przycisk Wstecz', async ({ page }) => {
+test('menu w nagłówku: każda sekcja się otwiera, aktywna pozycja i przycisk Wstecz', async ({ page }, testInfo) => {
   const errors = await guard(page);
   await page.goto(BASE + '/');
-  const nav = page.getByRole('navigation', { name: 'Nawigacja główna' });
+  const mobile = isMobile(testInfo);
+  // Na telefonie nawigacja główna jest schowana za hamburgerem; na komputerze jest widoczna od razu.
+  const nav = mobile
+    ? page.getByRole('navigation', { name: 'Menu mobilne' })
+    : page.getByRole('navigation', { name: 'Nawigacja główna' });
+  if (mobile) {
+    // Hamburger to przycisk — przed pierwszym kliknięciem React musi zhydratować stronę.
+    await hydrated(page.getByTestId('header-menu-toggle'));
+    await expect(page.getByTestId('header-menu-toggle')).toBeVisible();
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('nav[aria-label="Nawigacja główna"]')).display)).toBe('none');
+  }
   for (const [label, url] of [['Sprawdź VIN', '/vin'], ['Modele', '/modele'], ['Baza wiedzy', '/baza'], ['Kody OBD', '/kody-obd'], ['Schematy', '/schematy']]) {
+    if (mobile) await page.getByTestId('header-menu-toggle').click();
     await nav.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp('^' + BASE.replace(/[.]/g, '\\.') + url + '(\\?tab=[a-z-]+)?$'));
+    // Po przejściu menu mobilne jest zamknięte, więc aktywną pozycję sprawdzamy po ponownym otwarciu.
+    if (mobile) await page.getByTestId('header-menu-toggle').click();
     await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page');
+    if (mobile) await page.keyboard.press('Escape');
     await expect(page.locator('h1').first()).toBeVisible();
     await noHorizontalScroll(page);
   }
@@ -160,6 +174,57 @@ test('menu w nagłówku: każda sekcja się otwiera, aktywna pozycja i przycisk 
   await page.getByTestId('search-overlay-input').fill('P0300');
   await page.getByTestId('search-overlay-input').press('Enter');
   await expect(page).toHaveURL(/\/szukaj\?q=P0300/);
+  expect(errors).toEqual([]);
+});
+
+test('menu mobilne: hamburger otwiera listę, zamykanie (Escape, tło, przycisk, link) i brak poziomego scrolla', async ({ page }, testInfo) => {
+  test.skip(!isMobile(testInfo), 'hamburger tylko na telefonie');
+  const errors = await guard(page);
+  await page.goto(BASE + '/');
+  const toggle = page.getByTestId('header-menu-toggle');
+  await hydrated(toggle);
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('navigation', { name: 'Menu mobilne' })).toHaveCount(0);
+  // Nawigacja desktopowa jest ukryta, a przycisk mieści się w pasku bez poziomego scrolla.
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('nav[aria-label="Nawigacja główna"]')).display)).toBe('none');
+  await noHorizontalScroll(page);
+  const menu = page.getByRole('navigation', { name: 'Menu mobilne' });
+  const labels = ['Strona główna', 'Sprawdź VIN', 'Modele', 'Eksploatacja', 'Dla właściciela', 'Baza wiedzy', 'Kody OBD', 'Schematy', 'Mój samochód', 'Kolekcje'];
+  // Otwórz → wszystkie pozycje widoczne, cele ≥44 px, strona pod spodem zablokowana.
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(menu).toBeVisible();
+  for (const label of labels) {
+    const link = menu.getByRole('link', { name: label, exact: true });
+    await expect(link).toBeVisible();
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
+  }
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
+  await noHorizontalScroll(page);
+  // Escape zamyka i wraca fokus na przycisk.
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+  // Klik w tło (poniżej panelu) zamyka.
+  await toggle.click();
+  await expect(menu).toBeVisible();
+  const box = await menu.boundingBox();
+  await page.mouse.click(195, box.y + box.height + 40);
+  await expect(menu).toHaveCount(0);
+  // Przycisk (teraz X) zamyka.
+  await toggle.click();
+  await expect(menu).toBeVisible();
+  await toggle.click();
+  await expect(menu).toHaveCount(0);
+  // Wybór pozycji przechodzi na stronę i zamyka menu.
+  await toggle.click();
+  await menu.getByRole('link', { name: 'Schematy', exact: true }).click();
+  await expect(page).toHaveURL(BASE + '/schematy');
+  await expect(menu).toHaveCount(0);
+  await noHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
 
