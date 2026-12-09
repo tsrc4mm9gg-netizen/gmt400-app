@@ -55,7 +55,10 @@ test('VIN: wszystkie pozycje, źródła, vPIC po kliknięciu i linki historii', 
   await expect(d.getByTestId('vin-vpic-data')).toContainText('5.7');
   const hist = d.getByTestId('vin-history');
   await hist.locator('summary').first().click(); // sekcja zwinięta domyślnie
-  await expect(hist.getByRole('link', { name: /Google Grafika/ })).toHaveAttribute('href', /tbm=isch.*1GCEK19R9VE112233/);
+  // Linki do zewnętrznych serwisów idą przez /przekieruj/ (prywatność, #100) — docelowy URL z tbm=isch sprawdza resolveVinRedirectUrl.
+  await expect(hist.getByRole('link', { name: /Google Grafika/ })).toHaveAttribute('href', '/przekieruj/google-images?vin=1GCEK19R9VE112233');
+  const { resolveVinRedirectUrl } = await import('../src/lib/vin-redirect.mjs');
+  expect(resolveVinRedirectUrl('google-images', '1GCEK19R9VE112233')).toContain('tbm=isch');
   for (const a of await hist.locator('a[target="_blank"]').all()) await expect(a).toHaveAttribute('rel', /noopener/);
   await expect(hist.locator('img')).toHaveCount(0);
   await noHorizontalScroll(page);
@@ -263,13 +266,13 @@ test('/vin: wklejanie, RPO od razu i zapis VIN + RPO w Mój samochód', async ({
 test('VIN łatwo znaleźć: wejście na stronie głównej i w menu', async ({ page }) => {
   const { errors } = await guard(page);
   await page.goto(BASE + '/');
-  // skrót „Sprawdź VIN” tuż pod karuzelą jest nad zgięciem; pełny dekoder (pole + przycisk) leży niżej
-  const cta = page.getByTestId('home-quick-vin');
+  // Karta „VIN / Dekoder VIN” w siatce szybkich skrótów pod karuzelą jest widoczna od razu i nad zgięciem na telefonie.
+  // Dawny skrót home-quick-vin i pełny dekoder home-vin-cta są teraz w zwijanych sekcjach „Więcej” i „Dane serwisowe”.
+  const cta = page.locator('main').getByRole('link', { name: 'VIN Dekoder VIN', exact: true }).and(page.locator('a[href="/vin"]'));
   await expect(cta).toBeVisible();
   const box = await cta.boundingBox();
   if (page.viewportSize().width <= 500) expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize().height - 20);
-  await expect(page.getByTestId('home-vin-cta')).toBeVisible();
-  await hydrated(page.getByTestId('home-vin-cta'));
+  await hydrated(cta);
   await cta.click();
   await expect(page).toHaveURL(/\/vin$/);
   const nav = page.getByRole('navigation', { name: 'Nawigacja główna' });

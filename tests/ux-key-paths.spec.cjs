@@ -166,6 +166,8 @@ test('menu w nagłówku: każda sekcja się otwiera, aktywna pozycja i przycisk 
 test('wyszukiwarka: polskie znaki, brak wyników i wyczyszczenie', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/');
+  // Bez czekania na hydratację Enter przed podpięciem onSubmit wysyła formularz natywnie (bez action → /?q=… zamiast /szukaj?q=…).
+  await hydrated(page.getByLabel('Szukaj w encyklopedii GMT400'));
   await page.getByLabel('Szukaj w encyklopedii GMT400').fill('zardzewiałe');
   await page.getByLabel('Szukaj w encyklopedii GMT400').press('Enter');
   await expect(page).toHaveURL(/\/szukaj\?q=/);
@@ -361,6 +363,8 @@ async function saveManualCar(page, { brand = 'Chevrolet', platform = 'C/K', mode
 test('Mój samochód: ręczny zapis → plakietka → dopasowane sekcje → przeładowanie → zapomnij', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/moj-samochod');
+  // Wybór opcji w formularzu przed hydratacją nie trafia do stanu Reacta — zapisuje się pusty profil.
+  await hydrated(page.getByRole('button', { name: 'Zapisz moje auto', exact: true }));
   await expect(page.getByTestId('header-car-badge')).toHaveAttribute('data-state', 'empty');
   await expect(page.getByTestId('my-car-form')).toBeVisible();
   await noHorizontalScroll(page);
@@ -402,6 +406,8 @@ test('Mój samochód: ręczny zapis → plakietka → dopasowane sekcje → prze
 test('Mój samochód: VIN uzupełnia rocznik i silnik, zmiana auta', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/moj-samochod');
+  // Wpisanie VIN i klik przed hydratacją nic nie robi (dekoder to komponent Reacta).
+  await hydrated(page.getByRole('button', { name: 'DEKODUJ VIN', exact: true }));
   await page.locator('#vin-input').fill('1GCEK19R0VZ000000');
   await page.getByRole('button', { name: 'DEKODUJ VIN', exact: true }).click();
   await expect(page.getByTestId('my-car-vin-note')).toContainText('rocznik 1997');
@@ -429,6 +435,8 @@ test('Mój samochód: działa bez localStorage (tryb prywatny / blokada)', async
   });
   const errors = await guard(page);
   await page.goto(BASE + '/moj-samochod');
+  // Bez hydratacji zapis formularza nie trafia do stanu Reacta (jak w teście ręcznego zapisu powyżej).
+  await hydrated(page.getByRole('button', { name: 'Zapisz moje auto', exact: true }));
   await expect(page.getByTestId('my-car-storage-note')).toBeVisible();
   await saveManualCar(page);
   await expect(page.getByTestId('my-car-summary')).toContainText('Chevrolet K1500 · 1997');

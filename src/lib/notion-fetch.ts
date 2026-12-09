@@ -40,7 +40,7 @@ export function retryDelay(attempt: number, retryAfter: string | null, now = Dat
   return Math.min(400 * 2 ** attempt, 3000) + Math.floor(Math.random() * 200);
 }
 
-/** fetch do api.notion.com z ponawianiem. Zwraca ostatnią odpowiedź (także 4xx) — o 404 decyduje wywołujący. */
+/** fetch do api.notion.com z ponawianiem. Zwraca ostatnią odpowiedź dla statusów bez ponawiania (np. 404 — o nim decyduje wywołujący). Gdy status do ponawiania (429/5xx) utrzymuje się po wszystkich próbach, rzuca NotionUnavailableError. */
 export async function notionFetch(
   url: string,
   {
@@ -67,7 +67,13 @@ export async function notionFetch(
         next: { revalidate: false },
         signal: AbortSignal.timeout(timeoutMs),
       });
-      if (!RETRY_STATUS.has(response.status) || attempt === attempts - 1) return response;
+      if (!RETRY_STATUS.has(response.status)) return response;
+      if (attempt === attempts - 1) {
+        // Wszystkie próby wyczerpane, a usługa dalej odpowiada 429/5xx:
+        // nie zwracamy takiej odpowiedzi jak zwykłej — baza jest niedostępna.
+        // Wywołujący i tak traktują odpowiedź bez ok jako niedostępność.
+        throw new NotionUnavailableError(`Baza wiedzy jest chwilowo niedostępna (Notion HTTP ${response.status}).`);
+      }
       const delay = retryDelay(attempt, response.headers.get('retry-after'));
       await response.body?.cancel();
       await sleepFn(delay);
