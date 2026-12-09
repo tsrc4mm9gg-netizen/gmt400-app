@@ -19,7 +19,17 @@ const overlaps = (years: string, from: number, to: number) => {
   return Number.isFinite(a) && (Number.isFinite(b) ? b : a) >= from && a <= to;
 };
 
+// Lata przycinamy do lat nadwozia, żeby w tabeli modelu nie pokazywać lat,
+// w których tego modelu jeszcze/ już nie było (np. L05 w Tahoe 4-drzwi tylko 1995).
+const clampYears = (years: string, from: number, to: number) => {
+  const [a, b] = years.split(/[–-]/).map(value => Number(value.trim()));
+  const lo = Math.max(a, from);
+  const hi = Math.min(Number.isFinite(b) ? b : a, to);
+  return lo === hi ? String(lo) : `${lo}–${hi}`;
+};
+
 export function enginesForBody(id: string, from: number, to: number): EngineSpec[] {
   const codes = BY_BODY[id] || [];
-  return ENGINES.filter(engine => codes.some(code => engine.rpo.includes(code)) && overlaps(engine.years, from, to));
+  return ENGINES.filter(engine => codes.some(code => engine.rpo.includes(code)) && overlaps(engine.years, from, to))
+    .map(engine => ({ ...engine, years: clampYears(engine.years, from, to) }));
 }

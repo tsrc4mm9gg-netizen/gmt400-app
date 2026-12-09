@@ -9,7 +9,7 @@ export const IMPORT_GUIDE: Guide = {
   seoDescription: 'Sprowadzenie Tahoe, Suburban, Silverado z USA lub UE: cło, akcyza, VAT, badanie, tłumaczenia, opłaty rejestracyjne, termin 30 dni i kara — z kalkulatorem (orientacyjnie).',
   asOf: '24.10.2026',
   bodies: ['ck-reg', 'ck-ext', 'k1500', 'sierra', 'dually', 'suburban', 'tahoe-4d', 'tahoe-2d', 'yukon'],
-  years: '1988–2002',
+  years: '1988–2000',
   summary: [
     'Auto z USA: cło + akcyza + VAT liczone od wartości celnej (cena + transport/ubezpieczenie do granicy UE). Od 1.07.2026 cło na osobowe (CN 8703) z pochodzeniem USA to 0% (rozp. UE 2026/1455), ale potrzebny jest dowód pochodzenia; inaczej 10%.',
     'Akcyza (tylko CN 8703 — osobowe): 18,6% przy pojemności powyżej 2000 cm³ (czyli praktycznie każdy GMT400 benzynowy), 3,1% do 2000 cm³. Podstawa: wartość celna + cło.',
@@ -107,7 +107,7 @@ export const IMPORT_GUIDE: Guide = {
     {
       id: 'zabytek', title: 'Zabytek (CN 9705) — ulga w cle i VAT', blocks: [
         { t: 'p', text: 'Kolekcjonerski pojazd (CN 9705): 0% cła, VAT 8%, bez akcyzy. Warunki: oryginalny stan bez zasadniczych zmian podwozia, nadwozia, układu kierowniczego, hamulcowego, napędowego, zawieszenia i silnika; wiek co najmniej 30 lat; model nie jest już produkowany — wszystko jednocześnie (alternatywy: udział w historycznym wydarzeniu; pojazdy wyścigowe). O kwalifikacji decyduje urząd celny.', src: ['cn9705-granica', 'cn9705-mf'] },
-        { t: 'callout', tone: 'warn', title: 'GMT400: kiedy w ogóle', text: 'Dla GMT400 (1988–2002) pojazd ma 30 lat od 2018 do 2032 (zależnie od rocznika) — kryterium wieku celnego (30 lat) bywa spełnione; kłopot to „oryginalny stan” i to, że auta seryjne bywają kwestionowane. Wpis do ewidencji zabytków (żółte tablice) to osobna procedura, zwykle od 40 lat — zob. przewodnik o żółtych tablicach. Portal klasyk.pl wskazuje, że KAS kwestionuje 9705 dla seryjnych modeli z lat 90.', src: ['klasyk', 'cn9705-granica'] },
+        { t: 'callout', tone: 'warn', title: 'GMT400: kiedy w ogóle', text: 'Dla GMT400 (1988–2000; C3500HD do 2002) pojazd ma 30 lat od 2018 do 2030 (C3500HD do 2032, zależnie od rocznika) — kryterium wieku celnego (30 lat) bywa spełnione; kłopot to „oryginalny stan” i to, że auta seryjne bywają kwestionowane. Wpis do ewidencji zabytków (żółte tablice) to osobna procedura, zwykle od 40 lat — zob. przewodnik o żółtych tablicach. Portal klasyk.pl wskazuje, że KAS kwestionuje 9705 dla seryjnych modeli z lat 90.', src: ['klasyk', 'cn9705-granica'] },
       ],
     },
   ],
