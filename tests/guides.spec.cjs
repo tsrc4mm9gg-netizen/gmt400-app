@@ -41,7 +41,8 @@ test('każdy poradnik: 4 slugi, stan na, podsumowanie, błędy, FAQ, tagi z body
     expect(g.faq.length, g.slug).toBeGreaterThanOrEqual(3);
     expect(g.sections.length, g.slug).toBeGreaterThanOrEqual(3);
     for (const id of g.bodies) expect(BODY_STYLES.find(b => b.id === id), g.slug + ' ' + id).toBeTruthy();
-    expect(g.years).toMatch(/^\d{4}–\d{4}$/);
+    // Zakres lat z opcjonalnym dopiskiem w nawiasie (np. wyjątek C3500HD do 2002) — dopisek to prawda, nie błąd danych.
+    expect(g.years).toMatch(/^\d{4}–\d{4}( \([^)]+\))?$/);
     for (const r of g.related) expect(getGuide(r), r).toBeTruthy();
   }
 });

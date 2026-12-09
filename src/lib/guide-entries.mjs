@@ -18,7 +18,7 @@ export const GUIDE_ENTRIES = [
     Typ: 'Poradnik',
     Model: 'Chevrolet/GMC GMT400 (C/K, Silverado, Sierra, Suburban, Tahoe, Yukon, Blazer)',
     Opis: 'Import z USA i UE do Polski: cło osobowy vs pickup N1, VAT, akcyza i jej podstawa, opłata recyklingowa, pierwsze badanie, tłumaczenia, opłaty rejestracyjne, termin 30 dni i kara, zabytek CN 9705, trasa USA–DE/NL–PL, kalkulator kosztów.',
-    Lata: '1988–2002',
+    Lata: '1988–2000',
     href: '/dla-wlasciciela/import',
   },
   {
@@ -38,7 +38,7 @@ export const GUIDE_ENTRIES = [
     Typ: 'Poradnik',
     Model: 'Chevrolet/GMC GMT400 (C/K, Silverado, Sierra, Suburban, Tahoe, Yukon, Blazer)',
     Opis: 'Żółte tablice zabytkowe: kryteria wieku wg województw, ewidencja zabytków WUOZ, biała karta, rzeczoznawca, badanie OSKP, opłaty w zł, rodzaje tablic, plusy (OC, badania, akcyza, SCT) i minusy (LPG, użytek zarobkowy).',
-    Lata: '1988–2002',
+    Lata: '1988–2000 (C3500HD do 2002)',
     href: '/dla-wlasciciela/zolte-tablice',
   },
 ];
