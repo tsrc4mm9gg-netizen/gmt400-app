@@ -275,8 +275,17 @@ test('VIN łatwo znaleźć: wejście na stronie głównej i w menu', async ({ pa
   await hydrated(cta);
   await cta.click();
   await expect(page).toHaveURL(/\/vin$/);
-  const nav = page.getByRole('navigation', { name: 'Nawigacja główna' });
-  await expect(nav.getByRole('link', { name: 'Sprawdź VIN', exact: true })).toHaveAttribute('aria-current', 'page');
+  // Na telefonie nawigacja główna jest schowana za hamburgerem — aktywną pozycję widać w menu mobilnym.
+  if (page.viewportSize().width <= 500) {
+    const toggle = page.getByTestId('header-menu-toggle');
+    await hydrated(toggle);
+    await toggle.click();
+    const menu = page.getByRole('navigation', { name: 'Menu mobilne' });
+    await expect(menu.getByRole('link', { name: 'Sprawdź VIN', exact: true })).toHaveAttribute('aria-current', 'page');
+  } else {
+    const nav = page.getByRole('navigation', { name: 'Nawigacja główna' });
+    await expect(nav.getByRole('link', { name: 'Sprawdź VIN', exact: true })).toHaveAttribute('aria-current', 'page');
+  }
   await noHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
