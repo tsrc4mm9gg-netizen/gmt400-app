@@ -29,7 +29,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 const SYMPTOM_PARTS = [
-  { symptom: 'Nie odpala', parts: ['EP381', '41-932', 'D577', 'GF626'], codes: ['P0300', 'P0335'] },
+  { symptom: 'Nie odpala', parts: ['EP381', '41-932', 'D577', 'GF626'], codes: ['P0300', 'P0336'] },
   { symptom: 'Szarpie / gaśnie', parts: ['41-932', '9718D', 'A1300C', 'GF626'], codes: ['P0300', 'P0171', 'P0174'] },
   { symptom: 'Check Engine', parts: ['41-932', '9718D', 'D577'], codes: ['P0300', 'P0171', 'P0440'] },
   { symptom: 'Skrzynia ślizga', parts: ['TF289', 'TOS18663'], codes: ['P0700', 'P0751', 'P0758'] },

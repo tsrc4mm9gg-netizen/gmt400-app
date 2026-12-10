@@ -9,6 +9,11 @@ export interface ObdCode {
   commonCauses: string[];
   diagnosticSteps: string[];
   relatedSearch: string;
+  // Treść pod zwijany układ karty (zasada Pawła, 2026-12-10): `details` trafi
+  // do rozwijanej sekcji „Więcej szczegółów”, a `image` do ilustracji karty.
+  // Strona [code]/page.tsx ich jeszcze nie renderuje — patrz raport do poprawki.
+  details?: string[];
+  image?: { src: string; caption: string; credit?: string };
   compatibility?: {
     engines?: string[];
     drivetrains?: string[];
@@ -108,13 +113,47 @@ export const OBD_CODES: ObdCode[] = [
     relatedSearch: 'knock sensor GMT400'
   },
   {
-    code: 'P0335',
-    title: 'Obwód czujnika położenia wału korbowego',
+    code: 'P0336',
+    title: 'Wydajność obwodu czujnika położenia wału korbowego',
     severity: 'critical',
     systems: ['Zapłon', 'Czujniki'],
-    description: 'PCM nie otrzymuje poprawnego sygnału pozycji wału korbowego.',
-    commonCauses: ['Uszkodzony czujnik CKP', 'Przerwa w wiązce', 'Zanieczyszczenie lub uszkodzenie koła sygnałowego', 'Problem ze złączem'],
-    diagnosticSteps: ['Sprawdź zasilanie, masę i sygnał czujnika', 'Obejrzyj koło sygnałowe', 'Zmierz rezystancję czujnika zgodnie ze specyfikacją', 'Sprawdź przewody przy silniku'],
+    description: 'VCM dostaje sygnał z czujnika wału (CKP), ale liczba impulsów nie zgadza się z oczekiwaną.',
+    details: ['Czujnik czyta koło sygnałowe 3X/4X.', 'Sygnał idzie do VCM przez moduł zapłonowy (ICM).', 'VCM liczy z niego obroty i wykrywa wypadanie zapłonów.', 'W benzynowych GMT400 (4.3, 5.0, 5.7, 7.4) nie ma kodu P0335. Usterki czujnika wału to P0336–P0339. P0335 występuje tylko w dieslu 6.5.'],
+    commonCauses: ['Uszkodzony czujnik CKP', 'Skorodowane lub uszkodzone złącze czujnika', 'Przerwa lub przetarcie wiązki do modułu ICM', 'Uszkodzone lub zabrudzone koło sygnałowe', 'Poluzowany czujnik — za duża szczelina'],
+    diagnosticSteps: ['Sprawdź na skanerze, czy są obroty (RPM) podczas kręcenia rozrusznikiem', 'Obejrzyj złącze i wiązkę czujnika CKP — korozja, przetarcia, luźne styki', 'Sprawdź czujnik CKP i jego mocowanie', 'Sprawdź sygnał CKP — liczbę impulsów i jego kształt', 'Po wymianie czujnika wykonaj uczenie wariacji układu CKP (CKP System Variation Learn) — potrzebny tester'],
+    relatedSearch: 'CKP sensor GMT400'
+  },
+  {
+    code: 'P0337',
+    title: 'Niski sygnał obwodu czujnika położenia wału korbowego',
+    severity: 'critical',
+    systems: ['Zapłon', 'Czujniki'],
+    description: 'Sygnał z czujnika wału (CKP) jest za słaby. VCM widzi za mało impulsów w sygnale 3X/4X.',
+    details: ['Dotyczy benzynowych GMT400 1996–2000 (4.3, 5.0, 5.7, 7.4).', 'Za słaby sygnał to najczęściej uszkodzony czujnik albo zwarcie przewodu do masy.'],
+    commonCauses: ['Uszkodzony czujnik CKP', 'Zwarcie przewodu sygnałowego do masy', 'Skorodowane lub luźne złącze czujnika', 'Za duża szczelina między czujnikiem a kołem sygnałowym', 'Uszkodzona wiązka przy silniku'],
+    diagnosticSteps: ['Sprawdź RPM na skanerze podczas kręcenia rozrusznikiem', 'Sprawdź napięcie i sygnał na złączu czujnika', 'Obejrzyj wiązkę — szukaj zwarcia do masy i przetarć', 'Sprawdź mocowanie i szczelinę czujnika', 'Po wymianie czujnika wykonaj uczenie wariacji układu CKP'],
+    relatedSearch: 'CKP sensor GMT400'
+  },
+  {
+    code: 'P0338',
+    title: 'Wysoki sygnał obwodu czujnika położenia wału korbowego',
+    severity: 'critical',
+    systems: ['Zapłon', 'Czujniki'],
+    description: 'Sygnał z czujnika wału (CKP) jest za wysoki. VCM widzi napięcie powyżej oczekiwanego zakresu.',
+    details: ['Dotyczy benzynowych GMT400 1996–2000 (4.3, 5.0, 5.7, 7.4).', 'Sygnał CKP przechodzi przez moduł zapłonowy (ICM) — usterka może być też po jego stronie.'],
+    commonCauses: ['Uszkodzony czujnik CKP', 'Przewód sygnałowy zwarty do zasilania', 'Uszkodzona wiązka przy silniku', 'Skorodowane złącze', 'Uszkodzony moduł ICM'],
+    diagnosticSteps: ['Sprawdź RPM na skanerze podczas kręcenia rozrusznikiem', 'Sprawdź napięcie sygnału na złączu czujnika — szukaj zwarcia do zasilania', 'Obejrzyj wiązkę między czujnikiem a modułem ICM', 'Sprawdź złącze czujnika i modułu ICM', 'Po wymianie czujnika wykonaj uczenie wariacji układu CKP'],
+    relatedSearch: 'CKP sensor GMT400'
+  },
+  {
+    code: 'P0339',
+    title: 'Przerywany sygnał obwodu czujnika położenia wału korbowego',
+    severity: 'critical',
+    systems: ['Zapłon', 'Czujniki'],
+    description: 'Sygnał z czujnika wału (CKP) zanika chwilowo. VCM traci synchronizację — silnik szarpie, gaśnie albo ciężko odpala.',
+    details: ['Dotyczy benzynowych GMT400 1996–2000 (4.3, 5.0, 5.7, 7.4).', 'Przerywany sygnał to najczęściej luźne złącze albo przetarta wiązka.'],
+    commonCauses: ['Luźne lub skorodowane złącze czujnika CKP', 'Przetarta wiązka — sygnał przerywa przy drganiach silnika', 'Poluzowany czujnik CKP', 'Uszkodzone koło sygnałowe — ubytek lub zabrudzenie', 'Zużyty czujnik CKP'],
+    diagnosticSteps: ['Porusz wiązką podczas pracy silnika — sprawdź, czy kod wraca przy drganiach', 'Obejrzyj złącze czujnika — dociśnij styki, sprawdź korozję', 'Sprawdź mocowanie czujnika i jego szczelinę', 'Obejrzyj koło sygnałowe — uszkodzenia i zabrudzenia', 'Po wymianie czujnika wykonaj uczenie wariacji układu CKP'],
     relatedSearch: 'CKP sensor GMT400'
   },
   {

@@ -15,6 +15,7 @@ const LINKED_WITHOUT_CARD = ['P0174', 'P0758'];
 
 const MISSING_CODE_ENTRY: Record<string, string> = {
   P0128: '/baza/kody-p0128-p0449-p0455-p0505-p0562-p0700-p0730-p0751-p1626-czego-nie-ma-w-tabela',
+  P0335: '/baza/kody-p0128-p0449-p0455-p0505-p0562-p0700-p0730-p0751-p1626-czego-nie-ma-w-tabela',
   P0442: '/baza/kody-p0440-p0442-p0446-p0452-p1441-uklad-evap-testy-i-progi-gm-mode-6-1999-5-7-l',
 };
 
@@ -57,14 +58,39 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
 const VALID_CODE = /^[pbcu][0-3][0-9a-f]{3}$/i;
 
 function MissingCode({ code, entryHref }: { code: string; entryHref?: string }) {
+  // P0335 to wyjątek: ten kod w ogóle nie występuje w benzynowych GMT400,
+  // więc nie będzie miał karty — strona wprost mówi, gdzie szukać zamiast niego.
+  const isP0335 = code === 'P0335';
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <Breadcrumbs className="mb-4" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { label: code }]} />
       <p className="text-sm uppercase tracking-wide text-silver-400">Kod OBD-II</p>
       <h1 className="mt-1 text-3xl font-bold text-white">{code}</h1>
       <section className="mt-6 rounded-xl border border-white/10 bg-neutral-900/60 p-5" data-testid="obd-missing">
-        <p className="text-neutral-200">Ten kod nie ma jeszcze osobnej karty w naszej bazie.</p>
-        <p className="mt-2 text-sm text-neutral-400">Znaczenie kodu zależy od rocznika, silnika i PCM — sprawdź w swoim aucie / manualu (GM Service Manual, sekcja Diagnostic Trouble Codes).</p>
+        {isP0335 ? (
+          <>
+            <p className="text-neutral-200">P0335 nie występuje w benzynowych GMT400.</p>
+            <p className="mt-2 text-sm text-neutral-400">Usterki czujnika wału korbowego (CKP) zgłasza sterownik jako P0336–P0339. W GMT400 kod P0335 to tylko diesel 6.5.</p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {[
+                { code: 'P0336', label: 'sygnał poza zakresem' },
+                { code: 'P0337', label: 'sygnał za słaby' },
+                { code: 'P0338', label: 'sygnał za wysoki' },
+                { code: 'P0339', label: 'sygnał przerywany' },
+              ].map(item => (
+                <li key={item.code} className="rounded-lg border border-white/10 bg-neutral-950/60 p-3">
+                  <Link href={`/kody-obd/${item.code.toLowerCase()}`} className="inline-flex min-h-11 items-center font-semibold text-silver-400 underline">{item.code}</Link>
+                  <span className="text-sm text-neutral-400"> — {item.label}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <p className="text-neutral-200">Ten kod nie ma jeszcze osobnej karty w naszej bazie.</p>
+            <p className="mt-2 text-sm text-neutral-400">Znaczenie kodu zależy od rocznika, silnika i PCM — sprawdź w swoim aucie / manualu (GM Service Manual, sekcja Diagnostic Trouble Codes).</p>
+          </>
+        )}
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href={`/szukaj?q=${encodeURIComponent(code)}`} className="inline-flex min-h-11 items-center rounded bg-silver-600 px-4 font-semibold text-neutral-950">Szukaj {code} w bazie</Link>
           <Link href="/kody-obd" className="inline-flex min-h-11 items-center rounded border border-white/20 px-4 text-neutral-100">Lista kodów</Link>
