@@ -198,3 +198,5 @@ test('kompleksowo NV3500: RPO M50, pojemności 2,0/1,98 l, jawny brak części M
   await expect(page.getByText(/nie da się jednoznacznie przypisać numerów do NV3500/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
+
+// Ponowny przebieg CI po lokalnej weryfikacji zestawu UX.
