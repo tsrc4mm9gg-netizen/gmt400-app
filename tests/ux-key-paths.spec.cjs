@@ -322,7 +322,7 @@ test('schemat: pełny ekran, powiększenie, Esc i powrót fokusu', async ({ page
 test('kody OBD: lista, karta kodu, brak karty, zły kod i głęboki link', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/kody-obd');
-  await expect(page.locator('h1')).toContainText('Kody OBD');
+  await expect(page.locator('h1')).toContainText('Kody błędów GMT400');
   await page.goto(BASE + '/kody-obd/p0300');
   await expect(page.locator('h1')).toContainText('P0300');
   await expect(page.getByRole('navigation', { name: 'Okruszki' }).getByRole('link', { name: 'Kody OBD' })).toBeVisible();
@@ -330,7 +330,7 @@ test('kody OBD: lista, karta kodu, brak karty, zły kod i głęboki link', async
   await expect(page.getByTestId('obd-verdict')).toContainText('Krótka odpowiedź');
   await expect(page.getByTestId('obd-verdict')).toContainText('PCM wykrywa wypadanie zapłonów');
   await expect(page.getByTestId('obd-badge-severity')).toHaveText('Waga: wysoka — nie ignoruj');
-  await expect(page.getByTestId('obd-badge-systems')).toHaveText('Układ: Zapłon, Silnik');
+  await expect(page.getByTestId('obd-badge-systems')).toHaveText('Układ: Zapłon, Silnik, Silnik benzynowy 5.0/5.7, Silnik benzynowy 7.4, Diesel 6.5');
   // P0300 nie ma pola compatibility — odznaki lat/silnika/napędu nie mogą się pojawić.
   await expect(page.getByTestId('obd-badge-years')).toHaveCount(0);
   await expect(page.getByTestId('obd-badge-drivetrains')).toHaveCount(0);
