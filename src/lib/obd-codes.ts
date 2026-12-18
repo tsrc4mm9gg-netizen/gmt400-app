@@ -1,3 +1,6 @@
+import { DTC_ENTRIES } from './dtc-entries';
+import { familyForCode, severityForCode } from './obd-code-families';
+
 export type ObdSeverity = 'info' | 'warning' | 'critical';
 
 export interface ObdCode {
@@ -19,9 +22,16 @@ export interface ObdCode {
     drivetrains?: string[];
     years?: [number, number];
   };
+  // Karty z manuali GM (dtc-entries.ts): tytuł EN, zastosowania, źródła, rodzina.
+  titleEn?: string;
+  applies?: string[];
+  sources?: string[];
+  notes?: string[];
+  familyId?: string;
+  symptoms?: string[];
 }
 
-export const OBD_CODES: ObdCode[] = [
+const RICH_OBD_CODES: ObdCode[] = [
   {
     code: 'P0101',
     title: 'Zakres lub wydajność obwodu czujnika MAF/MAP',
@@ -251,6 +261,35 @@ export const OBD_CODES: ObdCode[] = [
   }
 ];
 
+// Pełna lista: 22 rozbudowane karty + wszystkie kody DTC z manuali GM 1999
+// (i kody tylko 1996/1997). Karta z manuala dostaje objawy/przyczyny/testy
+// rodziny diagnostycznej i źródła z tomem oraz stroną manuala.
+const richByCode = new Map(RICH_OBD_CODES.map(item => [item.code, item]));
+export const OBD_CODES: ObdCode[] = DTC_ENTRIES.map(entry => {
+  const family = familyForCode(entry);
+  const rich = richByCode.get(entry.code);
+  const base: ObdCode = {
+    code: entry.code,
+    title: entry.titlePl,
+    titleEn: entry.titleEn,
+    severity: severityForCode(entry),
+    systems: entry.systems,
+    description: `Sterownik zgłasza: ${entry.titlePl.charAt(0).toLowerCase()}${entry.titlePl.slice(1)}. Kod dotyczy układu: ${family.label.toLowerCase()}. Procedura diagnostyczna GM dla tego kodu jest w manualu wskazanym w źródłach poniżej.`,
+    commonCauses: family.causes,
+    diagnosticSteps: family.steps,
+    symptoms: family.symptoms,
+    relatedSearch: `${entry.code} GMT400`,
+    applies: entry.applies,
+    sources: entry.sources,
+    notes: entry.notes,
+    familyId: family.id,
+  };
+  return rich ? { ...base, ...rich, titleEn: entry.titleEn, applies: entry.applies, sources: entry.sources, notes: entry.notes, familyId: family.id, symptoms: family.symptoms, systems: [...new Set([...rich.systems, ...entry.systems])] } : base;
+}).concat(RICH_OBD_CODES.filter(item => !DTC_ENTRIES.some(entry => entry.code === item.code)).map(item => ({
+  ...item,
+  notes: ['Kod ogólny OBD-II; w manualu GM 1999 C/K nie ma osobnej procedury o tym numerze — diagnozuj kody towarzyszące i procedurę układu wskazaną w źródłach kart powiązanych.'],
+}))).sort((a, b) => a.code.localeCompare(b.code));
+
 export function findObdCode(code: string): ObdCode | undefined {
   return OBD_CODES.find(item => item.code.toLowerCase() === code.toLowerCase());
 }
@@ -266,5 +305,7 @@ export function getRelatedObdCodes(code: string, limit = 3): ObdCode[] {
 export function searchObdCodes(query: string): ObdCode[] {
   const normalized = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (!normalized) return OBD_CODES;
+  const bySystem = OBD_CODES.filter(item => item.systems.some(system => system.toLowerCase() === query.trim().toLowerCase()));
+  if (bySystem.length) return bySystem;
   return OBD_CODES.filter(item => [item.code, item.title, item.description, ...item.systems, ...item.commonCauses].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(normalized));
 }
