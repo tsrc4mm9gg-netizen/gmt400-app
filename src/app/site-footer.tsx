@@ -9,6 +9,7 @@ const linkGroups = [
     links: [
       { href: '/', label: 'Strona główna' },
       { href: '/modele', label: 'Modele' },
+      { href: '/silniki', label: 'Silniki i skrzynie' },
       { href: '/diy', label: 'DIY' },
       { href: '/usterki', label: 'Usterki' },
       { href: '/diagnoza', label: 'Diagnoza' },

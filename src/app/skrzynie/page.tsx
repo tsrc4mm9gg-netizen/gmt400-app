@@ -4,6 +4,8 @@ import Breadcrumbs from '../ui/Breadcrumbs';
 import FAQ from '../ui/FAQ';
 import AffiliateBox from '../ui/AffiliateBox';
 import PartLink from '../ui/PartLink';
+import EntryBadges from '../ui/EntryBadges';
+import { GEARBOX_CARDS, gearboxCardHref } from '../../lib/powertrain-cards';
 
 export const metadata: Metadata = {
   title: 'Punkty zmiany biegów 4L60-E i 4L80-E',
@@ -64,6 +66,41 @@ export default function TransmissionPage() {
           W GMT400 skrzynie 4L60-E i 4L80-E nie mają stałych punktów zmiany biegów. Steruje nimi sterownik PCM na podstawie obciążenia silnika, prędkości pojazdu i pozycji pedału gazu.
         </p>
       </header>
+
+      <section aria-labelledby="karty-skrzyn-title" className="mt-8">
+        <h2 id="karty-skrzyn-title" className="text-xl font-semibold">Karty skrzyń biegów GMT400</h2>
+        <p className="mt-1 text-sm text-neutral-300">
+          Każda skrzynia na osobnej karcie: przełożenia, płyn, rozpoznanie po RPO i misce oleju,
+          zweryfikowane części i diagnoza. Silniki znajdziesz w sekcji{' '}
+          <Link href="/silniki" className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+            Silniki i skrzynie
+          </Link>.
+        </p>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2" data-testid="gearbox-tiles">
+          {GEARBOX_CARDS.map(card => (
+            <li key={card.slug}>
+              <Link
+                href={gearboxCardHref(card)}
+                aria-label={`Karta skrzyni ${card.name}, RPO ${card.rpo}, lata ${card.years}`}
+                className="premium-card block h-full min-h-11 p-4 hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+              >
+                <span className="font-semibold text-white">{card.name}</span>
+                <span className="mt-2 block">
+                  <EntryBadges
+                    label={`Dane skrzyni ${card.name}`}
+                    badges={[
+                      { label: `RPO: ${card.rpo}`, tone: 'accent' },
+                      { label: `Lata: ${card.years}` },
+                      { label: card.kindLabel },
+                    ]}
+                  />
+                </span>
+                <span className="mt-3 block text-sm font-semibold text-silver-300">Otwórz kartę skrzyni →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Jak to działa</h2>

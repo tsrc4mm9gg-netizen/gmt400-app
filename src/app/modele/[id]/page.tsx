@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { BODY_STYLES, bodyYears, findBody } from '../../../lib/body-styles';
 import { bodyImage, modelHref } from '../../../lib/model-images';
 import { enginesForBody } from '../../../lib/model-engines';
+import { engineCardForRpo, engineCardHref } from '../../../lib/powertrain-cards';
 import { MECH_SOURCE, mechForRpos } from '../../../lib/engine-mech-1998';
 import { CHECK_NOTE, SOURCES, TRANSFER_CASES } from '../../../lib/verified-specs';
 import { SCHEMATICS } from '../../../lib/schematics';
@@ -111,7 +112,7 @@ export default async function ModelPage({ params }: Props) {
             <tbody>
               {engines.map(engine => (
                 <tr key={engine.rpo + engine.name} className="border-t border-[#0b1c30]/15 align-top">
-                  <th scope="row" className="break-words p-2.5 font-semibold text-[#0b1c30] sm:p-3">{engine.name}</th>
+                  <th scope="row" className="break-words p-2.5 font-semibold text-[#0b1c30] sm:p-3">{(() => { const card = engineCardForRpo(engine.rpo); return card ? <Link href={engineCardHref(card)} aria-label={`Karta silnika ${engine.name} (RPO ${engine.rpo})`} className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-[#7c4a03] underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b96f04]">{engine.name}</Link> : engine.name; })()}</th>
                   <td className="p-2.5 font-medium text-[#7c4a03] sm:p-3">{engine.rpo}</td>
                   <td className="whitespace-nowrap p-2.5 text-[#0b1c30] sm:p-3">{engine.years}</td>
                   <td className="break-words p-2.5 text-[#0b1c30] sm:p-3">{engine.output}{engine.note && <span className="block text-xs text-[#44586e]">{engine.note}</span>}</td>

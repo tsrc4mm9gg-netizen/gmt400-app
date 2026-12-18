@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import FAQ from '../ui/FAQ';
 import PartLink from '../ui/PartLink';
@@ -138,6 +139,8 @@ export default function SparkPlugsPage() {
           { name: 'Klucz do świec', search: 'spark plug socket 5/8' },
         ]}
       />
+
+      <PowertrainCardLinks />
 
       <FAQ items={faqItems} />
     </div>

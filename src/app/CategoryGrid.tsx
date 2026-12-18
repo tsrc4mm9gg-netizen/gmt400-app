@@ -3,6 +3,7 @@ import { IconTile, type CategoryIconName } from './ui/CategoryIcon';
 
 const CATEGORIES: { href: string; icon: CategoryIconName; title: string; desc: string }[] = [
   { href: '/modele', icon: 'modele', title: 'Modele', desc: 'Warianty i roczniki' },
+  { href: '/silniki', icon: 'engine', title: 'Silniki i skrzynie', desc: 'Karty silników i skrzyń' },
   { href: '/kody-obd', icon: 'obd', title: 'Kody OBD', desc: 'OBD-I 88–95 / OBD-II 96+' },
   { href: '/schematy', icon: 'schematy', title: 'Schematy', desc: 'Złącza i układy' },
   { href: '/narzedzia', icon: 'tools', title: 'Narzędzia', desc: 'RPO, VIN, kalkulatory' },
@@ -12,7 +13,7 @@ export default function CategoryGrid() {
   return (
     <section className="relative z-10 px-4 pb-10" aria-labelledby="categories-title">
       <h2 id="categories-title" className="mb-3 text-xs font-semibold uppercase tracking-widest text-neutral-400">Więcej</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {CATEGORIES.map((cat) => (
           <Link
             key={cat.href}

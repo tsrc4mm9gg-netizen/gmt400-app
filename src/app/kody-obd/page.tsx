@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import Link from 'next/link';
 import { OBD_CODES, searchObdCodes } from '@/lib/obd-codes';
 import RandomCodeLink from './random-code-link';
@@ -190,6 +191,8 @@ export default function ObdCodesPage({ searchParams }: { searchParams: Promise<{
         </ul>
         {!results.length && query && <p className="rounded border border-white/10 bg-neutral-900/60 p-4 text-neutral-300">Brak wyników dla filtra: <strong className="text-neutral-200">{query}</strong>. <Link href="/kody-obd" className="text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Wyczyść filtr</Link>, aby zobaczyć wszystkie kody.</p>}
         {!results.length && !query && <p className="rounded border border-white/10 bg-neutral-900/60 p-4 text-neutral-300">Brak wyników. Spróbuj samego kodu, np. „P0300”, albo krótszej frazy.</p>}
+
+        <PowertrainCardLinks />
 
         <AccordionSection title="Częste pytania">
           <FAQ items={faqItems} />

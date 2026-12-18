@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import AffiliateBox from '../ui/AffiliateBox';
 import FAQ from '../ui/FAQ';
@@ -122,6 +123,8 @@ export default function MomentyPage() {
       </div>
 
       <TorqueBrowser />
+
+      <PowertrainCardLinks />
 
       <div className="mt-6">
         <AccordionSection title="Częste pytania">
