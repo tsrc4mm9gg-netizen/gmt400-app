@@ -87,7 +87,7 @@ export default async function Page() {
       <p className="mt-1 max-w-prose text-sm text-neutral-300">Od objawu, przez pomiary, do rozwiązania — z wartościami z manuali GM i numerami części.</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2">
         <li>
-          <Link href="/poradniki/zaplon" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-amber-400/30 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-amber-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+          <Link href="/poradniki/zaplon" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Zapłon Vortec 5.7 L31 — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Nie odpala, wypadanie zapłonów P0300–P0308, gaśnięcie po nagrzaniu, P1345 i cam retard. Testy iskry, kopułka, cewka, ICM, CKP/CMP.</span>
             <EntryBadges label="Zakres przewodnika Zapłon" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L31 · 1996–2000' }]} />
