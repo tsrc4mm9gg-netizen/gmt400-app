@@ -15,6 +15,11 @@ export default function Obd1Page() {
  <h1 className="text-3xl font-bold text-silver-400">Kody OBD-I (1988–1995)</h1>
  <p className="mt-2 text-zinc-300">{OBD1_NOTE}</p>
  <p className="mt-2 text-sm text-zinc-400">{OBD1_GROUPS.length} listy, {total} pozycji, spisanych z instrukcji serwisowych GM (opis własnymi słowami, źródło przy każdej liście). Ten sam numer może znaczyć co innego w zależności od rocznika i silnika — wybierz właściwą listę.</p>
+ <figure className="mt-6 overflow-hidden rounded-2xl border border-amber-400/25 bg-[#071426]" data-testid="obd1-graphic">
+ {/* eslint-disable-next-line @next/next/no-img-element -- statyczna ilustracja z public/ */}
+ <img src="/obd-illustrations/obd1.svg" alt="Ilustracja techniczna złącza ALDL 12-pin ze zworką, modułu ECM i kontrolki Check Engine" width={1024} height={768} loading="lazy" decoding="async" className="aspect-[4/3] h-auto w-full object-cover" />
+ <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-zinc-400"><span className="font-semibold text-zinc-200">Schemat poglądowy (ilustracja techniczna, nie zdjęcie).</span> Złącze ALDL 12-pin ze zworką A–B, sterownik ECM i kontrolka Service Engine Soon, która miga kody.</figcaption>
+ </figure>
  <nav aria-label="Listy kodów" className="mt-4 flex flex-wrap gap-2 text-sm">
  {OBD1_GROUPS.map(group => <a key={group.id} href={`#${group.id}`} className="rounded-full border border-zinc-700 px-3 py-1 text-silver-300 hover:border-zinc-500">{group.title.split(' — ')[0]}</a>)}
  </nav>

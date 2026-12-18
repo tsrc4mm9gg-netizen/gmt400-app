@@ -10,7 +10,7 @@ import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
 
 export const metadata: Metadata = {
-  title: 'Kody OBD GMT400 — P0300, P0171 i inne | Tahoe, Suburban, Silverado',
+  title: 'Kody błędów GMT400 — silnik, skrzynia, ABS, poduszki | Tahoe, Suburban, Silverado',
   description: 'Baza kodów OBD-II dla Chevrolet Tahoe, Suburban, Silverado i GMC GMT400 (1996+). Znaczenie kodu, typowe przyczyny i co sprawdzić najpierw.',
   alternates: { canonical: 'https://www.gmt400.pl/kody-obd' },
   openGraph: {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-const systemFilters = ['Paliwo', 'Powietrze', 'Zapłon', 'Chłodzenie', 'Emisje', 'Skrzynia biegów'];
+const systemFilters = ['Silnik benzynowy 5.0/5.7', 'Silnik benzynowy 7.4', 'Diesel 6.5', 'Skrzynia 4L60-E', 'Skrzynia 4L80-E', 'ABS', 'Poduszki powietrzne SIR', 'Skrzynia rozdzielcza NVG 246', 'Immobilizer Passlock', 'Wspomaganie EVO', 'Komunikacja Class 2'];
 
 const systemCounts = Object.fromEntries(
   systemFilters.map(system => [
@@ -80,8 +80,8 @@ export default function ObdCodesPage({ searchParams }: { searchParams: Promise<{
         <Breadcrumbs className="mb-2" items={[{ label: 'Kody OBD' }]} />
         <header className="mb-6">
           <p className="text-sm uppercase tracking-wide text-silver-400">Diagnostyka</p>
-          <h1 className="mt-1 text-3xl font-bold text-white">Kody OBD-II GMT400 (1996+)</h1>
-          <p className="mt-3 max-w-2xl text-neutral-300">Baza kodów diagnostycznych z objaśnieniem, typowymi przyczynami i kolejnością sprawdzania. Kody są informacyjne — przed wymianą części potwierdź usterkę pomiarami i danymi live.</p>
+          <h1 className="mt-1 text-3xl font-bold text-white">Kody błędów GMT400 — {OBD_CODES.length} kart (1996+)</h1>
+          <p className="mt-3 max-w-2xl text-neutral-300">Komplet kodów DTC z manuali GM C/K Truck 1999 (silnik, skrzynia, ABS, poduszki, napęd 4x4, immobilizer) oraz kody występujące tylko w manualach 1996/1997. Każda karta: objawy, przyczyny, kolejność testów, grafika układu i źródło z tomem oraz stroną manuala. Kody 1988–1995 (OBD-I) są na osobnej stronie. Przed wymianą części potwierdź usterkę pomiarami.</p>
           <p className="mt-3 max-w-2xl text-neutral-300">Wybierz system, aby zawęzić listę kodów.</p>
           <nav aria-label="Filtry systemów" className="mt-4">
             <ul className="flex flex-wrap gap-2">

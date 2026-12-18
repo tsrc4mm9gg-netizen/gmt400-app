@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '../../ui/Breadcrumbs';
 import EntryBadges, { type EntryBadge } from '../../ui/EntryBadges';
+import { CodeGraphic } from '../../ui/CodeGraphic';
+import { CODE_FAMILIES } from '@/lib/obd-code-families';
 import { findObdCode, getRelatedObdCodes, OBD_CODES } from '@/lib/obd-codes';
 import { SYMPTOMS } from '@/lib/diagnosis';
 
@@ -143,7 +145,21 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
         <div className="mt-4">
           <EntryBadges badges={badges} testId="obd-badges" label="Informacje o kodzie" />
         </div>
+        {item.titleEn && <p className="mt-3 text-sm text-neutral-400">Tytuł procedury GM (EN): <span lang="en">{item.titleEn}</span></p>}
       </header>
+      <div className="mt-6"><CodeGraphic code={item.code} familyId={item.familyId} /></div>
+      {item.applies && item.applies.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl text-silver-400">Gdzie występuje</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-neutral-300">{item.applies.map(a => <li key={a}>{a}</li>)}</ul>
+        </section>
+      )}
+      {item.symptoms && item.symptoms.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl text-silver-400">Typowe objawy</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-neutral-300">{item.symptoms.map(a => <li key={a}>{a}</li>)}</ul>
+        </section>
+      )}
       <section className="mt-8">
         <h2 className="text-xl text-silver-400">Typowe przyczyny</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-neutral-300">{item.commonCauses.map(cause => <li key={cause}>{cause}</li>)}</ul>
@@ -170,6 +186,25 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
         <p className="mt-2 text-neutral-300">Wyszukaj powiązane poradniki i usterki:</p>
         <Link href={`/szukaj?q=${encodeURIComponent(item.relatedSearch)}`} className="mt-2 inline-block min-h-11 rounded bg-silver-600 px-4 py-3 font-semibold text-neutral-950">Szukaj: {item.relatedSearch}</Link>
       </section>
+      {item.familyId && CODE_FAMILIES[item.familyId] && (
+        <section className="mt-8">
+          <h2 className="text-xl text-silver-400">Powiązane karty i poradniki</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {CODE_FAMILIES[item.familyId].links.map(link => (
+              <li key={link.href} className="rounded-xl border border-white/10 bg-neutral-900/60 p-4">
+                <Link href={link.href} className="inline-flex min-h-11 items-center font-semibold text-silver-400 underline">{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {(item.sources?.length || item.notes?.length) ? (
+        <section className="mt-8 rounded-xl border border-white/10 bg-neutral-900/60 p-4" data-testid="obd-sources">
+          <h2 className="text-lg text-silver-400">Źródła</h2>
+          {item.sources && <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-300">{item.sources.map(src => <li key={src}>{src}</li>)}</ul>}
+          {item.notes && item.notes.map(note => <p key={note} className="mt-2 text-sm text-neutral-400">{note}</p>)}
+        </section>
+      ) : null}
       <p className="mt-8 text-sm text-neutral-400">Kod OBD wskazuje obszar problemu, ale nie zastępuje diagnostyki. Nie wymieniaj części wyłącznie na podstawie kodu — potwierdź przyczynę pomiarami.</p>
       <nav aria-label="Nawigacja na końcu strony" className="mt-8">
         <Link href="/kody-obd" className="inline-flex min-h-11 items-center text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">← Wszystkie kody OBD</Link>
