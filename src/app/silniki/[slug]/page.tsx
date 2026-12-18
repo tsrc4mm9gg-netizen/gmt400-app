@@ -140,7 +140,7 @@ export default async function EngineCardPage({ params }: Props) {
         />
         {mech.length > 0 && (
           <div className="mt-5" data-testid="engine-mech">
-            <h3 className="text-lg font-semibold">Dane mechaniczne (instrukcja GM 1998)</h3>
+            <h2 className="text-lg font-semibold">Dane mechaniczne (instrukcja GM 1998)</h2>
             <p className="mt-1 text-sm text-[#33475e]">
               Wybrane dane ogólne z tabel „Engine Mechanical Specifications” dla rocznika 1998 —
               w innych latach mogą się różnić.
@@ -168,7 +168,7 @@ export default async function EngineCardPage({ params }: Props) {
         )}
         {mechEarly.length > 0 && (
           <div className="mt-5" data-testid="engine-mech-early">
-            <h3 className="text-lg font-semibold">Dane mechaniczne (manuale GM 1988 / 1994)</h3>
+            <h2 className="text-lg font-semibold">Dane mechaniczne (manuale GM 1988 / 1994)</h2>
             <p className="mt-1 text-sm text-[#33475e]">
               Wybrane dane ogólne z tabel „Engine Specifications” — w innych latach mogą się różnić.
             </p>
@@ -287,7 +287,7 @@ export default async function EngineCardPage({ params }: Props) {
         <VerifiedPartsList parts={parts} />
         {serviceParts.length > 0 && (
           <>
-            <h3 className="mt-5 text-lg font-semibold">Części eksploatacyjne wg GM</h3>
+            <h2 className="mt-5 text-lg font-semibold">Części eksploatacyjne wg GM</h2>
             <p className="mt-1 text-sm text-neutral-300">Numery AC z tabel instrukcji GM dla tego silnika (filtr oleju/powietrza/paliwa, świece, PCV) — sprawdź rocznik i wariant.</p>
             <FluidValueList rows={serviceParts} />
           </>
