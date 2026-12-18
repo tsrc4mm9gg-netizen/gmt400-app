@@ -68,9 +68,11 @@ for (const width of [320, 390, 768]) {
   const cards = page.locator('[data-tool-card]');
   await expect(cards).toHaveCount(5);
   for (const card of await cards.all()) {
-   await expect(card).toHaveCSS('background-color', 'rgb(26, 26, 29)');
-   await expect(card).toHaveCSS('border-top-color', 'rgba(255, 255, 255, 0.16)');
-   await expect(card.locator('h2')).toHaveCSS('color', 'rgb(244, 244, 245)');
+   // Premium granat + bursztyn: karta ma gradient --card-gradient (background-color przezroczyste),
+   // ramkę --border i nagłówek --accent-soft.
+   await expect(card).toHaveCSS('background-image', /linear-gradient\(155deg, rgb\(24, 49, 79\)/);
+   await expect(card).toHaveCSS('border-top-color', 'rgba(147, 169, 196, 0.22)');
+   await expect(card.locator('h2')).toHaveCSS('color', 'rgb(255, 217, 138)');
    const box = await card.boundingBox();
    expect(box).not.toBeNull();
    expect(box.x).toBeGreaterThanOrEqual(0);
@@ -95,7 +97,8 @@ for (const tool of [
   await page.goto(BASE + '/narzedzia/' + tool.path);
   const surface = page.locator('[data-tool-theme="dark-v1"]'); await expect(surface).toBeVisible();
   const panel = surface.locator('section').first();
-  await expect(panel).toHaveCSS('background-color','rgb(26, 26, 29)');
+  // Premium granat + bursztyn: panel #10243e, przycisk submit --accent/--accent-ink.
+  await expect(panel).toHaveCSS('background-color','rgb(16, 36, 62)');
   await expect(panel.locator('h1')).toHaveCSS('color','rgb(250, 250, 250)');
   for (const control of await panel.locator('input,select').all()) {
    await expect(control).toHaveCSS('background-color','rgb(13, 13, 14)');
@@ -104,13 +107,13 @@ for (const tool of [
    expect(contrast(...colors)).toBeGreaterThanOrEqual(4.5);
   }
   const button = page.getByRole('button',{name:tool.button,exact:true});
-  await expect(button).toHaveCSS('background-color','rgb(217, 217, 222)');
-  await expect(button).toHaveCSS('color','rgb(10, 10, 11)');
+  await expect(button).toHaveCSS('background-color','rgb(255, 179, 64)');
+  await expect(button).toHaveCSS('color','rgb(36, 21, 3)');
   if (tool.placeholder) await page.getByPlaceholder(tool.placeholder,{exact:true}).fill(tool.query);
   await button.click();
   const result = tool.path === 'kalkulatory' ? page.getByRole('heading',{name:'Wynik',exact:true}).locator('..') : surface.locator('article').first();
   await expect(result).toBeVisible();
-  await expect(result).toHaveCSS('background-color','rgb(26, 26, 29)');
+  await expect(result).toHaveCSS('background-color','rgb(16, 36, 62)');
   const text = result.locator('p').first();
   const colors = await text.evaluate(element => [getComputedStyle(element).color,getComputedStyle(element.closest('article') || element.parentElement).backgroundColor]);
   expect(contrast(...colors)).toBeGreaterThanOrEqual(4.5);
