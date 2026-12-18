@@ -21,22 +21,25 @@ export default function PoradnikKupujacegoPage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-6 text-white sm:py-10">
       <Breadcrumbs className="mb-2" items={[{ label: 'Poradnik kupującego' }]} />
-      <h1 className="text-3xl font-bold text-silver-400">Poradnik kupującego</h1>
-      <p className="mt-2 max-w-3xl text-neutral-300">
-        Lista kontrolna na oględziny GMT400 (Tahoe, Suburban, Silverado i inne).
-        Każdy punkt pochodzi z instrukcji obsługi GM albo prowadzi do istniejącej diagnozy, usterek lub DIY.
-        Odhaczone punkty zostają tylko w tej przeglądarce.
-      </p>
-      <div className="mt-4 rounded-2xl border border-white/15 bg-neutral-900 p-4 text-sm text-neutral-300">
-        <p className="font-semibold text-white">Najpierw sprawdź:</p>
-        <ul className="mt-2 list-inside list-disc space-y-1">
+      <header className="premium-card p-5 sm:p-6">
+        <h1 className="text-3xl font-bold text-white">Poradnik kupującego</h1>
+        <p className="mt-2 max-w-3xl leading-7 text-neutral-300">
+          Lista kontrolna na oględziny GMT400 (Tahoe, Suburban, Silverado i inne).
+          Każdy punkt pochodzi z instrukcji obsługi GM albo prowadzi do istniejącej diagnozy, usterek lub DIY.
+          Odhaczone punkty zostają tylko w tej przeglądarce.
+        </p>
+      </header>
+      {/* Jasna sekcja paper: jawnie ciemny tekst (kontrast AA na #f5f7fa). */}
+      <section aria-label="Najpierw sprawdź" className="premium-paper mt-4 rounded-3xl p-5 text-sm sm:p-6">
+        <p className="font-semibold text-[#0b1c30]">Najpierw sprawdź:</p>
+        <ul className="mt-2 list-inside list-disc space-y-1 leading-6 text-[#33475e] marker:text-[#b96f04]">
           <li>VIN i zgodność z dokumentami</li>
           <li>Rdzę na ramie i progach</li>
           <li>Pracę skrzyni 4L60-E (ślizganie)</li>
           <li>Stan silnika (olej, wycieki)</li>
           <li>Działanie 4WD / napędu</li>
         </ul>
-      </div>
+      </section>
       <AffiliateBox
         title="Przydatne przy oględzinach"
         items={[

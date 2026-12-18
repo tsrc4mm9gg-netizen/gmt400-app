@@ -13,13 +13,13 @@ export default function SchematicViewer({ src, alt, width, height, title }: Prop
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Otwórz schemat na pełnym ekranie: ${title}`}
-        className={`group relative block w-full overflow-hidden ${height > width ? 'mx-auto max-w-xl' : ''} rounded-lg border border-white/10 bg-[#0d0d0f] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500`}
+        className={`group relative block w-full overflow-hidden ${height > width ? 'mx-auto max-w-xl' : ''} min-h-11 rounded-2xl border border-white/15 bg-[#0b1c30] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400`}
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         {!loaded && <span aria-hidden="true" className="absolute inset-0 animate-pulse bg-white/5" />}
         {/* SVG serwowany bezpośrednio (wektor, bez optymalizacji rastrowej) */}
         <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} className="relative h-auto w-full" />
-        <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/80 px-3 py-1.5 text-xs font-semibold text-neutral-950 ring-1 ring-white/20 group-hover:bg-silver-600">⤢ Pełny ekran</span>
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 inline-flex min-h-11 items-center rounded-full bg-[#ffb340] px-4 text-sm font-semibold text-[#241503] ring-1 ring-white/30 group-hover:bg-[#ffd98a]">⤢ Pełny ekran</span>
       </button>
       {open && <ZoomDialog src={src} alt={alt} title={title} onClose={() => setOpen(false)} />}
     </>
@@ -84,18 +84,19 @@ function ZoomDialog({ src, alt, title, onClose }: { src: string; alt: string; ti
     gesture.current = rest.length === 1 ? { dist: 0, s: view.s, x: view.x, y: view.y, cx: rest[0].x, cy: rest[0].y } : null;
   };
 
-  const btn = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/25 bg-black/80 px-3 text-lg font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500';
+  const btn = 'inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 px-3 text-lg font-semibold text-white hover:border-silver-400 hover:text-silver-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
   return (
     <dialog
       ref={dialog}
       aria-label={`Schemat: ${title}`}
       data-testid="schematic-dialog"
       onCancel={e => { e.preventDefault(); onClose(); }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-black p-0 text-white backdrop:bg-black"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-[#060f1e] p-0 text-white backdrop:bg-[#060f1e]"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2 border-b border-white/10 bg-neutral-950 px-3 py-2" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
           <p className="min-w-0 flex-1 truncate text-sm font-semibold text-silver-300">{title}</p>
+          <span aria-live="polite" aria-label={`Powiększenie ${Math.round(view.s * 100)} procent`} className="min-w-12 shrink-0 text-center text-sm font-medium text-neutral-200">{Math.round(view.s * 100)}%</span>
           <button type="button" className={btn} aria-label="Pomniejsz" onClick={() => zoomBy(1 / 1.5)}>−</button>
           <button type="button" className={btn} aria-label="Powiększ" onClick={() => zoomBy(1.5)}>+</button>
           <button type="button" className={`${btn} text-sm`} aria-label="Dopasuj do ekranu" onClick={() => setView({ s: 1, x: 0, y: 0 })}>1:1</button>
@@ -118,7 +119,7 @@ function ZoomDialog({ src, alt, title, onClose }: { src: string; alt: string; ti
             style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`, transformOrigin: 'center center' }}
           />
         </div>
-        <p className="border-t border-white/10 bg-neutral-950 px-3 py-2 text-center text-xs text-neutral-400" style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}>Rozsuń dwa palce, aby powiększyć · stuknij dwa razy · przeciągnij, by przesunąć</p>
+        <p className="border-t border-white/10 bg-neutral-950 px-3 py-2 text-center text-sm text-neutral-300" style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}>Rozsuń dwa palce, aby powiększyć · stuknij dwa razy · przeciągnij, by przesunąć</p>
       </div>
     </dialog>
   );

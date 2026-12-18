@@ -130,7 +130,7 @@ export default function MaterialContents({ entryId }: { entryId: string }) {
       className={styles.outline}
       style={{
         background: 'var(--card-gradient)',
-        color: '#ededed',
+        color: '#f2f6fc',
         border: '1px solid rgba(255,255,255,.14)',
         borderRadius: 10,
         padding: '8px 16px',

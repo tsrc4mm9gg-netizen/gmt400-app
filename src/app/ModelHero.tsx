@@ -31,7 +31,7 @@ const QUICK_ACTIONS = [
   { href: '/moj-samochod', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', label: 'Mój samochód', desc: 'Przeglądy, VIN' },
 ];
 
-const selectClass = 'min-h-12 w-full rounded-lg border border-white/15 bg-neutral-900 px-2 text-base text-white focus:border-silver-500 focus:outline-none focus:ring-2 focus:ring-silver-600/40';
+const selectClass = 'min-h-12 w-full rounded-xl border border-white/15 bg-neutral-900 px-2 text-base text-white focus:border-silver-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
 
 export default function ModelHero() {
   const { bodyId, filters: ctxFilters, setSelection } = useModelSelection();
@@ -103,7 +103,7 @@ export default function ModelHero() {
         <div className="studio relative aspect-[16/9] w-full" style={{ ['--floor' as string]: floorPercent(body.id) }}>
           {!imageLoaded && <div aria-hidden="true" className="absolute inset-0 animate-pulse bg-neutral-800" />}
           <div className="studio-reflection studio-slide" aria-hidden="true" key={`r-${body.image}`}>
-            <Image src={bodyImage(body)} alt="" fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
+            <Image src={bodyImage(body)} alt="" fill sizes="(max-width: 768px) 100vw, 768px" loading="lazy" className="object-cover" />
           </div>
           <Image
             key={body.image}
@@ -125,9 +125,9 @@ export default function ModelHero() {
             <div className="min-h-[5.5rem] min-w-0 text-center">
               <h3 className="truncate text-xl font-bold sm:text-2xl" style={{ margin: 0 }}>{body.name}</h3>
               <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-neutral-300" style={{ margin: '0.25rem 0 0', maxWidth: 'none' }}>
-                <span data-testid="year-badge" aria-live="polite" className="rounded-full border border-white/25 bg-white/5 px-2.5 py-0.5 font-semibold text-white">{badge}</span>
-                {filters.engine && <span>{ENGINES.find(e => e.value === filters.engine)?.label ?? filters.engine}</span>}
-                {filters.drivetrain && <span>{filters.drivetrain.toUpperCase()}</span>}
+                <span data-testid="year-badge" aria-live="polite" className="rounded-full border border-silver-600/50 bg-silver-600/15 px-2.5 py-0.5 font-semibold text-silver-200">{badge}</span>
+                {filters.engine && <span className="rounded-full border border-white/25 bg-white/5 px-2.5 py-0.5 text-white">{ENGINES.find(e => e.value === filters.engine)?.label ?? filters.engine}</span>}
+                {filters.drivetrain && <span className="rounded-full border border-white/25 bg-white/5 px-2.5 py-0.5 text-white">{filters.drivetrain.toUpperCase()}</span>}
               </p>
               {body.note && <p className="text-xs text-neutral-400" style={{ margin: '0.25rem 0 0', maxWidth: 'none' }}>{body.note}</p>}
             </div>
@@ -139,7 +139,7 @@ export default function ModelHero() {
                 key={b.id}
                 type="button"
                 onClick={() => go(i)}
-                className="flex h-8 w-7 items-center justify-center"
+                className="flex h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
                 aria-label={b.name}
                 aria-current={i === index ? 'true' : undefined}
               >
@@ -157,9 +157,9 @@ export default function ModelHero() {
             key={action.href}
             href={action.href}
             data-testid={action.href === '/diagnoza' ? 'home-diagnoza' : undefined}
-            className="flex flex-col items-center rounded-xl border border-white/10 bg-neutral-900 p-4 text-center hover:border-silver-500/50"
+            className="flex min-h-11 flex-col items-center rounded-2xl border border-white/10 bg-neutral-900 p-4 text-center hover:border-silver-500/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
           >
-            <svg className="mb-2 h-6 w-6 text-silver-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg aria-hidden="true" focusable="false" className="mb-2 h-6 w-6 text-silver-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={action.icon} />
             </svg>
             <span className="font-medium text-silver-200">{action.label}</span>
@@ -168,9 +168,21 @@ export default function ModelHero() {
         ))}
       </div>
 
+      <div aria-label="Wszystkie modele" className="mb-4 grid grid-cols-3 gap-2">
+        {BODY_STYLES.map((b, i) => (
+          <button key={b.id} type="button" onClick={() => go(i)} aria-pressed={i === index} aria-label={b.name}
+            className={'min-h-11 overflow-hidden rounded-xl border text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ' + (i === index ? 'border-silver-400 bg-silver-950/40' : 'border-white/10 bg-neutral-900 hover:border-silver-500/50')}>
+            <span className="relative block aspect-[16/9] w-full">
+              <Image src={bodyImage(b)} alt="" fill sizes="(max-width: 768px) 33vw, 256px" className="object-cover" loading="lazy" />
+            </span>
+            <span className="block truncate px-2 pt-1.5 text-xs font-semibold text-neutral-100">{b.name}</span><span className="block px-2 pb-2 pt-1"><span className="inline-flex rounded-full border border-silver-600/40 bg-silver-600/10 px-2 py-0.5 text-[11px] font-medium text-silver-300">{bodyYears(b)}</span></span>
+          </button>
+        ))}
+      </div>
+
       <Link
         href={`/modele/${body.id}`}
-        className="mt-1 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-center border border-silver-600/50 bg-silver-600/10 text-sm font-semibold text-white hover:bg-silver-600/25"
+        className="mt-1 flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-center border border-silver-600/50 bg-silver-600/10 text-sm font-semibold text-white hover:bg-silver-600/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
       >
         Strona modelu: {body.name} — lata, silniki, usterki, DIY <span aria-hidden="true" className="text-silver-300">→</span>
       </Link>
@@ -179,7 +191,7 @@ export default function ModelHero() {
         type="button"
         onClick={() => setShowFilters(!showFilters)}
         aria-expanded={showFilters}
-        className="mt-3 min-h-12 w-full rounded-lg border border-white/15 bg-neutral-900 text-sm font-medium text-white hover:border-silver-600/60"
+        className="mt-3 min-h-12 w-full rounded-full border border-white/15 bg-neutral-900 text-sm font-medium text-white hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
       >
         {showFilters ? 'Ukryj doprecyzowanie' : 'Doprecyzuj: rocznik, silnik, napęd'}
       </button>
@@ -204,12 +216,12 @@ export default function ModelHero() {
               <option value="4wd">4WD</option>
             </select>
           </div>
-          <p className="text-xs text-neutral-500">Wybór zawęża DIY, usterki i kody do tego modelu. Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).</p>
+          <p className="text-xs text-neutral-400">Wybór zawęża DIY, usterki i kody do tego modelu. Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).</p>
           {hasFilters && (
             <button
               type="button"
               onClick={() => setSelection({ bodyId: body.id, filters: {} })}
-              className="min-h-11 w-full rounded-lg border border-silver-600/40 bg-silver-950/40 text-sm text-silver-300"
+              className="min-h-11 w-full rounded-full border border-silver-600/40 bg-silver-950/40 text-sm text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
             >
               Wyczyść doprecyzowanie
             </button>

@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import FAQ from '../ui/FAQ';
 import AffiliateBox from '../ui/AffiliateBox';
 import AccordionSection from '../ui/AccordionSection';
+import EntryBadges from '../ui/EntryBadges';
 
 const title = 'Narzędzia GMT400';
 const description = 'Dekoder kodów RPO, wyszukiwarka kodów błędów OBD, kalkulator opon, historia VIN i informacje o częściach do GMT400.';
@@ -66,14 +67,14 @@ const faqItems = [
 ];
 
 const s: Record<string, CSSProperties> = {
- page: { boxSizing:'border-box', width:'100%', maxWidth:1000, minWidth:0, margin:'0 auto', padding:'20px 16px calc(100px + env(safe-area-inset-bottom, 0px))', background:'#0a0a0a', color:'#ededed', fontFamily:'var(--font-geist-sans), system-ui, sans-serif' },
+ page: { boxSizing:'border-box', width:'100%', maxWidth:1000, minWidth:0, margin:'0 auto', padding:'20px 16px calc(100px + env(safe-area-inset-bottom, 0px))', color:'#f2f6fc', fontFamily:'var(--font-geist-sans), system-ui, sans-serif' },
  header: { position:'static', display:'block', width:'100%', minWidth:0, margin:'0 0 22px', padding:0, border:0, background:'transparent' },
  back: { display:'inline-flex', alignItems:'center', minHeight:44, margin:'0 0 14px', color:'var(--accent-soft)', fontSize:14, lineHeight:1.5, textDecoration:'underline' },
  eyebrow: { display:'block', margin:'0 0 8px', color:'var(--accent)', fontSize:11, fontWeight:700, lineHeight:1.5, letterSpacing:'.1em' },
  title: { display:'block', margin:'0 0 10px', color:'#fafafa', fontSize:'clamp(26px, 5vw, 36px)', fontWeight:750, lineHeight:1.2 },
  intro: { display:'block', maxWidth:650, margin:0, color:'#c7ccd3', fontSize:14, lineHeight:1.65 },
  grid: { display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', alignItems:'stretch', gap:14, width:'100%', minWidth:0, margin:0, padding:0 },
- card: { boxSizing:'border-box', position:'relative', display:'flex', flexDirection:'column', alignItems:'flex-start', justifyContent:'flex-start', width:'100%', maxWidth:'100%', minWidth:0, margin:0, padding:20, border:'1px solid rgba(255,255,255,.16)', borderRadius:20, backgroundColor:'#1a1a1d', backgroundImage:'var(--card-gradient)', color:'#ededed', textAlign:'left', textDecoration:'none', whiteSpace:'normal', overflowWrap:'anywhere' },
+ card: { boxSizing:'border-box', position:'relative', display:'flex', flexDirection:'column', alignItems:'flex-start', justifyContent:'flex-start', width:'100%', maxWidth:'100%', minWidth:0, margin:0, padding:20, color:'#f2f6fc', textAlign:'left', textDecoration:'none', whiteSpace:'normal', overflowWrap:'anywhere' },
  icon: { display:'flex', alignItems:'center', justifyContent:'center', flex:'0 0 auto', width:36, height:36, margin:'0 0 10px', border:'1px solid rgba(255,255,255,.22)', borderRadius:8, background:'var(--surface-hi)', color:'var(--accent-soft)' },
  tag: { display:'block', margin:'0 0 5px', color:'#a3a3a3', fontSize:11, fontWeight:650, lineHeight:1.5 },
  cardTitle: { display:'block', width:'100%', margin:'0 0 8px', padding:0, color:'var(--accent-soft)', fontSize:21, fontWeight:700, lineHeight:1.3, textWrap:'initial', whiteSpace:'normal' },
@@ -95,9 +96,9 @@ export default function ToolsPage() {
  </header>
 
  <section style={s.grid} aria-label="Dostępne narzędzia">
- {TOOLS.map(tool => <Link key={tool.href} href={tool.href} style={s.card} data-tool-card>
+ {TOOLS.map(tool => <Link key={tool.href} href={tool.href} style={s.card} className="premium-card" data-tool-card>
  <span style={s.icon} aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d={tool.icon} /></svg></span>
- <span style={s.tag}>{tool.tag}</span>
+ <span style={{ margin:'0 0 8px' }}><EntryBadges label="Kategoria narzędzia" badges={[{ label: tool.tag, tone: 'accent' }]} /></span>
  <h2 style={s.cardTitle}>{tool.title}</h2>
  <p style={s.description}>{tool.description}</p>
  <p style={s.example}>{tool.example}</p>
@@ -109,12 +110,12 @@ export default function ToolsPage() {
  <AccordionSection title="Narzędzia diagnostyczne">
  <div style={{ display: 'grid', gap: 12 }}>
  {DIAGNOSTIC_TOOLS.map(item => (
- <div key={item.title} style={{ padding: 12, border: '1px solid rgba(255,255,255,.16)', borderRadius: 8, background: '#1a1a1d' }}>
+ <div key={item.title} style={{ padding: 12, border: '1px solid rgba(255,255,255,.16)', borderRadius: 8, background: '#10243e' }}>
  <a
  href={amazonSearch(item.search)}
  target="_blank"
  rel="noopener noreferrer sponsored"
- style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#f59e0b', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
+ style={{ display: 'inline-flex', alignItems: 'center', gap: 4, minHeight: 44, color: '#f59e0b', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
  >
  {item.title} <span style={{ fontSize: 12, opacity: 0.6 }}>↗</span>
  </a>
@@ -133,10 +134,15 @@ export default function ToolsPage() {
  </AccordionSection>
  </div>
 
- <p style={{ ...s.noticeText, margin:'18px 0 0', fontSize:14 }} data-tools-data-links>Dane z dokumentów GM: <Link href="/pojemnosci" style={{ color:'var(--accent-soft)', textDecoration:'underline' }}>Pojemności i płyny</Link> · <Link href="/momenty-dokrecania" style={{ color:'var(--accent-soft)', textDecoration:'underline' }}>Momenty dokręcania</Link></p>
- <aside style={s.notice} aria-label="Ważne informacje">
- <h2 style={s.noticeTitle}>Informacje pomocnicze, nie instrukcja naprawy</h2>
- <p style={s.noticeText}>Przed zakupem części lub serwisem potwierdź dane dla konkretnego auta, rocznika i zamontowanych podzespołów. Brak wyniku nie oznacza braku usterki ani niezgodności części.</p>
- </aside>
+ {/* Jasna sekcja paper: cały tekst ma jawnie ciemne kolory (kontrast na #f5f7fa), linki jako paper-link. */}
+ <section className="premium-paper" style={{ margin:'18px 0 0', padding:'18px 20px', borderRadius:24 }} aria-label="Ważne informacje">
+ <p style={{ margin:'0 0 12px', fontSize:14, color:'#33475e' }} data-tools-data-links>Dane z dokumentów GM:</p>
+ <p style={{ display:'flex', flexWrap:'wrap', gap:8, margin:'0 0 16px' }}>
+ <Link href="/pojemnosci" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:999, fontSize:14, fontWeight:650, textDecoration:'none' }}>Pojemności i płyny</Link>
+ <Link href="/momenty-dokrecania" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:999, fontSize:14, fontWeight:650, textDecoration:'none' }}>Momenty dokręcania</Link>
+ </p>
+ <h2 style={{ margin:'0 0 6px', fontSize:15, fontWeight:700 }}>Informacje pomocnicze, nie instrukcja naprawy</h2>
+ <p style={{ margin:0, fontSize:13, lineHeight:1.65, color:'#33475e' }}>Przed zakupem części lub serwisem potwierdź dane dla konkretnego auta, rocznika i zamontowanych podzespołów. Brak wyniku nie oznacza braku usterki ani niezgodności części.</p>
+ </section>
  </div>;
 }

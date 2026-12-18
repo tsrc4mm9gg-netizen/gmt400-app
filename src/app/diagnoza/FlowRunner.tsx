@@ -41,7 +41,8 @@ const UNAVAILABLE_TEXT = {
   'źródło-bez-ustalonej-stosowalności': 'Brak udokumentowanego dopasowania źródła do tej wersji auta. To sprawdzenie nie jest dostępne.',
   'źródło-dla-innej-wersji': 'Źródło tego kroku dotyczy innej wersji auta niż wybrana. To sprawdzenie nie jest dostępne.',
 } as const;
-const btn = 'min-h-11 rounded-full border border-white/20 bg-neutral-950 px-4 py-2 text-left text-sm font-semibold text-white transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 disabled:cursor-not-allowed disabled:opacity-50';
+const answerBtn = 'flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-white/20 bg-neutral-950 px-4 py-3 text-left text-sm font-semibold text-white transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500';
+const btn = 'min-h-11 min-w-11 rounded-full border border-white/20 bg-neutral-950 px-4 py-2 text-left text-sm font-semibold text-white transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 disabled:cursor-not-allowed disabled:opacity-50';
 const select = 'min-h-11 w-full rounded-xl border border-white/20 bg-neutral-950 px-3 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500';
 
 type Override = Partial<Pick<VehicleProfile, 'model' | 'year' | 'drive' | 'engine' | 'transmission'>>;
@@ -248,7 +249,8 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
     const source = !profile ? 'Nie ustawiono auta w garażu. Wybierz wersję ręcznie.' : Object.keys(override).length ? 'Wersja wybrana ręcznie. To nie jest weryfikacja auta.' : 'Dane z garażu, do potwierdzenia. To nie jest weryfikacja auta.';
     return (
       <section aria-label="Potwierdź auto" data-testid="flow-confirm" className="mt-4 rounded-3xl border border-white/15 bg-neutral-900 p-4 pb-28">
-        <h2 ref={headingRef} tabIndex={-1} className="!m-0 text-lg font-bold text-white">Potwierdź auto</h2>
+        <p className="!m-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-silver-300">Ścieżka krok po kroku · etap 1</p>
+        <h2 ref={headingRef} tabIndex={-1} className="!m-0 mt-1 text-lg font-bold text-white">Potwierdź auto</h2>
         <p className="mt-2 text-sm text-neutral-200" data-testid="flow-vehicle">{profile ? summary(profile) : 'Brak wybranej wersji auta.'}</p>
         <p className="mt-1 text-xs text-neutral-400">{source}</p>
         <div className="mt-3 grid gap-3">
@@ -290,7 +292,21 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
 
   return (
     <section aria-label={flow.title} data-testid="flow-step" className="mt-4 rounded-3xl border border-white/15 bg-neutral-900 p-4 pb-28">
-      <h2 ref={headingRef} tabIndex={-1} className="!m-0 text-lg font-bold text-white" data-testid="flow-title">
+      <p className="!m-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-silver-300" data-testid="flow-step-number">Ścieżka krok po kroku · krok {replay.path.length + 1}</p>
+      {replay.path.length > 0 && (
+        <nav aria-label="Przebieg ścieżki" className="mt-2" data-testid="flow-trail">
+          <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-neutral-400">
+            {replay.path.map((step, i) => (
+              <li key={`${step.nodeId}-${i}`} className="flex items-center gap-1.5">
+                <span className="rounded-full border border-white/15 px-2 py-0.5">{i + 1}. {flow.nodes[step.nodeId]?.title ?? step.nodeId}</span>
+                <span aria-hidden="true">→</span>
+              </li>
+            ))}
+            <li aria-current="step" className="rounded-full border border-silver-500/60 bg-white/5 px-2 py-0.5 font-semibold text-silver-200">{replay.path.length + 1}. {node.title}</li>
+          </ol>
+        </nav>
+      )}
+      <h2 ref={headingRef} tabIndex={-1} className="!m-0 mt-2 text-lg font-bold text-white" data-testid="flow-title">
         {replay.stopped ? 'Zatrzymaj się na tym kroku' : unavailable ? (unavailable.reason === 'brak-danych' ? 'Potrzebna dana do kroku' : 'Krok niedostępny') : node.title}
       </h2>
       <p className="mt-1 text-xs text-neutral-400" data-testid="flow-mode">{mode === 'bez-wersji' ? 'Bez potwierdzonej wersji: tylko obserwacje niezależne od wersji.' : `Wersja: ${profile ? summary(profile) : ''}`}</p>
@@ -359,13 +375,13 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
               {node.notChecked.length > 0 && <p className="!m-0">Nie sprawdzono: {node.notChecked.join(', ')}</p>}
             </div>
           ) : (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {node.answers.map(a => <button key={a.id} type="button" className={btn} data-testid={`flow-answer-${a.id}`} onClick={() => choose(a.id)}>{a.label}</button>)}
+            <div className="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Wybierz odpowiedź">
+              {node.answers.map(a => <button key={a.id} type="button" className={answerBtn} data-testid={`flow-answer-${a.id}`} onClick={() => choose(a.id)}><span>{a.label}</span><span aria-hidden="true" className="shrink-0 text-silver-300">→</span></button>)}
             </div>
           )}
           {(node.details || node.sources.length > 0) && (
             <details className="mt-3 text-xs text-neutral-400" data-testid="flow-details">
-              <summary className="cursor-pointer font-semibold text-neutral-300">Szczegóły i źródło</summary>
+              <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Szczegóły i źródło</summary>
               {node.details && <p className="mt-2 !mb-0">{node.details}</p>}
               {node.sources.length > 0 && (
                 <ul className="mt-2 list-none space-y-1 !p-0" data-testid="flow-sources">
@@ -377,7 +393,7 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
         </>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
-        {replay.path.length > 0 && <button type="button" className={btn} onClick={back} data-testid="flow-back">Wstecz</button>}
+        {replay.path.length > 0 && <button type="button" className={btn} onClick={back} data-testid="flow-back" aria-label="Wróć do poprzedniego kroku ścieżki">← Wstecz (poprzedni krok)</button>}
         <button type="button" className={btn} onClick={backToVersion} data-testid="flow-change-version">Zmień wersję auta</button>
       </div>
     </section>

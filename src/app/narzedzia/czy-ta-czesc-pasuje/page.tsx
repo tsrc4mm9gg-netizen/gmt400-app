@@ -225,13 +225,13 @@ export default function CzyTaCzescPasujePage() {
   }, [evaluated, activeRule, recipientModel, recipientYear, donorModel, donorYear]);
 
   return (
-    <div className="min-h-screen bg-black text-[#ededed] pb-24">
+    <div className="min-h-screen bg-transparent text-[#f2f6fc] pb-24">
       {/* Pasek nawigacji górnej */}
       <div className="border-b border-white/10 bg-neutral-950/80 backdrop-blur sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <Link
             href="/narzedzia"
-            className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-amber-400 transition"
+            className="inline-flex min-h-11 items-center gap-2 text-sm text-neutral-400 hover:text-amber-400 transition"
           >
             <svg
               className="w-4 h-4"
@@ -245,7 +245,7 @@ export default function CzyTaCzescPasujePage() {
             Wszystkie narzędzia
           </Link>
           <span className="text-xs px-2.5 py-1 rounded-full bg-amber-950/50 border border-amber-500/30 text-amber-300 font-mono">
-            Paczka 5 • Zamienność części
+            Zamienność części GMT400
           </span>
         </div>
       </div>
@@ -321,7 +321,7 @@ export default function CzyTaCzescPasujePage() {
                   key={scenario.ruleId}
                   type="button"
                   onClick={() => handleApplyScenario(scenario)}
-                  className={`px-3 py-1.5 rounded-lg border bg-neutral-900/90 text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${badgeColor}`}
+                  className={`inline-flex min-h-11 px-3 py-1.5 rounded-full border bg-neutral-900/90 text-xs font-medium transition cursor-pointer items-center gap-1.5 ${badgeColor}`}
                 >
                   <span className="font-bold">[{badgeText}]</span>
                   <span>{scenario.label}</span>
@@ -334,7 +334,7 @@ export default function CzyTaCzescPasujePage() {
         {/* Główny formularz weryfikacji */}
         <section
           aria-labelledby="form-heading"
-          className="rounded-2xl border border-white/15 bg-neutral-900/80 p-5 sm:p-7 shadow-xl mb-8"
+          className="premium-card p-5 sm:p-7 mb-8"
         >
           <h2 id="form-heading" className="text-xl font-bold text-white mb-4 flex items-center gap-2">
             <svg
@@ -421,7 +421,7 @@ export default function CzyTaCzescPasujePage() {
                     placeholder="np. Tahoe, C1500, K2500, Suburban, Crew Cab"
                     value={recipientModel}
                     onChange={(e) => setRecipientModel(e.target.value)}
-                    className="w-full min-h-[40px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
@@ -433,7 +433,7 @@ export default function CzyTaCzescPasujePage() {
                     id="recipient-year"
                     value={recipientYear}
                     onChange={(e) => setRecipientYear(e.target.value)}
-                    className="w-full min-h-[40px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
                   >
                     <option value="">Wybierz rocznik...</option>
                     <option value="1988-1993">1988–1993 (stary przód, TBI)</option>
@@ -475,7 +475,7 @@ export default function CzyTaCzescPasujePage() {
                     placeholder="np. C1500, Escalade 1999, Silverado GMT800, NP241"
                     value={donorModel}
                     onChange={(e) => setDonorModel(e.target.value)}
-                    className="w-full min-h-[40px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
@@ -487,7 +487,7 @@ export default function CzyTaCzescPasujePage() {
                     id="donor-year"
                     value={donorYear}
                     onChange={(e) => setDonorYear(e.target.value)}
-                    className="w-full min-h-[40px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-white/15 bg-neutral-900 text-white text-sm focus:outline-none focus:border-amber-500"
                   >
                     <option value="">Wybierz rocznik lub specyfikację...</option>
                     <option value="1988-1993">1988–1993</option>
@@ -534,7 +534,7 @@ export default function CzyTaCzescPasujePage() {
         {computedResult && (
           <section
             aria-labelledby="result-heading"
-            className="rounded-2xl border border-white/20 bg-neutral-900/90 p-6 sm:p-8 shadow-2xl mb-10 transition-all"
+            className="premium-card p-6 sm:p-8 mb-10"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-white/10 pb-4">
               <div>
@@ -644,7 +644,7 @@ export default function CzyTaCzescPasujePage() {
               </div>
               <Link
                 href={computedResult.sourceHref}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-semibold transition"
+                className="inline-flex min-h-11 items-center gap-1.5 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-semibold transition"
               >
                 Otwórz wpis źródłowy ↗
               </Link>
@@ -667,7 +667,7 @@ export default function CzyTaCzescPasujePage() {
             <button
               type="button"
               onClick={() => setShowCatalog(!showCatalog)}
-              className="px-3.5 py-1.5 rounded-lg border border-white/20 bg-neutral-900 text-xs text-neutral-300 hover:text-white transition cursor-pointer"
+              className="inline-flex min-h-11 items-center px-4 py-1.5 rounded-full border border-white/20 bg-neutral-900 text-xs text-neutral-300 hover:text-white transition cursor-pointer"
             >
               {showCatalog ? 'Zwiń tabelę' : 'Rozwiń tabelę'}
             </button>
@@ -713,7 +713,7 @@ export default function CzyTaCzescPasujePage() {
                     placeholder="np. drzwi, MLPS, reduktor, zderzak..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-white/15 bg-neutral-900 text-white text-xs focus:outline-none focus:border-amber-500"
+                    className="w-full min-h-[44px] px-3 py-1.5 rounded-lg border border-white/15 bg-neutral-900 text-white text-xs focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
@@ -725,7 +725,7 @@ export default function CzyTaCzescPasujePage() {
                     id="filter-verdict"
                     value={filterVerdict}
                     onChange={(e) => setFilterVerdict(e.target.value)}
-                    className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-white/15 bg-neutral-900 text-white text-xs focus:outline-none focus:border-amber-500"
+                    className="w-full min-h-[44px] px-3 py-1.5 rounded-lg border border-white/15 bg-neutral-900 text-white text-xs focus:outline-none focus:border-amber-500"
                   >
                     <option value="ALL">Wszystkie werdykty</option>
                     <option value="PASUJE">Tylko PASUJE</option>
@@ -743,7 +743,7 @@ export default function CzyTaCzescPasujePage() {
                     id="filter-status"
                     value={filterStatus}
                     onChange={(e) => setFilterStatus(e.target.value)}
-                    className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-white/15 bg-neutral-900 text-white text-xs focus:outline-none focus:border-amber-500"
+                    className="w-full min-h-[44px] px-3 py-1.5 rounded-lg border border-white/15 bg-neutral-900 text-white text-xs focus:outline-none focus:border-amber-500"
                   >
                     <option value="ALL">Wszystkie statusy</option>
                     <option value="Potwierdzone (2+ źródła)">Potwierdzone (2+ źródła)</option>
@@ -805,7 +805,7 @@ export default function CzyTaCzescPasujePage() {
                         </span>
                         <Link
                           href={`/baza/${rule.sourceSlug}`}
-                          className="text-xs text-amber-400 hover:text-amber-300 underline font-medium"
+                          className="inline-flex min-h-11 items-center text-xs text-amber-400 hover:text-amber-300 underline font-medium"
                         >
                           Zobacz wpis paczki 5 →
                         </Link>
@@ -821,7 +821,7 @@ export default function CzyTaCzescPasujePage() {
                             setEvaluated(true);
                             window.scrollTo({ top: 150, behavior: 'smooth' });
                           }}
-                          className="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs transition cursor-pointer"
+                          className="inline-flex min-h-11 items-center px-3.5 py-1 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs transition cursor-pointer"
                         >
                           Sprawdź w kreatorze ↑
                         </button>

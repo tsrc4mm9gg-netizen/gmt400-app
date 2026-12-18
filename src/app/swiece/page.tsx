@@ -66,17 +66,17 @@ export default function SparkPlugsPage() {
             <tbody>
               <tr className="border-t border-white/10">
                 <td className="p-3 font-medium">4.3 V6</td>
-                <td className="p-3 text-silver-300">ok. 1.5 mm (0.060")</td>
+                <td className="p-3 text-silver-300">ok. 1.5 mm (0.060&quot;)</td>
                 <td className="p-3"><PartLink partNumber="41-932" /></td>
               </tr>
               <tr className="border-t border-white/10">
                 <td className="p-3 font-medium">5.7 Vortec (L31)</td>
-                <td className="p-3 text-silver-300">ok. 1.5 mm (0.060")</td>
+                <td className="p-3 text-silver-300">ok. 1.5 mm (0.060&quot;)</td>
                 <td className="p-3"><PartLink partNumber="41-932" /></td>
               </tr>
               <tr className="border-t border-white/10">
                 <td className="p-3 font-medium">7.4 Vortec (L29)</td>
-                <td className="p-3 text-silver-300">ok. 1.5 mm (0.060")</td>
+                <td className="p-3 text-silver-300">ok. 1.5 mm (0.060&quot;)</td>
                 <td className="p-3"><PartLink partNumber="41-932" /></td>
               </tr>
               <tr className="border-t border-white/10">
@@ -108,7 +108,7 @@ export default function SparkPlugsPage() {
         <h2 className="text-xl font-semibold">Jak sprawdzić świece</h2>
         <ol className="mt-3 list-inside list-decimal space-y-2 text-neutral-300">
           <li>Odłącz przewody zapłonowe (zapamiętaj kolejność)</li>
-          <li>Wykręć świece kluczem 5/8" (16 mm)</li>
+          <li>Wykręć świece kluczem 5/8&quot; (16 mm)</li>
           <li>Sprawdź stan elektrod (kolor, zużycie)</li>
           <li>Sprawdź przerwę szczelinomierzem (1.5 mm)</li>
           <li>W razie potrzeby wymień na nowe</li>

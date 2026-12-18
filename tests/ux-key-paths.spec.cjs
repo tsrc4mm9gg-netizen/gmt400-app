@@ -326,6 +326,18 @@ test('kody OBD: lista, karta kodu, brak karty, zły kod i głęboki link', async
   await page.goto(BASE + '/kody-obd/p0300');
   await expect(page.locator('h1')).toContainText('P0300');
   await expect(page.getByRole('navigation', { name: 'Okruszki' }).getByRole('link', { name: 'Kody OBD' })).toBeVisible();
+  // Standard karty wpisu: werdykt na górze + odznaki tylko z istniejących pól danych.
+  await expect(page.getByTestId('obd-verdict')).toContainText('Krótka odpowiedź');
+  await expect(page.getByTestId('obd-verdict')).toContainText('PCM wykrywa wypadanie zapłonów');
+  await expect(page.getByTestId('obd-badge-severity')).toHaveText('Waga: wysoka — nie ignoruj');
+  await expect(page.getByTestId('obd-badge-systems')).toHaveText('Układ: Zapłon, Silnik');
+  // P0300 nie ma pola compatibility — odznaki lat/silnika/napędu nie mogą się pojawić.
+  await expect(page.getByTestId('obd-badge-years')).toHaveCount(0);
+  await expect(page.getByTestId('obd-badge-drivetrains')).toHaveCount(0);
+  // P0700 ma compatibility.drivetrains — odznaka napędu jest widoczna.
+  await page.goto(BASE + '/kody-obd/p0700');
+  await expect(page.getByTestId('obd-badge-drivetrains')).toHaveText('Napęd: 2WD, 4WD');
+  await expect(page.getByTestId('obd-verdict')).toBeVisible();
   expect(errors).toEqual([]);
   const response = await page.goto(BASE + '/kody-obd/zzzz');
   expect(response.status()).toBe(404);

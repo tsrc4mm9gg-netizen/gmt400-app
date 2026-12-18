@@ -13,6 +13,7 @@ import { RPO_CATALOG, findRpo, rpoFit, rpoVehicleFor, type RpoEntry } from '@/li
 import { storageAvailable } from '@/lib/vehicle-profile-store';
 import { MAX_GARAGE_CARS, activateCar, addCar, removeActiveCar, removeGarageCar, saveActiveCar, useGarageOthers } from '@/lib/garage-store';
 import { CategoryIcon } from '../ui/CategoryIcon';
+import EntryBadges from '../ui/EntryBadges';
 import {
   EMPTY_VEHICLE_PROFILE, GMT400_YEAR_RANGE, VEHICLE_CATALOG, isValidVehicleProfile, normalizeRpoCodes,
   type VehicleMake, type VehiclePlatform, type VehicleProfile,
@@ -24,8 +25,8 @@ const YEARS = Array.from({ length: GMT400_YEAR_RANGE[1] - GMT400_YEAR_RANGE[0] +
 const PLATFORM_LABEL: Record<VehiclePlatform, string> = { 'C/K': 'C/K (pickup)', Sierra: 'Sierra (pickup)', Tahoe: 'Tahoe', Yukon: 'Yukon', Suburban: 'Suburban' };
 const TRANSMISSION_BY_RPO: Record<string, string> = { M30: '4L60E', MT1: '4L80E' };
 const RPO_BY_TRANSMISSION: Record<string, string> = { '4L60E': 'M30', '4L80E': 'MT1' };
-const field = 'mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-white/15 bg-neutral-950 px-3 text-base text-white focus:border-silver-600 focus:outline-none';
-const btn = 'inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-4 text-sm font-semibold text-white hover:border-silver-600';
+const field = 'mt-1 block min-h-11 w-full min-w-0 rounded-xl border border-white/15 bg-neutral-950 px-3 text-base text-white focus:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
+const btn = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
 const chip = 'inline-flex max-w-full items-center rounded-full border px-3 py-1 text-xs';
 const CHECK = 'sprawdź w swoim aucie / manualu';
 
@@ -87,13 +88,13 @@ function CarForm({ initial, onDone, onCancel, mode = 'edit' }: { initial: Vehicl
 
   return (
     <div data-testid="my-car-form" className="mt-6 grid gap-4 lg:grid-cols-2">
-      <div className="min-w-0 rounded-xl border border-white/10 bg-neutral-950 p-4 sm:p-5">
+      <div className="premium-card min-w-0 p-4 sm:p-5">
         <h2 className="text-xl font-semibold text-silver-300">1. Masz VIN? (opcjonalnie)</h2>
         <p className="mb-3 mt-1 text-sm text-neutral-400">Odczytamy markę, napęd, model, rocznik i silnik z tabel GM (każde pole ze źródłem) i wypełnimy profil. Dekodowanie działa w przeglądarce — VIN zostaje na tym urządzeniu.</p>
         <VinDecoder onDecoded={onVin} />
-        {vinNote && <p data-testid="my-car-vin-note" role="status" className="rounded-lg border border-silver-600/40 bg-silver-600/10 p-3 text-sm text-silver-100">{vinNote}</p>}
+        {vinNote && <p data-testid="my-car-vin-note" role="status" className="rounded-2xl border border-silver-600/40 bg-silver-600/10 p-3 text-sm text-silver-100">{vinNote}</p>}
       </div>
-      <form onSubmit={submit} aria-label="Dane auta" className="min-w-0 rounded-xl border border-white/10 bg-neutral-950 p-4 sm:p-5">
+      <form onSubmit={submit} aria-label="Dane auta" className="premium-card min-w-0 p-4 sm:p-5">
         <h2 className="text-xl font-semibold text-silver-300">2. Model i rocznik</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="block min-w-0 text-sm text-neutral-300">Marka
@@ -139,7 +140,7 @@ function CarForm({ initial, onDone, onCancel, mode = 'edit' }: { initial: Vehicl
             <input className={field} value={rpoText} onChange={e => setRpoText(e.target.value.toUpperCase())} placeholder="np. G80 Z71 L31" autoCapitalize="characters" autoComplete="off" spellCheck={false} />
           </label>
         </div>
-        <p className="mt-2 text-xs text-neutral-400">Listy silników i skrzyń pochodzą z dokumentów GM dla wybranego auta i rocznika (<Link href="/narzedzia/rpo" className="text-silver-400 underline">dekoder RPO</Link>). Napęd podpowiadamy z litery modelu (C = 2WD, K = 4WD).</p>
+        <p className="mt-2 text-xs text-neutral-400">Listy silników i skrzyń pochodzą z dokumentów GM dla wybranego auta i rocznika (<Link href="/narzedzia/rpo" className="inline-flex min-h-11 items-center text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">dekoder RPO</Link>). Napęd podpowiadamy z litery modelu (C = 2WD, K = 4WD).</p>
         {error && <p role="alert" className="mt-3 text-sm text-danger-300">{error}</p>}
         <div className="mt-4 flex flex-wrap gap-3">
           <button type="submit" className={`${btn} border-silver-600 bg-silver-600 hover:bg-silver-500`}>Zapisz moje auto</button>
@@ -156,12 +157,12 @@ const FitChip = ({ fit }: { fit: Fit }) => (
   <span data-testid="my-car-fit" data-fit={fit} className={`${chip} ${fit === 'match' ? 'border-silver-600/60 bg-silver-600/15 text-silver-100' : 'border-white/15 bg-white/5 text-neutral-200'}`}>{FIT_LABEL[fit]}</span>
 );
 const ScopeLine = ({ scope }: { scope: string }) => (
-  <p className="mt-1 break-words text-xs text-neutral-400">Model i lata: {scope || 'brak opisu zakresu'} — {CHECK}</p>
+  <p className="mt-1 break-words text-sm text-neutral-300">Model i lata: {scope || 'brak opisu zakresu'} — {CHECK}</p>
 );
 
 function Section({ id, title, children, lead }: { id: string; title: string; lead?: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="mt-6 min-w-0 scroll-mt-24 rounded-xl border border-white/10 bg-neutral-950 p-4 sm:p-5">
+    <section id={id} aria-labelledby={`${id}-h`} className="premium-card mt-6 min-w-0 scroll-mt-24 p-4 sm:p-5">
       <h2 id={`${id}-h`} className="text-xl font-semibold text-silver-300">{title}</h2>
       {lead && <p className="mt-1 text-sm text-neutral-400">{lead}</p>}
       {children}
@@ -170,32 +171,37 @@ function Section({ id, title, children, lead }: { id: string; title: string; lea
 }
 
 type Row = { key: string; href: string; title: string; scope: string; fit: Fit; extra?: string; external?: boolean };
-function Rows({ rows, testId, empty, limit = 8 }: { rows: Row[]; testId: string; empty: string; limit?: number }) {
+function Rows({ rows, testId, empty, limit = 8, emptyHref, emptyLabel }: { rows: Row[]; testId: string; empty: string; limit?: number; emptyHref?: string; emptyLabel?: string }) {
   const [all, setAll] = useState(false);
   const shown = rows.filter(r => r.fit === 'match' || r.fit === 'general').sort((a, b) => (a.fit === b.fit ? 0 : a.fit === 'match' ? -1 : 1));
   const unknown = rows.filter(r => r.fit === 'unknown');
   const outside = rows.filter(r => r.fit === 'outside').length;
   const item = (r: Row) => (
-    <li key={r.key} data-testid={testId} data-fit={r.fit} className="min-w-0 rounded-lg border border-white/10 bg-black/40 p-3">
+    <li key={r.key} data-testid={testId} data-fit={r.fit} className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
       {r.external
-        ? <a href={r.href} target="_blank" rel="noopener noreferrer" className="break-words font-semibold text-white underline-offset-4 hover:text-silver-300 hover:underline">{r.title}</a>
-        : <Link href={r.href} className="break-words font-semibold text-white underline-offset-4 hover:text-silver-300 hover:underline">{r.title}</Link>}
+        ? <a href={r.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center break-words font-semibold text-white underline-offset-4 hover:text-silver-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{r.title}</a>
+        : <Link href={r.href} className="inline-flex min-h-11 items-center break-words font-semibold text-white underline-offset-4 hover:text-silver-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{r.title}</Link>}
       <div className="mt-2 flex flex-wrap gap-2"><FitChip fit={r.fit} /></div>
       <ScopeLine scope={r.scope} />
-      {r.extra && <p className="mt-1 break-words text-xs text-neutral-400">{r.extra}</p>}
+      {r.extra && <p className="mt-1 break-words text-sm text-neutral-300">{r.extra}</p>}
     </li>
   );
   return (
     <div className="mt-3">
-      {shown.length ? <ul className="grid gap-2 sm:grid-cols-2">{(all ? shown : shown.slice(0, limit)).map(item)}</ul> : <p className="text-sm text-neutral-300">{empty}</p>}
+      {shown.length ? <ul className="grid gap-2 sm:grid-cols-2">{(all ? shown : shown.slice(0, limit)).map(item)}</ul> : (
+        <div data-testid="my-car-empty-section" className="rounded-2xl border border-dashed border-white/25 bg-white/[0.04] p-4">
+          <p className="text-sm text-neutral-200">{empty}</p>
+          {emptyHref && emptyLabel && <Link href={emptyHref} className={`${btn} mt-3 border-silver-500/50 text-silver-300`}>{emptyLabel}</Link>}
+        </div>
+      )}
       {shown.length > limit && <button type="button" onClick={() => setAll(v => !v)} className={`${btn} mt-3`}>{all ? 'Pokaż mniej' : `Pokaż wszystkie (${shown.length})`}</button>}
       {unknown.length > 0 && (
-        <details className="mt-3 rounded-lg border border-white/10 p-3">
-          <summary className="min-h-11 cursor-pointer content-center text-sm text-neutral-200">Zakres niejednoznaczny – do sprawdzenia ({unknown.length})</summary>
+        <details className="mt-3 min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+          <summary className="flex min-h-11 cursor-pointer items-center rounded-lg text-sm text-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">Zakres niejednoznaczny – do sprawdzenia ({unknown.length})</summary>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">{unknown.map(item)}</ul>
         </details>
       )}
-      {outside > 0 && <p className="mt-2 text-xs text-neutral-500">Pominięto {outside} spoza zakresu Twojego auta (inny model, rocznik lub silnik).</p>}
+      {outside > 0 && <p className="mt-2 text-sm text-neutral-300">Pominięto {outside} spoza zakresu Twojego auta (inny model, rocznik lub silnik).</p>}
     </div>
   );
 }
@@ -219,7 +225,7 @@ function useKnowledge() {
 
 const knowledgeScope = (e: Entry) => [((e.applicability?.model?.length ? e.applicability.model : e.Modele) ?? []).join(', ') || e.Model || '', (e.applicability?.years?.length ? e.applicability.years.join(', ') : e.Lata) ?? ''].filter(Boolean).join(' · ');
 
-function KnowledgeRows({ items, type, profile, testId, empty }: { items: Entry[]; type: string; profile: VehicleProfile; testId: string; empty: string }) {
+function KnowledgeRows({ items, type, profile, testId, empty, emptyHref, emptyLabel }: { items: Entry[]; type: string; profile: VehicleProfile; testId: string; empty: string; emptyHref?: string; emptyLabel?: string }) {
   const rows = useMemo(() => {
     const liters = profile.engine ? findRpo(profile.engine)?.original.match(/(\d\.\d)L/)?.[1] : undefined;
     return items.filter(e => e.Typ === type).map<Row>(e => {
@@ -227,7 +233,7 @@ function KnowledgeRows({ items, type, profile, testId, empty }: { items: Entry[]
       return { key: e.id, href: `/baza/${encodeURIComponent(e.id)}`, title: e.Nazwa, scope: knowledgeScope(e), fit: f.fit, extra: f.engines.length ? `Silnik w tytule: ${f.engines.join(', ')}` : undefined };
     });
   }, [items, type, profile]);
-  return <Rows rows={rows} testId={testId} empty={empty} />;
+  return <Rows rows={rows} testId={testId} empty={empty} emptyHref={emptyHref} emptyLabel={emptyLabel} />;
 }
 
 /* ---------- RPO auta ---------- */
@@ -239,9 +245,9 @@ function RpoList({ codes, profile }: { codes: string[]; profile: VehicleProfile 
       {codes.map(code => {
         const entry: RpoEntry | undefined = findRpo(code);
         return (
-          <li key={code} data-testid="my-car-rpo" data-code={code} className="min-w-0 rounded-lg border border-white/10 bg-black/40 p-3 text-sm">
+          <li key={code} data-testid="my-car-rpo" data-code={code} className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-sm">
             <p className="break-words"><span className="font-mono font-bold text-white">{code}</span> — {entry ? entry.description : <span className="text-silver-200">nieznany – sprawdź</span>}</p>
-            {entry && <p className="mt-1 text-xs text-neutral-400">{entry.category} · {RPO_FIT_LABEL[rpoFit(entry, vehicle, yearNum(profile))]} — {CHECK}</p>}
+            {entry && <p className="mt-1 text-sm text-neutral-300">{entry.category} · {RPO_FIT_LABEL[rpoFit(entry, vehicle, yearNum(profile))]} — {CHECK}</p>}
           </li>
         );
       })}
@@ -269,7 +275,16 @@ export default function MyCar() {
     return (
       <>
         {storageNote}
-        {!profile && <p className="mt-6 text-neutral-300">Nie masz jeszcze zapisanego auta. Wystarczy model i rocznik – VIN jest opcjonalny.</p>}
+        {!profile && (
+          <div data-testid="my-car-empty" className="premium-paper mt-6 min-w-0 rounded-3xl p-4 sm:p-6">
+            <h2 className="text-xl font-semibold">Dodaj swoje auto</h2>
+            <p className="mt-1 text-[#24384f]">Nie masz jeszcze zapisanego auta. Wystarczy model i rocznik – VIN jest opcjonalny. Uzupełnij formularz poniżej, a materiały dopasujemy do Twojego auta.</p>
+            <p className="mt-3 flex flex-wrap gap-2">
+              <Link href="/modele" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Przeglądaj modele</Link>
+              <Link href="/schematy" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Zobacz schematy</Link>
+            </p>
+          </div>
+        )}
         {adding && <p className="mt-6 text-neutral-300" data-testid="my-car-adding">Dodajesz kolejne auto. Po zapisie stanie się aktywne, a obecne zostanie w Twoim garażu.</p>}
         <CarForm key={adding ? 'add' : 'edit'} mode={adding ? 'add' : 'edit'} initial={adding ? null : profile} onDone={done} onCancel={profile ? () => { setEditing(false); setAdding(false); } : undefined} />
         <PrivacyNote />
@@ -290,8 +305,8 @@ export default function MyCar() {
 
 function PrivacyNote() {
   return (
-    <p data-testid="my-car-privacy" className="mt-6 rounded-xl border border-white/10 bg-neutral-950 p-4 text-sm text-neutral-300">
-      <strong className="text-silver-200">Prywatność:</strong> auta (także VIN) zapisujemy tylko na tym urządzeniu, w pamięci tej przeglądarki — bez konta i bez wysyłania na nasz serwer. VIN dekodujemy w przeglądarce; do bazy NHTSA trafia tylko wtedy, gdy sam klikniesz pobranie danych lub historii w dekoderze. Wyczyszczenie danych witryny usuwa zapisane auta.
+    <p data-testid="my-car-privacy" className="premium-paper mt-6 min-w-0 rounded-3xl p-4 text-sm text-[#24384f] sm:p-5">
+      <strong className="text-[#0b1c30]">Prywatność:</strong> auta (także VIN) zapisujemy tylko na tym urządzeniu, w pamięci tej przeglądarki — bez konta i bez wysyłania na nasz serwer. VIN dekodujemy w przeglądarce; do bazy NHTSA trafia tylko wtedy, gdy sam klikniesz pobranie danych lub historii w dekoderze. Wyczyszczenie danych witryny usuwa zapisane auta.
     </p>
   );
 }
@@ -303,15 +318,15 @@ function Garage({ profile, others, onAdd, onNotice }: { profile: VehicleProfile;
   const [confirm, setConfirm] = useState<number | null>(null);
   const full = others.length + 1 >= MAX_GARAGE_CARS;
   return (
-    <section data-testid="my-car-garage" aria-labelledby="my-car-garage-h" className="mt-4 min-w-0 rounded-xl border border-white/10 bg-neutral-950 p-4 sm:p-5">
+    <section data-testid="my-car-garage" aria-labelledby="my-car-garage-h" className="premium-card mt-4 min-w-0 p-4 sm:p-5">
       <h2 id="my-car-garage-h" className="text-lg font-semibold text-silver-300">Twój garaż ({others.length + 1})</h2>
       <ul className="mt-3 space-y-2">
-        <li className="flex min-h-11 flex-wrap items-center gap-2 rounded-lg border border-silver-500/50 bg-silver-600/10 px-3 py-2" style={{ maxWidth: 'none' }} data-testid="my-car-garage-active">
+        <li className="flex min-h-11 flex-wrap items-center gap-2 rounded-2xl border border-silver-500/50 bg-silver-600/10 px-3 py-2" style={{ maxWidth: 'none' }} data-testid="my-car-garage-active">
           <span className="min-w-0 flex-1 break-words font-semibold text-white">{carLabel(profile)}</span>
           <span className={`${chip} border-silver-400/60 text-silver-100`}>Aktywne</span>
         </li>
         {others.map((car, index) => (
-          <li key={`${index}-${carLabel(car)}`} className="flex flex-wrap items-center gap-2 rounded-lg border border-white/10 px-3 py-2" style={{ maxWidth: 'none' }} data-testid="my-car-garage-item">
+          <li key={`${index}-${carLabel(car)}`} className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2" style={{ maxWidth: 'none' }} data-testid="my-car-garage-item">
             <span className="min-w-0 flex-1 break-words text-neutral-100">{carLabel(car)}</span>
             {confirm === index
               ? <span className="flex flex-wrap items-center gap-2" role="group" aria-label={`Potwierdź usunięcie: ${carLabel(car)}`}>
@@ -347,13 +362,23 @@ function CarView({ profile, notice, storageNote, onEdit, confirmForget, setConfi
     <>
       {storageNote}
       {notice && <p role="status" data-testid="my-car-notice" className="mt-4 rounded-lg border border-silver-600/40 bg-silver-600/10 p-3 text-sm text-silver-100">{notice}</p>}
-      <section data-testid="my-car-summary" aria-labelledby="my-car-summary-h" className="mt-6 min-w-0 rounded-2xl border border-silver-500/50 bg-[linear-gradient(160deg,#26262b_0%,#0b0b0d_55%,#060607_100%)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_30px_rgba(0,0,0,0.5)] sm:p-5">
+      <section data-testid="my-car-summary" aria-labelledby="my-car-summary-h" className="premium-card mt-6 min-w-0 border-silver-500/50 p-4 sm:p-6">
         <div className="flex items-start gap-3">
-          <span aria-hidden="true" className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#e5e7eb,#9ca3af)] text-neutral-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"><CategoryIcon name="car" className="h-7 w-7" /></span>
+          <span aria-hidden="true" className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#ffd98a,#f59e0b)] text-[#241503] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"><CategoryIcon name="car" className="h-7 w-7" /></span>
           <div className="min-w-0">
             <p className="text-xs uppercase tracking-wider text-silver-300">Twoje auto · aktywne</p>
             <h2 id="my-car-summary-h" className="mt-1 break-words text-2xl font-bold text-white">{profile.brand} {profile.model} · {year || 'rocznik ?'}</h2>
           </div>
+        </div>
+        <div className="mt-3">
+          <EntryBadges label="Dane Twojego auta" badges={[
+            { label: `${profile.brand} ${profile.model}`, tone: 'accent' },
+            ...(profile.year ? [{ label: `Rocznik: ${profile.year}` }] : []),
+            ...(profile.platform ? [{ label: `Nadwozie: ${profile.platform}` }] : []),
+            ...(profile.drive ? [{ label: `Napęd: ${profile.drive}` }] : []),
+            ...(profile.engine ? [{ label: `Silnik: ${profile.engine}` }] : []),
+            ...(profile.transmission ? [{ label: `Skrzynia: ${profile.transmission}` }] : []),
+          ]} />
         </div>
         <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
           <div className="min-w-0"><dt className="text-neutral-400">Silnik</dt><dd className="break-words text-neutral-100">{profile.engine ? `${profile.engine}${engine ? ` — ${engine.description}` : ''}` : 'nie podano'}</dd></div>
@@ -361,7 +386,7 @@ function CarView({ profile, notice, storageNote, onEdit, confirmForget, setConfi
           <div className="min-w-0"><dt className="text-neutral-400">Napęd</dt><dd className="text-neutral-100">{profile.drive || 'nie podano'}</dd></div>
           <div className="min-w-0"><dt className="text-neutral-400">VIN</dt><dd className="break-all font-mono text-neutral-100">{profile.vin ? `${profile.vin}${vin?.ok ? (vin.check.ok ? ' ✓ cyfra kontrolna OK' : ' · cyfra kontrolna się nie zgadza — sprawdź VIN') : ''}` : 'nie podano'}</dd></div>
         </dl>
-        <p className="mt-3 text-xs text-neutral-400">Zapisane tylko na tym urządzeniu. Dane z formularza – {CHECK}.</p>
+        <p className="mt-3 text-sm text-neutral-300">Zapisane tylko na tym urządzeniu. Dane z formularza – {CHECK}.</p>
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Treści dopasowane do auta" data-testid="my-car-filter-links">
           {[['/przeglady', 'Harmonogram przeglądów'], ['/usterki', 'Usterki dla tego auta'], ['/diy', 'DIY dla tego auta'], ['/szukaj', 'Szukaj objawu'], ['/narzedzia/rpo', 'Kody RPO'], ['/pojemnosci', 'Pojemności i płyny'], ['/momenty-dokrecania', 'Momenty dokręcania']].map(([href, label]) => <li key={href}><Link href={href} className={`${btn} border-silver-500/40`}>{label}</Link></li>)}
         </ul>
@@ -378,7 +403,7 @@ function CarView({ profile, notice, storageNote, onEdit, confirmForget, setConfi
       </section>
       {garage}
       <nav aria-label="Sekcje dla Twojego auta" className="mt-4">
-        <ul className="flex flex-wrap gap-2">{nav.map(([id, label]) => <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-lg border border-white/15 bg-neutral-950 px-3 text-sm text-neutral-200 hover:border-silver-600 hover:text-white">{label}</a></li>)}</ul>
+        <ul className="flex flex-wrap gap-2">{nav.map(([id, label]) => <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-neutral-950 px-4 py-2 text-sm text-neutral-200 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{label}</a></li>)}</ul>
       </nav>
 
       <Section id="bezpieczniki" title={`Bezpieczniki — ${year}`}>
@@ -389,12 +414,12 @@ function CarView({ profile, notice, storageNote, onEdit, confirmForget, setConfi
               <span className={`${chip} border-white/15 bg-white/5 text-neutral-200`}>{CHECK.replace(/^s/, 'S')}</span>
             </div>
             {!fuseOwnModel && <p data-testid="my-car-fuse-warning" className="mt-2 text-sm text-neutral-300">Tabele pochodzą z podręczników EDD C/K (1988–1993), instrukcji C/K Pickup (1994–1998) i Suburban (1999). Twoje nadwozie może mieć inną obsadę – porównaj z pokrywą skrzynki.</p>}
-            <details data-testid="my-car-fuses" className="mt-3 rounded-lg border border-white/10 p-3">
-              <summary className="min-h-11 cursor-pointer content-center font-semibold text-white">Pokaż tabelę bezpieczników dla rocznika {year}</summary>
+            <details data-testid="my-car-fuses" className="mt-3 min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+              <summary className="flex min-h-11 cursor-pointer items-center rounded-lg font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">Pokaż tabelę bezpieczników dla rocznika {year}</summary>
               <FuseTable initialYear={year} />
             </details>
           </>
-        ) : <p className="mt-2 text-sm text-neutral-300">Dla rocznika {year} nie mamy tabeli z instrukcji GM (mamy 1988–1999). Zobacz <Link href="/schematy#fuse-locations" className="text-silver-400 underline">położenie skrzynek bezpieczników</Link> i {CHECK}.</p>}
+        ) : <p className="mt-2 text-sm text-neutral-300">Dla rocznika {year} nie mamy tabeli z instrukcji GM (mamy 1988–1999). Zobacz <Link href="/schematy#fuse-locations" className="inline-flex min-h-11 items-center text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">położenie skrzynek bezpieczników</Link> i {CHECK}.</p>}
       </Section>
 
       {knowledge.status !== 'ok' ? (
@@ -406,28 +431,28 @@ function CarView({ profile, notice, storageNote, onEdit, confirmForget, setConfi
       ) : (
         <>
           <Section id="usterki" title="Usterki" lead="Z bazy wiedzy, według modelu i lat opisanych przy materiale.">
-            <KnowledgeRows items={knowledge.items} type="Usterka" profile={profile} testId="my-car-fault" empty="Brak usterek z zakresem obejmującym Twoje auto." />
+            <KnowledgeRows items={knowledge.items} type="Usterka" profile={profile} testId="my-car-fault" empty="Brak usterek z zakresem obejmującym Twoje auto." emptyHref="/usterki" emptyLabel="Przeglądaj wszystkie usterki" />
           </Section>
           <Section id="diy" title="DIY i porady" lead="Procedury i porady z bazy wiedzy.">
-            <KnowledgeRows items={knowledge.items} type="Porada" profile={profile} testId="my-car-diy" empty="Brak porad z zakresem obejmującym Twoje auto." />
+            <KnowledgeRows items={knowledge.items} type="Porada" profile={profile} testId="my-car-diy" empty="Brak porad z zakresem obejmującym Twoje auto." emptyHref="/diy" emptyLabel="Przeglądaj wszystkie DIY i porady" />
           </Section>
         </>
       )}
 
       <Section id="porady" title="Porady ilustrowane" lead="Z Owner’s Manual 1999 Suburban/Tahoe.">
-        <Rows rows={tips} testId="my-car-tip" empty="Te porady dotyczą Tahoe/Suburban 1999 – dla Twojego auta brak pasujących." />
-        <Link href="/porady-wlasciciela" className="mt-3 flex min-h-11 items-center justify-center rounded-lg border border-silver-600/50 text-sm font-semibold text-silver-300" data-testid="my-car-owner-tips">Wszystkie porady właściciela (z filtrem wg Twojego auta) →</Link>
-        <p className="mt-2 text-xs text-neutral-500"><a href={ILLUSTRATED_TIPS_MANUAL} target="_blank" rel="noopener noreferrer" className="text-silver-400 underline">Instrukcja (PDF, GM)</a></p>
+        <Rows rows={tips} testId="my-car-tip" empty="Te porady dotyczą Tahoe/Suburban 1999 – dla Twojego auta brak pasujących." emptyHref="/porady-wlasciciela" emptyLabel="Zobacz porady właściciela" />
+        <Link href="/porady-wlasciciela" className="mt-3 flex min-h-11 items-center justify-center rounded-full border border-silver-600/50 px-4 py-2 text-center text-sm font-semibold text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400" data-testid="my-car-owner-tips">Wszystkie porady właściciela (z filtrem wg Twojego auta) →</Link>
+        <p className="mt-2 text-sm text-neutral-300"><a href={ILLUSTRATED_TIPS_MANUAL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">Instrukcja (PDF, GM)</a></p>
       </Section>
 
       <Section id="czesci" title="Części — zgodność" lead="Referencje społecznościowe; zawsze potwierdź numer części i RPO.">
-        <Rows rows={parts} testId="my-car-part" empty="Brak części z zakresem obejmującym Twoje auto." />
-        <p className="mt-2 text-sm"><Link href="/narzedzia/czesci" className="text-silver-400 underline">Pełna wyszukiwarka zgodności części</Link></p>
+        <Rows rows={parts} testId="my-car-part" empty="Brak części z zakresem obejmującym Twoje auto." emptyHref="/narzedzia/czesci" emptyLabel="Otwórz wyszukiwarkę zgodności części" />
+        <p className="mt-2 text-sm"><Link href="/narzedzia/czesci" className="inline-flex min-h-11 items-center text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">Pełna wyszukiwarka zgodności części</Link></p>
       </Section>
 
       {knowledge.status === 'ok' && (
         <Section id="model" title="Opis modelu w bazie">
-          <KnowledgeRows items={knowledge.items} type="Model" profile={profile} testId="my-car-model" empty="Brak opisów modelu z zakresem obejmującym Twoje auto." />
+          <KnowledgeRows items={knowledge.items} type="Model" profile={profile} testId="my-car-model" empty="Brak opisów modelu z zakresem obejmującym Twoje auto." emptyHref="/modele" emptyLabel="Przeglądaj modele" />
         </Section>
       )}
 

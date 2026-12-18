@@ -26,8 +26,8 @@ function parseKm(value: string): number | null {
   const number = Number(value);
   return validKm(number) ? number : null;
 }
-const field = 'min-h-11 w-full rounded-lg border border-white/30 bg-neutral-950 px-3 py-2 text-base text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-400';
-const button = 'min-h-11 rounded-lg border border-white/30 px-4 py-2 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-400 disabled:opacity-50';
+const field = 'min-h-11 w-full min-w-0 rounded-xl border border-white/30 bg-neutral-950 px-3 py-2 text-base text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
+const button = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/30 px-4 py-2 text-sm font-medium text-white hover:border-silver-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 disabled:opacity-50';
 
 export default function MaintenanceReminders() {
   const id = useId();
@@ -105,6 +105,7 @@ export default function MaintenanceReminders() {
             <button type="submit" disabled={blocked} className={button}>Zapisz przebieg</button>
           </form>
           <p className="text-sm text-neutral-300">Zapisany przebieg: {currentKm.toLocaleString('pl-PL')} km</p>
+          {reminders.length === 0 && <p className="rounded-2xl border border-dashed border-white/25 bg-white/[0.04] p-4 text-sm text-neutral-200">Brak przypomnień przeglądów zapisanych w tej przeglądarce.</p>}
           <ul className="space-y-3">
             {reminders.map((r, index) => {
               const inputId = `${id}-service-${index}`;
@@ -112,7 +113,7 @@ export default function MaintenanceReminders() {
               const remaining = r.lastKm + r.intervalKm - currentKm;
               const status = !hasHistory ? 'Brak danych o wykonaniu.' : remaining <= 0 ? `Termin osiągnięty lub przekroczony o ${Math.abs(remaining).toLocaleString('pl-PL')} km.` : `Do kolejnego terminu: ${remaining.toLocaleString('pl-PL')} km.`;
               return (
-                <li key={r.id} className="rounded-lg border border-white/20 bg-neutral-950 p-3">
+                <li key={r.id} className="min-w-0 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-medium text-white">{r.name} <span className="text-sm font-normal text-neutral-300">co {r.intervalKm.toLocaleString('pl-PL')} km</span></p>
                     <button type="button" disabled={blocked} aria-expanded={editing === r.id} aria-controls={`${inputId}-form`} aria-label={`${editing === r.id ? 'Anuluj edycję' : 'Oznacz wykonanie'}: ${r.name}`} className={button} onClick={() => { setEditing(editing === r.id ? null : r.id); setEditKm(String(currentKm)); setError(''); setNotice(''); }}>{editing === r.id ? 'Anuluj' : 'Oznacz wykonane'}</button>

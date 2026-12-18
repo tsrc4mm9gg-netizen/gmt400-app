@@ -11,7 +11,7 @@ export default function RpoContentsTile({ entry }: { entry: RpoEntry }) {
   const panel = useId();
   const contents = entry.contents;
   if (!contents || contents.groups.length === 0) {
-    return <div className="mt-2 rounded-lg border border-dashed border-neutral-700 bg-neutral-950/60 px-3 py-2 text-sm text-neutral-400" data-testid="rpo-contents" data-state="missing">
+    return <div className="mt-3 rounded-2xl border border-dashed border-neutral-700 bg-neutral-950/60 px-3 py-2.5 text-sm text-neutral-400" data-testid="rpo-contents" data-state="missing">
       <span className="font-semibold text-neutral-300">Zawiera: </span>{RPO_CONTENTS_MISSING}
       {contents?.plain && <p className="mt-1 text-neutral-300" data-testid="rpo-contents-plain">{contents.plain}</p>}
       {contents?.online && <div className="mt-2 border-t border-neutral-800 pt-2" data-testid="rpo-contents-online">
@@ -25,7 +25,7 @@ export default function RpoContentsTile({ entry }: { entry: RpoEntry }) {
   const first = contents.groups[0];
   const long = total > PREVIEW || contents.groups.length > 1;
   const visible = open ? contents.groups : [{ ...first, items: first.items.slice(0, PREVIEW) }];
-  return <div className="mt-2 rounded-lg border border-silver-500/40 bg-neutral-950/70 px-3 py-2" data-testid="rpo-contents" data-state={open ? 'open' : 'closed'}>
+  return <div className="mt-3 rounded-2xl border border-silver-500/40 bg-neutral-950/70 px-3 py-2.5" data-testid="rpo-contents" data-state={open ? 'open' : 'closed'}>
     <p className="text-xs font-semibold uppercase tracking-wide text-silver-300">Zawiera</p>
     {contents.plain && <p className="mt-1 text-sm text-neutral-200" data-testid="rpo-contents-plain">{contents.plain}</p>}
     <div id={panel} className="mt-2 space-y-3">

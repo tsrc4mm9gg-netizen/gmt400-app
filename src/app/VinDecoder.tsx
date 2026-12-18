@@ -6,6 +6,7 @@ import { decodeVin, profileFromVin, VIN_SOURCES, UNKNOWN, type VinDecodeResult, 
 import { decodeRpo, findRpo } from '@/lib/rpo-catalog';
 import { EMPTY_VEHICLE_PROFILE, isValidVehicleProfile, normalizeRpoCodes, type VehicleProfile } from '@/lib/vehicle-profile';
 import { useStoredVehicleProfile, writeProfile } from '@/lib/vehicle-profile-store';
+import EntryBadges from './ui/EntryBadges';
 
 const Src = ({ k, short }: { k: VinSourceKey; short?: boolean }) => (
   <a href={VIN_SOURCES[k].url} target="_blank" rel="noopener noreferrer" title={VIN_SOURCES[k].title} className={linkCls}>{short ? VIN_SOURCES[k].short : VIN_SOURCES[k].title}</a>
@@ -96,32 +97,34 @@ export default function VinDecoder({ onDecoded, withRpo = false, prefillFromUrl 
   const len = input.replace(/[\s-]/g, '').length;
   return (
     <div data-testid="vin-decoder" className="min-w-0">
-      <form onSubmit={submit} className="mb-4 border border-white/10 bg-neutral-950 p-4">
+      <form onSubmit={submit} className="premium-card mb-4 p-4 sm:p-5">
         <label htmlFor="vin-input" className="mb-2 block text-sm text-neutral-300">Numer VIN (17 znaków) — u góry deski po stronie kierowcy, pod szybą, albo w dowodzie rejestracyjnym (pole E)</label>
         <input id="vin-input" aria-label="Numer VIN do dekodowania" aria-describedby="vin-hint" type="text" inputMode="text" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="go"
           placeholder="np. 1GCEK19R…" value={input} onChange={e => setInput(e.target.value.toUpperCase())} onPaste={onPaste} maxLength={20}
-          className="mb-1 min-h-14 w-full border border-white/10 bg-neutral-900 px-4 py-3 font-mono text-lg uppercase tracking-wider focus:border-silver-600 focus:outline-none" />
+          className="mb-1 min-h-14 w-full rounded-2xl border border-white/15 bg-neutral-950 px-4 py-3 font-mono text-lg uppercase tracking-wider text-white focus:border-silver-500 focus:outline-none" />
         <p id="vin-hint" className="mb-3 text-xs text-neutral-400" data-testid="vin-length">{len === 17 ? '17 znaków — gotowe.' : `Wpisano ${len} z 17 znaków.`} Litery I, O i Q nie występują w VIN.</p>
         <button type="submit" className="min-h-12 w-full bg-silver-600 py-3 text-base font-semibold text-neutral-950 transition hover:bg-silver-500">DEKODUJ VIN</button>
         <p className="mt-2 text-xs text-neutral-400">Dekodowanie odbywa się w przeglądarce. VIN trafia do NHTSA tylko, gdy klikniesz „Pobierz dane z NHTSA vPIC”.</p>
       </form>
       {result && !result.ok && (
-        <div role="alert" className="mb-6 border border-danger-600/50 bg-danger-600/10 p-4 text-danger-100" data-testid="vin-errors">
+        <div role="alert" className="mb-6 rounded-3xl border border-danger-600/50 bg-danger-600/10 p-4 text-danger-100" data-testid="vin-errors">
           {result.errors.map(e => <p key={e}>{e}</p>)}
         </div>
       )}
       {result && result.ok && (
         <div className="min-w-0 space-y-3" data-testid="vin-result">
-          <div className="min-w-0 border border-silver-600/40 bg-neutral-950 p-4" data-testid="vin-summary">
-            <h3 className="mb-3 text-lg font-bold text-silver-400">TWÓJ VIN W SKRÓCIE</h3>
-            <p className="mb-3 break-all font-mono text-base tracking-wider text-white">{result.vin}</p>
+          {/* Odznaki na ciemnym tle strony (tony EntryBadges są projektowane na ciemne), karta wyniku paper z jawnie ciemnym tekstem. */}
+          <EntryBadges label="Najważniejsze dane z VIN" badges={summaryOf(result).filter(([, value]) => value !== UNKNOWN).slice(0, 3).map(([label, value]) => ({ label: `${label}: ${value}`, tone: 'accent' as const }))} />
+          <div className="premium-paper min-w-0 rounded-3xl p-4 sm:p-5" data-testid="vin-summary">
+            <h3 className="mb-3 text-lg font-bold">TWÓJ VIN W SKRÓCIE</h3>
+            <p className="mb-3 break-all font-mono text-base font-semibold tracking-wider text-[#0b1c30]">{result.vin}</p>
             <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
               {summaryOf(result).map(([label, value]) => (
-                <div key={label} className="min-w-0 border-b border-white/5 pb-1"><dt className="text-xs uppercase tracking-wide text-neutral-400">{label}</dt><dd className={`break-words ${value === UNKNOWN ? 'text-silver-200' : 'text-neutral-100'}`}>{value}</dd></div>
+                <div key={label} className="min-w-0 border-b border-[#0b1c30]/15 pb-1"><dt className="text-xs uppercase tracking-wide text-[#44586e]">{label}</dt><dd className={`break-words font-medium ${value === UNKNOWN ? 'text-[#7c4a03]' : 'text-[#0b1c30]'}`}>{value}</dd></div>
               ))}
             </dl>
           </div>
-          <div className={`border p-4 ${result.check.ok ? 'border-green-600/40 bg-green-600/10' : 'border-silver-600/50 bg-silver-600/10'}`} data-testid="vin-check">
+          <div className={`rounded-3xl border p-4 ${result.check.ok ? 'border-green-600/40 bg-green-600/10' : 'border-silver-600/50 bg-silver-600/10'}`} data-testid="vin-check">
             <p className="font-semibold text-white">{result.check.ok ? '✓ Cyfra kontrolna się zgadza' : '✗ Cyfra kontrolna się nie zgadza'}</p>
             <p className="text-sm text-neutral-200">Poz. 9 = <strong className="font-mono">{result.check.value}</strong>, wyliczona = <strong className="font-mono">{result.check.expected}</strong>. {result.check.ok ? 'VIN jest poprawnie zapisany (to nie potwierdza historii auta).' : 'Najczęściej to literówka — porównaj VIN z tabliczką na desce, naklejką na drzwiach i dowodem.'}</p>
           </div>
@@ -196,11 +199,11 @@ function VinRpoAndSave({ result }: { result: Extract<VinDecodeResult, { ok: true
     setSaved(writeProfile(next) ? 'ok' : 'memory');
   };
   return (
-    <div className="min-w-0 border border-white/10 bg-neutral-950 p-4" data-testid="vin-rpo">
+    <div className="premium-card min-w-0 p-4 sm:p-5" data-testid="vin-rpo">
       <label htmlFor="vin-rpo-input" className="mb-2 block text-base font-semibold text-white">Dopisz kody RPO z naklejki w schowku <span className="text-sm font-normal text-neutral-400">(opcjonalnie)</span></label>
       <p className="mb-2 text-xs text-neutral-400">Naklejka „Service Parts Identification” — trzyznakowe kody, np. G80 Z71 L31. Oddziel spacją.</p>
       <input id="vin-rpo-input" type="text" value={rpo} onChange={e => { setRpo(e.target.value.toUpperCase()); setSaved(''); }} placeholder="np. G80 Z71 L31" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
-        className="min-h-12 w-full border border-white/10 bg-neutral-900 px-4 py-3 font-mono text-base uppercase tracking-wider focus:border-silver-600 focus:outline-none" />
+        className="min-h-12 w-full rounded-2xl border border-white/15 bg-neutral-950 px-4 py-3 font-mono text-base uppercase tracking-wider text-white focus:border-silver-500 focus:outline-none" />
       {decoded && decoded.results.length > 0 && (
         <ul className="mt-3 divide-y divide-white/10 text-sm" data-testid="vin-rpo-results" aria-live="polite">
           {decoded.results.map(r => (

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports */
 const { defineConfig, devices } = require('@playwright/test');
 
 const baseURL = process.env.GA_BASE_URL || 'http://127.0.0.1:3102';

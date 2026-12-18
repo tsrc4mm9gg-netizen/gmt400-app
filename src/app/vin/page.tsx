@@ -54,7 +54,7 @@ export default function VinPage() {
         <AccordionSection title="Wskazówki dekodowania" defaultOpen>
           <div className="space-y-3">
             {TIPS.map(item => (
-              <div key={item.title} className="rounded-lg border border-white/10 bg-neutral-800 p-3">
+              <div key={item.title} className="rounded-2xl border border-white/10 bg-neutral-950 p-3">
                 <h3 className="font-semibold text-silver-200">{item.title}</h3>
                 <p className="mt-1 text-sm text-neutral-300">{item.tip}</p>
               </div>
@@ -70,7 +70,7 @@ export default function VinPage() {
             <li>Przewody zapłonowe: <PartLink partNumber="9718D" /></li>
             <li>Klocki hamulcowe: <PartLink partNumber="14D52" /></li>
           </ul>
-          <Link href="/eksploatacja" className="mt-3 inline-block text-sm font-semibold text-silver-300 underline-offset-2 hover:underline">
+          <Link href="/eksploatacja" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-silver-300 underline-offset-2 hover:underline">
             Wszystkie części eksploatacyjne →
           </Link>
         </AccordionSection>

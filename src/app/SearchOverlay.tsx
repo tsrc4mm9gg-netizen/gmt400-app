@@ -22,20 +22,15 @@ const GROUPS: { id: SearchGroup; label: string }[] = [
   { id: 'strony', label: 'Strony i narzędzia' },
 ];
 
-const SUGGESTIONS = [
-  'P0300',
-  'nie odpala',
-  'stuka',
-  'pompa paliwa',
-  '4L60-E',
-  'przegląd',
-  'LPG',
-  'RPO',
-  'filtr oleju',
-  'świece',
-  'hamulce',
-  'VIN',
+/* Przykłady oparte o istniejące treści serwisu, pogrupowane wg rodzaju zapytania. */
+const SUGGESTION_GROUPS: { label: string; items: string[] }[] = [
+  { label: 'Kod OBD', items: ['P0300'] },
+  { label: 'Objaw', items: ['nie odpala', 'stuka'] },
+  { label: 'Część / układ', items: ['pompa paliwa', 'filtr oleju', 'świece', 'hamulce'] },
+  { label: 'Skrzynia i oznaczenia', items: ['4L60-E', 'RPO', 'VIN'] },
+  { label: 'Temat', items: ['przegląd', 'LPG'] },
 ];
+const EMPTY_STATE_SUGGESTIONS = ['P0300', 'nie odpala', 'pompa paliwa', 'VIN'];
 
 /* ---------- indeks: jedno pobranie na kartę ---------- */
 let indexPromise: Promise<SearchIndex> | null = null;
@@ -104,6 +99,7 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
   const [query, setQuery] = useState(initialQuery);
   const [state, setState] = useState<{ status: 'loading' | 'ready' | 'error'; index: SearchIndex | null }>({ status: 'loading', index: null });
   const [attempt, setAttempt] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<{ top: number; height: number } | null>(null);
@@ -170,6 +166,21 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
     }).filter(g => g.total > 0);
   }, [state.index, prepared, profile, scope]);
 
+  /* Płaska lista widocznych wyników (w kolejności grup) do nawigacji strzałkami. */
+  let optionCursor = 0;
+  const indexedGroups = groups.map(group => ({
+    ...group,
+    rows: group.rows.map(row => ({ ...row, index: optionCursor++ })),
+  }));
+  const flatRows = indexedGroups.flatMap(group => group.rows);
+  const safeActiveIndex = Math.min(activeIndex, flatRows.length - 1);
+  const activeRow = safeActiveIndex >= 0 ? flatRows[safeActiveIndex] : undefined;
+  const activeId = activeRow ? `search-overlay-option-${activeRow.index}` : undefined;
+
+  useEffect(() => {
+    if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: 'nearest' });
+  }, [activeId]);
+
   const allHref = `/szukaj?q=${encodeURIComponent(trimmed)}`;
   const go = (href: string, remember = true) => { if (remember) saveRecent(trimmed); onClose(); router.push(href); };
   const total = groups.reduce((sum, g) => sum + g.total, 0);
@@ -183,14 +194,15 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
       aria-label="Wyszukiwarka"
       data-testid="search-overlay"
       style={style}
-      className="fixed inset-x-0 top-0 z-[120] flex h-dvh flex-col bg-neutral-950 text-white"
+      className="fixed inset-x-0 top-0 z-[120] flex h-dvh flex-col bg-neutral-950 bg-[radial-gradient(60rem_24rem_at_50%_-8rem,rgba(255,179,64,0.14),transparent_65%)] text-white"
     >
       <form
         role="search"
-        className="flex items-center gap-2 border-b border-white/10 bg-black px-3 py-2"
-        onSubmit={event => { event.preventDefault(); if (trimmed.length) go(allHref); }}
+        className="flex items-center gap-2 border-b border-white/10 bg-transparent px-3 py-2"
+        onSubmit={event => { event.preventDefault(); if (activeRow) go(activeRow.doc.u); else if (trimmed.length) go(allHref); }}
       >
         <label htmlFor="search-overlay-input" className="sr-only">Szukaj kodu, objawu, części lub strony</label>
+        <p id="search-overlay-hint" className="sr-only">Strzałki w górę i w dół wybierają wynik, Enter otwiera wybrany wynik albo wszystkie wyniki, Escape zamyka wyszukiwarkę.</p>
         <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-silver-500/60 bg-neutral-900 px-3 focus-within:border-silver-300">
           <Icon d={ICON.search} className="h-5 w-5 text-silver-300" />
           <input
@@ -204,13 +216,23 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
             autoCorrect="off"
             spellCheck={false}
             autoFocus
+            role="combobox"
+            aria-expanded={flatRows.length > 0}
+            aria-controls="search-overlay-listbox"
+            aria-activedescendant={activeId}
+            aria-autocomplete="list"
+            aria-describedby="search-overlay-hint"
             value={query}
-            onChange={event => setQuery(event.target.value)}
+            onChange={event => { setQuery(event.target.value); setActiveIndex(-1); }}
+            onKeyDown={event => {
+              if (event.key === 'ArrowDown' && flatRows.length) { event.preventDefault(); setActiveIndex(i => Math.min(i + 1, flatRows.length - 1)); }
+              else if (event.key === 'ArrowUp' && flatRows.length) { event.preventDefault(); setActiveIndex(i => Math.max(i - 1, -1)); }
+            }}
             placeholder="Szukaj kodu, objawu…"
             className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-neutral-400 focus:outline-none"
           />
           {query && (
-            <button type="button" onClick={() => { setQuery(''); inputRef.current?.focus(); }} aria-label="Wyczyść pole" className={`-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-neutral-300 hover:text-white ${focusRing}`}>
+            <button type="button" onClick={() => { setQuery(''); setActiveIndex(-1); inputRef.current?.focus(); }} aria-label="Wyczyść pole" className={`-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-neutral-300 hover:text-white ${focusRing}`}>
               <Icon d={ICON.close} className="h-4 w-4" />
             </button>
           )}
@@ -230,7 +252,7 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
                 type="button"
                 data-testid={`search-scope-${value}`}
                 aria-pressed={scope === value}
-                onClick={() => writeLocal(SEARCH_SCOPE_KEY, value)}
+                onClick={() => { writeLocal(SEARCH_SCOPE_KEY, value); setActiveIndex(-1); }}
                 className={`min-h-11 rounded-full px-3 text-sm font-semibold transition ${focusRing} ${scope === value ? 'bg-silver-300 text-neutral-950' : 'text-silver-200 hover:bg-white/10'}`}
               >
                 {value === 'mine' ? 'Dla mojego auta' : 'Pokaż wszystko'}
@@ -252,7 +274,7 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
                 <ul className="mt-1">
                   {recent.map(item => (
                     <li key={item}>
-                      <button type="button" onClick={() => { setQuery(item); inputRef.current?.focus(); }} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-2 text-left text-base text-neutral-100 hover:bg-white/5 ${focusRing}`}>
+                      <button type="button" onClick={() => { setQuery(item); setActiveIndex(-1); inputRef.current?.focus(); }} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-2 text-left text-base text-neutral-100 hover:bg-white/5 ${focusRing}`}>
                         <Icon d={ICON.clock} className="h-4 w-4 text-neutral-400" /><span className="min-w-0 truncate">{item}</span>
                       </button>
                     </li>
@@ -261,9 +283,14 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
               </section>
             )}
             <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-400">Popularne wyszukiwania</h2>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {SUGGESTIONS.map(item => (
-                <button key={item} type="button" onClick={() => { setQuery(item); inputRef.current?.focus(); }} className={`min-h-11 rounded-full border border-white/15 bg-neutral-900 px-4 text-sm text-silver-100 hover:border-silver-400 ${focusRing}`}>{item}</button>
+            <div className="mt-2 space-y-3">
+              {SUGGESTION_GROUPS.map(group => (
+                <div key={group.label} className="flex flex-wrap items-center gap-2">
+                  <span className="w-full shrink-0 text-xs font-semibold uppercase tracking-wide text-silver-300 sm:w-36">{group.label}</span>
+                  {group.items.map(item => (
+                    <button key={item} type="button" data-testid="search-suggestion" onClick={() => { setQuery(item); setActiveIndex(-1); inputRef.current?.focus(); }} className={`min-h-11 rounded-full border border-white/15 bg-neutral-900 px-4 text-sm text-silver-100 transition hover:border-silver-400 hover:bg-neutral-800 ${focusRing}`}>{item}</button>
+                  ))}
+                </div>
               ))}
             </div>
             <p className="mt-4 text-sm text-neutral-400">Kod OBD (np. P0300), objaw („stuka”, „nie odpala”), część albo nazwa narzędzia. Polskie znaki są opcjonalne.</p>
@@ -284,22 +311,36 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
             {state.index?.partial && <p className="mb-3 text-xs text-neutral-400">Baza wiedzy chwilowo niedostępna — pokazuję kody OBD, poradniki, modele i strony.</p>}
             <p role="status" className="sr-only">{total ? `${total} wyników` : 'Brak wyników'}</p>
             {total === 0 && (
-              <p className="py-6 text-center text-neutral-300">Brak podpowiedzi dla „{trimmed}”. Naciśnij Enter, by szukać w całej bazie, albo spróbuj innego słowa.</p>
+              <div data-testid="search-empty" className="rounded-2xl border border-white/10 bg-neutral-900/70 px-4 py-6 text-center">
+                <p className="text-neutral-200">Brak podpowiedzi dla „{trimmed}”.</p>
+                <p className="mt-1 text-sm text-neutral-400">Naciśnij Enter, by szukać w całej bazie, albo wybierz przykład:</p>
+                <div className="mt-3 flex flex-wrap justify-center gap-2">
+                  {EMPTY_STATE_SUGGESTIONS.map(item => (
+                    <button key={item} type="button" data-testid="search-empty-suggestion" onClick={() => { setQuery(item); setActiveIndex(-1); inputRef.current?.focus(); }} className={`min-h-11 rounded-full border border-silver-500/50 bg-neutral-950 px-4 text-sm font-medium text-silver-100 transition hover:border-silver-300 hover:bg-neutral-800 ${focusRing}`}>{item}</button>
+                  ))}
+                </div>
+              </div>
             )}
-            {groups.map(group => (
-              <section key={group.id} data-testid={`search-group-${group.id}`} aria-labelledby={`search-group-title-${group.id}`} className="mb-5">
+            <div id="search-overlay-listbox" role="listbox" aria-label="Wyniki wyszukiwania">
+            {indexedGroups.map(group => (
+              <section key={group.id} role="group" data-testid={`search-group-${group.id}`} aria-labelledby={`search-group-title-${group.id}`} className="mb-5">
                 <h2 id={`search-group-title-${group.id}`} className="flex items-baseline justify-between gap-2 text-sm font-semibold uppercase tracking-wide text-neutral-400">
-                  <span>{group.label}</span><span className="text-xs font-normal normal-case tracking-normal">{group.total > group.rows.length ? `${group.rows.length} z ${group.total}` : group.total}</span>
+                  <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-silver-400" />{group.label}</span><span className="rounded-full border border-white/10 px-2 py-0.5 text-xs font-normal normal-case tracking-normal text-neutral-300">{group.total > group.rows.length ? `${group.rows.length} z ${group.total}` : group.total}</span>
                 </h2>
                 <ul className="mt-1 divide-y divide-white/5">
-                  {group.rows.map(({ doc, fit }) => (
-                    <li key={doc.u}>
+                  {group.rows.map(({ doc, fit, index }) => (
+                    <li key={`${doc.u}-${index}`} role="presentation">
                       <Link
                         href={doc.u}
+                        id={`search-overlay-option-${index}`}
+                        role="option"
+                        aria-selected={index === safeActiveIndex}
+                        tabIndex={-1}
                         data-testid="search-result"
                         data-fit={fit}
+                        onMouseEnter={() => setActiveIndex(index)}
                         onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); go(doc.u); }}
-                        className={`flex min-h-11 flex-col justify-center rounded-lg px-2 py-2 hover:bg-white/5 ${focusRing}`}
+                        className={`flex min-h-11 flex-col justify-center rounded-lg border-l-2 px-2 py-2 transition hover:bg-white/5 ${index === safeActiveIndex ? 'border-silver-400 bg-white/10' : 'border-transparent'} ${focusRing}`}
                       >
                         <span className="flex items-start gap-2">
                           <span className="min-w-0 flex-1 text-base font-medium leading-snug text-silver-100">{doc.t}</span>
@@ -313,6 +354,7 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
                 </ul>
               </section>
             ))}
+            </div>
             {trimmed.length >= 2 && (
               <Link href={allHref} data-testid="search-overlay-all" onClick={event => { event.preventDefault(); go(allHref); }} className={`mt-2 flex min-h-11 items-center justify-center rounded-xl border border-silver-500/50 px-4 text-sm font-semibold text-silver-100 hover:bg-white/5 ${focusRing}`}>
                 Wszystkie wyniki dla „{trimmed}” →

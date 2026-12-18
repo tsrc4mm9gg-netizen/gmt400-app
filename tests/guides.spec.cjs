@@ -148,7 +148,7 @@ for (const slug of SLUGS) {
     await expect(page.getByRole('heading', { name: 'FAQ' })).toBeVisible();
     expect(await page.locator('[data-testid=src] a').count()).toBeGreaterThan(5);
     expect(await page.locator('link[rel=canonical]').getAttribute('href')).toBe('https://www.gmt400.pl/dla-wlasciciela/' + slug);
-    for (const id of g.bodies) await expect(page.locator(`[data-body=${id}]`)).toHaveCount(1);
+    for (const id of g.bodies) await expect(page.getByTestId(`guide-body-${id}`)).toHaveCount(1); // odznaka nadwozia (EntryBadges)
     expect(errors).toEqual([]);
   });
 }

@@ -46,7 +46,7 @@ export default function CompactVehicleFilterPanel({ profile, active, scoped, mod
   const changed = active && scoped && mode !== 'relevant';
   const activeCount = (body ? 1 : 0) + (changed ? 1 : 0);
   return <>
-    <section ref={bar} aria-label="Filtrowanie według profilu auta" data-testid="list-filter-bar" className="sticky z-30 -mx-4 mb-4 border-b border-white/10 bg-black/95 px-4 py-1.5 backdrop-blur-md" style={{ top }}>
+    <section ref={bar} aria-label="Filtrowanie według profilu auta" data-testid="list-filter-bar" className="sticky z-30 -mx-4 mb-4 border-b border-white/10 bg-[#081426]/90 px-4 py-1.5 backdrop-blur-md" style={{ top }}>
       <h3 className="sr-only">Materiały według profilu auta</h3>
       <div className="flex items-center gap-2">
         <button type="button" data-testid="profile-chip" onClick={openEditor} aria-label={profile && ready ? `Moje auto: ${label}. Zmień profil auta` : 'Ustaw auto — profil jest opcjonalny'} className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-white/20 bg-neutral-900 px-4 text-left text-sm font-semibold text-silver-100">

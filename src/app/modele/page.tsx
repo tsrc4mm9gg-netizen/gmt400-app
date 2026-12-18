@@ -55,13 +55,14 @@ export default async function Page() {
   const list = (items ?? []).filter(entry => entry.Typ === 'Model');
   return <>
     <Encyclopedia initialTab="modele" initialItems={items} />
-    <div className="mx-auto max-w-3xl px-4">
+    {/* Jasna sekcja paper: karty akordeonów zachowują własne ciemne tło, więc kontrast tekstu w środku się nie zmienia. */}
+    <section aria-label="Wskazówki, części i częste pytania o modelach" className="premium-paper mx-auto mt-6 max-w-3xl rounded-3xl px-4 py-5 sm:px-5">
       <div className="mb-4">
         <Link
           href="/porownanie"
-          className="inline-flex items-center gap-2 rounded-xl border border-silver-600/50 bg-silver-950/30 px-4 py-3 text-silver-300 hover:border-silver-500 hover:bg-silver-950/50"
+          className="paper-link inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-3 font-medium"
         >
-          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg aria-hidden="true" focusable="false" className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
           </svg>
           Porównaj modele — Tahoe vs Suburban vs Silverado
@@ -103,7 +104,7 @@ export default async function Page() {
       <AccordionSection title="Częste pytania">
         <FAQ items={faqItems} />
       </AccordionSection>
-    </div>
+    </section>
     {list.length > 0 && <JsonLd data={itemListJsonLd('Modele GMT400', 'https://www.gmt400.pl/modele', list)} />}
   </>;
 }

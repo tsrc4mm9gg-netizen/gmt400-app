@@ -7,12 +7,54 @@ import RandomCodeLink from './random-code-link';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import SymptomSearch from '../SymptomSearch';
 import ModelThumb from '../ModelThumb';
+import EntryBadges, { type EntryBadge } from '../ui/EntryBadges';
 import { bodyForEntry } from '../../lib/model-images';
 
 type Entry = KnowledgeEntry;
 const PAGE_SIZE = 50;
 const guideExamples = ['tahoe lpg', 'akcyza auto z usa', 'czerwone kierunkowskazy usa', 'żółte tablice', 'suburban spalanie', 'rdza progi', 'dmuchawa rezystor', 'wkładka stacyjki'];
 const queryExamples = ['P0300', '4L60E', 'EGR', 'MAF', 'EVAP', 'O2 sensor', 'fuel trim', 'idle air control'];
+/* Te same przykłady co pusty stan nakładki wyszukiwarki (SearchOverlay, etap 3). */
+const emptyStateExamples = ['P0300', 'nie odpala', 'pompa paliwa', 'VIN'];
+
+/*
+ * Grupowanie wyników wg typu wpisu — te same grupy i etykiety co nakładka
+ * (SearchOverlay grupuje po polu doc.g; ta strona dostaje wpisy z polem Typ).
+ * Nieznany lub brakujący Typ trafia do „Pozostałe”, żeby żaden wynik nie zniknął.
+ */
+type ResultGroupId = 'usterki' | 'diy' | 'obd' | 'modele' | 'poradniki' | 'pozostale';
+const RESULT_GROUP_LABELS: Record<ResultGroupId, string> = {
+  usterki: 'Usterki',
+  diy: 'DIY / Porady',
+  obd: 'Kody OBD',
+  modele: 'Modele',
+  poradniki: 'Poradniki',
+  pozostale: 'Pozostałe',
+};
+
+function resultGroupId(result: Entry): ResultGroupId {
+  if (result.id?.startsWith('obd:') || result.Typ === 'Kod błędu') return 'obd';
+  switch (result.Typ) {
+    case 'Usterka': return 'usterki';
+    case 'Porada': return 'diy';
+    case 'Model': return 'modele';
+    case 'Poradnik': return 'poradniki';
+    default: return 'pozostale';
+  }
+}
+
+/* Odznaka typu wpisu wyłącznie z istniejących danych (pole Typ / kod OBD). */
+function resultTypeBadge(result: Entry): EntryBadge | null {
+  const groupId = resultGroupId(result);
+  const label = groupId === 'obd' ? 'Kod OBD'
+    : groupId === 'poradniki' ? 'Poradnik'
+    : groupId === 'usterki' ? 'Usterka'
+    : groupId === 'diy' ? 'Porada'
+    : groupId === 'modele' ? 'Model'
+    : (result.Typ ?? '').trim();
+  if (!label) return null;
+  return { label, tone: groupId === 'obd' || groupId === 'poradniki' ? 'accent' : 'neutral', testId: 'search-result-type' };
+}
 
 function isEntry(value: unknown): value is Entry {
   if (!value || typeof value !== 'object') return false;
@@ -45,6 +87,24 @@ export default function SearchPage({ query }: { query: string }) {
   const visibleCount = shown.query === query ? shown.count : PAGE_SIZE;
   const visibleResults = results.slice(0, visibleCount);
   const hasMore = results.length > visibleResults.length;
+  /*
+   * Widoczne wyniki pogrupowane wg typu. Kolejność grup wyznacza najlepszy
+   * (najwyżej oceniony) wynik każdej grupy, a wewnątrz grupy zostaje ranking —
+   * dzięki temu pierwszy wynik na stronie nadal jest najlepszym trafieniem,
+   * a stronicowanie („Pokaż więcej”) działa jak dotąd na płaskiej liście.
+   */
+  const groupTotals = new Map<ResultGroupId, number>();
+  for (const result of results) groupTotals.set(resultGroupId(result), (groupTotals.get(resultGroupId(result)) ?? 0) + 1);
+  const groupedResults: { id: ResultGroupId; label: string; rows: Entry[]; total: number }[] = [];
+  for (const result of visibleResults) {
+    const id = resultGroupId(result);
+    let group = groupedResults.find(item => item.id === id);
+    if (!group) {
+      group = { id, label: RESULT_GROUP_LABELS[id], rows: [], total: groupTotals.get(id) ?? 0 };
+      groupedResults.push(group);
+    }
+    group.rows.push(result);
+  }
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 text-white">
@@ -124,36 +184,51 @@ export default function SearchPage({ query }: { query: string }) {
         <p className="text-neutral-400">Wpisz frazę lub wybierz popularne hasło, aby zobaczyć wyniki.</p>
       ) : (
         <>
-          <ul className="space-y-4 [overflow-wrap:anywhere]">
-            {visibleResults.map(result => {
-              const obdCode = result.id?.startsWith('obd:') ? result.id.slice(4) : undefined;
-              const isGuide = result.Typ === 'Poradnik';
-              const body = obdCode || isGuide ? null : bodyForEntry(result);
-              return (
-                <li key={result.id} className="rounded-xl border border-white/10 bg-neutral-900/50 p-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-lg">
-                      <Link
-                        href={result.href || (result.id ? `/baza/${encodeURIComponent(result.id)}` : '/')}
-                        className="inline-flex min-h-11 items-center text-silver-300 hover:text-white"
-                      >
-                        {result.Nazwa}
-                      </Link>
-                    </h2>
-                    {obdCode && <span className="rounded bg-silver-600 px-2 py-0.5 text-xs font-semibold text-neutral-950">Kod OBD</span>}
-                    {isGuide && <span className="rounded bg-silver-600 px-2 py-0.5 text-xs font-semibold text-neutral-950">Poradnik</span>}
-                  </div>
-                  {body && <div className="mt-2"><ModelThumb body={body} /></div>}
-                  <p className="mt-2 text-neutral-300">{(result.Opis || result.Objawy || '').slice(0, 250)}</p>
-                  {obdCode && (
-                    <Link href={`/kody-obd/${obdCode.toLowerCase()}`} className="mt-1 inline-flex min-h-11 items-center text-silver-400 hover:text-white">
-                      Otwórz kartę kodu {obdCode}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <div className="space-y-8">
+            {groupedResults.map(group => (
+              <section key={group.id} role="group" data-testid={`search-group-${group.id}`} aria-labelledby={`search-group-title-${group.id}`}>
+                <h2 id={`search-group-title-${group.id}`} className="mb-3 flex items-baseline justify-between gap-2 text-sm font-semibold uppercase tracking-wide text-neutral-400">
+                  <span className="inline-flex items-center gap-2">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-silver-400" />
+                    {group.label}
+                  </span>
+                  <span className="rounded-full border border-white/10 px-2 py-0.5 text-xs font-normal normal-case tracking-normal text-neutral-300">
+                    {group.rows.length < group.total ? `${group.rows.length} z ${group.total}` : group.total}
+                  </span>
+                </h2>
+                <ul className="space-y-4 [overflow-wrap:anywhere]">
+                  {group.rows.map(result => {
+                    const obdCode = result.id?.startsWith('obd:') ? result.id.slice(4) : undefined;
+                    const isGuide = result.Typ === 'Poradnik';
+                    const body = obdCode || isGuide ? null : bodyForEntry(result);
+                    const typeBadge = resultTypeBadge(result);
+                    return (
+                      <li key={result.id} className="rounded-xl border border-white/10 bg-neutral-900/50 p-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-lg">
+                            <Link
+                              href={result.href || (result.id ? `/baza/${encodeURIComponent(result.id)}` : '/')}
+                              className="inline-flex min-h-11 items-center text-silver-300 hover:text-white"
+                            >
+                              {result.Nazwa}
+                            </Link>
+                          </h3>
+                          <EntryBadges badges={typeBadge ? [typeBadge] : []} label="Typ wpisu" />
+                        </div>
+                        {body && <div className="mt-2"><ModelThumb body={body} /></div>}
+                        <p className="mt-2 text-neutral-300">{(result.Opis || result.Objawy || '').slice(0, 250)}</p>
+                        {obdCode && (
+                          <Link href={`/kody-obd/${obdCode.toLowerCase()}`} className="mt-1 inline-flex min-h-11 items-center text-silver-400 hover:text-white">
+                            Otwórz kartę kodu {obdCode}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
           {hasMore && (
             <div className="mt-6 flex justify-center">
               <button
@@ -173,7 +248,20 @@ export default function SearchPage({ query }: { query: string }) {
           )}
           {status !== 'loading' && !results.length && (
             <div data-testid="search-empty" className="rounded-xl border border-white/10 bg-neutral-900/60 p-4 text-neutral-300">
-              <p>Brak wyników dla „{normalizedQuery}”. Spróbuj krótszej frazy albo popularnego hasła, np. P0300, EGR lub 4L60E. Polskie znaki nie są wymagane (np. „sprzeglo” = „sprzęgło”).</p>
+              <p>Brak wyników dla „{normalizedQuery}”. Spróbuj krótszej frazy albo wybierz przykładowe zapytanie. Polskie znaki nie są wymagane (np. „sprzeglo” = „sprzęgło”).</p>
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label="Przykładowe zapytania">
+                {emptyStateExamples.map(example => (
+                  <li key={example}>
+                    <Link
+                      href={`/szukaj?q=${encodeURIComponent(example)}`}
+                      data-testid="search-empty-suggestion"
+                      className="inline-flex min-h-11 items-center rounded-full border border-silver-500/50 bg-neutral-950 px-4 text-sm font-medium text-silver-100 transition hover:border-silver-300 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+                    >
+                      {example}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link href="/szukaj" className="inline-flex min-h-11 items-center rounded-lg border border-silver-600/50 px-4 font-semibold text-silver-300 hover:bg-silver-950/40">Wyczyść wyszukiwanie</Link>
                 <Link href="/kody-obd" className="inline-flex min-h-11 items-center rounded-lg border border-white/15 px-4 text-neutral-200 hover:border-silver-600">Lista kodów OBD</Link>

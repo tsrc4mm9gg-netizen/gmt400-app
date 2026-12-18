@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { IconTile } from '../ui/CategoryIcon';
+import EntryBadges from '../ui/EntryBadges';
 import { SYMPTOMS, rankCauses, type Answers, type Cause, type DiagLink, type Symptom } from '../../lib/diagnosis';
 import { buildMeta, type EntryMeta, type MetaMap } from '../../lib/diagnosis-meta';
 import { flowForSymptom } from '../../lib/diagnosis-flows';
@@ -15,6 +16,12 @@ import {
   writeStoredManualVehicle,
 } from '../../lib/diagnosis-manual-vehicle';
 import FlowRunner from './FlowRunner';
+
+const plural = (n: number, one: string, few: string, many: string) => `${n} ${n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`;
+const symptomBadges = (s: Symptom) => [
+  { label: plural(s.causes.length, 'możliwa przyczyna', 'możliwe przyczyny', 'możliwych przyczyn'), tone: 'accent' as const },
+  { label: plural(s.questions.length, 'krótkie pytanie', 'krótkie pytania', 'krótkich pytań') },
+];
 
 const TYPE_LABEL: Record<string, string> = { Usterka: 'Usterka', Porada: 'DIY / porada', 'Kod błędu': 'Kod błędu' };
 
@@ -51,9 +58,8 @@ function LinkRow({ link, meta, metaState, withSteps = false }: { link: DiagLink;
         <Link href={`/baza/${link.id}`} data-testid="cause-link" className={base}>
           <span className="text-[11px] font-semibold uppercase tracking-wider text-silver-300">{TYPE_LABEL[entry.type] ?? entry.type}</span>
           <span className="text-sm font-semibold leading-snug text-white [overflow-wrap:anywhere]">{entry.title}</span>
-          <span className="mt-1 flex flex-wrap gap-1.5 text-[11px] text-neutral-300">
-            <span className="rounded-full border border-white/15 px-2 py-0.5">Model: {entry.models}</span>
-            {entry.years && <span className="rounded-full border border-white/15 px-2 py-0.5">Lata: {entry.years}</span>}
+          <span className="mt-1.5 block">
+            <EntryBadges label={`Zakres wpisu ${entry.title}`} badges={[{ label: `Model: ${entry.models}` }, ...(entry.years ? [{ label: `Lata: ${entry.years}` }] : [])]} />
           </span>
         </Link>
         {steps.length > 0 && (
@@ -102,8 +108,8 @@ function CauseCard({ cause, rank, matched, meta, metaState }: { cause: Cause; ra
           <span className="min-w-0 flex-1">
             <span className="block text-base font-bold leading-snug text-white">{cause.title}</span>
             {matched.length > 0 && (
-              <span className="mt-1 flex flex-wrap gap-1.5 text-[11px]" data-testid="cause-match">
-                {matched.map(label => <span key={label} className="rounded-full border border-silver-500/60 bg-white/5 px-2 py-0.5 font-semibold text-silver-200">Pasuje: {label}</span>)}
+              <span className="mt-1.5 block">
+                <EntryBadges testId="cause-match" label="Dopasowanie do Twoich odpowiedzi" badges={matched.map(label => ({ label: `Pasuje: ${label}`, tone: 'accent' as const }))} />
               </span>
             )}
             {firstExcerpt && <span className="mt-2 line-clamp-2 block text-xs leading-relaxed text-neutral-300 group-open:line-clamp-none">Wg wpisu: {firstExcerpt}</span>}
@@ -243,6 +249,7 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
                   <IconTile name={s.icon} />
                   <span className="mt-3 text-base font-bold leading-tight text-white">{s.label}</span>
                   <span className="mt-0.5 text-xs text-neutral-300">{s.hint}</span>
+                  <span className="mt-3 block"><EntryBadges label={`Zakres diagnozy: ${s.label}`} badges={symptomBadges(s)} /></span>
                 </button>
               </li>
             ))}
@@ -265,24 +272,40 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
             <div className="min-w-0 flex-1">
               <p className="!m-0 text-[11px] font-semibold uppercase tracking-wider text-silver-300">Wybrany objaw</p>
               <p className="!m-0 text-lg font-bold text-white" data-testid="symptom-selected">{symptom.label}</p>
+              <span className="mt-1.5 block"><EntryBadges label={`Zakres diagnozy: ${symptom.label}`} badges={symptomBadges(symptom)} /></span>
             </div>
-            <button type="button" data-testid="symptom-change" onClick={() => choose(null)} className="min-h-11 shrink-0 rounded-xl border border-white/20 bg-neutral-950 px-4 text-sm font-semibold text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Zmień</button>
+            <button type="button" data-testid="symptom-change" onClick={() => choose(null)} aria-label="Wróć do wyboru objawu" className="min-h-11 min-w-11 shrink-0 rounded-xl border border-white/20 bg-neutral-950 px-4 text-sm font-semibold text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">← Zmień objaw</button>
           </div>
 
           {flow && <FlowRunner key={flow.id} flow={flow} />}
           <>
           {flow && <p className="mt-6 !mb-0 text-sm font-bold text-white" data-testid="legacy-heading">Dotychczasowa lista możliwych przyczyn (bez prowadzenia krok po kroku)</p>}
+          {symptom.questions.length > 0 && (() => {
+            const answered = symptom.questions.filter(q => answers[q.id]).length;
+            const total = symptom.questions.length;
+            return (
+              <div className="mt-4" data-testid="questions-progress">
+                <p className="!m-0 flex flex-wrap items-baseline justify-between gap-2 text-xs text-neutral-300">
+                  <span className="font-semibold text-silver-200">Pytania doprecyzowujące</span>
+                  <span>Odpowiedziano na {answered} z {total} — możesz pominąć</span>
+                </p>
+                <div role="progressbar" aria-label="Postęp pytań doprecyzowujących" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answered} aria-valuetext={`Odpowiedziano na ${answered} z ${total} pytań`} className="mt-1.5 h-2 overflow-hidden rounded-full border border-white/15 bg-neutral-950">
+                  <div aria-hidden="true" className="h-full rounded-full bg-silver-500 transition-[width] motion-reduce:transition-none" style={{ width: `${total ? (answered / total) * 100 : 0}%` }} />
+                </div>
+              </div>
+            );
+          })()}
           <div className="mt-4 space-y-4" data-testid="questions">
-            {symptom.questions.map(q => (
+            {symptom.questions.map((q, qi) => (
               <div key={q.id} role="group" aria-labelledby={`q-${q.id}`} data-testid={`question-${q.id}`} className="min-w-0 rounded-3xl border border-white/15 bg-neutral-900 p-4">
-                <p id={`q-${q.id}`} className="!m-0 text-sm font-bold text-white">{q.label} <span className="font-normal text-neutral-400">(możesz pominąć)</span></p>
+                <p id={`q-${q.id}`} className="!m-0 text-sm font-bold text-white"><span className="mr-2 text-xs font-semibold uppercase tracking-wider text-silver-300">Pytanie {qi + 1} z {symptom.questions.length}</span>{q.label} <span className="font-normal text-neutral-400">(możesz pominąć)</span></p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {q.options.map(o => {
                     const on = answers[q.id] === o.id;
                     return (
                       <button key={o.id} type="button" aria-pressed={on} data-testid={`option-${q.id}-${o.id}`} onClick={() => answer(q.id, o.id)}
-                        className={`min-h-11 rounded-full border px-4 py-2 text-left text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${on ? 'border-white bg-white text-neutral-950' : 'border-white/20 bg-neutral-950 text-neutral-100 hover:border-silver-500'}`}>
-                        {o.label}
+                        className={`inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border px-4 py-2 text-left text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${on ? 'border-silver-400 bg-white text-neutral-950 shadow-[inset_0_0_0_1px_var(--accent)]' : 'border-white/20 bg-neutral-950 text-neutral-100 hover:border-silver-500'}`}>
+                        {on && <span aria-hidden="true" className="font-bold">✓</span>}{o.label}
                       </button>
                     );
                   })}

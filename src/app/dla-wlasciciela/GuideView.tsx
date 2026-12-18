@@ -8,6 +8,7 @@ import JsonLd from '../ui/JsonLd';
 import Src from './Src';
 import LightsWiringSvg from './LightsWiringSvg';
 import ImportGuideCalculator from './ImportGuideCalculator';
+import EntryBadges from '../ui/EntryBadges';
 
 const linkStyle = 'inline-flex min-h-11 items-center rounded px-2 text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500';
 
@@ -41,7 +42,7 @@ function BlockView({ b }: { b: Block }) {
     }
     case 'check':
       return (
-        <div className="rounded-xl border border-neutral-700 bg-neutral-900 p-4">
+        <div className="premium-card p-4">
           <h4 className="font-semibold text-white">{b.title}</h4>
           <ul className="mt-3 space-y-3">{b.items.map((i, k) => (
             <li key={k} className="flex gap-3 leading-7 text-neutral-200"><span aria-hidden="true" className="mt-1.5 inline-block h-5 w-5 shrink-0 rounded border-2 border-silver-500" /><span className="min-w-0">{i.text}<Src ids={i.src} /></span></li>
@@ -50,10 +51,10 @@ function BlockView({ b }: { b: Block }) {
       );
     case 'table':
       return (
-        <div className="min-w-0">
+        <div className="premium-card min-w-0 overflow-x-auto p-3 sm:p-4">
           <table className="block w-full border-collapse text-left text-sm md:table">
             <caption className="mb-2 block text-left text-sm font-semibold text-neutral-300 md:table-caption">{b.caption}</caption>
-            <thead className="sr-only md:not-sr-only md:table-header-group"><tr className="md:table-row">{[...b.head, 'Źródła'].map(h => <th key={h} scope="col" className="border-b border-neutral-600 px-3 py-2 text-xs uppercase tracking-wide text-neutral-300 md:table-cell">{h}</th>)}</tr></thead>
+            <thead className="sr-only md:not-sr-only md:table-header-group"><tr className="md:table-row">{[...b.head, 'Źródła'].map(h => <th key={h} scope="col" className="border-b border-neutral-600 px-3 py-2 text-xs uppercase tracking-wide text-silver-300 md:table-cell">{h}</th>)}</tr></thead>
             <tbody className="block md:table-row-group">{b.rows.map((r, i) => (
               <tr key={i} className="mb-3 block rounded-lg border border-neutral-700 bg-neutral-900 md:mb-0 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent">
                 {r.cells.map((c, k) => (
@@ -72,7 +73,7 @@ function BlockView({ b }: { b: Block }) {
     case 'callout': {
       const t = TONE[b.tone];
       return (
-        <aside className={`rounded-xl border-2 p-4 ${t.box}`} data-tone={b.tone}>
+        <aside className={`rounded-3xl border-2 p-4 ${t.box}`} data-tone={b.tone}>
           <p className="text-xs font-bold uppercase tracking-widest text-silver-300"><span aria-hidden="true">▲ </span>{t.label}</p>
           <h4 className="mt-1 font-semibold text-white">{b.title}</h4>
           <p className="mt-2 leading-7 text-neutral-200">{b.text}</p>
@@ -82,7 +83,7 @@ function BlockView({ b }: { b: Block }) {
     }
     case 'reports':
       return (
-        <div className="rounded-xl border border-neutral-700 p-4">
+        <div className="premium-card p-4">
           <h4 className="font-semibold text-white">{b.title}</h4>
           <ul className="mt-3 space-y-4">{b.items.map((i, k) => (
             <li key={k} className="border-l-4 border-silver-600 pl-3">
@@ -138,24 +139,22 @@ export default function GuideView({ guide }: { guide: Guide }) {
       {guideJsonLd(guide).map((d, i) => <JsonLd key={i} data={d} />)}
       <article className="mx-auto max-w-3xl" data-testid="guide-article">
         <Breadcrumbs items={[{ href: '/dla-wlasciciela', label: 'Dla właściciela' }, { label: guide.short }]} />
-        <header className="my-6">
+        <header className="premium-card my-6 p-5 sm:p-6">
           <p className="text-sm uppercase tracking-widest text-silver-300">Najważniejsze dla właściciela w PL</p>
           <h1 className="mt-3 break-words text-3xl font-semibold leading-tight sm:text-4xl">{guide.title}</h1>
           <p className="mt-4 text-lg leading-8 text-neutral-300">{guide.description}</p>
           <p className="mt-4 text-sm font-semibold text-silver-300" data-testid="guide-asof">Stan na: {guide.asOf}</p>
-          <ul aria-label="Dotyczy" className="mt-4 flex flex-wrap gap-2 text-sm">
-            <li className="rounded-full border border-neutral-600 px-3 py-1 text-neutral-200">Lata: {guide.years}</li>
-            {guide.engines && <li className="rounded-full border border-neutral-600 px-3 py-1 text-neutral-200">{guide.engines}</li>}
-            {bodies.map(b => <li key={b.id} data-body={b.id} className="rounded-full border border-silver-700/60 bg-silver-950/30 px-3 py-1 text-neutral-100">{b.name} {b.from}–{b.to}</li>)}
-          </ul>
+          <div className="mt-4">
+            <EntryBadges label="Dotyczy" badges={[{ label: `Lata: ${guide.years}`, tone: 'accent' }, ...(guide.engines ? [{ label: guide.engines }] : []), ...bodies.map(b => ({ label: `${b.name} ${b.from}–${b.to}`, testId: `guide-body-${b.id}` }))]} />
+          </div>
         </header>
 
-        <section aria-labelledby="summary-title" data-testid="guide-summary" className="rounded-xl border-2 border-silver-600/70 bg-silver-950/30 p-5">
+        <section aria-labelledby="summary-title" data-testid="guide-summary" className="premium-paper rounded-3xl p-5 sm:p-6">
           <h2 id="summary-title" className="text-xl font-semibold">W skrócie</h2>
-          <ul className="mt-3 list-disc space-y-3 pl-5 leading-7 text-neutral-100 marker:text-silver-400">{guide.summary.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          <ul className="mt-3 list-disc space-y-3 pl-5 leading-7 text-[#0b1c30] marker:text-[#b96f04]">{guide.summary.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </section>
 
-        <p className="mt-4 rounded-lg border border-neutral-700 bg-neutral-900 p-3 text-sm leading-6 text-neutral-300">
+        <p className="premium-card mt-4 p-4 text-sm leading-6 text-neutral-300">
           Sprawdź w swoim aucie / manualu (VIN, RPO, tabliczka). Przepisy się zmieniają — sprawdź w urzędzie. Wartości w zł i jednostki metryczne; przy każdej liczbie jest źródło z datą. Czego nie dało się zweryfikować, zaznaczono wprost.
         </p>
 
@@ -163,7 +162,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
 
         <div className="mt-6 space-y-4">
           {guide.sections.map(s => (
-            <details key={s.id} id={s.id} open={s.open} className="group scroll-mt-6 rounded-xl border border-neutral-700 bg-neutral-900/60">
+            <details key={s.id} id={s.id} open={s.open} className="premium-card group scroll-mt-6 overflow-hidden">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-lg font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">{s.title}</span><span aria-hidden="true" className="shrink-0 text-silver-400 transition group-open:rotate-90">›</span>
               </summary>
@@ -172,7 +171,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
           ))}
         </div>
 
-        <section aria-labelledby="mistakes-title" className="mt-8 rounded-xl border border-silver-700/50 p-5">
+        <section aria-labelledby="mistakes-title" className="premium-card mt-8 p-5">
           <h2 id="mistakes-title" className="text-xl font-semibold">Najczęstsze błędy</h2>
           <ul className="mt-3 space-y-3 leading-7 text-neutral-200">{guide.mistakes.map((m, i) => <li key={i} className="flex gap-3"><span aria-hidden="true" className="text-silver-400">✕</span><span className="min-w-0">{m}</span></li>)}</ul>
         </section>
@@ -180,7 +179,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
         <section aria-labelledby="faq-title" className="mt-8">
           <h2 id="faq-title" className="text-xl font-semibold">FAQ</h2>
           <div className="mt-3 space-y-3">{guide.faq.map((f, i) => (
-            <details key={i} className="rounded-xl border border-neutral-700 bg-neutral-900">
+            <details key={i} className="premium-card overflow-hidden">
               <summary className="flex min-h-12 cursor-pointer items-center px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">{f.q}</summary>
               <div className="px-4 pb-4 leading-7 text-neutral-200">{f.a}<Src ids={f.src} /></div>
             </details>
@@ -188,10 +187,10 @@ export default function GuideView({ guide }: { guide: Guide }) {
         </section>
 
         <section aria-labelledby="sources-title" className="mt-8">
-          <details className="rounded-xl border border-neutral-700 bg-neutral-900/60" data-testid="guide-sources">
+          <details className="premium-card overflow-hidden" data-testid="guide-sources">
             <summary id="sources-title" className="flex min-h-12 cursor-pointer items-center px-4 py-3 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Źródła ({sources.length}) i daty</summary>
             <ul className="space-y-3 px-4 pb-4 text-sm leading-6">{sources.map(id => { const s = getSource(id)!; return (
-              <li key={id} className="min-w-0 break-words text-neutral-300"><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-silver-300 underline">{s.label}</a> — {KIND_LABEL[s.kind]}, stan na: {s.date}</li>
+              <li key={id} className="min-w-0 break-words text-neutral-300"><a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded px-1 text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">{s.label}</a> — {KIND_LABEL[s.kind]}, stan na: {s.date}</li>
             ); })}</ul>
           </details>
         </section>

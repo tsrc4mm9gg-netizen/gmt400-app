@@ -45,7 +45,6 @@ export async function notionFetch(
   url: string,
   {
     token,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     revalidate: _deprecatedRevalidate,
     attempts = 5,
     timeoutMs = 15000,

@@ -1,8 +1,9 @@
 import { OBD1_DOCS, OBD1_DOUBTS, OBD1_GROUPS, OBD1_NOTE, OBD1_READING, type Obd1Cite } from '@/lib/obd1-codes';
 
 export const metadata = {
- title: 'Kody OBD-I (1988–1995) — GMT400',
- description: 'Kody OBD-I GMT400 1988–1995 z instrukcji GM: benzyna ECM (TBI), benzyna PCM z 4L60-E/4L80-E, diesel 6.5 — oraz odczyt przez ALDL.'
+ title: 'Kody OBD-I (1988–1995)',
+ description: 'Kody OBD-I GMT400 1988–1995 z instrukcji GM: benzyna ECM (TBI), benzyna PCM z 4L60-E/4L80-E, diesel 6.5 — oraz odczyt przez ALDL.',
+ alternates: { canonical: 'https://www.gmt400.pl/kody-obd/obd1' }
 };
 
 const cite = (items: readonly Obd1Cite[]) => items.map(item => `${OBD1_DOCS[item.doc]}, s. ${item.page}`).join('; ');
