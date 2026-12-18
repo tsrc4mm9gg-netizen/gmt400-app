@@ -36,3 +36,5 @@ test('OBD-I: grafika ALDL i listy ABS RWAL/4WAL oraz 4L80-E 1991', async ({ page
   await expect(page.getByRole('heading', { name: /Skrzynia 4L80-E wczesna 1991/ })).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
+
+// Ponowny przebieg CI po oblaniu Mobile WebKit bez czytelnej przyczyny; lokalnie zestaw kodów 12/12.
