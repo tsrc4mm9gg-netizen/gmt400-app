@@ -794,7 +794,7 @@ export const COMPATIBILITY_RULES: CompatibilityRule[] = [
     sourceStatus: 'Potwierdzone (2+ źródła)',
     sourceSlug: SOURCE_ENTRIES.faq_luki.slug,
     sourceTitle: SOURCE_ENTRIES.faq_luki.title,
-    justification: 'POZA ZAKRESEM PACZKI 5: Różnice wnętrza 1988-94 vs 1995+ opisuje osobny wpis "Wnętrze GMT400" (paczka 4). Paczka 5 nie powtarza tych danych.',
+    justification: 'Różnice wnętrza 1988-94 vs 1995+ opisuje osobny wpis „Wnętrze GMT400”. Tutaj ich nie powtarzamy.',
     notes: 'Odsyła do osobnego wpisu paczki 4.',
     isGap: true,
   },

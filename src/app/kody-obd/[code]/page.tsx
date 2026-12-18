@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import EntryBadges, { type EntryBadge } from '../../ui/EntryBadges';
 import { findObdCode, getRelatedObdCodes, OBD_CODES } from '@/lib/obd-codes';
 import { SYMPTOMS } from '@/lib/diagnosis';
 
@@ -34,10 +35,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
   const { code } = await params;
   const item = findObdCode(code);
-  if (!item) return { title: VALID_CODE.test(code) ? `${code.toUpperCase()} — brak karty kodu | GMT400` : 'Nie znaleziono kodu OBD — GMT400', robots: { index: false } };
+  if (!item) return { title: VALID_CODE.test(code) ? `${code.toUpperCase()} — brak karty kodu` : 'Nie znaleziono kodu OBD', robots: { index: false } };
   const url = `/kody-obd/${item.code.toLowerCase()}`;
   return {
-    title: `${item.code} — ${item.title} | GMT400`,
+    title: `${item.code} — ${item.title}`,
     description: item.description,
     alternates: { canonical: url },
     openGraph: {
@@ -104,10 +105,10 @@ function MissingCode({ code, entryHref }: { code: string; entryHref?: string }) 
 }
 
 const severityVisual = {
-  critical: { label: 'Waga: wysoka — nie ignoruj', className: 'bg-danger-500' },
-  warning: { label: 'Waga: średnia — zdiagnozuj', className: 'bg-danger-600' },
-  info: { label: 'Waga: informacyjna', className: 'bg-silver-400' }
-} as const;
+  critical: { label: 'Waga: wysoka — nie ignoruj', tone: 'danger' },
+  warning: { label: 'Waga: średnia — zdiagnozuj', tone: 'warning' },
+  info: { label: 'Waga: informacyjna', tone: 'neutral' }
+} as const satisfies Record<string, { label: string; tone: EntryBadge['tone'] }>;
 
 export default async function ObdCodePage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
@@ -118,6 +119,16 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
   }
   const relatedCodes = getRelatedObdCodes(item.code, 3);
   const severity = severityVisual[item.severity];
+  // Odznaki tylko z istniejących pól danych (severity, systems, compatibility).
+  // Karta kodu nie ma pól trudności/czasu ani źródła/weryfikacji — nie dopowiadamy ich.
+  const compatibility = item.compatibility;
+  const badges: EntryBadge[] = [
+    { label: severity.label, tone: severity.tone, testId: 'obd-badge-severity' },
+    ...(item.systems.length ? [{ label: `Układ: ${item.systems.join(', ')}`, testId: 'obd-badge-systems' }] : []),
+    ...(compatibility?.years ? [{ label: compatibility.years[0] === compatibility.years[1] ? `Lata: ${compatibility.years[0]}` : `Lata: ${compatibility.years[0]}–${compatibility.years[1]}`, testId: 'obd-badge-years' }] : []),
+    ...(compatibility?.engines?.length ? [{ label: `Silnik: ${compatibility.engines.join(', ')}`, testId: 'obd-badge-engines' }] : []),
+    ...(compatibility?.drivetrains?.length ? [{ label: `Napęd: ${compatibility.drivetrains.join(', ')}`, testId: 'obd-badge-drivetrains' }] : []),
+  ];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
@@ -125,13 +136,13 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
       <header>
         <p className="text-sm uppercase tracking-wide text-silver-400">Kod OBD-II</p>
         <h1 className="mt-1 text-3xl font-bold text-white">{item.code} — {item.title}</h1>
-        <p className="mt-3 text-neutral-300">{item.description}</p>
-        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-neutral-400">
-          <span className={`inline-block h-2.5 w-2.5 rounded-full ${severity.className}`} aria-hidden="true" />
-          <span>{severity.label}</span>
-          <span aria-hidden="true">·</span>
-          <span>Układ: {item.systems.join(', ')}</span>
-        </p>
+        <section className="mt-4 rounded-2xl border border-silver-600/40 bg-neutral-900/60 p-5" data-testid="obd-verdict" aria-label="Krótka odpowiedź">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-silver-400">Krótka odpowiedź</h2>
+          <p className="mt-2 text-lg leading-relaxed text-neutral-100">{item.description}</p>
+        </section>
+        <div className="mt-4">
+          <EntryBadges badges={badges} testId="obd-badges" label="Informacje o kodzie" />
+        </div>
       </header>
       <section className="mt-8">
         <h2 className="text-xl text-silver-400">Typowe przyczyny</h2>

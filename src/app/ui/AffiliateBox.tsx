@@ -21,7 +21,7 @@ export default function AffiliateBox({ title = 'Gdzie kupić', items }: Props) {
               href={amazonLink(item.search)}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="inline-flex items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-sm font-medium text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 hover:text-amber-200"
+              className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-2.5 text-sm font-medium text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 hover:text-amber-200"
             >
               {item.name}
               <span className="text-xs opacity-50">↗</span>

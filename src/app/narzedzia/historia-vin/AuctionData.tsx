@@ -12,7 +12,7 @@ const plat = (p: string | null) => (p === 'copart' ? 'Copart' : p === 'iaai' ? '
 function LotLink({ platform, lot }: { platform: string | null; lot: string | null }) {
   const url = lotUrl(platform, lot);
   const label = `${plat(platform)}${lot ? ` · lot ${lot}` : ''}`;
-  return url ? <a href={url} target="_blank" rel="noopener noreferrer nofollow" className="text-silver-400 underline">{label}</a> : <span>{label}</span>;
+  return url ? <a href={url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-11 items-center break-words text-silver-400 underline">{label}</a> : <span>{label}</span>;
 }
 function Prices({ p }: { p: Usd }) {
   const rows: [string, number | null][] = [['Cena sprzedaży', p.sale], ['Ostatnia cena sprzedaży', p.lastSold], ['Aktualna oferta', p.currentBid], ['Kup teraz', p.buyNow ?? null], ['Szac. wartość rynkowa', p.estimatedRetail ?? null]];
@@ -22,7 +22,7 @@ function Prices({ p }: { p: Usd }) {
 }
 
 export default function AuctionDataView({ data }: { data: AuctionData | undefined }) {
-  const frame = 'border border-white/10 bg-neutral-950 p-4';
+  const frame = 'premium-card min-w-0 p-4 sm:p-5';
   const head = <h3 className="text-lg font-semibold text-white">Aukcje Copart i IAAI <span className="text-sm font-normal text-neutral-400">· dane z Apibara.tech</span></h3>;
   const foot = (
     <p className="mt-3 text-xs text-neutral-400" data-testid="history-vin-auction-attribution">
@@ -46,7 +46,7 @@ export default function AuctionDataView({ data }: { data: AuctionData | undefine
         Znaleziono {total} {total === 1 ? 'rekord' : 'rekordów'}: {v ? 'rekord pojazdu, ' : 'brak rekordu pojazdu, '}wpisy historii sprzedaży: {history.length}, inne loty tego VIN: {otherLots.length}.
       </p>
       {v && (
-        <div className="mt-3 border border-white/10 p-3 text-sm text-neutral-200" data-testid="history-vin-auction-vehicle">
+        <div className="mt-3 min-w-0 break-words rounded-2xl border border-white/10 bg-neutral-950/60 p-3 text-sm text-neutral-200" data-testid="history-vin-auction-vehicle">
           <p className="font-semibold text-white">{v.title || [v.year, v.make, v.model].filter(Boolean).join(' ') || 'Pojazd'}</p>
           <p className="mt-1"><LotLink platform={v.platform} lot={v.lot} />{v.auctionAt ? <> · aukcja {fmtDate(v.auctionAt)}</> : null}{v.outcome ? <> · wynik: {v.outcome}</> : null}</p>
           <p className="mt-1"><span className="text-neutral-400">Uszkodzenia:</span> {v.damage ?? 'źródło nie podaje'}{v.lossType ? <> · rodzaj szkody: {v.lossType}</> : null}{v.run ? <> · {v.run}</> : null}</p>

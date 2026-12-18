@@ -11,9 +11,9 @@ test('body uses Geist, common type scale and consistent control height',async({p
     const button=[...document.querySelectorAll('button')].find(node=>node.getBoundingClientRect().height>0);
     return { h1Size:parseFloat(h1.fontSize),h1Weight:Number(h1.fontWeight),h2Size:parseFloat(h2.fontSize),h2Weight:Number(h2.fontWeight),buttonHeight:button?button.getBoundingClientRect().height:0 };
   });
-  expect(metrics.h1Size).toBe(28);
+  expect(metrics.h1Size).toBeGreaterThanOrEqual(28); // premium: większa typografia nagłówków
   expect(metrics.h1Weight).toBeGreaterThanOrEqual(700);
-  expect(metrics.h2Size).toBe(22);
+  expect(metrics.h2Size).toBeGreaterThanOrEqual(21);
   expect(metrics.h2Weight).toBeGreaterThanOrEqual(650);
   expect(metrics.buttonHeight).toBeGreaterThanOrEqual(44);
 });

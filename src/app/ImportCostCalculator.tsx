@@ -1,7 +1,7 @@
 'use client';
 import { useId, useState, type CSSProperties } from 'react';
 import { calculateImportBudget, type ImportBudgetFields } from '../lib/import-budget';
-const panel:CSSProperties = {background:'var(--card-gradient)',color:'#ededed',padding:20,border:'1px solid rgba(255,255,255,.14)',borderRadius:10,minWidth:0,marginBottom:24};
+const panel:CSSProperties = {background:'var(--card-gradient)',color:'#f2f6fc',padding:20,border:'1px solid rgba(255,255,255,.14)',borderRadius:10,minWidth:0,marginBottom:24};
 const control:CSSProperties = {display:'block',boxSizing:'border-box',width:'100%',minWidth:0,minHeight:44,padding:12,marginTop:6,background:'#0d0d0e',color:'#fafafa',border:'1px solid rgba(255,255,255,.22)',borderRadius:7,fontSize:16,colorScheme:'dark'};
 const money = (value:number) => value.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' PLN';
 export default function ImportCostCalculator() {

@@ -17,7 +17,7 @@ type Status = { status: 'pending' | 'approved' | 'rejected'; id: string; vin: st
 
 const fmtTime = (iso: string) => { try { return new Date(iso).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Warsaw' }); } catch { return iso; } };
 const post = (url: string, body: unknown) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' });
-const btn = 'inline-flex min-h-12 items-center justify-center border border-white/20 px-4 py-3 text-base font-semibold text-white transition hover:border-silver-400 hover:bg-white/5';
+const btn = 'inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-5 py-3 text-base font-semibold text-white transition hover:border-silver-400 hover:bg-white/5';
 
 export default function VinHistoryTool() {
   const [input, setInput] = useState('');
@@ -76,7 +76,7 @@ export default function VinHistoryTool() {
     } catch { setErrors(['Brak połączenia z serwerem. Spróbuj ponownie.']); } finally { setBusy(false); }
   };
 
-  if (!ready) return <div className="min-w-0 border border-white/10 bg-neutral-950 p-4 text-sm text-neutral-400" aria-busy="true">Ładowanie…</div>;
+  if (!ready) return <div className="premium-card min-w-0 p-4 text-sm text-neutral-300" aria-busy="true">Ładowanie…</div>;
 
   if (saved) {
     const st = status?.status ?? 'loading';
@@ -84,7 +84,7 @@ export default function VinHistoryTool() {
     const label = p ? [p.year, p.brand, p.model ?? p.platform].filter(Boolean).join(' ') : '';
     return (
       <div className="min-w-0 space-y-3">
-        <div className="border border-white/10 bg-neutral-950 p-4" data-testid="history-vin-request" data-status={st}>
+        <div className="premium-card min-w-0 p-4 sm:p-5" data-testid="history-vin-request" data-status={st}>
           <p className="min-w-0 break-all text-sm text-neutral-300" data-testid="history-vin-summary"><span className="font-mono tracking-wider text-white">{saved.vin}</span>{label && <> · {label}</>} · <Link href="/vin" className="text-silver-400 underline">pełne dekodowanie</Link></p>
           <p className="mt-1 text-xs text-neutral-400">Prośba <span className="font-mono text-neutral-200">{saved.id}</span> · wysłana {fmtTime(saved.createdAt)}</p>
           {st === 'loading' && <p role="status" className="mt-3 text-sm text-neutral-300">Sprawdzam status prośby…</p>}
@@ -107,13 +107,13 @@ export default function VinHistoryTool() {
 
   return (
     <div className="min-w-0 space-y-3">
-      <form onSubmit={submit} className="border border-white/10 bg-neutral-950 p-4" noValidate>
+      <form onSubmit={submit} className="premium-card p-4 sm:p-5" noValidate>
         <label htmlFor="history-vin" className="mb-2 block text-sm text-neutral-300">Numer VIN pojazdu</label>
         <input id="history-vin" aria-describedby="history-vin-hint" type="text" inputMode="text" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="go"
           placeholder="np. 1GCEK14K…" value={input} maxLength={20}
           onChange={e => setInput(e.target.value.toUpperCase())}
           onPaste={e => { const t = e.clipboardData.getData('text'); if (!t) return; e.preventDefault(); setInput(t.replace(/[\s-]/g, '').toUpperCase().slice(0, 20)); }}
-          className="mb-1 min-h-14 w-full border border-white/10 bg-neutral-900 px-4 py-3 font-mono text-lg uppercase tracking-wider text-white focus:border-silver-600 focus:outline-none" />
+          className="mb-1 min-h-14 w-full rounded-2xl border border-white/15 bg-neutral-950 px-4 py-3 font-mono text-lg uppercase tracking-wider text-white focus:border-silver-500 focus:outline-none" />
         <p id="history-vin-hint" className="mb-3 text-xs text-neutral-400">{clean.length === 17 ? '17 znaków — gotowe.' : `Wpisano ${clean.length} z 17 znaków.`} Litery I, O i Q nie występują w VIN.</p>
         <button type="submit" disabled={busy} className="min-h-12 w-full bg-silver-600 py-3 text-base font-semibold text-neutral-950 transition hover:bg-silver-500 disabled:opacity-60">{busy ? 'WYSYŁAM…' : 'SPRAWDŹ HISTORIĘ'}</button>
         <p className="mt-2 text-xs text-neutral-400" data-testid="history-vin-privacy">To jest prośba do administratora: po kliknięciu wysyłamy VIN na nasz serwer i zapisujemy go razem z czasem prośby oraz skrótem adresu IP (limit nadużyć). Wyniki pojawią się dopiero po zatwierdzeniu. Do NHTSA trafia wyłącznie marka, rocznik i model — nie VIN.</p>

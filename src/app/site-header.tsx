@@ -11,6 +11,16 @@ const loadOverlay = () => import('./SearchOverlay');
 const SearchOverlay = dynamic(loadOverlay, { ssr: false });
 const prefetchSearch = () => { void loadOverlay().then(m => m.prefetchSearchIndex()).catch(() => {}); };
 
+const primaryLinks = [
+  { href: '/diagnoza', label: 'Diagnoza' },
+  { href: '/diy', label: 'Naprawy' },
+  { href: '/modele', label: 'Modele' },
+  { href: '/kody-obd', label: 'Kody OBD' },
+  { href: '/vin', label: 'Sprawdź VIN' },
+  { href: '/baza', label: 'Baza wiedzy' },
+  { href: '/schematy', label: 'Schematy' },
+];
+// Pełna lista zostaje w menu mobilnym i stopce — nic nie znika z nawigacji.
 const links = [
   { href: '/', label: 'Strona główna' },
   { href: '/vin', label: 'Sprawdź VIN' },
@@ -117,7 +127,7 @@ export default function SiteHeader() {
   );
 
   return (
-    <header data-testid="site-header" className="contents lg:sticky lg:top-0 lg:z-40 lg:block lg:border-b lg:border-white/10 lg:bg-black/95 lg:backdrop-blur-md">
+    <header data-testid="site-header" className="contents lg:sticky lg:top-0 lg:z-40 lg:block lg:border-b lg:border-white/10 lg:bg-[#081426]/85 lg:backdrop-blur-md">
       <div className="contents lg:mx-auto lg:flex lg:max-w-7xl lg:flex-nowrap lg:items-center lg:justify-between lg:gap-x-3 lg:px-4 lg:py-3">
         {menuOpen && (
           <button
@@ -129,7 +139,7 @@ export default function SiteHeader() {
             className="fixed inset-0 z-[100] block bg-black/60 lg:hidden"
           />
         )}
-        <div data-testid="site-header-bar" className={`sticky top-0 ${menuOpen ? 'z-[101]' : 'z-40'} flex items-center justify-between gap-x-2 border-b border-white/10 bg-black/95 px-4 py-1 text-white backdrop-blur-md max-[479px]:gap-x-1 max-[479px]:px-2 lg:contents`}>
+        <div data-testid="site-header-bar" className={`sticky top-0 ${menuOpen ? 'z-[101]' : 'z-40'} flex items-center justify-between gap-x-2 border-b border-white/10 bg-[#081426]/85 px-4 py-1 text-white backdrop-blur-md max-[479px]:gap-x-1 max-[479px]:px-2 lg:contents`}>
           <button
             ref={menuToggleRef}
             type="button"
@@ -161,7 +171,7 @@ export default function SiteHeader() {
           </a>
           <div className="min-w-0 flex-1 lg:order-3 lg:flex-none">{search}</div>
           {menuOpen && (
-            <nav id="mobile-menu" aria-label="Menu mobilne" className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-b border-white/10 bg-black/95 px-2 pb-3 pt-1 text-white shadow-2xl backdrop-blur-md lg:hidden">
+            <nav id="mobile-menu" aria-label="Menu mobilne" className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-b border-white/10 bg-[#081426]/90 px-2 pb-3 pt-1 text-white shadow-2xl backdrop-blur-md lg:hidden">
               <ul className="flex flex-col gap-0.5">
                 {links.map(({ href, label }) => {
                   const active = isActive(pathname, href);
@@ -187,13 +197,13 @@ export default function SiteHeader() {
           )}
         </div>
 
-        <nav aria-label="Nawigacja główna" className="hidden w-full overflow-x-auto border-b border-white/10 bg-black/95 px-2 text-white lg:block lg:w-auto lg:flex-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0">
+        <nav aria-label="Nawigacja główna" className="hidden w-full overflow-x-auto border-b border-white/10 bg-[#081426]/90 px-2 text-white lg:block lg:w-auto lg:flex-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0">
           <ul className="flex items-center gap-x-1 whitespace-nowrap text-sm lg:justify-end lg:gap-x-1 xl:gap-x-2">
-            {links.map(({ href, label }) => {
+            {primaryLinks.map(({ href, label }) => {
               const active = isActive(pathname, href);
 
               return (
-                <li key={href} className={href === '/' ? 'hidden md:block lg:hidden 2xl:block' : href === '/moj-samochod' ? 'hidden md:block' : undefined}>
+                <li key={href} className={undefined}>
                   <Link
                     href={href}
                     aria-current={active ? 'page' : undefined}

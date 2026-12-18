@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import AccordionSection from '../ui/AccordionSection';
+import EntryBadges from '../ui/EntryBadges';
 
 export const metadata: Metadata = {
   title: 'Polecane produkty GMT400 — części, narzędzia, diagnostyka',
@@ -113,39 +114,41 @@ function productLink(item: Product) {
 export default function PolecanePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 pb-28">
-      <h1 className="text-2xl font-bold text-white">Polecane produkty</h1>
-      <p className="mt-2 text-sm text-neutral-400">
-        Linki do sklepów mogą być afiliacyjne — nie płacisz więcej, a wspierasz GMT400.pl.
-      </p>
+      <header className="premium-card p-5 sm:p-6">
+        <h1 className="text-2xl font-bold text-white">Polecane produkty</h1>
+        <p className="mt-2 text-sm leading-6 text-neutral-300">
+          Linki do sklepów mogą być afiliacyjne — nie płacisz więcej, a wspierasz GMT400.pl.
+        </p>
+      </header>
 
-      <div className="mt-6">
+      {/* Jasna sekcja paper: akordeony i karty produktów zachowują własne ciemne tło, kontrast w środku bez zmian. */}
+      <section aria-label="Kategorie polecanych produktów" className="premium-paper mt-6 rounded-3xl px-4 py-5 sm:px-5">
         {categories.map((cat, i) => (
           <AccordionSection key={cat.name} title={cat.name} defaultOpen={i < 3}>
             <ul className="space-y-2">
               {cat.items.map((item) => (
-                <li key={item.name} className="rounded-lg border border-white/10 bg-neutral-800 px-3 py-2">
+                <li key={item.name} className="premium-card min-w-0 p-4">
                   <a
                     href={productLink(item)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 font-medium text-amber-400 hover:text-amber-300 hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1 break-words font-medium text-amber-400 hover:text-amber-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500"
                   >
-                    {item.name} <span className="text-xs opacity-50">↗</span>
+                    {item.name} <span aria-hidden="true" className="text-xs opacity-50">↗</span>
                   </a>
-                  <p className="mt-1 text-sm text-neutral-400">{item.note}</p>
-                  {item.fitment && (
-                    <p className="mt-1 text-xs text-silver-400">{item.fitment}</p>
-                  )}
+                  <p className="mt-1 text-sm leading-6 text-neutral-300">{item.note}</p>
+                  <div className="mt-2">
+                    <EntryBadges label={`Kategoria i pasowanie: ${item.name}`} badges={[{ label: cat.name, tone: 'accent' }, ...(item.fitment ? [{ label: item.fitment }] : [])]} />
+                  </div>
                 </li>
               ))}
             </ul>
           </AccordionSection>
         ))}
-      </div>
-
-      <p className="mt-6 text-xs text-neutral-500">
-        <Link href="/" className="text-silver-400 hover:underline">← Wróć na stronę główną</Link>
-      </p>
+        <p className="mt-4">
+          <Link href="/" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium">← Wróć na stronę główną</Link>
+        </p>
+      </section>
     </div>
   );
 }

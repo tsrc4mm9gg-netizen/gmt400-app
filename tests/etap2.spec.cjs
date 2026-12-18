@@ -40,7 +40,7 @@ for (const width of [390, 768, 1280]) {
     // kolejność po przebudowie strony głównej: karuzela modeli → wyszukiwarka → problemy → poradniki PL
     await openAccordion(page, 'Poradniki PL');
     const y = async sel => (await page.locator(sel).first().boundingBox()).y;
-    expect(await y('h2:has-text("Wybierz model")')).toBeLessThan(await y('#home-search'));
+    expect(await y('#home-search')).toBeLessThan(await y('h2:has-text("Wybierz model")'));
     expect(await y('#home-search')).toBeLessThan(await y('[data-testid=home-problems]'));
     expect(await y('[data-testid=home-problems]')).toBeLessThan(await y('[data-testid=owner-essentials]'));
     await noHorizontalScroll(page);
@@ -71,7 +71,7 @@ test('home: każdy kafel „Najczęstsze problemy” otwiera gotowy wynik /diagn
   expect(errors).toEqual([]);
 });
 
-test('home: paleta „Najczęstsze problemy” — brak czerwieni, bursztynu, żółci i zieleni', async ({ page }) => {
+test('home: paleta premium granat+bursztyn — brak czerwieni, żółci i zieleni poza bursztynem', async ({ page }) => {
   await page.goto(BASE + '/');
   await openAccordion(page, 'Najczęstsze problemy');
   const bad = await page.evaluate(() => {
@@ -86,7 +86,7 @@ test('home: paleta „Najczęstsze problemy” — brak czerwieni, bursztynu, ż
         if (max < 0.25 || d / (max || 1) < 0.3) continue;
         let h = d === 0 ? 0 : max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
         h = (h * 60 + 360) % 360;
-        if (h < 200 || h > 340) found.push(`${el.tagName}.${prop}=${cs[prop]}`);
+        if ((h < 25 || (h >= 55 && h < 190) || h > 340)) found.push(`${el.tagName}.${prop}=${cs[prop]}`);
       }
     }
     return found;

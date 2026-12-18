@@ -392,7 +392,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-4">
+      <div className="min-h-screen bg-transparent text-white flex flex-col items-center justify-center gap-4">
         <div className="text-4xl font-bold tracking-widest" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>GMT400</div>
         <div className="w-8 h-8 border-2 border-silver-600 border-t-transparent rounded-full animate-spin"></div>
         <p className="text-sm text-neutral-500">Ładowanie...</p>
@@ -401,7 +401,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
   }
 
   return (
-    <div className="min-h-screen bg-black text-white" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className="min-h-screen bg-transparent text-white" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="mobile-web-app-capable" content="yes" />
@@ -481,7 +481,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
       </div></InSheet>
 
       <div className="flex flex-col [&>*]:w-full [&>*]:min-w-0 [overflow-wrap:anywhere]">
-      <div id="sekcje" className="order-last bg-neutral-900 py-4 md:order-none">
+      <div id="sekcje" className="order-last py-4 md:order-none">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2">
             <GroupedNavigation categories={CATEGORIES} active={tab} instance="sections" onSelect={setTab} />

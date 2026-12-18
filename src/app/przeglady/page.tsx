@@ -6,7 +6,7 @@ import AccordionSection from '../ui/AccordionSection';
 import MaintenancePlanner from './MaintenancePlanner';
 
 export const metadata = {
-  title: 'Harmonogram przeglądów — GMT400',
+  title: 'Harmonogram przeglądów',
   description: 'Interwały serwisowe GMT400 z dokumentów GM 1988–1999: olej, ATF, płyn chłodniczy, świece, filtry, mosty. Harmonogram normalny i ciężkie warunki, przypomnienia w kalendarzu.',
   alternates: { canonical: 'https://www.gmt400.pl/przeglady' },
 };

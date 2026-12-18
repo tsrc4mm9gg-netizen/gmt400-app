@@ -100,15 +100,15 @@ export function ScanPanel({ scan, query, onRemove, onReplace, onAdd }: { scan: S
         {tokens.map(code => { const isKnown = Boolean(findRpo(code)); const s = isKnown ? null : suggest(code); return <li key={code} className="flex flex-wrap items-center gap-1">
           <span className={`${CHIP_BASE} ${isKnown ? 'border-silver-400 text-white' : 'border-dashed border-silver-600 text-neutral-300'}`} data-testid="rpo-scan-chip" data-code={code} data-known={isKnown ? '1' : '0'}>
             {code}{!isKnown && <span className="font-sans text-xs text-neutral-400">brak w bazie</span>}
-            <button type="button" onClick={() => onRemove(code)} aria-label={`Usuń kod ${code}`} className="inline-flex size-9 items-center justify-center rounded-full text-lg leading-none text-neutral-300 hover:bg-neutral-800">×</button>
+            <button type="button" onClick={() => onRemove(code)} aria-label={`Usuń kod ${code}`} className="inline-flex size-11 items-center justify-center rounded-full text-lg leading-none text-neutral-300 hover:bg-neutral-800">×</button>
           </span>
-          {s && <button type="button" onClick={() => onReplace(code, s)} className="min-h-9 rounded-lg border border-silver-600 px-2 text-sm text-neutral-200" data-testid="rpo-scan-suggest">Czy {s}?</button>}
+          {s && <button type="button" onClick={() => onReplace(code, s)} className="inline-flex min-h-11 items-center rounded-full border border-silver-600 px-3 text-sm text-neutral-200" data-testid="rpo-scan-suggest">Czy {s}?</button>}
         </li>; })}
       </ul>}
       {vin && <p className="rounded-lg border border-silver-500/40 p-3 text-sm text-neutral-200" data-testid="rpo-scan-vin">Na zdjęciu widać VIN: <span className="font-mono font-semibold text-white">{vin.vin}</span>{vin.checkOk ? ' (cyfra kontrolna się zgadza)' : ' (cyfra kontrolna się nie zgadza — sprawdź przepisany numer)'} · <Link href={`/vin?vin=${vin.vin}`} className="underline">Otwórz dekoder VIN</Link></p>}
       {ignored.length > 0 && <details className="text-sm">
         <summary className="flex min-h-11 cursor-pointer items-center text-neutral-300">Pominięte fragmenty ({ignored.length}) — dotknij, aby dodać</summary>
-        <ul className="mt-1 flex flex-wrap gap-2">{ignored.map(t => <li key={t}><button type="button" onClick={() => onAdd(t)} className="min-h-9 rounded-full border border-neutral-600 px-3 font-mono text-sm text-neutral-300">+ {t}</button></li>)}</ul>
+        <ul className="mt-1 flex flex-wrap gap-2">{ignored.map(t => <li key={t}><button type="button" onClick={() => onAdd(t)} className="inline-flex min-h-11 items-center rounded-full border border-neutral-600 px-3 font-mono text-sm text-neutral-300">+ {t}</button></li>)}</ul>
       </details>}
       {(preview || raw) && <details className="text-xs text-neutral-400" data-testid="rpo-scan-photo">
         <summary className="flex min-h-11 cursor-pointer items-center">Zdjęcie i surowy odczyt OCR</summary>

@@ -24,7 +24,7 @@ function AccordionSection({ title, children }: { title: string; children: React.
   const triggerId = `${id}-trigger`;
   const panelId = `${id}-panel`;
   return (
-    <div className="mx-4 mb-2 rounded-xl border border-white/10 bg-neutral-900">
+    <div className="premium-card mx-4 mb-3">
       <h2 className="m-0 text-base">
         <button
           id={triggerId}
@@ -47,6 +47,53 @@ function AccordionSection({ title, children }: { title: string; children: React.
   );
 }
 
+/**
+ * Jasna sekcja „paper” z własną treścią (komponenty akordeonów są projektowane
+ * na ciemne tło, więc ich nie przenosimy na jasne). Kroki i linki tylko z tego,
+ * co strona główna już oferuje: diagnoza, karuzela modeli, dekoder VIN.
+ */
+function HomeHowTo() {
+  const steps = [
+    {
+      title: 'Zacznij od objawu',
+      text: 'Wybierz symptom, a diagnoza pokaże możliwe przyczyny i kolejne kroki.',
+      label: 'Diagnoza objawów',
+      href: '/diagnoza',
+    },
+    {
+      title: 'Wybierz model',
+      text: 'Wybór nadwozia zawęża usterki, DIY i kody do Twojego auta.',
+      label: 'Zobacz modele',
+      href: '/modele',
+    },
+    {
+      title: 'Sprawdź VIN i kody RPO',
+      text: 'Dekoder VIN i kody wyposażenia pomagają potwierdzić, co fabrycznie ma Twoje auto.',
+      label: 'Sprawdź VIN',
+      href: '/vin',
+    },
+  ];
+  return (
+    <section aria-labelledby="home-howto-title" className="premium-paper mx-4 mb-3 rounded-[24px] px-5 py-5 sm:px-6">
+      <h2 id="home-howto-title" className="text-xl font-extrabold tracking-tight" style={{ margin: 0 }}>
+        Jak korzystać z encyklopedii
+      </h2>
+      <ol className="mt-4 grid list-none gap-4 p-0 sm:grid-cols-3 sm:gap-5" style={{ margin: 0 }}>
+        {steps.map((step, i) => (
+          <li key={step.href + step.title} className="flex flex-col">
+            <span aria-hidden="true" className="text-3xl font-extrabold tracking-tight text-[#b96f04]">{i + 1}</span>
+            <h3 className="mt-1 text-base font-bold" style={{ margin: '0.25rem 0 0' }}>{step.title}</h3>
+            <p className="mt-1 flex-1 text-sm leading-snug text-[#33475e]" style={{ margin: '0.25rem 0 0' }}>{step.text}</p>
+            <a href={step.href} className="paper-link mt-3 inline-flex min-h-11 items-center self-start rounded-full px-4 text-sm font-bold no-underline transition">
+              {step.label} <span aria-hidden="true" className="ml-1">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export default function HomeHero() {
   const { bodyId, filters, clearSelection, setSelection } = useModelSelection();
   const body = findBody(bodyId);
@@ -54,6 +101,7 @@ export default function HomeHero() {
   return (
     <div className="mx-auto w-full max-w-3xl pb-28">
       <HomeIntro />
+      <SearchWithSuggestions />
       <ModelHero />
       {body && (
         <div data-testid="active-filters" role="region" aria-label="Aktywne filtry" className="mx-4 mb-3 rounded-lg border border-silver-600/30 bg-silver-950/30 px-3 py-2 text-sm text-neutral-300">
@@ -76,9 +124,9 @@ export default function HomeHero() {
         </div>
       )}
 
-      <SearchWithSuggestions />
-
       <RecentlyViewed />
+
+      <HomeHowTo />
 
       <AccordionSection title="Najczęstsze problemy">
         <HomeProblems />

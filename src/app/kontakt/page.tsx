@@ -4,7 +4,7 @@ import FAQ from '../ui/FAQ';
 import AccordionSection from '../ui/AccordionSection';
 
 export const metadata: Metadata = {
-  title: 'Kontakt — GMT400.pl',
+  title: 'Kontakt',
   description: 'Skontaktuj się z GMT400.pl. Pytania, sugestie, współpraca.',
   alternates: { canonical: 'https://www.gmt400.pl/kontakt' },
 };

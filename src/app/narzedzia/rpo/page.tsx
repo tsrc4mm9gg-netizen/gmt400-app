@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useVehicleProfile } from '../../VehicleProfileProvider';
 import { ScanButtons, ScanPanel, useStickerScan } from './StickerScan';
 import RpoContentsTile from './RpoContentsTile';
+import EntryBadges from '../../ui/EntryBadges';
 import { RPO_AGGREGATOR, RPO_CATALOG, RPO_CATEGORIES, RPO_CONTENTS_NOTE, RPO_DOCS, RPO_VEHICLES, decodeRpo, rpoFit, rpoVehicleFor, type RpoDoc, type RpoEntry, type RpoFit } from '@/lib/rpo-catalog';
 
 const YEARS = Array.from({ length: 13 }, (_, i) => String(1988 + i));
@@ -85,7 +86,7 @@ export default function RpoPage() {
         <button type="submit" className="rounded-lg bg-silver-600 px-4 py-2 font-medium text-neutral-950 sm:col-span-2">Sprawdź kody</button>
       </form>
       <p className="mt-3 text-xs text-neutral-400">Baza: <strong>{RPO_CATALOG.length}</strong> kodów wydrukowanych w dokumentach GM dla GMT400 (Chevrolet C/K, Suburban, Tahoe; GMC Sierra, Suburban, Yukon), lata 1988–2000. Kodów spoza dokumentów nie dopisujemy — pokażemy je jako „nieznany – sprawdź”.</p>
-      {profile && <p className="mt-2 text-sm text-neutral-300">Twoje auto: <Link href="/moj-samochod" className="underline">{profile.brand} {profile.model}{profile.year ? ' ' + profile.year : ''}</Link>{profile.rpoCodes.length > 0 && <> · <button type="button" onClick={fillFromProfile} className="ml-1 rounded-lg border px-3 py-1 text-sm">Wstaw moje kody RPO ({profile.rpoCodes.length})</button></>}</p>}
+      {profile && <p className="mt-2 text-sm text-neutral-300">Twoje auto: <Link href="/moj-samochod" className="underline">{profile.brand} {profile.model}{profile.year ? ' ' + profile.year : ''}</Link>{profile.rpoCodes.length > 0 && <> · <button type="button" onClick={fillFromProfile} className="ml-1 inline-flex min-h-11 items-center rounded-full border px-4 py-1 text-sm">Wstaw moje kody RPO ({profile.rpoCodes.length})</button></>}</p>}
     </section>
 
     {outcome && outcome.mode !== 'none' && <p className="text-sm text-neutral-300" role="status" data-testid="rpo-count">{outcome.mode === 'decode' ? 'Rozkodowane pozycje' : 'Znaleziono wyników'}: <strong>{outcome.results.length}</strong>{outcome.results.length > LIMIT && ` (pokazano ${LIMIT} — zawęź kategorię lub frazę)`}</p>}
@@ -94,10 +95,10 @@ export default function RpoPage() {
     {outcome && (outcome.mode === 'search' || outcome.mode === 'browse') && outcome.results.length === 0 && <p className="text-sm text-neutral-300">Brak kodów pasujących do frazy w tej kategorii.</p>}
 
     <div ref={resultsRef} className="scroll-mt-4 space-y-3" data-testid="rpo-results">{shown.map((item, index) => item.kind === 'unknown'
-      ? <article key={`u-${item.code}-${index}`} data-testid="rpo-unknown" className="rounded-lg border p-4">
+      ? <article key={`u-${item.code}-${index}`} data-testid="rpo-unknown" className="rounded-3xl border p-4 sm:p-5">
           <p className="text-base font-semibold text-white"><span className="mr-2 font-mono text-lg text-silver-300">{item.code}</span>nieznany – sprawdź</p>
           <p className="mt-1 text-sm text-neutral-300">{item.hint ?? 'Tego kodu nie ma w dokumentach GM dla GMT400, z których korzystamy. Sprawdź pisownię na naklejce i w instrukcji serwisowej swojego rocznika.'}</p>
-          {item.suggestion && <p className="mt-1 text-sm text-neutral-300">Czy chodziło o <button type="button" className="rounded-lg border px-2 py-1 font-mono text-sm" onClick={() => { const next = query.toUpperCase().split(/[\s,;|/]+/).map(t => t === item.code ? item.suggestion : t).join(' '); setQuery(next); setSubmitted({ query: next, category }); }}>{item.suggestion}</button>? Na naklejkach i w skanach litera O bywa mylona z zerem, a I z jedynką.</p>}
+          {item.suggestion && <p className="mt-1 text-sm text-neutral-300">Czy chodziło o <button type="button" className="inline-flex min-h-11 items-center rounded-full border px-3 py-1 font-mono text-sm" onClick={() => { const next = query.toUpperCase().split(/[\s,;|/]+/).map(t => t === item.code ? item.suggestion : t).join(' '); setQuery(next); setSubmitted({ query: next, category }); }}>{item.suggestion}</button>? Na naklejkach i w skanach litera O bywa mylona z zerem, a I z jedynką.</p>}
         </article>
       : <RpoCard key={`${item.entry.code}-${index}`} entry={item.entry} vehicle={vehicle || null} year={year ? Number(year) : null} />)}
     </div>
@@ -126,13 +127,12 @@ function ManualPages({ entry, id }: { entry: RpoEntry; id: string }) {
 function RpoCard({ entry, vehicle, year }: { entry: RpoEntry; vehicle: string | null; year: number | null }) {
   const fit = rpoFit(entry, vehicle, year);
   const contentSources = Array.from(new Map((entry.contents?.groups ?? []).flatMap(g => g.sources).map(doc => [doc.id, doc])).values());
-  return <article className="rounded-lg border p-3 sm:p-4" data-testid="rpo-result" data-code={entry.code}>
+  return <article className="rounded-3xl border p-4 sm:p-5" data-testid="rpo-result" data-code={entry.code}>
     <p className="text-base font-medium leading-snug text-white"><span className="mr-2 font-mono text-lg font-bold text-silver-300">{entry.code}</span>{entry.description}</p>
     {entry.hasPolish && <p className="mt-0.5 break-words text-xs text-neutral-400" lang="en" data-testid="rpo-gm-name">GM: {entry.original}</p>}
-    <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
-      <span className="rounded-full border px-2 py-0.5">{entry.category}</span>
-      {entry.status !== 'verified' && <span className="rounded-full border border-silver-600 px-2 py-0.5 text-silver-200">{STATUS_LABEL[entry.status]}</span>}
-      {fit !== 'no-data' && <span data-testid="rpo-fit" data-fit={fit} className={`rounded-full border px-2 py-0.5 ${fit === 'listed' ? 'border-silver-500 text-white' : 'text-neutral-300'}`}>{fit === 'listed' ? '✓ ' : ''}{FIT_LABEL[fit]}</span>}
+    <div className="mt-2 flex flex-wrap items-center gap-2">
+      <EntryBadges label="Kategoria i status kodu" badges={[{ label: entry.category, tone: 'accent' }, ...(entry.status !== 'verified' ? [{ label: STATUS_LABEL[entry.status], tone: 'warning' as const }] : [])]} />
+      {fit !== 'no-data' && <span data-testid="rpo-fit" data-fit={fit} className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${fit === 'listed' ? 'border-silver-500 text-white' : 'text-neutral-300'}`}>{fit === 'listed' ? '✓ ' : ''}{FIT_LABEL[fit]}</span>}
     </div>
     <RpoContentsTile entry={entry} />
     <details className="mt-1 text-sm" data-testid="rpo-more">

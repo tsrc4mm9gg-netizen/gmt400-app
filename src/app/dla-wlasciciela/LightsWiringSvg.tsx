@@ -3,7 +3,7 @@ export default function LightsWiringSvg() {
   const box = 'fill-neutral-900 stroke-neutral-500';
   return (
     <figure className="my-4" data-testid="lights-wiring-svg">
-      <svg viewBox="0 0 480 640" role="img" aria-labelledby="lw-title lw-desc" className="h-auto w-full rounded-xl border border-neutral-700 bg-neutral-950">
+      <svg viewBox="0 0 480 640" role="img" aria-labelledby="lw-title lw-desc" className="h-auto w-full rounded-3xl border border-white/15 bg-neutral-950">
         <title id="lw-title">Schemat poglądowy: przeróbka tylnych świateł GMT400 na układ europejski</title>
         <desc id="lw-desc">Włącznik hamulca daje sygnał stopu na dawny przewód kierunkowskazu do czerwonej komory. Kierunkowskaz przeniesiono na przewód cofania do komory z pomarańczową żarówką. Dodano osobną lampę cofania i tylną lampę przeciwmgłową.</desc>
         <defs>

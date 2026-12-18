@@ -20,9 +20,9 @@ function amazonSearch(query: string) {
   return `https://www.amazon.de/s?k=${encodeURIComponent(query)}&tag=${AFFILIATE_TAG}`;
 }
 
-function Sources({ src }: { src: Cite[] }) {
+function Sources({ src, dark = false }: { src: Cite[]; dark?: boolean }) {
   return (
-    <span className="text-xs text-neutral-500">
+    <span className={`text-xs ${dark ? 'text-[#44586e]' : 'text-neutral-500'}`}>
       {src.map((s, i) => (
         <span key={s.doc + s.page} title={GM_DOCS[s.doc]}>{i > 0 ? '; ' : ''}{s.doc} {s.page}</span>
       ))}
@@ -31,6 +31,8 @@ function Sources({ src }: { src: Cite[] }) {
 }
 
 const th = 'p-2 text-left font-medium text-silver-400';
+const thPaper = 'p-2.5 text-left font-semibold text-[#ffd98a] sm:p-3';
+const tdPaper = 'p-2.5 align-top text-[#0b1c30] sm:p-3';
 const td = 'p-2 align-top';
 
 function extractPartNumber(part: string): string | null {
@@ -91,7 +93,7 @@ export default function PojemnosciPage() {
         <AccordionSection title="Wskazówki wymiany płynów" defaultOpen>
           <div className="space-y-3">
             {TIPS.map(item => (
-              <div key={item.title} className="rounded-lg border border-white/10 bg-neutral-800 p-3">
+              <div key={item.title} className="rounded-2xl border border-white/10 bg-neutral-950 p-3">
                 <h3 className="font-semibold text-silver-200">{item.title}</h3>
                 <p className="mt-1 text-sm text-neutral-300">{item.tip}</p>
               </div>
@@ -102,28 +104,29 @@ export default function PojemnosciPage() {
 
       <nav aria-label="Spis treści" className="mt-4 flex flex-wrap gap-2 text-sm">
         {CAPACITY_GROUPS.map(g => (
-          <a key={g.id} href={`#${g.id}`} className="rounded-lg border border-white/10 px-3 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">{g.title}</a>
+          <a key={g.id} href={`#${g.id}`} className="inline-flex min-h-11 items-center rounded-full border border-white/10 px-4 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">{g.title}</a>
         ))}
-        <a href="#plyny" className="rounded-lg border border-white/10 px-3 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">Specyfikacje płynów</a>
-        <a href="#czesci" className="rounded-lg border border-white/10 px-3 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">Filtry i części</a>
-        <a href="#rozbieznosci" className="rounded-lg border border-white/10 px-3 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">Rozbieżności</a>
+        <a href="#plyny" className="inline-flex min-h-11 items-center rounded-full border border-white/10 px-4 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">Specyfikacje płynów</a>
+        <a href="#czesci" className="inline-flex min-h-11 items-center rounded-full border border-white/10 px-4 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">Filtry i części</a>
+        <a href="#rozbieznosci" className="inline-flex min-h-11 items-center rounded-full border border-white/10 px-4 py-1 text-neutral-300 hover:border-silver-400/50 hover:text-white">Rozbieżności</a>
       </nav>
 
       {CAPACITY_GROUPS.map(g => (
-        <section key={g.id} id={g.id} className="mt-8 scroll-mt-20">
-          <h2 className="text-xl font-semibold text-silver-300">{g.title}</h2>
-          {g.intro && <p className="mt-1 text-sm text-neutral-400">{g.intro}</p>}
-          <div className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-neutral-950">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead><tr className="border-b border-white/10"><th className={th}>Pozycja</th><th className={th}>Wariant</th><th className={th}>Lata</th><th className={th}>Pojemność</th><th className={th}>Źródło</th></tr></thead>
-              <tbody className="text-neutral-300">
+        <section key={g.id} id={g.id} className="premium-paper mt-8 scroll-mt-20 rounded-3xl p-4 sm:p-6">
+          <h2 className="text-xl font-semibold">{g.title}</h2>
+          {g.intro && <p className="mt-1 text-sm text-[#33475e]">{g.intro}</p>}
+          <div className="mt-3 overflow-x-auto rounded-2xl border border-[#0b1c30]/20 bg-white">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <caption className="sr-only">{g.title}: pozycja, wariant, lata, pojemność i źródło</caption>
+              <thead className="bg-[#0e2138]"><tr><th scope="col" className={thPaper}>Pozycja</th><th scope="col" className={thPaper}>Wariant</th><th scope="col" className={thPaper}>Lata</th><th scope="col" className={thPaper}>Pojemność</th><th scope="col" className={thPaper}>Źródło</th></tr></thead>
+              <tbody>
                 {g.rows.map(r => (
-                  <tr key={r.item + r.variant + r.years} className="border-b border-white/5">
-                    <td className={`${td} font-medium text-white`}>{r.item}</td>
-                    <td className={td}>{r.variant}</td>
-                    <td className={`${td} whitespace-nowrap`}>{r.years}</td>
-                    <td className={`${td} whitespace-nowrap font-semibold text-white`}>{r.value}{r.note && <span className="block whitespace-normal text-xs font-normal text-neutral-500">{r.note}</span>}</td>
-                    <td className={td}><Sources src={r.src} /></td>
+                  <tr key={r.item + r.variant + r.years} className="border-t border-[#0b1c30]/15">
+                    <th scope="row" className={`${tdPaper} break-words font-semibold`}>{r.item}</th>
+                    <td className={`${tdPaper} break-words`}>{r.variant}</td>
+                    <td className={`${tdPaper} whitespace-nowrap`}>{r.years}</td>
+                    <td className={`${tdPaper} whitespace-nowrap font-semibold`}>{r.value}{r.note && <span className="block whitespace-normal text-xs font-normal text-[#44586e]">{r.note}</span>}</td>
+                    <td className={tdPaper}><Sources src={r.src} dark /></td>
                   </tr>
                 ))}
               </tbody>
@@ -133,22 +136,25 @@ export default function PojemnosciPage() {
       ))}
 
       <section id="plyny" className="mt-8 scroll-mt-20">
-        <h2 className="text-xl font-semibold text-silver-300">Specyfikacje płynów i smarów</h2>
-        <p className="mt-1 text-sm text-neutral-400">Numery GM to oryginalne opakowania z epoki — dziś kupisz odpowiednik o tej samej specyfikacji. <strong>Kliknij nazwę, aby wyszukać na Amazonie.</strong></p>
-        <div className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-neutral-950">
-          <table className="w-full min-w-[640px] text-sm">
-            <thead><tr className="border-b border-white/10"><th className={th}>Układ</th><th className={th}>Lata</th><th className={th}>Specyfikacja</th><th className={th}>Źródło</th></tr></thead>
-            <tbody className="text-neutral-300">
+        <div className="premium-paper rounded-3xl p-4 sm:p-6">
+        <h2 className="text-xl font-semibold">Specyfikacje płynów i smarów</h2>
+        <p className="mt-1 text-sm text-[#33475e]">Numery GM to oryginalne opakowania z epoki — dziś kupisz odpowiednik o tej samej specyfikacji. <strong>Kliknij nazwę, aby wyszukać na Amazonie.</strong></p>
+        <div className="mt-3 overflow-x-auto rounded-2xl border border-[#0b1c30]/20 bg-white">
+          <table className="w-full min-w-[520px] text-left text-sm">
+            <caption className="sr-only">Specyfikacje płynów i smarów: układ, lata, specyfikacja i źródło</caption>
+            <thead className="bg-[#0e2138]"><tr><th scope="col" className={thPaper}>Układ</th><th scope="col" className={thPaper}>Lata</th><th scope="col" className={thPaper}>Specyfikacja</th><th scope="col" className={thPaper}>Źródło</th></tr></thead>
+            <tbody>
               {FLUID_SPECS.map(r => (
-                <tr key={r.item + r.years} className="border-b border-white/5">
-                  <td className={`${td} font-medium text-white`}>{r.item}</td>
-                  <td className={`${td} whitespace-nowrap`}>{r.years}</td>
-                  <td className={td}>{r.spec}</td>
-                  <td className={td}><Sources src={r.src} /></td>
+                <tr key={r.item + r.years} className="border-t border-[#0b1c30]/15">
+                  <th scope="row" className={`${tdPaper} break-words font-semibold`}>{r.item}</th>
+                  <td className={`${tdPaper} whitespace-nowrap`}>{r.years}</td>
+                  <td className={`${tdPaper} break-words`}>{r.spec}</td>
+                  <td className={tdPaper}><Sources src={r.src} dark /></td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
         </div>
         <div className="mt-4">
           <AccordionSection title="Gdzie kupić płyny" defaultOpen>
@@ -159,7 +165,7 @@ export default function PojemnosciPage() {
                     href={amazonSearch(item.search)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 font-medium text-amber-400 hover:text-amber-300 hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1 font-medium text-amber-400 hover:text-amber-300 hover:underline"
                   >
                     {item.name} <span className="text-xs opacity-50">↗</span>
                   </a>
@@ -174,16 +180,17 @@ export default function PojemnosciPage() {
       <section id="czesci" className="mt-8 scroll-mt-20">
         <h2 className="text-xl font-semibold text-silver-300">Filtry i części eksploatacyjne</h2>
         <p className="mt-1 text-sm text-neutral-400">Numery AC Delco / GM z tabel „Maintenance Items” i „Normal Maintenance Replacement Parts”. Litery w nawiasach to kod silnika (8. znak VIN). <strong>Kliknij numer, aby wyszukać na Amazonie.</strong></p>
-        <div className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-neutral-950">
-          <table className="w-full min-w-[640px] text-sm">
-            <thead><tr className="border-b border-white/10"><th className={th}>Część</th><th className={th}>Silnik</th><th className={th}>Lata</th><th className={th}>Numer</th><th className={th}>Źródło</th></tr></thead>
+        <div className="premium-card mt-3 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <caption className="sr-only">Filtry i części eksploatacyjne: część, silnik, lata, numer i źródło</caption>
+            <thead><tr className="border-b border-white/10"><th scope="col" className={th}>Część</th><th scope="col" className={th}>Silnik</th><th scope="col" className={th}>Lata</th><th scope="col" className={th}>Numer</th><th scope="col" className={th}>Źródło</th></tr></thead>
             <tbody className="text-neutral-300">
               {SERVICE_PARTS.map(r => {
                 const partNum = extractPartNumber(r.part);
                 return (
                   <tr key={r.item + r.variant + r.years} className="border-b border-white/5">
-                    <td className={`${td} font-medium text-white`}>{r.item}</td>
-                    <td className={td}>{r.variant}</td>
+                    <th scope="row" className={`${td} break-words font-medium text-white`}>{r.item}</th>
+                    <td className={`${td} break-words`}>{r.variant}</td>
                     <td className={`${td} whitespace-nowrap`}>{r.years}</td>
                     <td className={td}>
                       {partNum ? <PartLink partNumber={partNum} /> : r.part}
@@ -212,7 +219,7 @@ export default function PojemnosciPage() {
         <p className="mt-3 text-sm text-neutral-400">Nakrętki kół ({WHEEL_NUT_TORQUE.variant}, {WHEEL_NUT_TORQUE.years}): <strong className="text-white">{WHEEL_NUT_TORQUE.value}</strong> <Sources src={WHEEL_NUT_TORQUE.src} />.</p>
       </section>
 
-      <section id="rozbieznosci" className="mt-8 scroll-mt-20 rounded-xl border border-white/10 bg-neutral-950 p-4">
+      <section id="rozbieznosci" className="premium-card mt-8 scroll-mt-20 p-4 sm:p-5">
         <h2 className="text-xl font-semibold text-silver-300">Rozbieżności między dokumentami (nie publikujemy tych wartości)</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-300">
           {CAPACITY_DOUBTS.map(d => <li key={d}>{d}</li>)}

@@ -6,7 +6,7 @@ import AffiliateBox from '../ui/AffiliateBox';
 import PartLink from '../ui/PartLink';
 
 export const metadata: Metadata = {
-  title: 'Punkty zmiany biegów 4L60-E i 4L80-E — GMT400',
+  title: 'Punkty zmiany biegów 4L60-E i 4L80-E',
   description: 'Jak działają punkty zmiany biegów w skrzyniach 4L60-E i 4L80-E w GMT400. PCM steruje zmianami na podstawie obciążenia, prędkości i pozycji gazu.',
   alternates: { canonical: 'https://www.gmt400.pl/skrzynie' },
 };

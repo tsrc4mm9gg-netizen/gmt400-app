@@ -11,7 +11,9 @@ export default function DiagramImage({ src, alt, priority = false, maxHeightClas
       height={784}
       sizes="(min-width: 896px) 832px, 100vw"
       priority={priority}
-      className={`h-auto w-full ${maxHeightClass} cursor-pointer bg-white object-contain`}
+      loading={priority ? undefined : 'lazy'}
+      decoding="async"
+      className={`aspect-[1168/784] h-auto w-full ${maxHeightClass} cursor-pointer bg-white object-contain`}
     />
   );
 }

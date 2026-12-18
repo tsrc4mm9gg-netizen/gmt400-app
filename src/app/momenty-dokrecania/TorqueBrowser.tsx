@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { SYSTEM_LABEL, TORQUE_DOCS, TORQUE_ROWS, TORQUE_SYSTEMS, foldText, yearsLabel } from '@/lib/torque-gm';
+import EntryBadges from '../ui/EntryBadges';
 
 const ENGINES = ['4.3L', '5.0L', '5.7L', '7.4L', '6.2L', '6.5L'];
 const INDEX = TORQUE_ROWS.map(r => foldText(`${r.name} ${r.original} ${r.variant} ${r.appliesTo} ${r.system} ${SYSTEM_LABEL[r.system] ?? ''}`));
@@ -56,19 +57,19 @@ export default function TorqueBrowser() {
       {groups.map(g => (
         <div key={g.s} className="mt-6">
           <h2 className="text-xl font-semibold text-silver-300">{SYSTEM_LABEL[g.s] ?? g.s}</h2>
-          <ul className="mt-2 divide-y divide-white/5 rounded-xl border border-white/10 bg-neutral-950">
+          <ul className="premium-card mt-2 divide-y divide-white/5 overflow-hidden">
             {g.rows.map(r => (
               <li key={`${r.original}-${r.nm}-${r.variant}-${r.years.join()}-${r.appliesTo}`} className="grid min-w-0 gap-1 p-3 sm:grid-cols-[1fr_auto] sm:gap-4" data-testid="torque-row">
                 <div className="min-w-0">
                   <p className="break-words font-medium text-white">{r.name}</p>
                   <p className="break-words text-xs text-neutral-500">GM: {r.original}</p>
                   {r.appliesTo ? <p className="mt-1 break-words text-sm text-neutral-200" data-testid="torque-applies"><span className="text-neutral-400">Dotyczy:</span> {r.appliesTo}</p> : null}
-                  <p className="mt-1 text-xs text-neutral-300">
-                    {r.variant ? <span className="mr-2 inline-block rounded border border-white/15 px-1.5">{r.variant}</span> : null}
-                    {yearsLabel(r.years)}
-                    {r.unitRepair ? <span className="ml-2 text-neutral-500">podręcznik podzespołów</span> : null}
-                    {r.fromProcedure ? <span className="ml-2 text-neutral-500">z opisu procedury</span> : null}
-                  </p>
+                  <div className="mt-1.5"><EntryBadges label="Wariant, lata i rodzaj źródła" badges={[
+                    ...(r.variant ? [{ label: r.variant, tone: 'accent' as const }] : []),
+                    { label: yearsLabel(r.years), tone: 'neutral' as const },
+                    ...(r.unitRepair ? [{ label: 'podręcznik podzespołów', tone: 'neutral' as const }] : []),
+                    ...(r.fromProcedure ? [{ label: 'z opisu procedury', tone: 'neutral' as const }] : []),
+                  ]} /></div>
                   <p className="mt-1 break-words text-xs text-neutral-500">
                     {r.sources.map((s, i) => <span key={s.doc + s.page} title={TORQUE_DOCS[s.doc]}>{i ? '; ' : ''}{s.doc} s. PDF {s.page}</span>)}
                   </p>
@@ -80,12 +81,12 @@ export default function TorqueBrowser() {
         </div>
       ))}
       {hits.length > limit && (
-        <button type="button" onClick={() => setLimit(l => l + PAGE * 2)} className="mt-4 min-h-11 w-full rounded-xl border border-silver-600/60 px-4 text-sm font-semibold text-white hover:border-silver-400" data-testid="torque-more">
+        <button type="button" onClick={() => setLimit(l => l + PAGE * 2)} className="mt-4 min-h-11 w-full rounded-full border border-silver-600/60 px-4 text-sm font-semibold text-white hover:border-silver-400" data-testid="torque-more">
           Pokaż więcej ({hits.length - limit})
         </button>
       )}
-      <details className="mt-8 rounded-xl border border-white/10 bg-neutral-950 p-3 text-sm text-neutral-300">
-        <summary className="cursor-pointer font-medium text-white">Skróty dokumentów GM</summary>
+      <details className="premium-card mt-8 p-3 text-sm text-neutral-300">
+        <summary className="flex min-h-11 cursor-pointer items-center font-medium text-white">Skróty dokumentów GM</summary>
         <ul className="mt-2 space-y-1">
           {Object.entries(TORQUE_DOCS).map(([k, v]) => <li key={k}><span className="font-mono text-neutral-400">{k}</span> — {v}</li>)}
         </ul>

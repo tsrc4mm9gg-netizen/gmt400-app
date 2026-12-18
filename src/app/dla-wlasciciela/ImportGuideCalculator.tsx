@@ -14,7 +14,7 @@ export default function ImportGuideCalculator() {
   const [origin, setOrigin] = useState<Origin>('usa-proof');
   const r = calculateImport({ price, transport, capacity, kind, origin });
   return (
-    <section aria-labelledby={id + '-t'} data-testid="guide-calc" className="rounded-xl border border-silver-700/50 bg-neutral-900 p-4">
+    <section aria-labelledby={id + '-t'} data-testid="guide-calc" className="premium-card p-4 sm:p-5">
       <h3 id={id + '-t'} className="text-lg font-semibold text-white">Kalkulator: cło, akcyza, VAT i suma</h3>
       <p className="mt-2 text-sm leading-6 text-neutral-300">Orientacyjnie, sprawdź w urzędzie. Stawki: stan na {IMPORT_RATES.asOf}. Cena i transport w zł (kurs przeliczenia ustala urząd).</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -37,7 +37,7 @@ export default function ImportGuideCalculator() {
       <div aria-live="polite" className="mt-4">
         {r.valid ? (
           <>
-            <dl className="divide-y divide-neutral-800 rounded-lg border border-neutral-700">
+            <dl className="min-w-0 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/15">
               {r.lines.map(l => (
                 <div key={l.id} className="flex justify-between gap-3 px-3 py-2 text-sm">
                   <dt className="min-w-0 text-neutral-300">{l.label}</dt>

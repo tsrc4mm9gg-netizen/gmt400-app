@@ -266,9 +266,9 @@ test('/vin: wklejanie, RPO od razu i zapis VIN + RPO w Mój samochód', async ({
 test('VIN łatwo znaleźć: wejście na stronie głównej i w menu', async ({ page }) => {
   const { errors } = await guard(page);
   await page.goto(BASE + '/');
-  // Karta „VIN / Dekoder VIN” w siatce szybkich skrótów pod karuzelą jest widoczna od razu i nad zgięciem na telefonie.
-  // Dawny skrót home-quick-vin i pełny dekoder home-vin-cta są teraz w zwijanych sekcjach „Więcej” i „Dane serwisowe”.
-  const cta = page.locator('main').getByRole('link', { name: 'VIN Dekoder VIN', exact: true }).and(page.locator('a[href="/vin"]'));
+  // Premium strona główna: kafelek intencji „Sprawdź VIN” jest nad zgięciem na telefonie;
+  // karta „VIN / Dekoder VIN” w siatce szybkich skrótów pod karuzelą zostaje jako drugi wejście.
+  const cta = page.locator('main').getByRole('link', { name: 'Sprawdź VIN', exact: true }).and(page.locator('a[href="/vin"]')).first();
   await expect(cta).toBeVisible();
   const box = await cta.boundingBox();
   if (page.viewportSize().width <= 500) expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize().height - 20);

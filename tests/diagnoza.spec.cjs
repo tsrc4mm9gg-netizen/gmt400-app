@@ -163,7 +163,7 @@ test('/diagnoza: szerokość 768 — bez poziomego przewijania, kafelki w siatce
   for (const [l, r] of boxes) { expect(l).toBeGreaterThanOrEqual(0); expect(r).toBeLessThanOrEqual(768); }
 });
 
-test('/diagnoza: paleta — brak czerwieni, bursztynu i żółci w kolorach elementów', async ({ page }) => {
+test('/diagnoza: paleta premium granat+bursztyn — brak czerwieni i żółci poza bursztynem', async ({ page }) => {
   await guard(page);
   await open(page, '?objaw=przegrzewanie');
   await expect(page.getByTestId('cause-list')).toBeVisible();
@@ -182,7 +182,7 @@ test('/diagnoza: paleta — brak czerwieni, bursztynu i żółci w kolorach elem
           if (max < 0.25 || d / (max || 1) < 0.3) continue; // grafit / srebro / biel
           let h = d === 0 ? 0 : max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
           h = (h * 60 + 360) % 360;
-          if (h < 65 || h > 340) found.push(`${el.tagName}.${prop}=${cs[prop]}`);
+          if ((h < 25 || (h >= 55 && h < 190) || h > 340)) found.push(`${el.tagName}.${prop}=${cs[prop]}`);
         }
       }
       return found;

@@ -145,12 +145,12 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { entry, slug } = await resolveEntry((await params).id);
-  if (!entry) return { title: 'Nie znaleziono materiału — GMT400', robots: { index: false, follow: false } };
-  if (entry.unavailable) return { title: 'Baza wiedzy chwilowo niedostępna — GMT400', robots: { index: false, follow: false } };
+  if (!entry) return { title: 'Nie znaleziono materiału', robots: { index: false, follow: false } };
+  if (entry.unavailable) return { title: 'Baza wiedzy chwilowo niedostępna', robots: { index: false, follow: false } };
   const description = (entry.Opis || entry.Objawy || entry.Rozwiązanie || entry.Nazwa).slice(0, 160);
   const url = `/baza/${encodeURIComponent(slug || entry.id)}`;
   return {
-    title: `${entry.Nazwa} — GMT400`,
+    title: entry.Nazwa,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -193,7 +193,7 @@ export default async function KnowledgeEntry({ params }: Props) {
   const rawCode = obdCode(entry);
   const code = rawCode && findObdCode(rawCode) ? rawCode : null;
   const body = entry.Typ === 'Kod błędu' ? null : bodyForEntry(entry);
-  return <div className="mx-auto min-h-screen max-w-4xl bg-black px-5 py-10 pb-28 text-white">
+  return <div className="mx-auto min-h-screen max-w-4xl bg-transparent px-5 py-10 pb-28 text-white">
     <StructuredData title={entry.Nazwa} description={materialLead || entry.Nazwa} url={canonicalUrl} edited={entry.edited} breadcrumbs={breadcrumbs} />
     <Breadcrumbs items={breadcrumbs} />
     <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm">
@@ -219,8 +219,8 @@ export default async function KnowledgeEntry({ params }: Props) {
       {entry.Opis && <section><h2 className="mb-2 text-xl">Opis</h2><MaterialText text={entry.Opis} field="Opis" /></section>}
       {entry.Objawy && <section><h2 className="mb-2 text-xl">Objawy</h2><MaterialText text={entry.Objawy} field="Objawy" /></section>}
       {entry.Rozwiązanie && <section><h2 className="mb-2 text-xl">Rozwiązanie</h2><MaterialText text={entry.Rozwiązanie} field="Rozwiązanie" /></section>}
-      {contentError && <p role="alert" className="rounded border border-danger-600/40 p-3">Nie udało się pobrać dodatkowej zawartości strony Notion. Powyższe pola są dostępne, ale materiał może być niekompletny. Odśwież stronę, aby ponowić pobieranie.</p>}
-      {blocks.length > 0 && <section aria-label="Zawartość strony Notion"><h2 className="mb-3 text-xl">Treść materiału i ilustracje</h2><NotionContent blocks={blocks} /></section>}
+      {contentError && <p role="alert" className="rounded border border-danger-600/40 p-3">Nie udało się pobrać pełnej treści wpisu. Powyższe informacje są dostępne, ale materiał może być niekompletny. Odśwież stronę, aby ponowić pobieranie.</p>}
+      {blocks.length > 0 && <section aria-label="Treść wpisu"><h2 className="mb-3 text-xl">Treść materiału i ilustracje</h2><NotionContent blocks={blocks} /></section>}
       {drawings.length > 0 && <section aria-label="Rysunki do tego tematu" className="space-y-3"><h2 className="text-xl">Rysunek do tego tematu</h2>{drawings.map(f => <EntryFigure key={f.src} figure={f} />)}</section>}
       {topicPhoto && <section aria-label="Zdjęcie poglądowe tematu"><EntryFigure figure={topicPhoto} /></section>}
       {(() => { const sch = relatedSchematics(entry.Nazwa, media?.schematics); return sch.length > 0 && <aside aria-label="Powiązane schematy" className="rounded-xl border border-silver-600/40 bg-neutral-950 p-4"><h2 className="text-lg font-semibold text-white">Schemat do tego tematu</h2><ul className="mt-2 space-y-2">{sch.map(s => <li key={s.id}><a href={`/schematy#${s.id}`} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-2 text-neutral-100 hover:border-silver-600">{s.title}<span aria-hidden="true" className="text-silver-400">→</span></a></li>)} </ul><p className="mt-2 text-xs text-neutral-400">Schematy mają podany model i lata — sprawdź w swoim aucie / manualu.</p></aside>; })()}

@@ -5,6 +5,7 @@ import AffiliateBox from '../ui/AffiliateBox';
 import FAQ from '../ui/FAQ';
 import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
+import EntryBadges from '../ui/EntryBadges';
 import { DIAG_GUIDES } from '../../lib/diagnosis-guides';
 import DiagnozaTool from './DiagnozaTool';
 import { getListEntries } from '../../lib/notion-entries';
@@ -84,7 +85,7 @@ export default async function Page() {
       <h2 id="poradniki-gm" className="text-xl font-semibold text-white">Poradniki diagnostyczne z instrukcji GM</h2>
       <p className="mt-1 max-w-prose text-sm text-neutral-300">Typowe odczyty testera, hałasy, olej, pasek, detonacja i falowanie — kolejność kontroli według instrukcji serwisowych, opisana własnymi słowami, ze stronami źródła.</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-        {DIAG_GUIDES.map(g => <li key={g.slug}><Link href={`/diagnoza/${g.slug}`} className="flex min-h-11 flex-col justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-silver-500"><span className="font-semibold">{g.title}</span></Link></li>)}
+        {DIAG_GUIDES.map(g => <li key={g.slug}><Link href={`/diagnoza/${g.slug}`} className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500"><span className="font-semibold">{g.title}</span><span className="line-clamp-2 text-xs leading-relaxed text-neutral-300">{g.summary}</span><EntryBadges label={`Źródła poradnika ${g.title}`} badges={[{ label: `Źródła GM: ${g.sources.length}`, tone: 'accent' }]} /></Link></li>)}
       </ul>
     </section>
     <div className="mx-auto max-w-3xl px-4 pb-20">

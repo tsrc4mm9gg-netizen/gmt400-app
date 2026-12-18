@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-const title = 'Informacje o częściach i katalogi — GMT400';
+const title = 'Informacje o częściach i katalogi';
 const description = 'Szukaj informacji o częściach według modelu, rocznika, silnika, skrzyni i napędu. Wpisy lokalne i odnośniki do katalogów nie potwierdzają pasowania.';
 const url = 'https://www.gmt400.pl/narzedzia/czesci';
 
