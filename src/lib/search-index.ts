@@ -1,7 +1,7 @@
 // Lekki indeks globalnej wyszukiwarki w nagłówku (SearchOverlay): tytuł, krótki opis, adres i zakres (model/lata).
 // Zamiast pełnego /api/notion (~0,9 MB) — tylko to, czego potrzeba do natychmiastowych wyników.
 import { BODY_STYLES } from './body-styles';
-import { getGuideEntries, getObdEntries, type KnowledgeEntry } from './knowledge-index';
+import { getGuideEntries, getGuideTreeEntries, getObdEntries, type KnowledgeEntry } from './knowledge-index';
 import { knowledgeHref } from './knowledge-slugs';
 import { findRpo } from './rpo-catalog';
 import { getGuide } from './guides';
@@ -114,6 +114,7 @@ export function buildSearchIndex(notion: NotionLike[] | null): SearchIndex {
   }
   for (const e of getObdEntries()) docs.push({ g: 'obd', k: e.href!, t: e.Nazwa, u: e.href!, s: snippet(e.Opis), b: body([e.Typ, e.Opis, e.Objawy], 600), x: 1 });
   for (const e of getGuideEntries()) docs.push({ g: 'poradniki', k: e.href!, t: e.Nazwa, u: e.href!, s: snippet(e.Opis), b: body([e.Typ, e.Opis, e.Slowa], 1500), x: 1 });
+  for (const e of getGuideTreeEntries()) docs.push({ g: 'poradniki', k: e.href!, t: e.Nazwa, u: e.href!, s: snippet(e.Opis), b: body([e.Typ, e.Opis, e.Objawy, e.Rozwiązanie, e.Slowa], 1500), x: 1 });
   for (const b of BODY_STYLES) docs.push({ g: 'modele', k: `/modele/${b.id}`, t: b.name, u: `/modele/${b.id}`, s: `${b.from}–${b.to}${b.note ? ` · ${b.note}` : ''}`, b: body(['model nadwozie', b.note]), y: `${b.from}–${b.to}`, m: [b.name] });
   // Szkice poradników (/dla-wlasciciela/…, `draft: true`) zwracają 404 — nie pokazujemy ich w wynikach.
   const isDraftGuide = (u: string) => { const m = /^\/dla-wlasciciela\/([^/]+)$/.exec(u); return !!m && !getGuide(m[1]); };

@@ -93,6 +93,24 @@ export function getGuideEntries(): KnowledgeEntry[] {
   return GUIDE_ENTRIES.map(entry => ({ ...entry }));
 }
 
+/** Przewodniki-drzewka decyzyjne budowane w kodzie (wzorzec: Zapłon). */
+export function getGuideTreeEntries(): KnowledgeEntry[] {
+  return [
+    {
+      id: 'przewodnik:zaplon',
+      Nazwa: 'Zapłon Vortec 5.7 L31 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'Vortec 5.7 L31, 1996–2000',
+      Opis: 'Drzewko decyzyjne: nie odpala, wypadanie zapłonów P0300–P0308, gaśnięcie po nagrzaniu, P1345 i cam retard. Testy iskry, kopułka, palec, cewka, ICM, czujniki CKP/CMP.',
+      Objawy: 'nie odpala, szarpie, nierówna praca, gaśnie po nagrzaniu, Check Engine, misfire',
+      Rozwiązanie: 'świece 41-932, przewody 9718Q, kopułka D329A, palec D465, cewka D577, ICM D1943A, CKP, CMP, cam retard 0°',
+      Lata: '1996–2000',
+      Slowa: 'zapłon rozdzielacz kopułka palec cewka ICM CKP CMP cam retard P0300 P1345',
+      href: '/poradniki/zaplon',
+    },
+  ];
+}
+
 export function getKnowledgeEntries(items: readonly KnowledgeEntry[] = []): KnowledgeEntry[] {
-  return [...getGuideEntries(), ...getObdEntries(), ...items];
+  return [...getGuideTreeEntries(), ...getGuideEntries(), ...getObdEntries(), ...items];
 }
