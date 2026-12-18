@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import { SCHEMATICS } from '@/lib/schematics';
 import SchematicViewer from './SchematicViewer';
 import SchematicPhotos from './SchematicPhotos';
@@ -148,6 +149,8 @@ export default function SchematyPage() {
           { name: 'Multimetr', search: 'multimeter' },
         ]}
       />
+
+      <PowertrainCardLinks />
 
       <FAQ items={faqItems} />
       <p className="mt-8 text-sm text-neutral-400">Schematy dla konkretnego nadwozia znajdziesz też na <Link href="/modele" className="inline-flex min-h-11 items-center text-silver-400 underline">stronach modeli</Link>.</p>

@@ -5,6 +5,7 @@ import type { MetadataRoute } from 'next'
 import { OBD_CODES } from '@/lib/obd-codes'
 import { getKnowledgeSlugs } from '@/lib/knowledge-slugs'
 import { getListEntries } from '@/lib/notion-entries'
+import { ENGINE_CARDS, GEARBOX_CARDS } from '../lib/powertrain-cards'
 
 const BASE = 'https://www.gmt400.pl'
 const UPDATED = new Date()
@@ -77,6 +78,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/porownanie`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/polecane`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/skrzynie`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE}/silniki`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    ...ENGINE_CARDS.map(card => ({ url: `${BASE}/silniki/${card.slug}`, lastModified: UPDATED, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...GEARBOX_CARDS.map(card => ({ url: `${BASE}/skrzynie/${card.slug}`, lastModified: UPDATED, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${BASE}/swiece`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/swiat-gmt400`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/kontakt`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.3 },

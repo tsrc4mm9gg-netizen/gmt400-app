@@ -65,7 +65,7 @@ export const CUTAWAY_4L80: MediaFigure = {
   },
 };
 
-const K2500_TD: MediaFigure = {
+export const K2500_TD: MediaFigure = {
   src: '/baza/k2500-turbo-diesel-1998.webp',
   alt: 'Czerwony Chevrolet K2500 z 1998 roku (GMT400) z dieslem 6.5 Turbo Diesel, widok z przodu',
   width: 600,
@@ -93,7 +93,7 @@ const SUBURBAN_DIESEL: MediaFigure = {
   },
 };
 
-const ENGINE_43: MediaFigure = {
+export const ENGINE_43: MediaFigure = {
   src: '/baza/silnik-4-3-v6-s10-blazer.webp',
   alt: 'Silnik Chevrolet 4.3 L V6 w komorze silnika, widok z góry',
   width: 960,

@@ -2,7 +2,7 @@
 // Każda wartość ma dokument i stronę (numer strony pliku PDF). Wartości sprzeczne między dokumentami NIE są tu podawane —
 // trafiają na listę CAPACITY_DOUBTS. Wartości przybliżone („approximate capacities”) — zawsze sprawdź w swoim aucie.
 
-export type GmDocKey = 'SM88' | 'SM89' | 'SM91' | 'SM92' | 'SM94' | 'SM95' | 'SM95S' | 'SM98' | 'OM98' | 'OM99' | 'LUR95';
+export type GmDocKey = 'SM88' | 'SM89' | 'SM91' | 'SM92' | 'SM94' | 'SM95' | 'SM95S' | 'SM98' | 'SM99' | 'OM98' | 'OM99' | 'LUR95';
 
 export const GM_DOCS: Record<GmDocKey, string> = {
   SM88: 'GM Service Manual 1988 C/K Light Duty Trucks',
@@ -13,6 +13,7 @@ export const GM_DOCS: Record<GmDocKey, string> = {
   SM95: 'GM Service Manual 1995 C/K (GMT-95 CK-1)',
   SM95S: 'GM Service Manual 1995 C/K — suplement 4-drzwiowe Tahoe/Yukon (CK-S)',
   SM98: 'GM Service Manual 1998 C/K (CK-1, tom 1)',
+  SM99: 'GM Service Manual 1999 C/K, tom 1 (GMT/99-CK-1)',
   OM98: 'GM Owner’s Manual 1998 Chevrolet C/K',
   OM99: 'GM Owner’s Manual 1999 Chevrolet Tahoe/Suburban',
   LUR95: 'GM Light Duty Truck Unit Repair Manual 1995',
@@ -49,6 +50,7 @@ export const CAPACITY_GROUPS: CapacityGroup[] = [
       { item: '6.2 diesel', variant: 'VIN C / J', years: '1988–1989', value: '23,0 l', src: [S88, S89] },
       { item: '6.2 diesel', variant: 'VIN C / J', years: '1991–1992', value: '23,5 l', src: [S91, S92] },
       { item: '6.5 turbodiesel', variant: 'VIN F (1992), F / P / S (1994–1995)', years: '1992–1995', value: '25,0 l', src: [S92, S94, S95] },
+      { item: '6.5 diesel wolnossący (L49)', variant: 'VIN P (w grupie 6.5 VIN F / P / S)', years: '1994–1995', value: '25,0 l', src: [S94], note: 'Manual GM 1994 podaje wspólną pojemność dla 6.5 VIN F/P/S; L49 to VIN P.' },
       { item: '6.5 turbodiesel', variant: 'VIN F / S', years: '1998', value: '26,0 l', src: [S98] },
     ],
   },
@@ -67,7 +69,9 @@ export const CAPACITY_GROUPS: CapacityGroup[] = [
       { item: '7.4 V8', variant: 'VIN N', years: '1992–1995', value: '5,7 l / 6,5 l', src: [S92, S94, S95], note: '3500 HD: +0,95 l (1 qt).' },
       { item: '6.2 diesel', variant: 'VIN C / J, z filtrem', years: '1988–1992', value: '6,5 l', src: [S88, S89, S91, S92] },
       { item: '6.5 turbodiesel', variant: 'z filtrem', years: '1992–1995', value: '6,5 l', src: [S92, S94, S95] },
+      { item: '6.5 diesel wolnossący (L49)', variant: 'VIN P, z filtrem (w grupie 6.5 VIN F / P / S)', years: '1994–1995', value: '6,5 l', src: [S94], note: 'Manual GM 1994 podaje wspólną pojemność dla 6.5 VIN F/P/S; L49 to VIN P.' },
       { item: '6.5 turbodiesel', variant: 'VIN F / S, z filtrem', years: '1998', value: '6,5 l', src: [S98] },
+      { item: '6.5 turbodiesel', variant: 'VIN F / S, z filtrem', years: '1999', value: '7,6 l', src: [c('SM99', 's. 0-43')], note: 'Manual 1999 podaje 7,6 l (8 qt); manuale 1996/1997 podają 6,5 l (7 qt) — rozróżniać roczniki.' },
     ],
   },
   {

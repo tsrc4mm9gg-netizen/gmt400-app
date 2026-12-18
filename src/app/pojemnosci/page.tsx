@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import AffiliateBox from '../ui/AffiliateBox';
 import PartLink from '../ui/PartLink';
@@ -234,6 +235,8 @@ export default function PojemnosciPage() {
         <p className="mt-3 text-sm text-neutral-400">Interwały wymian znajdziesz w <Link href="/przeglady" className="text-silver-300 underline">harmonogramie przeglądów</Link>.</p>
         <p className="mt-2 text-sm text-neutral-300" data-testid="fuel-filter-advice"><span className="font-medium text-white">Filtr paliwa — ogólna rada:</span> wymieniaj co 48 000 km. Dokumenty GM różnią się: podręcznik 1989–1994 (harmonogram II) podaje 96 000 km, instrukcja 1995 — 48 000 km; krótszy interwał jest bezpieczniejszy.</p>
       </section>
+
+      <PowertrainCardLinks />
 
       <div className="mt-6">
         <AccordionSection title="Częste pytania">

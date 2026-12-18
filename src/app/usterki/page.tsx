@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import Encyclopedia from '../Encyclopedia';
 import JsonLd from '../ui/JsonLd';
 import AffiliateBox from '../ui/AffiliateBox';
@@ -171,6 +172,8 @@ export default async function Page() {
           ]}
         />
       </AccordionSection>
+
+      <PowertrainCardLinks />
 
       <AccordionSection title="Częste pytania">
         <FAQ items={faqItems} />
