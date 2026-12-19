@@ -25,7 +25,7 @@ export const CODE_FAMILIES: Record<string, CodeFamily> = {
     symptoms: ['Szarpanie i nierówna praca silnika', 'Spadek mocy, zwłaszcza pod obciążeniem', 'Migająca kontrolka Check Engine przy silnym wypadaniu zapłonów', 'Trudny rozruch lub gaśnięcie'],
     causes: ['Zużyte świece, przewody, kopułka lub palec rozdzielacza', 'Słaba cewka albo moduł ICM (przegrzewanie, brak pasty termicznej)', 'Nieszczelność podciśnienia lub niskie ciśnienie paliwa', 'Czujniki CKP/CMP, ich złącza i wiązka', 'Niska kompresja cylindra'],
     steps: ['Odczytaj wszystkie kody i liczniki wypadania zapłonów per cylinder', 'Sprawdź świece, przewody, kopułkę i palec — szukaj śladów przebicia i korozji', 'Sprawdź ciśnienie paliwa i szczelność dolotu', 'Sprawdź sygnały CKP/CMP na skanerze podczas kręcenia rozrusznikiem', 'Wykonaj test kompresji, jeśli usterka trzyma się jednego cylindra'],
-    links: [{ href: '/poradniki/zaplon', label: 'Przewodnik: zapłon Vortec krok po kroku' }, { href: '/silniki/5-7-vortec-l31', label: 'Karta silnika L31 5.7 Vortec' }, { href: '/diagnoza', label: 'Diagnoza objawów' }, { href: '/swiece', label: 'Świece zapłonowe' }],
+    links: [{ href: '/poradniki/zaplon', label: 'Przewodnik: zapłon Vortec krok po kroku' }, { href: '/poradniki/paliwo-csfi', label: 'Przewodnik: paliwo CSFI krok po kroku' }, { href: '/silniki/5-7-vortec-l31', label: 'Karta silnika L31 5.7 Vortec' }, { href: '/diagnoza', label: 'Diagnoza objawów' }, { href: '/swiece', label: 'Świece zapłonowe' }],
   }),
   paliwo: F({
     id: 'paliwo', label: 'Paliwo i powietrze', graphic: '/obd-illustrations/paliwo-powietrze.svg',
@@ -34,7 +34,7 @@ export const CODE_FAMILIES: Record<string, CodeFamily> = {
     symptoms: ['Nierówny bieg jałowy, gaśnięcie', 'Spadek mocy i wahanie przy przyspieszaniu', 'Zwiększone zużycie paliwa', 'Trudny rozruch na ciepło lub zimno'],
     causes: ['Nieszczelność dolotu lub przewodów podciśnienia', 'Zabrudzony MAF albo zapchany filtr powietrza', 'Niskie ciśnienie paliwa: pompa, filtr paliwa, regulator', 'Uszkodzony czujnik (MAP, TPS, ECT, IAT) lub jego wiązka', 'Wtryskiwacze CSFI — zapchane lub nieszczelne'],
     steps: ['Odczytaj kody towarzyszące i korekty paliwowe (fuel trim) na biegu jałowym i pod obciążeniem', 'Sprawdź szczelność dolotu i przewodów podciśnienia', 'Zmierz ciśnienie paliwa i porównaj z manualem dla swojego silnika', 'Porównaj odczyty MAF/MAP/TPS/ECT z wartościami oczekiwanymi', 'Sprawdź złącza i wiązkę czujnika wskazanego kodem'],
-    links: [{ href: '/diagnoza', label: 'Diagnoza objawów' }, { href: '/pojemnosci', label: 'Płyny i pojemności' }, { href: '/silniki', label: 'Karty silników' }],
+    links: [{ href: '/poradniki/paliwo-csfi', label: 'Przewodnik: paliwo CSFI krok po kroku' }, { href: '/diagnoza', label: 'Diagnoza objawów' }, { href: '/pojemnosci', label: 'Płyny i pojemności' }, { href: '/silniki', label: 'Karty silników' }],
   }),
   emisja: F({
     id: 'emisja', label: 'Emisja spalin i EVAP', graphic: '/obd-illustrations/emisja-evap.svg',
