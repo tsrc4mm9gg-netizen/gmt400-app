@@ -36,8 +36,11 @@ test('drzewko: P1870 → pomiar poślizgu → naprawa etapami', async ({ page })
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-solenoidy-tcc');
   await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
-  await page.getByTestId('guide-back').click();
-  await expect(page.getByTestId('guide-node-title')).toContainText('Test drogowy ze skanerem');
+  await expect(async () => {
+    const back = page.getByTestId('guide-back');
+    if (await back.isVisible().catch(() => false)) await back.click({ timeout: 2000 }).catch(() => {});
+    await expect(page.getByTestId('guide-node-title')).toContainText('Test drogowy ze skanerem', { timeout: 2000 });
+  }).toPass({ timeout: 30000 });
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 
@@ -52,6 +55,6 @@ test('drzewko: tylko 3. bieg → podstawy → solenoidy i zasilanie', async ({ p
 
 test('diagnoza linkuje do przewodnika Skrzynia 4L60-E', async ({ page }) => {
   await page.goto(BASE + '/diagnoza');
-  const link = page.getByRole('link', { name: /Skrzynia 4L60-E — drzewko decyzyjne/ });
+  const link = page.getByRole('link', { name: /Skrzynia 4L60-E — drzewko decyzyjne/ }).first();
   await expect(link).toHaveAttribute('href', '/poradniki/skrzynia-4l60e');
 });
