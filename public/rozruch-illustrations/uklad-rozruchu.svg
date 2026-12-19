@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img" aria-label="Układ rozruchu GMT400">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern><pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="none"/><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.55"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker><marker id="arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6fc3df"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f" stroke-width="1"/>
+<rect x="110" y="220" width="250" height="300" rx="14" fill="none" stroke="#d7e6f5" stroke-width="3.4"/>
+<rect x="140" y="255" width="54" height="200" fill="url(#h)" stroke="#6fc3df" stroke-width="1.8"/>
+<rect x="212" y="255" width="54" height="200" fill="url(#h)" stroke="#6fc3df" stroke-width="1.8"/>
+<rect x="284" y="255" width="54" height="200" fill="url(#h)" stroke="#6fc3df" stroke-width="1.8"/>
+<circle cx="165" cy="195" r="24" fill="#071426" stroke="#e06c5a" stroke-width="3.4"/>
+<text x="165" y="203" text-anchor="middle" font-family="monospace" font-size="26" font-weight="bold" fill="#e06c5a" letter-spacing="1">+</text>
+<circle cx="305" cy="195" r="24" fill="#071426" stroke="#6fc3df" stroke-width="3.4"/>
+<text x="305" y="203" text-anchor="middle" font-family="monospace" font-size="26" font-weight="bold" fill="#6fc3df" letter-spacing="1">−</text>
+<text x="235" y="565" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold" fill="#d7e6f5" letter-spacing="1">AKUMULATOR GR. 78</text>
+<text x="235" y="595" text-anchor="middle" font-family="monospace" font-size="15" font-weight="normal" fill="#8fb3cc" letter-spacing="1">600 CCA · RC 115 min</text>
+<rect x="640" y="430" width="270" height="130" rx="55" fill="none" stroke="#d7e6f5" stroke-width="3.4"/>
+<rect x="665" y="365" width="215" height="72" rx="30" fill="none" stroke="#f5a623" stroke-width="3"/>
+<text x="772" y="408" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#f5a623" letter-spacing="1">SOLENOID</text>
+<text x="775" y="505" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold" fill="#d7e6f5" letter-spacing="1">ROZRUSZNIK PG260</text>
+<circle cx="925" cy="495" r="34" fill="none" stroke="#6fc3df" stroke-width="3"/>
+<line x1="955" y1="495" x2="967" y2="495" stroke="#6fc3df" stroke-width="3"/>
+<line x1="951" y1="510" x2="961" y2="516" stroke="#6fc3df" stroke-width="3"/>
+<line x1="940" y1="521" x2="946" y2="531" stroke="#6fc3df" stroke-width="3"/>
+<line x1="925" y1="525" x2="925" y2="537" stroke="#6fc3df" stroke-width="3"/>
+<line x1="910" y1="521" x2="904" y2="531" stroke="#6fc3df" stroke-width="3"/>
+<line x1="899" y1="510" x2="889" y2="516" stroke="#6fc3df" stroke-width="3"/>
+<line x1="895" y1="495" x2="883" y2="495" stroke="#6fc3df" stroke-width="3"/>
+<line x1="899" y1="480" x2="889" y2="474" stroke="#6fc3df" stroke-width="3"/>
+<line x1="910" y1="469" x2="904" y2="459" stroke="#6fc3df" stroke-width="3"/>
+<line x1="925" y1="465" x2="925" y2="453" stroke="#6fc3df" stroke-width="3"/>
+<line x1="940" y1="469" x2="946" y2="459" stroke="#6fc3df" stroke-width="3"/>
+<line x1="951" y1="480" x2="961" y2="474" stroke="#6fc3df" stroke-width="3"/>
+<path d="M165 195 C165 110 700 105 760 365" fill="none" stroke="#e06c5a" stroke-width="5"/>
+<text x="460" y="105" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#e06c5a" letter-spacing="1">PRZEWÓD + (B+)</text>
+<path d="M305 195 C430 250 520 430 640 480" fill="none" stroke="#6fc3df" stroke-width="5"/>
+<text x="430" y="390" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#6fc3df" letter-spacing="1">MASA SILNIKA</text>
+<rect x="455" y="180" width="190" height="82" rx="12" fill="#071426" stroke="#f5a623" stroke-width="2.8"/>
+<text x="550" y="215" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#f5a623" letter-spacing="1">STACYJKA</text>
+<text x="550" y="242" text-anchor="middle" font-family="monospace" font-size="14" font-weight="normal" fill="#8fb3cc" letter-spacing="1">+ PRZEŁ. P/N</text>
+<path d="M645 221 C760 240 820 300 835 365" fill="none" stroke="#f5a623" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<text x="800" y="300" text-anchor="middle" font-family="monospace" font-size="15" font-weight="normal" fill="#f5a623" letter-spacing="1">SYGNAŁ START</text>
+<line x1="235" y1="370" x2="110" y2="110" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="110" cy="110" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="110" y="116" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">1</text>
+<circle cx="235" cy="370" r="4" fill="#f5a623"/>
+<line x1="775" y1="495" x2="925" y2="640" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="925" cy="640" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="925" y="646" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">2</text>
+<circle cx="775" cy="495" r="4" fill="#f5a623"/>
+<line x1="550" y1="221" x2="550" y2="330" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="550" cy="330" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="550" y="336" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">3</text>
+<circle cx="550" cy="221" r="4" fill="#f5a623"/>
+<line x1="470" y1="350" x2="360" y2="660" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="360" cy="660" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="360" y="666" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">4</text>
+<circle cx="470" cy="350" r="4" fill="#f5a623"/>
+</svg>

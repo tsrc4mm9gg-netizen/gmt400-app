@@ -168,6 +168,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'EGR recyrkulacja spalin P0401 P0404 P1404 zawór liniowy nagar kanały delete NOx Vortec',
       href: '/poradniki/egr',
     },
+    {
+      id: 'przewodnik:rozruch-ladowanie',
+      Nazwa: 'Rozruch i ładowanie GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'Benzyna L35/L30/L31/L29 i diesel 6.5, 1996–2000',
+      Opis: 'Drzewko decyzyjne rozruchu i ładowania: nie kręci, klika i kręci wolno, akumulator pada na postoju, kontrolka ładowania. Test akumulatora 300 A, spadki napięcia 0,5 V, ładowanie 13–16 V, pobór postojowy RC/4, alternator CS130D/CS144, rozrusznik PG260.',
+      Objawy: 'nie kręci, klika nie kręci, kręci wolno, akumulator pada, kontrolka ładowania, słabe masy, pobór prądu na postoju',
+      Rozwiązanie: 'akumulator grupa 78 600 CCA RC 115, kable i masy, rozrusznik PG260 43 N·m, alternator CS144, pasek i napinacz',
+      Lata: '1996–2000',
+      Slowa: 'rozruch ładowanie akumulator rozrusznik alternator masy spadki napięcia pobór prądu parasitic CS144 PG260',
+      href: '/poradniki/rozruch-ladowanie',
+    },
   ];
 }
 
