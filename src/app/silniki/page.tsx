@@ -5,6 +5,7 @@ import EntryBadges from '../ui/EntryBadges';
 import SilnikiFilter from './SilnikiFilter';
 import { ENGINE_CARDS, GEARBOX_CARDS, gearboxCardHref } from '../../lib/powertrain-cards';
 import { CHECK_NOTE } from '../../lib/verified-specs';
+import AffiliateBox from '../ui/AffiliateBox';
 
 export const dynamic = 'force-static';
 export const revalidate = false;
@@ -96,6 +97,16 @@ export default function SilnikiPage() {
           ))}
         </ul>
       </section>
+
+      <AffiliateBox
+        title="Części i płyny do obsługi silnika"
+        items={[
+          { name: 'Filtr oleju ACDelco PF52', search: 'ACDelco PF52' },
+          { name: 'Świece ACDelco 41-932 (Vortec)', search: 'ACDelco 41-932' },
+          { name: 'Olej silnikowy 5W-30', search: '5W-30 engine oil' },
+          { name: 'Filtr powietrza ACDelco A1300C', search: 'ACDelco A1300C' },
+        ]}
+      />
 
       <p className="mt-8 rounded-xl border border-silver-600/40 bg-neutral-950 p-4 text-sm text-neutral-200">
         ⚠ {CHECK_NOTE} Kod silnika i skrzyni (RPO) znajdziesz na naklejce Service Parts Identification w schowku,

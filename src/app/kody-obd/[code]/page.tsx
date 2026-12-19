@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Breadcrumbs from '../../ui/Breadcrumbs';
 import EntryBadges, { type EntryBadge } from '../../ui/EntryBadges';
 import { CodeGraphic } from '../../ui/CodeGraphic';
+import AffiliateBox from '../../ui/AffiliateBox';
 import { CODE_FAMILIES } from '@/lib/obd-code-families';
 import { findObdCode, getRelatedObdCodes, OBD_CODES } from '@/lib/obd-codes';
 import { SYMPTOMS } from '@/lib/diagnosis';
@@ -205,6 +206,13 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
           {item.notes && item.notes.map(note => <p key={note} className="mt-2 text-sm text-neutral-400">{note}</p>)}
         </section>
       ) : null}
+      <AffiliateBox
+        title="Narzędzia do diagnostyki tego kodu"
+        items={[
+          { name: 'Skaner OBD2 Bluetooth', search: 'OBD2 scanner Bluetooth' },
+          { name: 'Multimetr', search: 'digital multimeter' },
+        ]}
+      />
       <p className="mt-8 text-sm text-neutral-400">Kod OBD wskazuje obszar problemu, ale nie zastępuje diagnostyki. Nie wymieniaj części wyłącznie na podstawie kodu — potwierdź przyczynę pomiarami.</p>
       <nav aria-label="Nawigacja na końcu strony" className="mt-8">
         <Link href="/kody-obd" className="inline-flex min-h-11 items-center text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">← Wszystkie kody OBD</Link>

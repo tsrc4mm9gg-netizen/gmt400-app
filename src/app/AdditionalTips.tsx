@@ -14,12 +14,12 @@ function Illustration({ id, title }: { id: string; title: string }) {
   return (
     <figure className="my-4">
       <button type="button" className="block w-full" onClick={() => dialog.current?.showModal()} aria-label={'Powiększ ilustrację: ' + title}>
-        <img src={src} alt={'Ilustracja: ' + title} className="w-full h-auto rounded" />
+        <img loading="lazy" src={src} alt={'Ilustracja: ' + title} className="w-full h-auto rounded" />
       </button>
       <figcaption className="text-xs text-neutral-400 mt-2">Profesjonalna ilustracja poglądowa elementów GMT400. Dotknij, aby powiększyć. Kształt i wyposażenie mogą się różnić w zależności od rocznika i konfiguracji.</figcaption>
       <dialog ref={dialog} className="w-[95vw] max-w-5xl bg-neutral-950 text-white border border-white/20 p-4 backdrop:bg-black/90" aria-label={title}>
         <form method="dialog"><button autoFocus className="border px-4 py-2 mb-4">Zamknij</button></form>
-        <img src={src} alt={title} className="w-full h-auto" />
+        <img loading="lazy" src={src} alt={title} className="w-full h-auto" />
       </dialog>
     </figure>
   );
