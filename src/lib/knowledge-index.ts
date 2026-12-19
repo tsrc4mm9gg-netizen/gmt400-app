@@ -97,6 +97,18 @@ export function getGuideEntries(): KnowledgeEntry[] {
 export function getGuideTreeEntries(): KnowledgeEntry[] {
   return [
     {
+      id: 'przewodnik:skrzynia-4l60e',
+      Nazwa: 'Skrzynia 4L60-E GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: '4L60-E (RPO M30), silniki L35/L30/L31, 1993–2000',
+      Opis: 'Drzewko decyzyjne skrzyni 4L60-E: ślizganie, P1870 i poślizg TCC, solenoidy A/B/PC/TCC, płyn DEXRON-III i filtr, brak biegów i tryb awaryjny, ciśnienie liniowe, różnice 4L80-E.',
+      Objawy: 'skrzynia ślizga, P1870, brak blokady konwertera, tylko trzeci bieg, twarde zmiany, wyciek ATF, przegrzanie skrzyni',
+      Rozwiązanie: 'filtr TF289, uszczelka miski TOS18663, solenoid A/B 24230298, czujnik 24203876, DEXRON-III 4,7 l z miski',
+      Lata: '1993–2000',
+      Slowa: 'skrzynia 4L60-E 4L60E P1870 TCC solenoid płyn ATF filtr ciśnienie liniowe tryb awaryjny 4L80-E',
+      href: '/poradniki/skrzynia-4l60e',
+    },
+    {
       id: 'przewodnik:zaplon',
       Nazwa: 'Zapłon Vortec 5.7 L31 — przewodnik krok po kroku',
       Typ: 'Przewodnik',

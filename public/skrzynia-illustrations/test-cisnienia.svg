@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img" aria-label="Test ciśnienia liniowego 4L60-E">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern><pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="none"/><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.55"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker><marker id="arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6fc3df"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f" stroke-width="1"/>
+<path d="M120 520 L620 520 L680 575 L680 650 L180 650 L120 600 Z" fill="none" stroke="#d7e6f5" stroke-width="3"/>
+<ellipse cx="165" cy="585" rx="48" ry="72" fill="url(#h)" stroke="#6fc3df" stroke-width="2.4"/>
+<text x="400" y="610" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="#d7e6f5" letter-spacing="1">4L60-E</text>
+<circle cx="330" cy="275" r="150" fill="#071426" stroke="#d7e6f5" stroke-width="3.4"/>
+<circle cx="330" cy="275" r="128" fill="none" stroke="#12304f" stroke-width="2"/>
+<line x1="256" y1="349" x2="242" y2="363" stroke="#d7e6f5" stroke-width="2.6"/>
+<text x="272" y="338" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">0</text>
+<line x1="225" y1="275" x2="206" y2="275" stroke="#d7e6f5" stroke-width="2.6"/>
+<text x="248" y="281" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">50</text>
+<line x1="256" y1="201" x2="242" y2="187" stroke="#d7e6f5" stroke-width="2.6"/>
+<text x="272" y="223" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">100</text>
+<line x1="330" y1="170" x2="330" y2="151" stroke="#d7e6f5" stroke-width="2.6"/>
+<text x="330" y="199" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">150</text>
+<line x1="404" y1="201" x2="418" y2="187" stroke="#d7e6f5" stroke-width="2.6"/>
+<text x="387" y="223" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">200</text>
+<line x1="435" y1="275" x2="454" y2="275" stroke="#d7e6f5" stroke-width="2.6"/>
+<text x="412" y="281" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">250</text>
+<line x1="404" y1="349" x2="418" y2="363" stroke="#d7e6f5" stroke-width="2.6"/>
+<text x="387" y="338" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">300</text>
+<line x1="330" y1="275" x2="396" y2="184" stroke="#f5a623" stroke-width="5"/>
+<circle cx="330" cy="275" r="13" fill="#f5a623"/>
+<text x="330" y="365" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="#f5a623" letter-spacing="1">psi</text>
+<path d="M330 425 C330 490 430 480 500 535" fill="none" stroke="#e06c5a" stroke-width="4"/>
+<circle cx="505" cy="540" r="11" fill="#071426" stroke="#f5a623" stroke-width="3"/>
+<text x="565" y="530" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#f5a623" letter-spacing="1">LINE TAP</text>
+<rect x="620" y="130" width="330" height="300" fill="none" stroke="#8fb3cc" stroke-width="2"/>
+<line x1="665" y1="390" x2="920" y2="390" stroke="#d7e6f5" stroke-width="2.4" marker-end="url(#arc)"/>
+<line x1="665" y1="390" x2="665" y2="165" stroke="#d7e6f5" stroke-width="2.4" marker-end="url(#arc)"/>
+<polyline points="665,190 688,212 711,234 734,256 757,278 780,300 803,322 826,344 849,366 872,388 895,410" fill="none" stroke="#f5a623" stroke-width="4"/>
+<circle cx="665" cy="190" r="5" fill="#f5a623"/>
+<circle cx="688" cy="212" r="5" fill="#f5a623"/>
+<circle cx="711" cy="234" r="5" fill="#f5a623"/>
+<circle cx="734" cy="256" r="5" fill="#f5a623"/>
+<circle cx="757" cy="278" r="5" fill="#f5a623"/>
+<circle cx="780" cy="300" r="5" fill="#f5a623"/>
+<circle cx="803" cy="322" r="5" fill="#f5a623"/>
+<circle cx="826" cy="344" r="5" fill="#f5a623"/>
+<circle cx="849" cy="366" r="5" fill="#f5a623"/>
+<circle cx="872" cy="388" r="5" fill="#f5a623"/>
+<circle cx="895" cy="410" r="5" fill="#f5a623"/>
+<text x="795" y="420" text-anchor="middle" font-family="monospace" font-size="15" font-weight="normal" fill="#d7e6f5" letter-spacing="1">PRĄD PC 0,0 → 1,1 A</text>
+<text x="700" y="155" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#8fb3cc" letter-spacing="1">psi</text>
+<text x="795" y="105" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#d7e6f5" letter-spacing="1">CIŚNIENIE LINIOWE</text>
+<text x="795" y="475" text-anchor="middle" font-family="monospace" font-size="16" font-weight="normal" fill="#f5a623" letter-spacing="1">D/P/N 55–189 psi · R 64–324 psi</text>
+<line x1="330" y1="200" x2="120" y2="110" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="120" cy="110" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="120" y="116" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">1</text>
+<circle cx="330" cy="200" r="4" fill="#f5a623"/>
+<line x1="505" y1="540" x2="760" y2="600" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="760" cy="600" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="760" y="606" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">2</text>
+<circle cx="505" cy="540" r="4" fill="#f5a623"/>
+<line x1="780" y1="300" x2="920" y2="520" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="920" cy="520" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="920" y="526" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">3</text>
+<circle cx="780" cy="300" r="4" fill="#f5a623"/>
+<line x1="400" y1="610" x2="140" y2="700" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="140" cy="700" r="17" fill="#071426" stroke="#f5a623" stroke-width="2.4"/>
+<text x="140" y="706" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#f5a623">4</text>
+<circle cx="400" cy="610" r="4" fill="#f5a623"/>
+</svg>
