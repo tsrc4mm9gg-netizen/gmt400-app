@@ -108,6 +108,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'zapłon rozdzielacz kopułka palec cewka ICM CKP CMP cam retard P0300 P1345',
       href: '/poradniki/zaplon',
     },
+    {
+      id: 'przewodnik:paliwo-csfi',
+      Nazwa: 'Paliwo CSFI Vortec — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'Vortec 4.3 L35 / 5.0 L30 / 5.7 L31, 1996–2000',
+      Opis: 'Drzewko decyzyjne układu paliwowego CSFI: trudny rozruch, misfire, gaśnięcie, kody P0171/P0174 i P0300. Ciśnienie paliwa 60–66 psi, pompa, regulator, filtr, przekaźnik, zawór zwrotny, wtryski poppet i konwersja CSFI→MFI wg TSB 00-06-04-003B.',
+      Objawy: 'trudny rozruch, długo kręci, szarpie, gaśnie, brak mocy, Check Engine, misfire, uboga mieszanka',
+      Rozwiązanie: 'filtr GF652, przekaźnik pompy, moduł pompy MU1748, regulator 19210686, konwersja MFI 217-3029 / 217-3028',
+      Lata: '1996–2000',
+      Slowa: 'paliwo CSFI poppet MFI ciśnienie paliwa pompa regulator filtr przekaźnik P0171 P0174 P0300 TSB 00-06-04-003B',
+      href: '/poradniki/paliwo-csfi',
+    },
   ];
 }
 

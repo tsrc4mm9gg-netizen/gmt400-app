@@ -886,6 +886,7 @@ export const ZAPLON_NODES: Record<string, GuideNode> = {
     ],
     codes: ['P0300', 'P0171', 'P0174'],
     links: [
+      { href: '/poradniki/paliwo-csfi', label: 'Przewodnik: paliwo CSFI krok po kroku' },
       { href: '/diagnoza', label: 'Diagnoza objawów — paliwo i dolot' },
       { href: '/usterki', label: 'Usterki GMT400' },
       { href: '/diy/wymiana-uszczelki-kolektora', label: 'DIY: wymiana uszczelki kolektora' },
