@@ -178,6 +178,8 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Rozwiązanie: 'akumulator grupa 78 600 CCA RC 115, kable i masy, rozrusznik PG260 43 N·m, alternator CS144, pasek i napinacz',
       Lata: '1996–2000',      Slowa: 'rozruch ładowanie akumulator rozrusznik alternator masy spadki napięcia pobór prądu parasitic CS144 PG260',
       href: '/poradniki/rozruch-ladowanie',
+    },
+    {
       id: 'przewodnik:hamulce-abs',
       Nazwa: 'Hamulce i ABS GMT400 — przewodnik krok po kroku',
       Typ: 'Przewodnik',
