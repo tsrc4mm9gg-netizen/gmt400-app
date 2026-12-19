@@ -20,4 +20,6 @@ const config = defineConfig({
 });
 // Test przewodnika Uszczelek kolektora dopisany osobno do listy testMatch.
 config.testMatch.push('przewodnik-uszczelki.spec.cjs');
+// Test przewodnika Chłodzenie dopisany osobno do listy testMatch.
+config.testMatch.push('przewodnik-chlodzenie.spec.cjs');
 module.exports = config;
