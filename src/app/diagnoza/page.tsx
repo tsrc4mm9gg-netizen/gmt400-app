@@ -133,13 +133,17 @@ export default async function Page() {
             <span className="font-semibold">Rozruch i ładowanie — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Nie kręci, klika i kręci wolno, akumulator pada na postoju, kontrolka ładowania. Test akumulatora, spadki napięcia 0,5 V, ładowanie 13–16 V, pobór RC/4, masy.</span>
             <EntryBadges label="Zakres przewodnika Rozruch i ładowanie" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L35/L30/L31/L29 · 1996–2000' }]} />
-          </Link>
-        </li>
-        <li>
           <Link href="/poradniki/hamulce-abs" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Hamulce i ABS — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Miękki pedał, opadanie pedału, kontrolki BRAKE/ABS, ściąganie, postojowy. Skok pedału 80/110 mm, odpowietrzanie i ABS bleed, kody C0xxx, DOT 3.</span>
             <EntryBadges label="Zakres przewodnika Hamulce i ABS" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'ABS 4WAL · JB/JD' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/naped-4x4" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Napęd 4x4 NVG 246 — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Brak napędu na przód, przyciski migają, SERVICE 4WD, AUTO nie koryguje poślizgu. Kody C03xx, enkoder, siłownik mostu, płyn AutoTrak II.</span>
+            <EntryBadges label="Zakres przewodnika Napęd 4x4" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'NVG 246 · NP8 · AUTO' }]} />
           </Link>
         </li>
       </ul>

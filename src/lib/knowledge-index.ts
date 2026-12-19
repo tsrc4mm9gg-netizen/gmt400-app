@@ -178,8 +178,6 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Rozwiązanie: 'akumulator grupa 78 600 CCA RC 115, kable i masy, rozrusznik PG260 43 N·m, alternator CS144, pasek i napinacz',
       Lata: '1996–2000',      Slowa: 'rozruch ładowanie akumulator rozrusznik alternator masy spadki napięcia pobór prądu parasitic CS144 PG260',
       href: '/poradniki/rozruch-ladowanie',
-    },
-    {
       id: 'przewodnik:hamulce-abs',
       Nazwa: 'Hamulce i ABS GMT400 — przewodnik krok po kroku',
       Typ: 'Przewodnik',
@@ -189,6 +187,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Rozwiązanie: 'płyn DOT 3 12377967, pompa hamulcowa, przewody i węże, klocki i szczęki, czujnik ABS, EBCM/BPMV, serwo, linki postojowego',
       Lata: '1996–2000',      Slowa: 'hamulce ABS miękki pedał odpowietrzanie ABS bleed BPMV EBCM C0221 C0265 DOT 3 postojowy bębny',
       href: '/poradniki/hamulce-abs',
+    },
+    {
+      id: 'przewodnik:naped-4x4',
+      Nazwa: 'Napęd 4x4 NVG 246 GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'NVG 246 NP8 Auto 4WD, 1998–2000',
+      Opis: 'Drzewko decyzyjne napędu 4x4 NVG 246: brak napędu na przód, brak przełączania, SERVICE 4WD, AUTO i poślizg, kody C0300–C0387, silnik i enkoder, siłownik mostu, płyn AutoTrak II, różnice 241/243.',
+      Objawy: 'brak napędu 4x4, nie przełącza 4HI 4LO, przyciski migają, SERVICE 4WD, AUTO nie działa, szarpanie napędu',
+      Rozwiązanie: 'płyn 12378396 AutoTrak II, silnik i enkoder NP8, siłownik przedniego mostu, czujnik wału, przełącznik trybów, TCCM',
+      Lata: '1998–2000',
+      Slowa: 'napęd 4x4 NVG 246 NP8 AutoTrac AUTO enkoder TCCM C0327 C0374 AutoTrak II 12378396 skrzynka rozdzielcza',
+      href: '/poradniki/naped-4x4',
     },
   ];
 }

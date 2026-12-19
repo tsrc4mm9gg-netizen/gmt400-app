@@ -26,4 +26,5 @@ config.testMatch.push('przewodnik-chlodzenie.spec.cjs');
 config.testMatch.push('przewodnik-skrzynia.spec.cjs');
 config.testMatch.push('przewodnik-rozruch.spec.cjs');
 config.testMatch.push('przewodnik-hamulce.spec.cjs');
+config.testMatch.push('przewodnik-naped.spec.cjs');
 module.exports = config;
