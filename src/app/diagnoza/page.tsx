@@ -101,6 +101,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/chlodzenie" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Chłodzenie i przegrzewanie — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Przegrzewanie w korku i w trasie, brak ogrzewania, ubytek płynu, P0128. Test ciśnieniowy, termostat 87–97 °C, sprzęgło wentylatora, pompa, chłodnica, korek 103 kPa, DEX-COOL.</span>
+            <EntryBadges label="Zakres przewodnika Chłodzenie" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L30/L31/L29 · 1996–2000' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/paliwo-csfi" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Paliwo CSFI Vortec — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Trudny rozruch, misfire, gaśnięcie, kody P0171/P0174 i P0300. Ciśnienie paliwa 60–66 psi, pompa, regulator, filtr, przekaźnik, poppety i konwersja MFI.</span>

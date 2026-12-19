@@ -121,6 +121,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/uszczelki-kolektora',
     },
     {
+      id: 'przewodnik:chlodzenie',
+      Nazwa: 'Chłodzenie i przegrzewanie GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'Vortec 5.0 L30 / 5.7 L31 / 7.4 L29, 1996–2000',
+      Opis: 'Drzewko decyzyjne chłodzenia: przegrzewanie w korku i na autostradzie, brak ogrzewania, ubytek płynu, P0128. Test ciśnieniowy, termostat 87–97 °C, sprzęgło wentylatora 65–90 °C, pompa, chłodnica, korek 103 kPa, odpowietrzanie, DEX-COOL.',
+      Objawy: 'przegrzewanie, gotuje się, brak ogrzewania, ubytek płynu, wyciek, za zimny silnik, P0128',
+      Rozwiązanie: 'termostat 131-113, pompa 252-711, korek RC-36, sprzęgło wentylatora, chłodnica, DEX-COOL 50/50',
+      Lata: '1996–2000',
+      Slowa: 'chłodzenie przegrzewanie termostat pompa wody sprzęgło wentylatora chłodnica korek DEX-COOL nagrzewnica odpowietrzanie P0128',
+      href: '/poradniki/chlodzenie',
+    },
+    {
       id: 'przewodnik:paliwo-csfi',
       Nazwa: 'Paliwo CSFI Vortec — przewodnik krok po kroku',
       Typ: 'Przewodnik',
