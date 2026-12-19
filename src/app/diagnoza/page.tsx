@@ -135,6 +135,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Rozruch i ładowanie" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L35/L30/L31/L29 · 1996–2000' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/hamulce-abs" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Hamulce i ABS — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Miękki pedał, opadanie pedału, kontrolki BRAKE/ABS, ściąganie, postojowy. Skok pedału 80/110 mm, odpowietrzanie i ABS bleed, kody C0xxx, DOT 3.</span>
+            <EntryBadges label="Zakres przewodnika Hamulce i ABS" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'ABS 4WAL · JB/JD' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">
