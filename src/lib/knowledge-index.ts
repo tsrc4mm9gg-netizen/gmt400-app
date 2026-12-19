@@ -132,6 +132,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'uszczelka kolektora dolotowego intake gasket Vortec DEX-COOL wyciek płynu test ciśnieniowy block test MS98000T P0300',
       href: '/poradniki/uszczelki-kolektora',
     },
+    {
+      id: 'przewodnik:egr',
+      Nazwa: 'EGR Vortec — przewodnik krok po kroku (P0401, czyszczenie, wymiana, delete)',
+      Typ: 'Przewodnik',
+      Model: 'Vortec 5.0 L30 / 5.7 L31 / 7.4 L29, 1996–2000 (+ 4.3 L35, diesel 6.5, TBI)',
+      Opis: 'Drzewko decyzyjne EGR: kody P0401/P0404/P0405/P1404, test zaworu liniowego skanerem, czyszczenie kanałów, wymiana 10→25 N·m, opinia o delete i konsekwencje prawne PL/UE.',
+      Objawy: 'P0401, P0404, nierówny bieg jałowy, gaśnięcie, stukanie pinging, spadek mocy, Check Engine',
+      Rozwiązanie: 'czyszczenie kanałów EGR, zawór liniowy ACDelco 214-1080 / Standard EGV589, uszczelka kołnierza, czujnik MAP',
+      Lata: '1996–2000',
+      Slowa: 'EGR recyrkulacja spalin P0401 P0404 P1404 zawór liniowy nagar kanały delete NOx Vortec',
+      href: '/poradniki/egr',
+    },
   ];
 }
 

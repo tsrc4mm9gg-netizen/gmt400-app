@@ -4,6 +4,15 @@
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+// Klik w odpowiedź drzewka z ponowieniem: na wolnym WebKit klik przed hydratacją
+// Reacta ginie, więc ponawiamy, aż tytuł węzła się zmieni.
+const answer = async (page, id, title) => {
+  await expect(async () => {
+    const btn = page.getByTestId(`guide-answer-${id}`).first();
+    if (await btn.isVisible().catch(() => false)) await btn.click({ timeout: 2000 }).catch(() => {});
+    await expect(page.getByTestId('guide-node-title')).toContainText(title, { timeout: 2000 });
+  }).toPass({ timeout: 30000 });
+};
 
 test('przewodnik /poradniki/uszczelki-kolektora: hero, drzewko, grafiki, części', async ({ page }) => {
   const res = await page.goto(BASE + '/poradniki/uszczelki-kolektora');
@@ -21,13 +30,10 @@ test('przewodnik /poradniki/uszczelki-kolektora: hero, drzewko, grafiki, częśc
 
 test('drzewko: ubytek → test ciśnieniowy → kolektor → wymiana uszczelek', async ({ page }) => {
   await page.goto(BASE + '/poradniki/uszczelki-kolektora');
-  await page.getByTestId('guide-answer-A1').click();
-  await page.getByTestId('guide-answer-C1').first().click();
-  await expect(page.getByTestId('guide-node-title')).toContainText('Test ciśnieniowy');
-  await page.getByTestId('guide-answer-D2').click();
-  await expect(page.getByTestId('guide-node-title')).toContainText('Wybór uszczelek');
-  await page.getByTestId('guide-answer-R1').click();
-  await expect(page.getByTestId('guide-node-title')).toContainText('Wymiana uszczelek');
+  await answer(page, 'A1', 'Ubytek płynu');
+  await answer(page, 'C1', 'Test ciśnieniowy');
+  await answer(page, 'D2', 'Wybór uszczelek');
+  await answer(page, 'R1', 'Wymiana uszczelek');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-ms98000t');
   await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
@@ -38,13 +44,10 @@ test('drzewko: ubytek → test ciśnieniowy → kolektor → wymiana uszczelek',
 
 test('drzewko: para z wydechu → block test → kompresja → głowica warsztat', async ({ page }) => {
   await page.goto(BASE + '/poradniki/uszczelki-kolektora');
-  await page.getByTestId('guide-answer-A4').click();
-  await page.getByTestId('guide-answer-C4').click();
-  await expect(page.getByTestId('guide-node-title')).toContainText('block test');
-  await page.getByTestId('guide-answer-C5').click();
-  await expect(page.getByTestId('guide-node-title')).toContainText('Kompresja');
-  await page.getByTestId('guide-answer-R5').click();
-  await expect(page.getByTestId('guide-node-title')).toContainText('Uszczelka głowicy');
+  await answer(page, 'A4', 'Przegrzewanie');
+  await answer(page, 'C4', 'block test');
+  await answer(page, 'C5', 'Kompresja');
+  await answer(page, 'R5', 'Uszczelka głowicy');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

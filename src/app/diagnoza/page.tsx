@@ -107,6 +107,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Uszczelki kolektora" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L30/L31 · 1996–2000' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/egr" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">EGR Vortec — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Kody P0401/P0404/P1404, nierówny bieg jałowy, gaśnięcie, stukanie. Test zaworu liniowego skanerem, czyszczenie kanałów, wymiana 10→25 N·m, delete uczciwie.</span>
+            <EntryBadges label="Zakres przewodnika EGR" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L30/L31/L29 · 1996–2000' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">
