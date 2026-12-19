@@ -11,10 +11,13 @@ const all = [
   { name: 'webkit-desktop', use: { browserName: 'webkit', ...desktop } },
 ];
 const only = (process.env.PW_PROJECTS || '').split(',').filter(Boolean);
-module.exports = defineConfig({
+const config = defineConfig({
   testDir: './tests',
-  testMatch: ['ux-key-paths.spec.cjs', 'search-overlay.spec.cjs', 'my-car-rpo.spec.cjs', 'vin-full.spec.cjs', 'issues-ux.spec.cjs', 'guides.spec.cjs', 'home-v2.spec.cjs', 'ssr-lists.spec.cjs', 'diagnoza.spec.cjs', 'etap2.spec.cjs', 'diy-illustrations.spec.cjs', 'rpo-scan.spec.cjs', 'punkt4.spec.cjs', 'diy-brief.spec.cjs', 'vin-requests.spec.cjs', 'app-shell.spec.cjs', 'moje-auto.spec.cjs', 'przeglady.spec.cjs', 'search-results-pagination.spec.cjs', 'premium-schematy-garaz.spec.cjs', 'karty-silnikow-skrzyn.spec.cjs', 'kody-bledow.spec.cjs', 'przewodnik-zaplon.spec.cjs', 'przewodnik-paliwo.spec.cjs', 'przewodnik-egr.spec.cjs', 'przewodnik-uszczelki.spec.cjs'],
+  testMatch: ['ux-key-paths.spec.cjs', 'search-overlay.spec.cjs', 'my-car-rpo.spec.cjs', 'vin-full.spec.cjs', 'issues-ux.spec.cjs', 'guides.spec.cjs', 'home-v2.spec.cjs', 'ssr-lists.spec.cjs', 'diagnoza.spec.cjs', 'etap2.spec.cjs', 'diy-illustrations.spec.cjs', 'rpo-scan.spec.cjs', 'punkt4.spec.cjs', 'diy-brief.spec.cjs', 'vin-requests.spec.cjs', 'app-shell.spec.cjs', 'moje-auto.spec.cjs', 'przeglady.spec.cjs', 'search-results-pagination.spec.cjs', 'premium-schematy-garaz.spec.cjs', 'karty-silnikow-skrzyn.spec.cjs', 'kody-bledow.spec.cjs', 'przewodnik-zaplon.spec.cjs', 'przewodnik-paliwo.spec.cjs', 'przewodnik-egr.spec.cjs'],
   timeout: 60000, expect: { timeout: 10000 }, workers: 2, retries: 0,
   use: { trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: only.length ? all.filter(project => only.some(prefix => project.name.startsWith(prefix))) : all,
 });
+// Test przewodnika Uszczelek kolektora dopisany osobno do listy testMatch.
+config.testMatch.push('przewodnik-uszczelki.spec.cjs');
+module.exports = config;
