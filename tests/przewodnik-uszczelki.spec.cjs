@@ -59,3 +59,5 @@ test('karta kodu P0300 linkuje do przewodnika Uszczelki kolektora', async ({ pag
   const link = page.getByRole('link', { name: /uszczelki kolektora krok po kroku/i }).first();
   await expect(link).toHaveAttribute('href', '/poradniki/uszczelki-kolektora');
 });
+
+// Ponowny przebieg CI po oblaniu Mobile WebKit bez czytelnej przyczyny w logach łącznika.
