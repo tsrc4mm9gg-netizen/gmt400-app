@@ -94,6 +94,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/uszczelki-kolektora" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Uszczelki kolektora Vortec — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Ubytek płynu, wyciek w narożnikach kolektora, płyn w oleju, misfire, przegrzewanie. Test ciśnieniowy, block test, DEX-COOL, momenty 3→12→15 N·m.</span>
+            <EntryBadges label="Zakres przewodnika Uszczelki kolektora" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L30/L31 · 1996–2000' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/paliwo-csfi" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Paliwo CSFI Vortec — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Trudny rozruch, misfire, gaśnięcie, kody P0171/P0174 i P0300. Ciśnienie paliwa 60–66 psi, pompa, regulator, filtr, przekaźnik, poppety i konwersja MFI.</span>

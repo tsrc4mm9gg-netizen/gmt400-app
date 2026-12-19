@@ -109,6 +109,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/zaplon',
     },
     {
+      id: 'przewodnik:uszczelki-kolektora',
+      Nazwa: 'Uszczelki kolektora dolotowego Vortec — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'Vortec 5.0 L30 / 5.7 L31, 1996–2000 (+ 7.4 L29, 4.3 L35)',
+      Opis: 'Drzewko decyzyjne uszczelek kolektora: ubytek płynu, wyciek w narożnikach, płyn w oleju, misfire, przegrzewanie. Test ciśnieniowy, block test, kompresja, DEX-COOL, momenty 3→12→15 N·m w kolejności 1–8.',
+      Objawy: 'ubytek płynu chłodzącego, wyciek płynu, majonez pod korkiem, płyn w oleju, przegrzewanie, biała para, misfire',
+      Rozwiązanie: 'uszczelki MS98000T / OEM-style, plenum MS90269, pompa wody 252-711, termostat 131-113, DEX-COOL',
+      Lata: '1996–2000',
+      Slowa: 'uszczelka kolektora dolotowego intake gasket Vortec DEX-COOL wyciek płynu test ciśnieniowy block test MS98000T P0300',
+      href: '/poradniki/uszczelki-kolektora',
+    },
+    {
       id: 'przewodnik:paliwo-csfi',
       Nazwa: 'Paliwo CSFI Vortec — przewodnik krok po kroku',
       Typ: 'Przewodnik',

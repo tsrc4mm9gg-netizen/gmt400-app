@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/diy/wymiana-wlacznika-stop`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/diy/wymiana-zaworu-egr`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/poradniki`, lastModified: UPDATED, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE}/poradniki/uszczelki-kolektora`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/zaplon`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/paliwo-csfi`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/egr`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
