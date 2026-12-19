@@ -43,7 +43,7 @@ export const CODE_FAMILIES: Record<string, CodeFamily> = {
     symptoms: ['Kontrolka Check Engine bez wyraźnych objawów jazdy', 'Zapach paliwa (EVAP)', 'Nierówna praca przy zapchanym EGR', 'Spadek mocy przy zapchanym katalizatorze'],
     causes: ['Zużyta sonda O2 lub jej grzałka, nieszczelność wydechu przed sondą', 'Zapchany zawór lub kanały EGR', 'Nieszczelność EVAP: korek wlewu, przewody, zawory purge/vent', 'Zużyty katalizator — zwykle skutek wypadania zapłonów lub bogatej mieszanki', 'Uszkodzone okablowanie sond/zaworów'],
     steps: ['Najpierw usuń kody wypadania zapłonów i korekt paliwowych — one niszczą katalizator', 'Odczytaj przebiegi sond O2 przed i za katalizatorem', 'Sprawdź szczelność wydechu i dolotu', 'Przy EVAP: korek wlewu, przewody, zawory purge/vent, test dymem', 'Sprawdź ruch zaworu EGR i drożność kanałów'],
-    links: [{ href: '/diagnoza', label: 'Diagnoza objawów' }, { href: '/usterki', label: 'Usterki GMT400' }],
+    links: [{ href: '/poradniki/egr', label: 'Przewodnik: EGR krok po kroku' }, { href: '/diagnoza', label: 'Diagnoza objawów' }, { href: '/usterki', label: 'Usterki GMT400' }],
   }),
   skrzynia: F({
     id: 'skrzynia', label: 'Skrzynia automatyczna', graphic: '/obd-illustrations/skrzynia.svg',
