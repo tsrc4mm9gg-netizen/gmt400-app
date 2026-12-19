@@ -90,6 +90,7 @@ export default function HamulceGuidePage() {
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {[
             ['/poradniki/naped-4x4', 'Przewodnik: napęd 4x4 NVG 246'],
+            ['/poradniki/felgi-opony', 'Przewodnik: felgi i opony'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],

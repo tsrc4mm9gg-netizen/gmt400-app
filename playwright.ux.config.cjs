@@ -27,5 +27,6 @@ config.testMatch.push('przewodnik-skrzynia.spec.cjs');
 config.testMatch.push('przewodnik-rozruch.spec.cjs');
 config.testMatch.push('przewodnik-hamulce.spec.cjs');
 config.testMatch.push('przewodnik-naped.spec.cjs');
+config.testMatch.push('przewodnik-felgi.spec.cjs');
 config.testMatch.push('przewodnik-mpfi.spec.cjs');
 module.exports = config;

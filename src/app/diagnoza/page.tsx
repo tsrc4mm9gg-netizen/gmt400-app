@@ -150,6 +150,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/felgi-opony" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Felgi i opony — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Rozmiar fabryczny ze SPID, ET i backspacing, 285 bez lifta, ocieranie przy skręcie. Moment kół 170 N·m, ciśnienia, rotacja.</span>
+            <EntryBadges label="Zakres przewodnika Felgi i opony" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '6×139,7 · M14×1,5' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/konwersja-mpfi" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Konwersja CSFI→MPFI — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Czy poppety są winne, który zestaw wybrać i jak go zamontować. Pomiary, TSB 00-06-04-003B, momenty 5→10 N·m, rozruch i skan po montażu.</span>

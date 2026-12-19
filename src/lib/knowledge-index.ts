@@ -214,6 +214,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'napęd 4x4 NVG 246 NP8 AutoTrac AUTO enkoder TCCM C0327 C0374 AutoTrak II 12378396 skrzynka rozdzielcza',
       href: '/poradniki/naped-4x4',
     },
+    {
+      id: 'przewodnik:felgi-opony',
+      Nazwa: 'Felgi i opony GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 6-śrubowe 4WD, 1988–2000',
+      Opis: 'Drzewko decyzyjne felg i opon: rozmiar fabryczny ze SPID i naklejki drzwi, rozstaw 6×139,7, ET i backspacing, dobór opony AT/MT/zimowej, 285/75R16 bez lifta, klucze skrętne, moment nakrętek 170 N·m, ciśnienia, rotacja i zapas.',
+      Objawy: 'ociera przy skręcie, ściąga, wibracje kół, nierówne zużycie opon, za duże opony, prędkościomierz przekłamuje',
+      Rozwiązanie: 'nakrętki Dorman 611-110, szpilki 610-434, dekiel 909-006, ciśnienie z naklejki, rotacja co 10–12,5 tys. km',
+      Lata: '1988–2000',
+      Slowa: 'felgi opony rozmiar ET backspacing 6x139.7 M14x1.5 285/75R16 lift klucze skrętne moment nakrętek ciśnienie rotacja zapas SPID',
+      href: '/poradniki/felgi-opony',
+    },
   ];
 }
 
