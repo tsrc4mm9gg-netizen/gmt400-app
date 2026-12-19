@@ -104,6 +104,7 @@ export default function ZaplonGuidePage() {
             ['/diagnoza', 'Diagnoza objawów'],
             ['/swiece', 'Świece — dobór'],
             ['/momenty-dokrecania', 'Momenty dokręcania'],
+            ['/poradniki/konwersja-mpfi', 'Przewodnik: konwersja CSFI→MPFI'],
           ].map(([href, label]) => (
             <li key={href}>
               <Link href={href} className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-neutral-200 transition hover:border-amber-400/60 hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">

@@ -105,6 +105,7 @@ export default function UszczelkiGuidePage() {
             ['/kody-obd/p0171', 'Kod P0171'],
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
+            ['/poradniki/konwersja-mpfi', 'Przewodnik: konwersja CSFI→MPFI'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/pojemnosci', 'Pojemności i płyny'],
             ['/momenty-dokrecania', 'Momenty dokręcania'],

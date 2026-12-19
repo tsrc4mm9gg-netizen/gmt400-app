@@ -157,6 +157,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/paliwo-csfi',
     },
     {
+      id: 'przewodnik:konwersja-mpfi',
+      Nazwa: 'Konwersja CSFI→MPFI Vortec — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'Vortec 4.3 L35 / 5.0 L30 / 5.7 L31, 1996–2000',
+      Opis: 'Drzewko decyzyjne konwersji CSFI→MPFI: objawy poppetów, kody P0300/P0171/P0174, test ciśnienia 60–66 psi i bilansu, TSB 00-06-04-003B, zestawy 217-3029/217-3028, demontaż górnego kolektora, momenty 5→10 N·m, pierwszy rozruch i problemy po montażu.',
+      Objawy: 'misfire, wypadanie zapłonów, trudny rozruch, zapach benzyny, uboga mieszanka, P0300, P0171, P0174, zacinające się poppety',
+      Rozwiązanie: 'konwersja MPFI ACDelco 217-3029 / 217-3028, Standard FJ504/FJ503, uszczelki 17113206, wspornik 93442096',
+      Lata: '1996–2000',
+      Slowa: 'konwersja CSFI MPFI MFI poppet pajak spider wtryskiwacze 217-3029 217-3028 FJ504 TSB 00-06-04-003B P0300',
+      href: '/poradniki/konwersja-mpfi',
+    },
+    {
       id: 'przewodnik:egr',
       Nazwa: 'EGR Vortec — przewodnik krok po kroku (P0401, czyszczenie, wymiana, delete)',
       Typ: 'Przewodnik',

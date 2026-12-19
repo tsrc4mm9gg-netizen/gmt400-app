@@ -149,6 +149,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Napęd 4x4" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'NVG 246 · NP8 · AUTO' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/konwersja-mpfi" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Konwersja CSFI→MPFI — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Czy poppety są winne, który zestaw wybrać i jak go zamontować. Pomiary, TSB 00-06-04-003B, momenty 5→10 N·m, rozruch i skan po montażu.</span>
+            <EntryBadges label="Zakres przewodnika Konwersja CSFI MPFI" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L35/L30/L31 · 1996–2000' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">
