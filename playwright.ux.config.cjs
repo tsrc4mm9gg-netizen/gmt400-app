@@ -24,4 +24,5 @@ config.testMatch.push('przewodnik-uszczelki.spec.cjs');
 config.testMatch.push('przewodnik-chlodzenie.spec.cjs');
 // Test przewodnika Skrzynia 4L60-E dopisany osobno do listy testMatch.
 config.testMatch.push('przewodnik-skrzynia.spec.cjs');
+config.testMatch.push('przewodnik-rozruch.spec.cjs');
 module.exports = config;
