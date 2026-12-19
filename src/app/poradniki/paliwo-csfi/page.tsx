@@ -105,6 +105,7 @@ export default function PaliwoGuidePage() {
             ['/kody-obd/p0174', 'Kod P0174'],
             ['/kody-obd/p0300', 'Kod P0300'],
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
+            ['/poradniki/konwersja-mpfi', 'Przewodnik: konwersja CSFI→MPFI'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/pojemnosci', 'Pojemności i płyny'],
           ].map(([href, label]) => (
