@@ -150,7 +150,7 @@ export default function TransmissionPage() {
         <ul className="mt-3 list-inside list-disc space-y-2 text-neutral-300">
           <li>Filtr ATF: <PartLink partNumber="TF289" /></li>
           <li>Uszczelka miski: <PartLink partNumber="TOS18663" /></li>
-          <li>Płyn ATF: Dexron III (np. MANNOL)</li>
+          <li>Płyn ATF: <PartLink partNumber="Dexron III" /> (np. MANNOL)</li>
           <li>Solenoid zmiany: sprawdź numer na starej części</li>
         </ul>
       </section>

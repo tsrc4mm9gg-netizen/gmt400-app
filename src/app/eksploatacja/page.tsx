@@ -104,7 +104,7 @@ const categories: { name: string; items: Product[] }[] = [
     name: 'Wycieraczki',
     items: [
       { name: 'Bosch 18A Icon 18"', asin: 'B005JU5UEW', note: 'ClearMax 365, all-weather', fitment: 'Przednie 18"' },
-      { name: 'Bosch 16A Icon 16"', asin: 'B005JU5UEW', note: 'ClearMax 365', fitment: 'Przednie 16"' },
+      { name: 'Bosch 16A Icon 16"', search: 'Bosch 16A Icon', note: 'ClearMax 365', fitment: 'Przednie 16"' },
     ],
   },
   {

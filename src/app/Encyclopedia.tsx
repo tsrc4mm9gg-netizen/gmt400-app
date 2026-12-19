@@ -20,6 +20,7 @@ import InSheet, { listTab } from './FilterSheetSlot';
 import { findBody } from '../lib/body-styles';
 import { EngineTable, FluidsTable, PartSourceNote, OemQuickList, TorqueTable } from './VerifiedSpecs';
 import { PARTS } from '../lib/parts-catalog';
+import PartLink from './ui/PartLink';
 import ModelThumb from './ModelThumb';
 import EntryTile from './ui/EntryTile';
 import { excerptOf, getIssueImage, getTipIcon, getTipImage } from '../lib/entry-tile';
@@ -684,12 +685,12 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             <h3 className="font-semibold text-silver-400 mb-3">PORADNIKI WIDEO</h3>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="aspect-video bg-neutral-900 flex items-center justify-center">
-                <a href="https://www.youtube.com/results?search_query=GMT400+DIY+repair" target="_blank" className="inline-flex min-h-11 items-center text-silver-400 hover:underline">
+                <a href="https://www.youtube.com/results?search_query=GMT400+DIY+repair" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-silver-400 hover:underline">
                   ▶ YouTube: GMT400 DIY
                 </a>
               </div>
               <div className="aspect-video bg-neutral-900 flex items-center justify-center">
-                <a href="https://www.youtube.com/results?search_query=GMT400+4L60E+rebuild" target="_blank" className="inline-flex min-h-11 items-center text-silver-400 hover:underline">
+                <a href="https://www.youtube.com/results?search_query=GMT400+4L60E+rebuild" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-silver-400 hover:underline">
                   ▶ YouTube: 4L60E
                 </a>
               </div>
@@ -746,19 +747,19 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
 
                 <h4 className="font-semibold text-silver-400 mb-2">POWIĄZANE INFORMACJE</h4>
                 <div className="space-y-2">
-                  <a href={`https://www.gmt400.com/search/search?keywords=${vinResult['Rok'] || ''} ${vinResult['Model'] || ''}`} target="_blank" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
+                  <a href={`https://www.gmt400.com/search/search?keywords=${vinResult['Rok'] || ''} ${vinResult['Model'] || ''}`} target="_blank" rel="noopener noreferrer" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
                     <p className="text-sm font-medium text-silver-400">Forum GMT400.com</p>
                     <p className="text-xs text-neutral-500">Dyskusje o tym roczniku i modelu</p>
                   </a>
-                  <a href={`https://www.google.com/search?q=${vinResult['Rok'] || ''} ${vinResult['Model'] || 'GMT400'} recall`} target="_blank" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
+                  <a href={`https://www.google.com/search?q=${vinResult['Rok'] || ''} ${vinResult['Model'] || 'GMT400'} recall`} target="_blank" rel="noopener noreferrer" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
                     <p className="text-sm font-medium text-silver-400">Akcje serwisowe</p>
                     <p className="text-xs text-neutral-500">Sprawdź recall dla tego rocznika</p>
                   </a>
-                  <a href={`https://www.google.com/search?q=${vinResult['Rok'] || ''} ${vinResult['Model'] || 'GMT400'} common problems`} target="_blank" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
+                  <a href={`https://www.google.com/search?q=${vinResult['Rok'] || ''} ${vinResult['Model'] || 'GMT400'} common problems`} target="_blank" rel="noopener noreferrer" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
                     <p className="text-sm font-medium text-silver-400">Typowe problemy</p>
                     <p className="text-xs text-neutral-500">Najczęstsze usterki tego modelu</p>
                   </a>
-                  <a href={`https://www.youtube.com/results?search_query=${vinResult['Rok'] || ''} ${vinResult['Model'] || 'GMT400'} review`} target="_blank" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
+                  <a href={`https://www.youtube.com/results?search_query=${vinResult['Rok'] || ''} ${vinResult['Model'] || 'GMT400'} review`} target="_blank" rel="noopener noreferrer" className="block bg-neutral-900 p-3 hover:bg-neutral-800">
                     <p className="text-sm font-medium text-silver-400">YouTube</p>
                     <p className="text-xs text-neutral-500">Recenzje i poradniki wideo</p>
                   </a>
@@ -831,7 +832,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
                   <div className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-semibold">{p.nazwa}</h3>
-                    <span className="text-xs bg-silver-600 text-neutral-950 px-2 py-0.5">{p.oem}</span>
+                    <PartLink partNumber={p.oem} className="min-h-11 shrink-0 px-3 text-xs" />
                   </div>
                   <p className="text-neutral-400 text-sm mb-1">{p.opis}</p>
                   <p className="text-neutral-500 text-xs">Model / lata: {p.model}</p>
@@ -1107,21 +1108,21 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
               <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-torsion.jpg')}><img loading="lazy" src="/tip-torsion.jpg" alt="Torsion" className="w-full h-48 object-cover cursor-pointer"  /></button>
               <div className="p-4">
                 <h3 className="font-semibold text-silver-400 mb-2">2. POZIOMOWANIE 4x4 (TORSION CRANK)</h3>
-                <p className="text-sm text-neutral-300 mb-2">Podnieś przód o 1-2" bez kitów — fabryczne torsion bars.</p>
+                <p className="text-sm text-neutral-300 mb-2">Podnieś przód o 1-2&quot; bez kitów — fabryczne torsion bars.</p>
                 <ol className="text-sm text-neutral-300 space-y-1 list-decimal list-inside">
                   <li>Znajdź śruby regulacyjne przy krzyżownicy (18mm)</li>
                   <li>Kręć zgodnie z ruchem wskazówek = wyżej</li>
-                  <li>2-3 obroty = ~1" wysokości</li>
+                  <li>2-3 obroty = ~1&quot; wysokości</li>
                   <li>Kręć równo po obu stronach</li>
                   <li>Zrób geometrię po regulacji</li>
                 </ol>
-                <p className="text-xs text-neutral-500 mt-2">Max 2" — więcej = zużycie części i twarda jazda</p>
+                <p className="text-xs text-neutral-500 mt-2">Max 2&quot; — więcej = zużycie części i twarda jazda</p>
               </div>
             </div>
 
             <div className="bg-neutral-950 border border-white/10 p-4 mb-4">
               <h3 className="font-semibold text-silver-400 mb-2">3. SPRAWDŹ PRZEŁOŻENIE OSI BEZ ROZBIERANIA</h3>
-              <button type="button" onClick={() => setLightbox('/tip-axle-ratio-guide.svg')} aria-label="Powiększ schemat testu przełożenia" className="block w-full my-4"><img src="/tip-axle-ratio-guide.svg" alt="Otwarty mechanizm: jedno koło nieruchome, drugie dwa obroty; liczymy obroty wału" className="w-full h-auto" /></button>
+              <button type="button" onClick={() => setLightbox('/tip-axle-ratio-guide.svg')} aria-label="Powiększ schemat testu przełożenia" className="block w-full my-4"><img loading="lazy" src="/tip-axle-ratio-guide.svg" alt="Otwarty mechanizm: jedno koło nieruchome, drugie dwa obroty; liczymy obroty wału" className="w-full h-auto" /></button>
               <p className="text-sm text-neutral-300 mb-2">Najpierw odczytaj RPO. Jeśli most był zmieniany, kod może nie odpowiadać obecnemu przełożeniu.</p>
               <p className="text-sm text-silver-200 mb-2">Próba wymaga rozpoznania mechanizmu i bezpiecznego podparcia auta. Równe, twarde podłoże, kliny pod kołami pozostającymi na ziemi i podpory o odpowiedniej nośności w punktach zalecanych przez producenta. Nie pracuj pod autem opartym wyłącznie na podnośniku. Silnik wyłączony; koła obracaj tylko ręcznie. Zabezpiecz auto przed przetoczeniem przed ustawieniem skrzyni w N i zwolnieniem hamulca postojowego. Jeśli nie potrafisz bezpiecznie przygotować auta, zleć próbę warsztatowi.</p>
               <ul className="text-sm text-neutral-300 space-y-2 list-disc list-inside">
@@ -1144,7 +1145,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
 
             <div className="bg-neutral-950 border border-white/10 p-4 mb-4">
               <h3 className="font-semibold text-silver-400 mb-2">5. KODY RPO W SCHOWKU</h3>
-              <button type="button" onClick={() => setLightbox('/tip-rpo-guide.svg')} aria-label="Powiększ schemat naklejki RPO" className="block w-full my-4"><img src="/tip-rpo-guide.svg" alt="Schemat schowka pasażera i przykładowej naklejki: GT4 oznacza przełożenie 3,73" className="w-full h-auto" /></button>
+              <button type="button" onClick={() => setLightbox('/tip-rpo-guide.svg')} aria-label="Powiększ schemat naklejki RPO" className="block w-full my-4"><img loading="lazy" src="/tip-rpo-guide.svg" alt="Schemat schowka pasażera i przykładowej naklejki: GT4 oznacza przełożenie 3,73" className="w-full h-auto" /></button>
               <p className="text-xs text-neutral-400 mb-3">Schemat lokalizacji jest poglądowy. Kody na ilustracji są przykładem, nie danymi Twojego auta. RPO opisuje wyposażenie fabryczne, nie późniejsze przeróbki. <a href="https://differentials.com/gm-axle-ratio-identification-codes/" target="_blank" rel="noopener noreferrer" className="underline">Źródło kodów przełożeń</a></p>
               <p className="text-sm text-neutral-300 mb-2">Naklejka w schowku zawiera wszystkie opcje fabryczne.</p>
               <div className="text-sm text-neutral-300">
@@ -1193,7 +1194,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
                 <li>• Wartość: 20A</li>
                 <li>• Zasila: pompę paliwa i PCM</li>
               </ul>
-              <p className="text-xs text-neutral-500 mt-2">Częsta przyczyna "nie odpala" — prosty test</p>
+              <p className="text-xs text-neutral-500 mt-2">Częsta przyczyna &quot;nie odpala&quot; — prosty test</p>
             </div>
 
             <div className="bg-neutral-950 border border-white/10 p-4 mb-4">
@@ -1237,7 +1238,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             </div>
             <div className="bg-neutral-950 border border-white/10 p-4">
               <h3 className="font-semibold text-silver-400 mb-2">6. RESET ADAPTACJI SKRZYNI 4L60E</h3>
-              <p className="text-sm text-neutral-300 mb-2">Po wymianie ATF skrzynia "uczy się" od nowa.</p>
+              <p className="text-sm text-neutral-300 mb-2">Po wymianie ATF skrzynia &quot;uczy się&quot; od nowa.</p>
               <ol className="text-sm text-neutral-300 space-y-1 list-decimal list-inside">
                 <li>Odłącz akumulator na 30 minut</li>
                 <li>Podłącz i uruchom silnik</li>
