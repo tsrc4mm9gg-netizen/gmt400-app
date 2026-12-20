@@ -84,7 +84,7 @@ export const USZCZELKI_PARTS: GuidePart[] = [
     id: 'pompa-wody', name: 'Pompa wody', number: 'ACDelco 252-711', gmNumber: '88926225',
     fitment: '4.3/5.0/5.7 Vortec 1996–1999 (wg katalogu części na stronie)',
     note: 'Wymieniaj z nowymi uszczelkami; śruby pompy 41 N·m (manual 1999 tom 2, s. 6-709).',
-    search: 'ACDelco 252-711 water pump',
+    asin: 'B000C9NPBA', search: 'ACDelco 252-711 water pump',
   },
   {
     id: 'dexcool', name: 'Płyn chłodniczy DEX-COOL (koncentrat lub gotowy 50/50)', number: 'DEX-COOL',
@@ -96,7 +96,7 @@ export const USZCZELKI_PARTS: GuidePart[] = [
     id: 'rtv', name: 'Masa uszczelniająca RTV do „china walls” (odporna na olej i płyn)', number: 'GM 12346141 / RTV',
     fitment: 'przednia i tylna krawędź bloku pod kolektorem',
     note: 'Manual każe wałek 5 mm przedłużony 13 mm na uszczelki (s. 6-208–6-209). Nadmiar masy szkodzi uszczelnieniu.',
-    search: 'Permatex Ultra Black RTV gasket maker',
+    asin: 'B0002UEN1U', search: 'Permatex Ultra Black RTV gasket maker',
   },
   {
     id: 'threadlock', name: 'Klej do gwintów śrub kolektora', number: 'GM 12345382',

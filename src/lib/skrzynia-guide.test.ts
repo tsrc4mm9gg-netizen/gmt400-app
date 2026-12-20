@@ -30,13 +30,15 @@ describe('przewodnik Skrzynia 4L60-E — drzewko decyzyjne', () => {
     }
   });
 
-  it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez niezweryfikowanych ASIN', () => {
+  it('linki afiliacyjne: ASIN = konkretny produkt, reszta wyszukiwanie, zawsze tag', () => {
     for (const part of SKRZYNIA_PARTS) {
       const href = partHref(part);
       expect(href).toContain('tag=gmt400pl-20');
-      expect(part.asin, part.id).toBeUndefined();
-      expect(href).toContain('amazon.de/s?k=');
+      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}?tag=gmt400pl-20`);
+      else expect(href).toContain('amazon.de/s?k=');
     }
+    // ASIN tylko zweryfikowane 20.12.2026 (lista dopasowań afiliacyjnych).
+    expect(SKRZYNIA_PARTS.filter(p => p.asin).map(p => p.id).sort()).toEqual(['filtr-tf289', 'solenoid-ab-24230298', 'vss-24203876']);
     for (const tool of SKRZYNIA_TOOLS) {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
       expect(toolHref(tool)).toContain('tag=gmt400pl-20');

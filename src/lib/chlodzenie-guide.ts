@@ -61,7 +61,7 @@ export const CHLODZENIE_PARTS: GuidePart[] = [
     id: 'pompa-252-711', name: 'Pompa wody ACDelco (GM 88926225)', number: 'ACDelco 252-711',
     fitment: '4.3/5.0/5.7 Vortec 1996–1999 wg katalogu części strony — zweryfikuj po VIN',
     note: 'Śruby pompy benzynowej 41 N·m (tom 2, s. 6-668). Uwaga na kierunek obrotu: pompa Vortec z paskiem serpentynowym nie jest zamienna ze starszymi pompami TBI.',
-    search: 'ACDelco 252-711 water pump Vortec',
+    asin: 'B000C9NPBA', search: 'ACDelco 252-711 water pump Vortec',
   },
   {
     id: 'korek-rc36', name: 'Korek chłodnicy ACDelco 103 kPa (15 psi)', number: 'ACDelco RC-36',

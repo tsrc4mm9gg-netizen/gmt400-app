@@ -30,13 +30,15 @@ describe('przewodnik Chłodzenie — drzewko decyzyjne', () => {
     }
   });
 
-  it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez niezweryfikowanych ASIN', () => {
+  it('linki afiliacyjne: ASIN = konkretny produkt, reszta wyszukiwanie, zawsze tag', () => {
     for (const part of CHLODZENIE_PARTS) {
       const href = partHref(part);
       expect(href).toContain('tag=gmt400pl-20');
-      expect(part.asin, part.id).toBeUndefined();
-      expect(href).toContain('amazon.de/s?k=');
+      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}?tag=gmt400pl-20`);
+      else expect(href).toContain('amazon.de/s?k=');
     }
+    // ASIN tylko zweryfikowane 20.12.2026 (lista dopasowań afiliacyjnych).
+    expect(CHLODZENIE_PARTS.filter(p => p.asin).map(p => p.id).sort()).toEqual(['pompa-252-711']);
     for (const tool of CHLODZENIE_TOOLS) {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
       expect(toolHref(tool)).toContain('tag=gmt400pl-20');
