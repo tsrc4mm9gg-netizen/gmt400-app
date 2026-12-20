@@ -50,3 +50,5 @@ test('diagnoza linkuje do przewodnika Felgi i opony', async ({ page }) => {
   const link = page.getByRole('link', { name: /Felgi i opony — drzewko decyzyjne/ }).first();
   await expect(link).toHaveAttribute('href', '/poradniki/felgi-opony');
 });
+
+// Ponowny bieg CI Mobile WebKit po failure run 50556080823 (spec lokalnie zielony Chromium 8/8).
