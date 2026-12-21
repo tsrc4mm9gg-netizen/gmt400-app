@@ -214,6 +214,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'napęd 4x4 NVG 246 NP8 AutoTrac AUTO enkoder TCCM C0327 C0374 AutoTrak II 12378396 skrzynka rozdzielcza',
       href: '/poradniki/naped-4x4',
     },
+    {
+      id: 'przewodnik:wnetrze',
+      Nazwa: 'Wnętrze GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400, deska 88–94 / 95–96 / 97–99, 1988–2000',
+      Opis: 'Drzewko decyzyjne wnętrza: pęknięta deska (nakładka DashSkin/Coverlay, naprawa, nowa LMC 39-2442/39-2443, używana), poduszka pasażera i SIR, kolor ze SPID/RPO (52I niepewne), fotele i elektryka, panele drzwi, podsufitka, dywan i wygłuszenie, wilgoć, skrzypienia, czyszczenie.',
+      Objawy: 'pęknięta deska, opadająca podsufitka, zapadnięty fotel, mokry dywan, stęchlizna, skrzypienia, luźny panel drzwi',
+      Rozwiązanie: 'nakładka DashSkin/Coverlay, deska LMC 39-2442/39-2443, pokrowce Coverking/CalTrend, pianka fotela, klipsy paneli, folia wodna, materiał podsufitki, dywan formowany',
+      Lata: '1988–2000',
+      Slowa: 'wnetrze deska rozdzielcza peknieta nakladka DashSkin Coverlay LMC 39-2442 39-2443 SPID RPO 52I kolor trim fotele pianka poszycie pokrowce panel drzwi podsufitka dywan wygluszenie wilgoc skrzypienia SIR poduszka',
+      href: '/poradniki/wnetrze',
+    },
   ];
 }
 

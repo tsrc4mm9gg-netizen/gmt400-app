@@ -103,6 +103,7 @@ export default function RozruchGuidePage() {
           {[
             ['/silniki/5-7-vortec-l31', 'Karta silnika L31'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
+            ['/poradniki/wnetrze', 'Przewodnik: wnętrze'],
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/chlodzenie', 'Przewodnik: chłodzenie'],

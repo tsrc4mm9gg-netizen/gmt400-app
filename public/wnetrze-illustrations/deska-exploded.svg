@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.5"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f"/>
+
+<line x1="512" y1="90" x2="512" y2="680" stroke="#6fc3df" stroke-width="2" stroke-dasharray="14 10"/>
+<path d="M150 210 Q512 120 874 210 L874 300 Q512 240 150 300 Z" fill="url(#h)" opacity="0.55" stroke="#d7e6f5" stroke-width="5"/>
+<path d="M210 235 L360 225 M664 225 L814 235" stroke="#f5a623" stroke-width="4"/>
+<rect x="190" y="350" width="300" height="130" rx="18" fill="#0a1f38" stroke="#d7e6f5" stroke-width="4"/>
+<circle cx="270" cy="415" r="38" fill="none" stroke="#6fc3df" stroke-width="4"/><circle cx="390" cy="415" r="38" fill="none" stroke="#6fc3df" stroke-width="4"/>
+<rect x="560" y="350" width="280" height="130" rx="18" fill="#0a1f38" stroke="#f5a623" stroke-width="4"/>
+<path d="M590 415 L810 415 M700 365 L700 465" stroke="#f5a623" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="560" y="530" width="280" height="90" rx="12" fill="none" stroke="#d7e6f5" stroke-width="4"/>
+<line x1="590" y1="575" x2="810" y2="575" stroke="#6fc3df" stroke-width="3"/>
+<circle cx="300" cy="580" r="62" fill="none" stroke="#d7e6f5" stroke-width="6"/><circle cx="300" cy="580" r="18" fill="none" stroke="#f5a623" stroke-width="4"/>
+<path d="M300 580 L245 545 M300 580 L355 545 M300 580 L300 635" stroke="#d7e6f5" stroke-width="5"/>
+<path d="M512 310 L512 340 M340 490 L340 515 M700 490 L700 520" stroke="#f5a623" stroke-width="3" marker-end="url(#ar)"/>
+<circle cx="150" cy="255" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="150" cy="255" r="4" fill="#f5a623"/><circle cx="874" cy="255" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="874" cy="255" r="4" fill="#f5a623"/><circle cx="700" cy="415" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="700" cy="415" r="4" fill="#f5a623"/><circle cx="300" cy="415" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="300" cy="415" r="4" fill="#f5a623"/></svg>
