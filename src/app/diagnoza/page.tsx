@@ -212,6 +212,41 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Kierownica i zawieszenie" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '1988–2000 · dry park' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/pcm-0411" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Swap PCM 0411 — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">PCM 12200411 zamiast Black Box 1996–2000: czy warto, własna tabela pinów z manuali GM, kalibracja, Passlock i CKP learn P1336.</span>
+            <EntryBadges label="Zakres przewodnika Swap PCM 0411" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '12200411 · 1996–2000' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/wycieraczki" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Wycieraczki — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Parkują gdzie popadnie, nie wyłączają się, brak trybu przerywanego i spryskiwacza. Zimne luty płytki pulse board: przelutowanie zamiast wymiany, pomiary pinów, warianty 1988–1990 i 1991+.</span>
+            <EntryBadges label="Zakres przewodnika Wycieraczki" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Pulse board · zimne luty' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/przewody-chlodnicy-oleju" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Przewody chłodnicy oleju — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Plama pod przodem, wycieki na zagniotach, plastikowe klipsy szybkozłączy, nagła utrata ciśnienia. Przewody fabryczne, AN/PTFE albo delete z konsekwencjami przy holowaniu.</span>
+            <EntryBadges label="Zakres przewodnika przewodów chłodnicy oleju" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Zagnioty · klipsy · AN/PTFE · delete' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/drac-vssb" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">DRAC/VSSB — drzewko decyzyjne i kalkulator DIP</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Licznik kłamie po zmianie opon lub mostu. Kalkulator DIP 1992–1995, licznik 88–91, PCM 96+, test czujnika VSS i korekta GPS.</span>
+            <EntryBadges label="Zakres przewodnika DRAC VSSB" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Kalkulator DIP · VSS · GPS' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/korozja-progow" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Korozja progów — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Bąble pod lakierem, miękki próg i narożnik kabiny, woda w kabinie, ocena przed zakupem. Panele Sherman/OER, spawanie, wosk do profili, drożne dreny.</span>
+            <EntryBadges label="Zakres przewodnika Korozja progów" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Progi · narożniki · zima' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">

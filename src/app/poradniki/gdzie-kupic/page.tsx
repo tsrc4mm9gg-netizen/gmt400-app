@@ -97,6 +97,7 @@ export default function GdzieKupicGuidePage() {
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/chlodzenie', 'Przewodnik: chłodzenie'],
+            ['/poradniki/przewody-chlodnicy-oleju', 'Przewodnik: przewody chłodnicy oleju'],
             ['/poradniki/hamulce-abs', 'Przewodnik: hamulce i ABS'],
             ['/poradniki/naped-4x4', 'Przewodnik: napęd 4x4'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
