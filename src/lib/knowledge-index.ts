@@ -262,6 +262,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'hvac klima klimatyzacja ogrzewanie nagrzewnica parownik silownik klapy blend door mode recirc recyrkulacja klika pod deska dmuchawa rezystor 604-107 15-60059 15-6794 C60 C69',
       href: '/poradniki/hvac',
     },
+    {
+      id: 'przewodnik:przewody-chlodnicy-oleju',
+      Nazwa: 'Przewody chłodnicy oleju GMT400 — wycieki, AN/PTFE, delete',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 z chłodnicą oleju silnikowego, 1988–2000, silniki 5.0/5.7, 7.4 i 6.5 diesel',
+      Opis: 'Drzewko decyzyjne przewodów chłodnicy oleju: plama pod przodem i ubytek oleju, wycieki na zagniotach guma-metal, plastikowe klipsy szybkozłączy i żółty pasek, adapter filtra, nagła utrata ciśnienia, wymiana na przewody fabryczne, przebudowa AN/PTFE, delete z konsekwencjami przy holowaniu oraz kontrola ciśnienia manometrem.',
+      Objawy: 'plama oleju pod przodem, ubywa oleju, cieknie na zagniocie, mokry adapter filtra, zero ciśnienia oleju, dym spod maski, ślad oleju za autem',
+      Rozwiązanie: 'przewody Sunsong 5801010 / Dorman 625-123, złączki Dorman 800-705 i 800-701, nowe klipsy, uszczelka adaptera, przewody AN/PTFE, delete tylko z wskaźnikiem temperatury oleju',
+      Lata: '1988–2000',
+      Slowa: 'przewody chlodnicy oleju oil cooler lines wyciek zagniot klips szybkozlacze adapter filtra AN PTFE delete usuniecie chlodnicy holowanie cisnienie oleju 5801010 625-123 800-705',
+      href: '/poradniki/przewody-chlodnicy-oleju',
+    },
   ];
 }
 
