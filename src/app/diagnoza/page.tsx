@@ -150,6 +150,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/tylny-most" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Tylny most i G80 Gov-Loc — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Jedno koło się kręci, wycie z tyłu, wyciek, jaki mam most i przełożenie. G80 bez friction modifier, swap 14-bolt SF, hałasy drive/float/coast.</span>
+            <EntryBadges label="Zakres przewodnika Tylny most i G80" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '10-bolt · 14-bolt · G80' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/konwersja-mpfi" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Konwersja CSFI→MPFI — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Czy poppety są winne, który zestaw wybrać i jak go zamontować. Pomiary, TSB 00-06-04-003B, momenty 5→10 N·m, rozruch i skan po montażu.</span>
@@ -196,6 +203,48 @@ export default async function Page() {
             <span className="font-semibold">Światła 4-Hi — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Mijania razem z drogowymi: jeden przekaźnik albo pełna wiązka. Obwody 11/12, masy G112/G113, HB3/HB4, DRL, homologacja w Polsce.</span>
             <EntryBadges label="Zakres przewodnika Światła 4-Hi" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '9005/9006 · przekaźnik' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/kierownica-zawieszenie" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Kierownica i zawieszenie — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Luz na kierownicy, auto pływa, ściąga, stuka, zjada opony. Test dry park, pitman/idler, drążki, sworznie, rag joint, geometria i momenty z manuala.</span>
+            <EntryBadges label="Zakres przewodnika Kierownica i zawieszenie" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '1988–2000 · dry park' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/pcm-0411" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Swap PCM 0411 — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">PCM 12200411 zamiast Black Box 1996–2000: czy warto, własna tabela pinów z manuali GM, kalibracja, Passlock i CKP learn P1336.</span>
+            <EntryBadges label="Zakres przewodnika Swap PCM 0411" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '12200411 · 1996–2000' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/wycieraczki" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Wycieraczki — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Parkują gdzie popadnie, nie wyłączają się, brak trybu przerywanego i spryskiwacza. Zimne luty płytki pulse board: przelutowanie zamiast wymiany, pomiary pinów, warianty 1988–1990 i 1991+.</span>
+            <EntryBadges label="Zakres przewodnika Wycieraczki" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Pulse board · zimne luty' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/przewody-chlodnicy-oleju" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Przewody chłodnicy oleju — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Plama pod przodem, wycieki na zagniotach, plastikowe klipsy szybkozłączy, nagła utrata ciśnienia. Przewody fabryczne, AN/PTFE albo delete z konsekwencjami przy holowaniu.</span>
+            <EntryBadges label="Zakres przewodnika przewodów chłodnicy oleju" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Zagnioty · klipsy · AN/PTFE · delete' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/drac-vssb" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">DRAC/VSSB — drzewko decyzyjne i kalkulator DIP</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Licznik kłamie po zmianie opon lub mostu. Kalkulator DIP 1992–1995, licznik 88–91, PCM 96+, test czujnika VSS i korekta GPS.</span>
+            <EntryBadges label="Zakres przewodnika DRAC VSSB" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Kalkulator DIP · VSS · GPS' }]} />
+          </Link>
+        </li>
+        <li>
+          <Link href="/poradniki/korozja-progow" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Korozja progów — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Bąble pod lakierem, miękki próg i narożnik kabiny, woda w kabinie, ocena przed zakupem. Panele Sherman/OER, spawanie, wosk do profili, drożne dreny.</span>
+            <EntryBadges label="Zakres przewodnika Korozja progów" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Progi · narożniki · zima' }]} />
           </Link>
         </li>
       </ul>

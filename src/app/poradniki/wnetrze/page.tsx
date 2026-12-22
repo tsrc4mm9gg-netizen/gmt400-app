@@ -95,6 +95,8 @@ export default function WnetrzeGuidePage() {
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
             ['/poradniki/hvac', 'Przewodnik: HVAC'],
             ['/poradniki/drzwi', 'Przewodnik: opadające drzwi'],
+            ['/poradniki/wycieraczki', 'Przewodnik: wycieraczki (manetka)'],
+            ['/poradniki/korozja-progow', 'Przewodnik: korozja progów'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/momenty-dokrecania', 'Momenty dokręcania'],
             ['/diagnoza', 'Diagnoza objawów'],
