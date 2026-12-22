@@ -64,16 +64,16 @@ jobs:
           key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-webkit
 
       - id: tooling
-        timeout-minutes: 15
+        timeout-minutes: 25
         env:
           BROWSER: webkit
         run: |
           # Każda próba ograniczona czasowo, jedna ponowna próba — wcześniej krok potrafił wisieć do limitu joba
           install_tooling() {
             timeout 240 npm install --no-save --package-lock=false --no-audit --no-fund "@playwright/test@${PLAYWRIGHT_VERSION}" &&
-            timeout 360 npx playwright install --with-deps "$BROWSER"
+            timeout 600 npx playwright install --with-deps "$BROWSER"
           }
-          install_tooling || { echo 'Instalacja Playwright: ponowna próba'; sleep 10; install_tooling; }
+          install_tooling || { echo 'Instalacja Playwright: ponowna próba'; sudo pkill -9 apt-get || true; sudo pkill -9 dpkg || true; sleep 5; sudo rm -f /var/lib/dpkg/lock-frontend /var/cache/apt/archives/lock /var/lib/dpkg/lock; sudo dpkg --configure -a || true; install_tooling; }
 
       - id: server
         run: |
@@ -216,16 +216,16 @@ jobs:
           key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-${{ matrix.browser }}
 
       - id: tooling
-        timeout-minutes: 15
+        timeout-minutes: 25
         env:
           BROWSER: ${{ matrix.browser }}
         run: |
           # Każda próba ograniczona czasowo, jedna ponowna próba — wcześniej krok potrafił wisieć do limitu joba
           install_tooling() {
             timeout 240 npm install --no-save --package-lock=false --no-audit --no-fund "@playwright/test@${PLAYWRIGHT_VERSION}" &&
-            timeout 360 npx playwright install --with-deps "$BROWSER"
+            timeout 600 npx playwright install --with-deps "$BROWSER"
           }
-          install_tooling || { echo 'Instalacja Playwright: ponowna próba'; sleep 10; install_tooling; }
+          install_tooling || { echo 'Instalacja Playwright: ponowna próba'; sudo pkill -9 apt-get || true; sudo pkill -9 dpkg || true; sleep 5; sudo rm -f /var/lib/dpkg/lock-frontend /var/cache/apt/archives/lock /var/lib/dpkg/lock; sudo dpkg --configure -a || true; install_tooling; }
 
       - id: server
         run: |
