@@ -274,6 +274,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'drzwi opadaja sworznie tuleje zawiasy rolka sprezyna ogranicznik zamek striker klamka uszczelka Dorman 38416 LMC 31-2701 GM 16632192 Cunningham J 36604',
       href: '/poradniki/drzwi',
     },
+    {
+      id: 'przewodnik:swiatla-4hi',
+      Nazwa: 'Światła 4-Hi GMT400 — mijania z drogowymi, wiązka przekaźnikowa',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 quad/composite HB4+HB3, 1988–2000',
+      Opis: 'Drzewko decyzyjne 4-Hi: jeden przekaźnik (30 z akumulatora przez bezpiecznik, 87 na mijania obwód 12 tan, 86 z drogowych obwód 11 jasnozielony, 85 masa) albo pełna wiązka 2 przekaźników. Pomiary napięcia, masy G112/G113, żarówki HB4/9006 i HB3/9005, DRL, ustawianie 7,62 m, homologacja i przegląd w Polsce.',
+      Objawy: 'słabe światła, mijania gasną przy drogowych, ciemno przed maską na drogowych, grzejący się wyłącznik świateł, spadek napięcia na żarówce',
+      Rozwiązanie: 'przekaźnik 40 A, bezpiecznik 15 A, przewód 14 AWG, wiązka 9005/9006, żarówki HB4/9006 i HB3/9005, naprawa mas i wtyczek, wyłącznik odcinający',
+      Lata: '1988–2000',
+      Slowa: 'swiatla 4-hi 4hi mijania drogowe przekaznik wiazka 9005 9006 HB3 HB4 tan jasnozielony obwod 11 12 DRL ustawianie reflektorow homologacja',
+      href: '/poradniki/swiatla-4hi',
+    },
   ];
 }
 

@@ -40,4 +40,5 @@ config.testMatch.push('przewodnik-zamiennosc.spec.cjs');
 config.testMatch.push('przewodnik-gdzie-kupic.spec.cjs');
 config.testMatch.push('przewodnik-hvac.spec.cjs');
 config.testMatch.push('przewodnik-drzwi.spec.cjs');
+config.testMatch.push('przewodnik-swiatla-4hi.spec.cjs');
 module.exports = config;
