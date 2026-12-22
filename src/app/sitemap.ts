@@ -58,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/poradniki/rozruch-ladowanie`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/hamulce-abs`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/naped-4x4`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/poradniki/tylny-most`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/konwersja-mpfi`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/wnetrze`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/zamiennosc`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
