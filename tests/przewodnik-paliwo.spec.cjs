@@ -3,6 +3,7 @@
 // Brak przewijania w bok.
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
+const { answer, back } = require('./helpers/guide.cjs');
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 test('przewodnik /poradniki/paliwo-csfi: hero, drzewko, grafiki, części', async ({ page }) => {
@@ -21,32 +22,32 @@ test('przewodnik /poradniki/paliwo-csfi: hero, drzewko, grafiki, części', asyn
 
 test('drzewko: trudny rozruch → dobijanie → spadek ciśnienia → regulator z linkiem', async ({ page }) => {
   await page.goto(BASE + '/poradniki/paliwo-csfi');
-  await page.getByTestId('guide-answer-A1').click();
-  await page.getByTestId('guide-answer-H1').click();
-  await page.getByTestId('guide-answer-C4').click();
+  await answer(page, 'A1');
+  await answer(page, 'H1');
+  await answer(page, 'C4');
   await expect(page.getByTestId('guide-node-title')).toContainText('spada po wyłączeniu');
-  await page.getByTestId('guide-answer-R4').click();
+  await answer(page, 'R4');
   await expect(page.getByTestId('guide-node-title')).toContainText('regulator ciśnienia');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-regulator');
   await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B005OVBYH8\?tag=gmt400pl-20/);
-  await page.getByTestId('guide-back').click();
+  await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('spada po wyłączeniu');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 
 test('drzewko: kody P0171+P0174 → bilans wtrysków → poppet TSB → konwersja MFI', async ({ page }) => {
   await page.goto(BASE + '/poradniki/paliwo-csfi');
-  await page.getByTestId('guide-answer-A4').click();
-  await page.getByTestId('guide-answer-K1').click();
-  await page.getByTestId('guide-answer-K2').click();
+  await answer(page, 'A4');
+  await answer(page, 'K1');
+  await answer(page, 'K2');
   await expect(page.getByTestId('guide-node-title')).toContainText('P0171 + P0174');
   await expect(page.getByTestId('guide-links').getByRole('link', { name: 'Kod P0171' })).toHaveAttribute('href', '/kody-obd/p0171');
-  await page.getByTestId('guide-answer-C5').click();
+  await answer(page, 'C5');
   await expect(page.getByText('±1,5 psi (10 kPa) od średniej').first()).toBeVisible();
-  await page.getByTestId('guide-answer-T1').click();
+  await answer(page, 'T1');
   await expect(page.getByTestId('guide-node-title')).toContainText('TSB 00-06-04-003B');
-  await page.getByTestId('guide-answer-R5').click();
+  await answer(page, 'R5');
   await expect(page.getByTestId('guide-node-title')).toContainText('Konwersja CSFI');
   const mfi = page.getByTestId('guide-part-mfi-v8');
   await expect(mfi).toHaveAttribute('href', /amazon\.de\/dp\/B000NW8EU8\?tag=gmt400pl-20/);

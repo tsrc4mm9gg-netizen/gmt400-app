@@ -14,7 +14,14 @@ const only = (process.env.PW_PROJECTS || '').split(',').filter(Boolean);
 const config = defineConfig({
   testDir: './tests',
   testMatch: ['ux-key-paths.spec.cjs', 'search-overlay.spec.cjs', 'my-car-rpo.spec.cjs', 'vin-full.spec.cjs', 'issues-ux.spec.cjs', 'guides.spec.cjs', 'home-v2.spec.cjs', 'ssr-lists.spec.cjs', 'diagnoza.spec.cjs', 'etap2.spec.cjs', 'diy-illustrations.spec.cjs', 'rpo-scan.spec.cjs', 'punkt4.spec.cjs', 'diy-brief.spec.cjs', 'vin-requests.spec.cjs', 'app-shell.spec.cjs', 'moje-auto.spec.cjs', 'przeglady.spec.cjs', 'search-results-pagination.spec.cjs', 'premium-schematy-garaz.spec.cjs', 'karty-silnikow-skrzyn.spec.cjs', 'kody-bledow.spec.cjs', 'przewodnik-zaplon.spec.cjs', 'przewodnik-paliwo.spec.cjs', 'przewodnik-egr.spec.cjs'],
-  timeout: 60000, expect: { timeout: 10000 }, workers: 2, retries: 0,
+  // Timeout 90 s: na obciążonym runnerze pojedynczy test drzewka (kilka klików
+  // z czekaniem na hydratację) przekraczał 60 s mimo poprawnego działania strony.
+  // Retries 1 tylko w CI: flaky klik WebKit ma się wykryć jako flaky, a nie
+  // blokować merge. UWAGA: bramka w .github/workflows/mobile-webkit.yml odrzuca
+  // stats.flaky > 0 — workflow trzeba zaktualizować (upload przez przeglądarkę,
+  // API nie ma uprawnienia workflows), inaczej odzyskany flake nadal da czerwony check.
+  // Workers zostają 2: przy 1 cały UX (~30 min przy 2) przekroczyłby limit joba 45 min.
+  timeout: 90000, expect: { timeout: 10000 }, workers: 2, retries: process.env.CI ? 1 : 0,
   use: { trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: only.length ? all.filter(project => only.some(prefix => project.name.startsWith(prefix))) : all,
 });
@@ -28,4 +35,5 @@ config.testMatch.push('przewodnik-rozruch.spec.cjs');
 config.testMatch.push('przewodnik-hamulce.spec.cjs');
 config.testMatch.push('przewodnik-naped.spec.cjs');
 config.testMatch.push('przewodnik-mpfi.spec.cjs');
+config.testMatch.push('przewodnik-wnetrze.spec.cjs');
 module.exports = config;

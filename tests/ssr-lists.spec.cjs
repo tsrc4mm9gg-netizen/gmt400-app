@@ -59,6 +59,13 @@ test('SSR: hydratacja bez błędów/ostrzeżeń w konsoli i bez przesunięć uk�
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} przewija się w poziomie`).toBeLessThanOrEqual(1);
   }
-  expect(messages.filter(m => !/Failed to load resource|\/api\/notion|NOTION/i.test(m))).toEqual([]);
+  // Wąski, jawny wyjątek (AGENTS pkt 20): WebKit w CI zgłasza jako pageerror
+  // zablokowany prefetch RSC Next.js („…?_rsc=… due to access control checks”)
+  // na lokalnym originie testowym 127.0.0.1. To szum środowiska testowego,
+  // nie błąd hydratacji treści; filtrujemy wyłącznie ten konkretny komunikat.
+  const hydrationErrors = messages.filter(m =>
+    !/Failed to load resource|\/api\/notion|NOTION/i.test(m) &&
+    !/^pageerror: .*\?_rsc=[^ ]* due to access control checks\.?$/.test(m));
+  expect(hydrationErrors).toEqual([]);
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
 });
