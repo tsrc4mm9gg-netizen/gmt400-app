@@ -42,4 +42,5 @@ config.testMatch.push('przewodnik-hvac.spec.cjs');
 config.testMatch.push('przewodnik-drzwi.spec.cjs');
 config.testMatch.push('przewodnik-swiatla-4hi.spec.cjs');
 config.testMatch.push('przewodnik-kierownica.spec.cjs');
+config.testMatch.push('przewodnik-tylny-most.spec.cjs');
 module.exports = config;
