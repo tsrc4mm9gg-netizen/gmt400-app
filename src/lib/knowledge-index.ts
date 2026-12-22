@@ -286,6 +286,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'swiatla 4-hi 4hi mijania drogowe przekaznik wiazka 9005 9006 HB3 HB4 tan jasnozielony obwod 11 12 DRL ustawianie reflektorow homologacja',
       href: '/poradniki/swiatla-4hi',
     },
+    {
+      id: 'przewodnik:kierownica-zawieszenie',
+      Nazwa: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 C/K 2WD i 4WD, 1988–2000',
+      Opis: 'Drzewko decyzyjne luzu kierownicy: test dry park, pitman i idler (limit 2 mm), końcówki drążków, sworznie wahaczy (limit 3,18 mm, warianty dolnego), rag joint i wałek Jeep XJ, przekładnia, tuleje, geometria i momenty z manuala GM 1999.',
+      Objawy: 'luz na kierownicy, auto pływa po drodze, ściąga, stukanie przy skręcie, nierówne zużycie opon, drgania kierownicy, shimmy',
+      Rozwiązanie: 'pitman i idler, końcówki drążków, sworznie Mevotech TTX, rag joint, przekładnia, tuleje wahaczy, geometria kół, moment pitmana 250 N·m',
+      Lata: '1988–2000',
+      Slowa: 'kierownica luz zawieszenie dry park pitman idler drazki koncowki sworznie wahacze rag joint przekladnia geometria shimmy plywa',
+      href: '/poradniki/kierownica-zawieszenie',
+    },
   ];
 }
 
