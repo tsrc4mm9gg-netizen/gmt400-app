@@ -262,6 +262,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'hvac klima klimatyzacja ogrzewanie nagrzewnica parownik silownik klapy blend door mode recirc recyrkulacja klika pod deska dmuchawa rezystor 604-107 15-60059 15-6794 C60 C69',
       href: '/poradniki/hvac',
     },
+    {
+      id: 'przewodnik:wycieraczki',
+      Nazwa: 'Wycieraczki GMT400 — pulse board, zimne luty, spryskiwacz',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000, warianty silniczka 1988–1990 i 1991+, tylna wycieraczka Tahoe/Suburban',
+      Opis: 'Drzewko decyzyjne wycieraczek: parkowanie gdzie popadnie, brak wyłączania, brak trybu przerywanego i spryskiwacza jako zimne luty płytki pulse board, przelutowanie zamiast wymiany, pomiary pinów A–E, rezystancja manetki, mechanika ramion i tylna wycieraczka SUV.',
+      Objawy: 'wycieraczki parkują gdzie popadnie, nie wyłączają się, brak przerywanego, brak spryskiwacza, wycieraczki martwe, przeskakiwanie i smugi',
+      Rozwiązanie: 'przelutowanie płytki pulse board, Dorman 906-136, ACDelco 19254082, silniczek 1991+, pompka spryskiwacza, manetka, pióra 18 cali',
+      Lata: '1988–2000',
+      Slowa: 'wycieraczki pulse board zimne luty parkowanie spryskiwacz manetka delay przerywany 906-136 19254082 silniczek wycieraczek pompka piora',
+      href: '/poradniki/wycieraczki',
+    },
   ];
 }
 
