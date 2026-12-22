@@ -92,6 +92,7 @@ export default function NapedGuidePage() {
             ['/poradniki/hamulce-abs', 'Przewodnik: hamulce i ABS'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/poradniki/gdzie-kupic', 'Przewodnik: gdzie kupić części'],
+            ['/poradniki/felgi-opony', 'Przewodnik: felgi i opony'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
             ['/skrzynie/4l60-e', 'Karta skrzyni 4L60-E'],
             ['/skrzynie/4l80-e', 'Karta skrzyni 4L80-E'],

@@ -247,6 +247,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Korozja progów" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Progi · narożniki · zima' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/felgi-opony" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Felgi i opony — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Rozmiar fabryczny ze SPID, ET i backspacing, 285 bez lifta, ocieranie przy skręcie. Moment kół 170 N·m, ciśnienia, rotacja.</span>
+            <EntryBadges label="Zakres przewodnika Felgi i opony" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '6×139,7 · M14×1,5' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">
