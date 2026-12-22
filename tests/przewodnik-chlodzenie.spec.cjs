@@ -3,16 +3,8 @@
 // Brak przewijania w bok.
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
+const { answer, back } = require('./helpers/guide.cjs');
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-// Klik w odpowiedź drzewka z ponowieniem: na wolnym WebKit klik przed hydratacją
-// Reacta ginie, więc ponawiamy, aż tytuł węzła się zmieni.
-const answer = async (page, id, title) => {
-  await expect(async () => {
-    const btn = page.getByTestId(`guide-answer-${id}`).first();
-    if (await btn.isVisible().catch(() => false)) await btn.click({ timeout: 2000 }).catch(() => {});
-    await expect(page.getByTestId('guide-node-title')).toContainText(title, { timeout: 2000 });
-  }).toPass({ timeout: 30000 });
-};
 
 test('przewodnik /poradniki/chlodzenie: hero, drzewko, grafiki, części', async ({ page }) => {
   const res = await page.goto(BASE + '/poradniki/chlodzenie');
@@ -37,7 +29,7 @@ test('drzewko: korek → podstawy → sprzęgło → wymiana sprzęgła', async 
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-sprzeglo-wentylatora');
   await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
-  await page.getByTestId('guide-back').click();
+  await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('Test sprzęgła');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

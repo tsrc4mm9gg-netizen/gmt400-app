@@ -3,6 +3,7 @@
 // Brak przewijania w bok.
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
+const { answer, back } = require('./helpers/guide.cjs');
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 test('przewodnik /poradniki/zaplon: hero, drzewko, grafiki, części', async ({ page }) => {
@@ -20,30 +21,30 @@ test('przewodnik /poradniki/zaplon: hero, drzewko, grafiki, części', async ({ 
 
 test('drzewko: objaw → kod P0300 → kopułka i palec z linkiem afiliacyjnym', async ({ page }) => {
   await page.goto(BASE + '/poradniki/zaplon');
-  await page.getByTestId('guide-answer-W2').click();
+  await answer(page, 'W2');
   await expect(page.getByTestId('guide-node-title')).toContainText('Nierówna praca');
-  await page.getByTestId('guide-answer-M1').click();
-  await page.getByTestId('guide-answer-M7').click();
+  await answer(page, 'M1');
+  await answer(page, 'M7');
   await expect(page.getByTestId('guide-node-title')).toContainText('P0300');
-  await page.getByTestId('guide-answer-R3').click();
+  await answer(page, 'R3');
   await expect(page.getByTestId('guide-node-title')).toContainText('Wymień kopułkę i palec');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-zestaw-kopulka-palec');
   await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B01BGY73HQ\?tag=gmt400pl-20/);
   await expect(page.getByTestId('guide-links').getByRole('link', { name: 'Kod P0300' })).toHaveAttribute('href', '/kody-obd/p0300');
-  await page.getByTestId('guide-back').click();
+  await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('P0300');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 
 test('drzewko: kod P1345 prowadzi do cam retard i montażu rozdzielacza', async ({ page }) => {
   await page.goto(BASE + '/poradniki/zaplon');
-  await page.getByTestId('guide-answer-W4').click();
-  await page.getByTestId('guide-answer-K1').click();
-  await page.getByTestId('guide-answer-K2').click();
+  await answer(page, 'W4');
+  await answer(page, 'K1');
+  await answer(page, 'K2');
   await expect(page.getByTestId('guide-node-title')).toContainText('P1345');
   await expect(page.getByText('0° ± 2° przy 1000 obr/min').first()).toBeVisible();
-  await page.getByTestId('guide-answer-R8').click();
+  await answer(page, 'R8');
   await expect(page.getByTestId('guide-node-title')).toContainText('Zamontuj rozdzielacz jeszcze raz');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

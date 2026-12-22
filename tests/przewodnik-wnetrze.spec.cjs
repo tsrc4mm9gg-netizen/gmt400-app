@@ -2,14 +2,8 @@
 // grafiki blueprint, części z linkami afiliacyjnymi. Brak przewijania w bok.
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
+const { answer, back } = require('./helpers/guide.cjs');
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-const answer = async (page, id, title) => {
-  await expect(async () => {
-    const btn = page.getByTestId(`guide-answer-${id}`).first();
-    if (await btn.isVisible().catch(() => false)) await btn.click({ timeout: 2000 }).catch(() => {});
-    await expect(page.getByTestId('guide-node-title')).toContainText(title, { timeout: 2000 });
-  }).toPass({ timeout: 30000 });
-};
 
 test('przewodnik /poradniki/wnetrze: hero, drzewko, grafiki, części', async ({ page }) => {
   const res = await page.goto(BASE + '/poradniki/wnetrze');

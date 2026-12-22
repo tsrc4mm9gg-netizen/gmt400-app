@@ -3,6 +3,7 @@
 // Brak przewijania w bok.
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
+const { answer, back } = require('./helpers/guide.cjs');
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 test('przewodnik /poradniki/egr: hero, drzewko, grafiki, części', async ({ page }) => {
@@ -21,29 +22,29 @@ test('przewodnik /poradniki/egr: hero, drzewko, grafiki, części', async ({ pag
 
 test('drzewko: P0401 → odczyt kodów → test przepływu → kanały → czyszczenie', async ({ page }) => {
   await page.goto(BASE + '/poradniki/egr');
-  await page.getByTestId('guide-answer-A1').click();
-  await page.getByTestId('guide-answer-K1').click();
+  await answer(page, 'A1');
+  await answer(page, 'K1');
   await expect(page.getByTestId('guide-node-title')).toContainText('freeze frame');
-  await page.getByTestId('guide-answer-C1').click();
+  await answer(page, 'C1');
   await expect(page.getByTestId('guide-node-title')).toContainText('Test przepływu');
-  await page.getByTestId('guide-answer-C4').click();
+  await answer(page, 'C4');
   await expect(page.getByTestId('guide-node-title')).toContainText('Inspekcja kanałów');
-  await page.getByTestId('guide-answer-R1').click();
+  await answer(page, 'R1');
   await expect(page.getByTestId('guide-node-title')).toContainText('Czyszczenie kanałów');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-uszczelka-kolnierza');
   await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
-  await page.getByTestId('guide-back').click();
+  await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('Inspekcja kanałów');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 
 test('drzewko: delete → prawo → pełna instrukcja', async ({ page }) => {
   await page.goto(BASE + '/poradniki/egr');
-  await page.getByTestId('guide-answer-A5').click();
-  await page.getByTestId('guide-answer-D2').click();
+  await answer(page, 'A5');
+  await answer(page, 'D2');
   await expect(page.getByTestId('guide-node-title')).toContainText('konsekwencje prawne');
-  await page.getByTestId('guide-answer-R4').click();
+  await answer(page, 'R4');
   await expect(page.getByTestId('guide-node-title')).toContainText('pełna instrukcja');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
