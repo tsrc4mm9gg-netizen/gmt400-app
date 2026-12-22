@@ -263,6 +263,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/hvac',
     },
     {
+      id: 'przewodnik:drzwi',
+      Nazwa: 'Opadające drzwi GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400, drzwi przednie/tylne/access door, 1988–2000',
+      Opis: 'Drzewko decyzyjne opadających drzwi: test luzu, sworznie i tuleje Dorman 38416 / LMC 31-2701 / GM 16632192 / Cunningham, rolka i sprężyna ogranicznika, zamek i striker, klamki, uszczelki, zawiasy spawane i przykręcane, szczeliny i momenty z manuala GM 1999 tom 4.',
+      Objawy: 'opadające drzwi, trzaskanie drzwiami, grzechotanie drzwi, drzwi nie trzymają pozycji, klamka nie działa, zamek nie trzyma',
+      Rozwiązanie: 'zestaw sworzni i tulei, rolka Cunningham, sprężyna LMC 31-3101, striker LMC 29-7775, zamek LMC 29-7712/29-7713, zawiasy LMC 39-6620–39-6623, uszczelka LMC 38-8310',
+      Lata: '1988–2000',
+      Slowa: 'drzwi opadaja sworznie tuleje zawiasy rolka sprezyna ogranicznik zamek striker klamka uszczelka Dorman 38416 LMC 31-2701 GM 16632192 Cunningham J 36604',
+      href: '/poradniki/drzwi',
+    },
+    {
       id: 'przewodnik:kierownica-zawieszenie',
       Nazwa: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400 — przewodnik krok po kroku',
       Typ: 'Przewodnik',
