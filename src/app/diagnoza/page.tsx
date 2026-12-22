@@ -170,6 +170,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Zamienność części" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '1988–2000 · VIN/RPO' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/gdzie-kupic" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Gdzie kupić części — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Numer OE, VIN/RPO, sklepy PL/EU/USA, status RockAuto, cło/VAT ogólnie, zwroty i czerwone flagi sprzedawcy.</span>
+            <EntryBadges label="Zakres przewodnika Gdzie kupić części" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'PL · EU · USA' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">

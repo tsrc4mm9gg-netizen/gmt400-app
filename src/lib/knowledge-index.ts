@@ -238,6 +238,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'zamienność części czy pasuje interchange rocznik dawca VIN SPID RPO numer OE supersesja TBI Vortec 1995 4L60E NV4500 reduktor most hamulce JB deska PCM koła rozstaw',
       href: '/poradniki/zamiennosc',
     },
+    {
+      id: 'przewodnik:gdzie-kupic',
+      Nazwa: 'Gdzie kupić części do GMT400 — Polska, Europa, USA, RockAuto',
+      Typ: 'Przewodnik',
+      Model: 'Chevrolet/GMC GMT400, 1988–2000',
+      Opis: 'Drzewko decyzyjne zakupu części: numer OE, VIN i RPO, OE vs zamiennik vs używana, sklepy PL/EU/USA, status RockAuto po 12.08.2026, wysyłka i odprawa ogólnie, zwroty, czerwone flagi.',
+      Objawy: 'gdzie kupić części, sklep z częściami USA, RockAuto Polska, sprowadzenie części, cło VAT części, zwrot części',
+      Rozwiązanie: 'numer OE, PartUSA, USAuta, Amerpol, US-Partscenter, Summit, LMC, checklista przed płatnością',
+      Lata: '1988–2000',
+      Slowa: 'gdzie kupić części sklep części USA RockAuto PartUSA USAuta Amerpol Summit LMC cło VAT import części numer OE',
+      href: '/poradniki/gdzie-kupic',
+    },
   ];
 }
 
