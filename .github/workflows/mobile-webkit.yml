@@ -147,6 +147,7 @@ jobs:
             .diagnostics
             test-results
           retention-days: 14
+          include-hidden-files: true
           if-no-files-found: warn
 
       - name: Require shard verification
@@ -313,6 +314,7 @@ jobs:
             .diagnostics
             test-results
           retention-days: 14
+          include-hidden-files: true
           if-no-files-found: warn
 
       - name: Require shard verification
@@ -421,6 +423,7 @@ jobs:
           name: mobile-webkit-${{ github.run_id }}-${{ github.run_attempt }}
           path: .diagnostics
           retention-days: 14
+          include-hidden-files: true
           if-no-files-found: warn
 
       - name: Require complete verification
