@@ -274,6 +274,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'drzwi opadaja sworznie tuleje zawiasy rolka sprezyna ogranicznik zamek striker klamka uszczelka Dorman 38416 LMC 31-2701 GM 16632192 Cunningham J 36604',
       href: '/poradniki/drzwi',
     },
+    {
+      id: 'przewodnik:kierownica-zawieszenie',
+      Nazwa: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 C/K 2WD i 4WD, 1988–2000',
+      Opis: 'Drzewko decyzyjne luzu kierownicy: test dry park, pitman i idler (limit 2 mm), końcówki drążków, sworznie wahaczy (limit 3,18 mm, warianty dolnego), rag joint i wałek Jeep XJ, przekładnia, tuleje, geometria i momenty z manuala GM 1999.',
+      Objawy: 'luz na kierownicy, auto pływa po drodze, ściąga, stukanie przy skręcie, nierówne zużycie opon, drgania kierownicy, shimmy',
+      Rozwiązanie: 'pitman i idler, końcówki drążków, sworznie Mevotech TTX, rag joint, przekładnia, tuleje wahaczy, geometria kół, moment pitmana 250 N·m',
+      Lata: '1988–2000',
+      Slowa: 'kierownica luz zawieszenie dry park pitman idler drazki koncowki sworznie wahacze rag joint przekladnia geometria shimmy plywa',
+      href: '/poradniki/kierownica-zawieszenie',
+    },
   ];
 }
 
