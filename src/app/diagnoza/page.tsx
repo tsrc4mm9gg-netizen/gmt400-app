@@ -150,6 +150,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/tylny-most" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Tylny most i G80 Gov-Loc — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Jedno koło się kręci, wycie z tyłu, wyciek, jaki mam most i przełożenie. G80 bez friction modifier, swap 14-bolt SF, hałasy drive/float/coast.</span>
+            <EntryBadges label="Zakres przewodnika Tylny most i G80" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '10-bolt · 14-bolt · G80' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/konwersja-mpfi" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Konwersja CSFI→MPFI — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Czy poppety są winne, który zestaw wybrać i jak go zamontować. Pomiary, TSB 00-06-04-003B, momenty 5→10 N·m, rozruch i skan po montażu.</span>

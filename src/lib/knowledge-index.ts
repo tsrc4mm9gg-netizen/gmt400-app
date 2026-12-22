@@ -215,6 +215,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/naped-4x4',
     },
     {
+      id: 'przewodnik:tylny-most',
+      Nazwa: 'Tylny most i G80 Gov-Loc GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'Mosty 10-bolt 8,5, 14-bolt SF 9,5, FF 10,5, Dana 80, 1988–2000',
+      Opis: 'Drzewko decyzyjne tylnego mostu i blokady G80 Gov-Loc: rozpoznanie mostów, przełożenia z RPO i kodu broadcast, działanie i test blokady, olej 80W-90 bez friction modifier, swap na 14-bolt SF, hałasy, wycieki i łożyska.',
+      Objawy: 'jedno koło się kręci, brak blokady, wycie z tyłu, stuki z mostu, wyciek oleju mostu, jaki mam most, przełożenie mostu',
+      Rozwiązanie: 'olej GM 1052271 bez friction modifier, uszczelka pokrywy, łożysko i uszczelniacz półosi, uszczelniacz wałka ataku, kosz G80, swap 14-bolt SF',
+      Lata: '1988–2000',
+      Slowa: 'tylny most G80 Gov-Loc Gov Lock blokada 10 bolt 14 bolt semi float full float Dana 80 przełożenie GU6 GT4 GT5 1052271 friction modifier swap mostu',
+      href: '/poradniki/tylny-most',
+    },
+    {
       id: 'przewodnik:wnetrze',
       Nazwa: 'Wnętrze GMT400 — przewodnik krok po kroku',
       Typ: 'Przewodnik',
