@@ -66,7 +66,9 @@ for (const width of [320, 390, 768]) {
   await page.goto(BASE + '/narzedzia');
   await expect(page.locator('[data-tools-appearance="inline-v1"]')).toBeVisible();
   const cards = page.locator('[data-tool-card]');
-  await expect(cards).toHaveCount(5);
+  // 6 kart: RPO, OBD, kalkulator opon, kalkulator DIP DRAC/VSSB, historia VIN, dobór części.
+  await expect(cards).toHaveCount(6);
+  await expect(page.locator('[data-tool-card][href="/poradniki/drac-vssb#kalkulator-dip"]')).toHaveCount(1);
   for (const card of await cards.all()) {
    // Premium granat + bursztyn: karta ma gradient --card-gradient (background-color przezroczyste),
    // ramkę --border i nagłówek --accent-soft.

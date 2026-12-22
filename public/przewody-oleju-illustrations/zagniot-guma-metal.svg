@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.5"/></pattern>
+<pattern id="c" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7H14M7 0V14" stroke="#6fc3df" stroke-width="1" opacity="0.45"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f"/>
+
+<path d="M90 330 H430" stroke="#d7e6f5" stroke-width="34"/>
+<path d="M90 330 H430" stroke="#0a1f38" stroke-width="18"/>
+<rect x="400" y="272" width="230" height="116" fill="url(#h)" stroke="#f5a623" stroke-width="5"/>
+<path d="M440 272 v116 M490 272 v116 M540 272 v116 M590 272 v116" stroke="#f5a623" stroke-width="4"/>
+<path d="M630 300 H940 M630 360 H940" stroke="#d7e6f5" stroke-width="7"/>
+<path d="M630 318 H940 M630 342 H940" stroke="#6fc3df" stroke-width="3" stroke-dasharray="10 7"/>
+<path d="M400 330 H630" stroke="#f5a623" stroke-width="16" opacity="0.55"/>
+<path d="M515 388 q-14 42 0 62 q14 -20 0 -62" fill="#f5a623" opacity="0.9"/>
+<circle cx="515" cy="492" r="10" fill="#f5a623"/>
+<path d="M120 250 H400 M120 238 v24 M400 238 v24" stroke="#6fc3df" stroke-width="3"/>
+<path d="M660 250 H920 M660 238 v24 M920 238 v24" stroke="#6fc3df" stroke-width="3"/>
+<path d="M515 180 V262" stroke="#f5a623" stroke-width="4" marker-end="url(#ar)"/>
+<circle cx="220" cy="330" r="16" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="220" cy="330" r="4" fill="#f5a623"/><circle cx="515" cy="272" r="16" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="515" cy="272" r="4" fill="#f5a623"/><circle cx="800" cy="300" r="16" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="800" cy="300" r="4" fill="#f5a623"/><circle cx="515" cy="470" r="16" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="515" cy="470" r="4" fill="#f5a623"/></svg>
