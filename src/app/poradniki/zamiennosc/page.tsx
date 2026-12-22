@@ -96,6 +96,7 @@ export default function ZamiennoscGuidePage() {
             ['/silniki', 'Karty silników'],
             ['/skrzynie', 'Karty skrzyń'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
+            ['/poradniki/pcm-0411', 'Przewodnik: swap PCM 0411'],
             ['/poradniki/naped-4x4', 'Przewodnik: napęd 4x4'],
             ['/poradniki/hamulce-abs', 'Przewodnik: hamulce i ABS'],
             ['/kody-obd', 'Kody OBD'],
