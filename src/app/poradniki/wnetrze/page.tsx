@@ -94,6 +94,7 @@ export default function WnetrzeGuidePage() {
             ['/kody-obd', 'Kody błędów (SIR: kody B)'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
             ['/poradniki/hvac', 'Przewodnik: HVAC'],
+            ['/poradniki/drzwi', 'Przewodnik: opadające drzwi'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/momenty-dokrecania', 'Momenty dokręcania'],
             ['/diagnoza', 'Diagnoza objawów'],
