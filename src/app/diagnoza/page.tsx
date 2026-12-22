@@ -164,6 +164,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/drzwi" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Opadające drzwi — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Drzwi opadają, grzechoczą, nie trzymają pozycji. Sworznie i tuleje, rolka i sprężyna, zamek i striker, zawiasy spawane, szczeliny z manuala.</span>
+            <EntryBadges label="Zakres przewodnika Opadające drzwi" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Zawiasy · striker · zamek' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/zamiennosc" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Zamienność części — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Czy część z innego rocznika/modelu pasuje? VIN i SPID/RPO, numer OE, epoki TBI/1995/Vortec, werdykt: pasuje, z przeróbką, nie pasuje, zweryfikuj numer.</span>
