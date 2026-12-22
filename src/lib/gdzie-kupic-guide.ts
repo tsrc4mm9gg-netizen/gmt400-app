@@ -4,25 +4,26 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * Przewodnik Gdzie kupić części GMT400 (PL/EU/USA) — drzewko decyzyjne.
  * Sklepy i status RockAuto zweryfikowane 19.12.2026 (strony otwarte w sesji).
  * Bez Allegro/OLX/grup FB (decyzja Pawła 2026-12-09 — na później).
- * Ceny świadomie nie są pokazywane. Linki Amazon: wyszukiwanie z tagiem
- * gmt400pl-20, bez niezweryfikowanych ASIN.
+ * Ceny świadomie nie są pokazywane. Sklepy podajemy z nazwy i miasta, bez
+ * linków (decyzja Pawła 22.12.2026) — klikalne są linki afiliacyjne Amazon
+ * z tagiem gmt400pl-20 przy numerach części, bez niezweryfikowanych ASIN.
  */
 
 export const GDZIE_CHECKED = '19.12.2026';
 
-export type Shop = { name: string; region: 'PL' | 'EU' | 'USA'; href: string; note: string };
+export type Shop = { name: string; region: 'PL' | 'EU' | 'USA'; note: string };
 
 export const GDZIE_SHOPS: Shop[] = [
-  { name: 'PartUSA (Wałbrzych)', region: 'PL', href: 'https://partusa.pl/', note: 'Części do aut amerykańskich każdej marki; kontakt telefoniczny i mailowy na stronie głównej.' },
-  { name: 'USAuta.pl (Łódź)', region: 'PL', href: 'https://www.usauta.pl/', note: 'Większość części w magazynie wg sklepu; zapytanie o część spoza katalogu i sprowadzenie przez hurtownie w USA.' },
-  { name: 'Amerpol (Warszawa-Wesoła)', region: 'PL', href: 'https://amerpolczesci.pl/', note: 'Od 1997 r.; oryginały Ford/Chrysler/GM/Jeep i zamienniki m.in. Moog, ACDelco; ściąganie części z USA na zamówienie; kurier DPD.' },
-  { name: 'Części-usa.com.pl (Jelenia Góra)', region: 'PL', href: 'https://czesci-usa.com.pl/', note: 'Od 2009 r.; zamienniki i oryginały, sprzedaż stacjonarna i wysyłkowa.' },
-  { name: 'US-Partscenter (UE)', region: 'EU', href: 'https://www.us-partscenter.de/', note: 'Magazyn w Europie (Hendrik-Ido-Ambacht, NL); sklep deklaruje 30 dni na zwrot i pomoc po VIN; na stronie informacja o wstrzymaniu wysyłek RockAuto do UE od sierpnia 2026.' },
-  { name: 'American Parts (UE)', region: 'EU', href: 'https://american-parts.eu/de/', note: 'Wysyłka do pozostałej UE 3–4 dni robocze i 30 dni na zwrot wg strony; wyszukiwanie po numerze OEM.' },
-  { name: 'AUTODOC.pl (katalog ogólny)', region: 'EU', href: 'https://www.autodoc.pl/czesci-zapasowe/chlodnica_oleju-10208/chevrolet/camaro/year-2000', note: 'Katalog ogólny części zamiennych; do GMT400 dobieraj po numerze OE, nie tylko po modelu — katalog bywa niepełny dla aut z USA.' },
-  { name: 'Summit Racing — wysyłka do Europy (USA)', region: 'USA', href: 'https://help.summitracing.com/knowledgebase/article/HE-05128/en-us', note: 'Opcje DHL/FedEx/UPS i GDN z kosztem landed (cło i podatek w cenie) przy kasie; dokładny koszt przed płatnością.' },
-  { name: 'LMC Truck — katalog 1988–98 (USA)', region: 'USA', href: 'https://www.lmctruck.com/cd-1988-98-windshield-and-seals-2%2Fcd-1988-98-windshield-and-seals', note: 'Katalog części do Chevy/GMC 1988–98 (blacharka, wnętrze, uszczelki); przykładowa strona katalogu — wysyłkę do PL potwierdź przy kasie.' },
-  { name: 'GM Parts Direct — katalog OE (USA)', region: 'USA', href: 'https://www.gmpartsdirect.com/oem-parts/gm-leaf-spring-15544839', note: 'Oryginalne części GM/ACDelco, wyszukiwanie po VIN i numerze części; przykładowa strona produktu — wysyłkę do PL potwierdź przy kasie.' },
+  { name: 'PartUSA (Wałbrzych)', region: 'PL', note: 'Części do aut amerykańskich każdej marki; kontakt telefoniczny i mailowy na stronie głównej.' },
+  { name: 'USAuta.pl (Łódź)', region: 'PL', note: 'Większość części w magazynie wg sklepu; zapytanie o część spoza katalogu i sprowadzenie przez hurtownie w USA.' },
+  { name: 'Amerpol (Warszawa-Wesoła)', region: 'PL', note: 'Od 1997 r.; oryginały Ford/Chrysler/GM/Jeep i zamienniki m.in. Moog, ACDelco; ściąganie części z USA na zamówienie; kurier DPD.' },
+  { name: 'Części-usa.com.pl (Jelenia Góra)', region: 'PL', note: 'Od 2009 r.; zamienniki i oryginały, sprzedaż stacjonarna i wysyłkowa.' },
+  { name: 'US-Partscenter (UE)', region: 'EU', note: 'Magazyn w Europie (Hendrik-Ido-Ambacht, NL); sklep deklaruje 30 dni na zwrot i pomoc po VIN; na stronie informacja o wstrzymaniu wysyłek RockAuto do UE od sierpnia 2026.' },
+  { name: 'American Parts (UE)', region: 'EU', note: 'Wysyłka do pozostałej UE 3–4 dni robocze i 30 dni na zwrot wg strony; wyszukiwanie po numerze OEM.' },
+  { name: 'AUTODOC.pl (katalog ogólny)', region: 'EU', note: 'Katalog ogólny części zamiennych; do GMT400 dobieraj po numerze OE, nie tylko po modelu — katalog bywa niepełny dla aut z USA.' },
+  { name: 'Summit Racing — wysyłka do Europy (USA)', region: 'USA', note: 'Opcje DHL/FedEx/UPS i GDN z kosztem landed (cło i podatek w cenie) przy kasie; dokładny koszt przed płatnością.' },
+  { name: 'LMC Truck — katalog 1988–98 (USA)', region: 'USA', note: 'Katalog części do Chevy/GMC 1988–98 (blacharka, wnętrze, uszczelki); przykładowa strona katalogu — wysyłkę do PL potwierdź przy kasie.' },
+  { name: 'GM Parts Direct — katalog OE (USA)', region: 'USA', note: 'Oryginalne części GM/ACDelco, wyszukiwanie po VIN i numerze części; przykładowa strona produktu — wysyłkę do PL potwierdź przy kasie.' },
 ];
 
 export const GDZIE_GRAPHICS: Record<string, GuideGraphic> = {
@@ -61,6 +62,11 @@ export const GDZIE_PARTS: GuidePart[] = [
   { id: 'filtr-gf652', name: 'Filtr paliwa (przykład zamiennika numeru)', number: 'ACDelco GF652', gmNumber: '25171792', fitment: 'filtr w linii; fabrycznie AC GF626, GF652 to późniejszy zamiennik', note: 'Przykład supersesji numeru — szczegóły w przewodniku Paliwo CSFI.', search: 'ACDelco GF652 fuel filter' },
   { id: 'termostat-131-113', name: 'Termostat (przykład eksploatacyjny)', number: 'ACDelco 131-113', fitment: '195 °F (91 °C), Vortec — potwierdź po silniku i roczniku', note: 'Numer z przewodnika Chłodzenie.', search: 'ACDelco 131-113 thermostat 195' },
   { id: 'plyn-12378396', name: 'Płyn skrzynki NVG 246 (przykład OE tylko)', number: 'GM 12378396', gmNumber: '12378396', fitment: 'tylko NVG 246 NP8 (AutoTrak II), ok. 2,3 l', note: 'Przykład części, gdzie zamiennik „podobny” to błąd — patrz przewodnik Napęd 4x4.', search: 'ACDelco Auto Trak II transfer case fluid 12378396' },
+  { id: 'kopulka-d329a', name: 'Kopułka rozdzielacza', number: 'ACDelco D329A', gmNumber: '10452459', fitment: 'Vortec 1996–2002 (dopasuj po rozdzielaczu)', note: 'Wymieniaj razem z palcem D465 — przewodnik Zapłon.', asin: 'B000BYD3RC', search: 'ACDelco D329A distributor cap' },
+  { id: 'palec-d465', name: 'Palec rozdzielacza (rotor)', number: 'ACDelco D465', gmNumber: '10452457', fitment: 'Vortec 1996–2000', note: 'Para do kopułki D329A — przewodnik Zapłon.', asin: 'B000BYGD2O', search: 'ACDelco D465 distributor rotor' },
+  { id: 'przewody-9718q', name: 'Komplet przewodów zapłonowych V8 (8 + przewód cewki)', number: 'ACDelco 9718Q', gmNumber: '88862381', fitment: 'V8 1996–2003, m.in. Suburban 1999 5.7', note: 'Uwaga: zestaw 9746MM jest do V6 4.3 — nie do V8.', asin: 'B000S2SRXC', search: 'ACDelco 9718Q spark plug wire set' },
+  { id: 'pompa-252-711', name: 'Pompa wody ACDelco (GM 88926225)', number: 'ACDelco 252-711', fitment: '4.3/5.0/5.7 Vortec 1996–1999 — zweryfikuj po VIN', note: 'Numer z przewodnika Chłodzenie; pompa Vortec nie jest zamienna ze starszymi pompami TBI.', search: 'ACDelco 252-711 water pump Vortec' },
+  { id: 'filtr-tf289', name: 'Zestaw filtra ATF ACDelco (płytka miska)', number: 'ACDelco TF289', fitment: '4L60-E 1993–1999, płytka miska — zweryfikuj głębokość miski i VIN', note: 'Numer z przewodnika Skrzynia 4L60-E.', search: 'ACDelco TF289 4L60E transmission filter kit' },
 ];
 
 export const GDZIE_TOOLS: GuideTool[] = [
@@ -158,7 +164,7 @@ export const GDZIE_NODES: Record<string, GuideNode> = {
     sections: [{ heading: 'Zasada szybkości', body: [
       'Przy eksploatacji czas zwykle kosztuje więcej niż różnica ceny. Sklepy PL deklarują magazyn i sprowadzanie braków (USAuta, Amerpol — sprawdzono 19.12.2026), a EU to zwykle kilka dni wysyłki. Zakup z USA planuj z wyprzedzeniem i łącz kilka części w jedną paczkę.',
     ] }],
-    partIds: ['swieca-41-932', 'filtr-gf652', 'termostat-131-113'],
+    partIds: ['swieca-41-932', 'kopulka-d329a', 'palec-d465', 'przewody-9718q', 'filtr-gf652', 'termostat-131-113'],
     links: [L.zaplon, L.paliwo, L.chlodzenie, L.hamulce],
     answers: [
       { label: 'Lista typowych części i gdzie je brać', next: 'R8' },
@@ -275,7 +281,7 @@ export const GDZIE_NODES: Record<string, GuideNode> = {
       'USAuta.pl (Łódź) — większość części w magazynie wg sklepu, sprowadzanie braków przez hurtownie USA.',
       'Amerpol (Warszawa-Wesoła, od 1997) — oryginały GM/Ford/Chrysler/Jeep, zamienniki Moog/ACDelco, ściąganie z USA na zamówienie, DPD.',
       'Części-usa.com.pl (Jelenia Góra, od 2009) — zamienniki i oryginały, stacjonarnie i wysyłkowo.',
-    ], body: ['Linki do sklepów znajdziesz w katalogu pod drzewkiem. Pytaj o: dostępność na magazynie vs sprowadzenie, termin, koszt wysyłki i zwrotu oraz potwierdzenie numeru OE do Twojego VIN.'] }],
+    ], body: ['Nazwy sklepów znajdziesz w katalogu pod drzewkiem — celowo bez linków: najpierw numer OE i nasze linki przy częściach, sklep dobierzesz sam. Pytaj o: dostępność na magazynie vs sprowadzenie, termin, koszt wysyłki i zwrotu oraz potwierdzenie numeru OE do Twojego VIN.'] }],
     links: [L.czyPasuje, L.diagnoza],
     answers: [
       { label: 'Kupuję w Polsce', next: 'R1' },
@@ -384,7 +390,7 @@ export const GDZIE_NODES: Record<string, GuideNode> = {
       'Sprzedawca spoza UE = te same zasady importu co sklep USA; sprzedawca EU = prostszy zwrot.',
       'Forum gmt400.com: użytkownicy ostrzegają przed częściami bez znanego producenta i radzą oceniać jakość po marce i opiniach (streszczenie własne, link w I2).',
     ] }],
-    partIds: ['swieca-41-932', 'filtr-gf652', 'termostat-131-113', 'plyn-12378396'],
+    partIds: ['swieca-41-932', 'kopulka-d329a', 'palec-d465', 'przewody-9718q', 'filtr-gf652', 'termostat-131-113', 'pompa-252-711', 'filtr-tf289', 'plyn-12378396'],
     links: [L.zaplon, L.paliwo, L.chlodzenie],
     answers: [
       { label: 'Weryfikacja dopasowania', next: 'T2' },
@@ -530,7 +536,7 @@ export const GDZIE_NODES: Record<string, GuideNode> = {
       'Płyny specjalne (AutoTrak II 12378396): OE/ACDelco, nie „podobny” zamiennik — przewodnik Napęd.',
       'Paski, rolki, napinacze: PL/EU po numerze i długości; porównaj trasę paska ze schematem.',
     ] }],
-    partIds: ['swieca-41-932', 'filtr-gf652', 'termostat-131-113', 'plyn-12378396'],
+    partIds: ['swieca-41-932', 'kopulka-d329a', 'palec-d465', 'przewody-9718q', 'filtr-gf652', 'termostat-131-113', 'pompa-252-711', 'filtr-tf289', 'plyn-12378396'],
     links: [L.zaplon, L.paliwo, L.chlodzenie, L.hamulce, L.naped],
     answers: [{ label: 'Sklepy w Polsce', next: 'T4' }, { label: 'Amazon po numerze', next: 'T10' }],
     sources: ['Przewodniki gmt400.pl: Zapłon, Paliwo CSFI, Chłodzenie, Hamulce, Napęd 4x4'],
