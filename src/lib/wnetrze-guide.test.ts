@@ -80,7 +80,7 @@ describe('przewodnik Wnętrze — drzewko decyzyjne', () => {
       '/kody-obd',
       '/poradniki/rozruch-ladowanie',
       '/diagnoza',
-      '/narzedzia/czy-ta-czesc-pasuje',
+      '/poradniki/zamiennosc',
       '/usterki',
       '/momenty-dokrecania',
     ]) {

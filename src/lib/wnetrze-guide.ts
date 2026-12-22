@@ -169,7 +169,7 @@ const L = {
   kody: { href: '/kody-obd', label: 'Kody błędów (SIR: kody B)' },
   rozruch: { href: '/poradniki/rozruch-ladowanie', label: 'Przewodnik: rozruch i ładowanie' },
   diagnoza: { href: '/diagnoza', label: 'Diagnoza objawów' },
-  zamiennosc: { href: '/narzedzia/czy-ta-czesc-pasuje', label: 'Czy ta część pasuje (zamienność)' },
+  zamiennosc: { href: '/poradniki/zamiennosc', label: 'Przewodnik: zamienność części' },
   usterki: { href: '/usterki', label: 'Baza usterek' },
   momenty: { href: '/momenty-dokrecania', label: 'Momenty dokręcania' },
 };

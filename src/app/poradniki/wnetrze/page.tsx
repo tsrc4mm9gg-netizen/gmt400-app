@@ -93,7 +93,7 @@ export default function WnetrzeGuidePage() {
             ['/modele', 'Modele GMT400'],
             ['/kody-obd', 'Kody błędów (SIR: kody B)'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
-            ['/narzedzia/czy-ta-czesc-pasuje', 'Czy ta część pasuje (zamienność)'],
+            ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/momenty-dokrecania', 'Momenty dokręcania'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/usterki', 'Baza usterek'],
