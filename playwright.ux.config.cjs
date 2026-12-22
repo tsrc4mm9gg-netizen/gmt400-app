@@ -38,5 +38,6 @@ config.testMatch.push('przewodnik-mpfi.spec.cjs');
 config.testMatch.push('przewodnik-wnetrze.spec.cjs');
 config.testMatch.push('przewodnik-zamiennosc.spec.cjs');
 config.testMatch.push('przewodnik-gdzie-kupic.spec.cjs');
+config.testMatch.push('przewodnik-hvac.spec.cjs');
 config.testMatch.push('przewodnik-kierownica.spec.cjs');
 module.exports = config;

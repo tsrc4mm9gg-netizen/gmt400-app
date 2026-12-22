@@ -178,6 +178,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/hvac" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">HVAC — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Klika pod deską, powietrze tylko na szybę, nie grzeje, nie chłodzi, dmuchawa tylko na HI. Siłowniki klap, nagrzewnica, parownik, rezystor, tylny układ C69.</span>
+            <EntryBadges label="Zakres przewodnika HVAC" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Siłowniki · nagrzewnica · parownik' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/kierownica-zawieszenie" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">Kierownica i zawieszenie — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Luz na kierownicy, auto pływa, ściąga, stuka, zjada opony. Test dry park, pitman/idler, drążki, sworznie, rag joint, geometria i momenty z manuala.</span>

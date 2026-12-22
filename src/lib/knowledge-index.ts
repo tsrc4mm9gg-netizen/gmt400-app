@@ -251,6 +251,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/gdzie-kupic',
     },
     {
+      id: 'przewodnik:hvac',
+      Nazwa: 'HVAC GMT400 — siłowniki klap, nagrzewnica, parownik',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 z klimą i tylko ogrzewaniem, 1988–2000, tylny układ C69',
+      Opis: 'Drzewko decyzyjne HVAC: klikanie pod deską i trzy siłowniki klap (tryb, temperatura, recyrkulacja, Dorman 604-107 z zastrzeżeniem pinów recirc), rozkład powietrza, brak ogrzewania, słaba klimatyzacja CCOT, dmuchawa i rezystor, nagrzewnica, parownik, zapach i tylny HVAC Suburban/Tahoe.',
+      Objawy: 'klika pod deską, powietrze tylko na szybę, nie grzeje, nie chłodzi, dmuchawa tylko na najwyższym biegu, słaby nawiew, stęchlizna, zaparowane szyby',
+      Rozwiązanie: 'siłownik klapy Dorman 604-107, nagrzewnica ACDelco 15-60059, parownik GM 15-6794, rezystor dmuchawy Dorman 973-402, czyszczenie parownika, serwis czynnika',
+      Lata: '1988–2000',
+      Slowa: 'hvac klima klimatyzacja ogrzewanie nagrzewnica parownik silownik klapy blend door mode recirc recyrkulacja klika pod deska dmuchawa rezystor 604-107 15-60059 15-6794 C60 C69',
+      href: '/poradniki/hvac',
+    },
+    {
       id: 'przewodnik:kierownica-zawieszenie',
       Nazwa: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400 — przewodnik krok po kroku',
       Typ: 'Przewodnik',
