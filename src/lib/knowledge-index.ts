@@ -262,6 +262,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'hvac klima klimatyzacja ogrzewanie nagrzewnica parownik silownik klapy blend door mode recirc recyrkulacja klika pod deska dmuchawa rezystor 604-107 15-60059 15-6794 C60 C69',
       href: '/poradniki/hvac',
     },
+    {
+      id: 'przewodnik:drac-vssb',
+      Nazwa: 'Kalibracja prędkościomierza DRAC/VSSB GMT400 + kalkulator DIP',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000 (C/K, Tahoe, Yukon, Suburban, Blazer)',
+      Opis: 'Kalkulator DIP dla modułu DRAC/VSSB 1992–1995: rozmiar opony, przełożenie mostu i impulsy VSS dają ustawienie zworek i procent błędu, z korektą GPS. Licznik 1988–1991 z bezpiecznikami kalibracyjnymi, kalibracja PCM 1996+, test czujnika VSS i drzewko decyzyjne.',
+      Objawy: 'prędkościomierz zawyża, licznik zaniża po zmianie opon, błąd prędkości GPS, licznik nie działa, skacze wskazówka, tempomat źle trzyma prędkość',
+      Rozwiązanie: 'kalkulator DIP DRAC VSSB, zworki modułu 1992-1995, DIP w liczniku 1988-1991, kalibracja PCM, czujnik VSS 40 impulsów, korekta GPS',
+      Lata: '1988–2000',
+      Slowa: 'drac vssb kalibracja predkosciomierza kalkulator dip zworki vss czujnik predkosci ppm impulsy na mile opony przelozenie mostu gps licznik zawyza zaniza',
+      href: '/poradniki/drac-vssb',
+    },
   ];
 }
 
