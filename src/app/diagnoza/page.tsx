@@ -184,6 +184,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika HVAC" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Siłowniki · nagrzewnica · parownik' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/korozja-progow" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Korozja progów — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Bąble pod lakierem, miękki próg i narożnik kabiny, woda w kabinie, ocena przed zakupem. Panele Sherman/OER, spawanie, wosk do profili, drożne dreny.</span>
+            <EntryBadges label="Zakres przewodnika Korozja progów" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Progi · narożniki · zima' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">

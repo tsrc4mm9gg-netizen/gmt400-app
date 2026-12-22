@@ -39,4 +39,5 @@ config.testMatch.push('przewodnik-wnetrze.spec.cjs');
 config.testMatch.push('przewodnik-zamiennosc.spec.cjs');
 config.testMatch.push('przewodnik-gdzie-kupic.spec.cjs');
 config.testMatch.push('przewodnik-hvac.spec.cjs');
+config.testMatch.push('przewodnik-korozja.spec.cjs');
 module.exports = config;

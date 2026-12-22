@@ -262,6 +262,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'hvac klima klimatyzacja ogrzewanie nagrzewnica parownik silownik klapy blend door mode recirc recyrkulacja klika pod deska dmuchawa rezystor 604-107 15-60059 15-6794 C60 C69',
       href: '/poradniki/hvac',
     },
+    {
+      id: 'przewodnik:korozja-progow',
+      Nazwa: 'Korozja progów i narożników kabiny GMT400 — ocena, naprawa, zabezpieczenie',
+      Typ: 'Przewodnik',
+      Model: 'Chevrolet/GMC GMT400 regular/extended/crew cab, Tahoe, Suburban, Yukon, 1988–2000',
+      Opis: 'Drzewko decyzyjne korozji: bąble pod lakierem, dziura w progu, miękki narożnik kabiny, woda w kabinie, ocena przed zakupem, zabezpieczenie na zimę. Panele Sherman 900-03L/R i OER T70203/T70625/T70770, spawanie punktowe, wosk do profili, drożne dreny, zasady GM 1999 tom 4 s. 8-1420–8-1422.',
+      Objawy: 'rdza progi, bąble pod lakierem, dziura w progu, miękki narożnik kabiny, korozja kabiny, woda w kabinie, mokry dywan',
+      Rozwiązanie: 'próg Sherman 900-03L 900-03R, narożnik OER T70203 T70625 T70770, wstawka spawana, wosk do profili, Fluid Film, masa uszczelniająca, test wodny',
+      Lata: '1988–2000',
+      Slowa: 'korozja rdza progi narozniki kabiny rocker panel cab corner Sherman 900-03 OER T70203 T70625 T70770 wosk profile dreny sol zima blacharka spawanie',
+      href: '/poradniki/korozja-progow',
+    },
   ];
 }
 
