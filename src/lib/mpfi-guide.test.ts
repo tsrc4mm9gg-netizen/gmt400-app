@@ -41,9 +41,9 @@ describe('przewodnik Konwersja CSFI→MPFI — drzewko decyzyjne', () => {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
       expect(toolHref(tool)).toContain('tag=gmt400pl-20');
     }
-    // ASIN tylko te zweryfikowane wcześniej dla zestawów ACDelco i filtra.
+    // ASIN tylko zweryfikowane (wcześniej zestawy ACDelco i filtr; 20.12.2026 FJ503 i MS90131).
     expect(MPFI_PARTS.filter(p => p.asin).map(p => p.id).sort()).toEqual(
-      ['filtr-gf652', 'mpfi-v6', 'mpfi-v8'],
+      ['felpro-ms90131', 'filtr-gf652', 'mpfi-v6', 'mpfi-v8', 'standard-fj503'],
     );
   });
 

@@ -72,7 +72,7 @@ export const MPFI_PARTS: GuidePart[] = [
     id: 'standard-fj503', name: 'Zestaw konwersji MPFI V6 (zamiennik)', number: 'Standard FJ503',
     fitment: 'Vortec 4.3 L35, 1996–2000',
     note: 'Odpowiednik V6 zestawu FJ504. Sprawdź zawartość: wspornik i uszczelki bywają sprzedawane osobno.',
-    search: 'Standard Motor Products FJ503 spider injector',
+    asin: 'B000IYNAFU', search: 'Standard Motor Products FJ503 spider injector',
   },
   {
     id: 'delphi-fj10565', name: 'Zestaw konwersji MPFI V6 Delphi', number: 'Delphi FJ10565',
@@ -108,7 +108,7 @@ export const MPFI_PARTS: GuidePart[] = [
     id: 'felpro-ms90131', name: 'Zestaw uszczelek kolektora dolny + górny', number: 'Fel-Pro MS90131',
     fitment: 'Vortec 5.0 / 5.7 (wg katalogu Fel-Pro/Summit)',
     note: 'Zestaw obejmuje też dolny kolektor. Ma sens tylko, gdy przy okazji robisz uszczelki dolnego kolektora — przy samej konwersji dolnego nie zdejmujesz.',
-    search: 'Fel-Pro MS90131 intake manifold gasket set',
+    asin: 'B000C2GE4C', search: 'Fel-Pro MS90131 intake manifold gasket set',
   },
   {
     id: 'filtr-gf652', name: 'Filtr paliwa w linii', number: 'ACDelco GF652', gmNumber: '25171792',

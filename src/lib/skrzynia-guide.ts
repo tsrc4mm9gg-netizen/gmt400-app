@@ -55,7 +55,7 @@ export const SKRZYNIA_PARTS: GuidePart[] = [
     id: 'filtr-tf289', name: 'Zestaw filtra ATF ACDelco (płytka miska)', number: 'ACDelco TF289',
     fitment: '4L60-E 1993–1999, płytka miska, wg katalogu części strony — zweryfikuj głębokość miski i VIN',
     note: 'Przy zdjęciu miski schodzi ok. 4,7 l (tom 3, s. 7-32). Wymień też uszczelkę szyjki filtra; stara potrafi zostać w obudowie (s. 7-153).',
-    search: 'ACDelco TF289 4L60E transmission filter kit',
+    asin: 'B000C9QX50', search: 'ACDelco TF289 4L60E transmission filter kit',
   },
   {
     id: 'uszczelka-miski-tos18663', name: 'Uszczelka miski olejowej Fel-Pro', number: 'Fel-Pro TOS18663',
@@ -67,13 +67,13 @@ export const SKRZYNIA_PARTS: GuidePart[] = [
     id: 'solenoid-ab-24230298', name: 'Solenoid zmiany biegów A/B ACDelco (GM 24230298)', number: 'ACDelco 24230298',
     fitment: '4L60-E 1993+ wg katalogu części strony; dwa identyczne w skrzyni (1-2 i 2-3) — zweryfikuj po VIN',
     note: 'To NIE jest solenoid ciśnienia PC. Rezystancja 19–24 Ω przy 20 °C, prąd maks. 0,75 A (tom 3, s. 7-35, 7-194).',
-    search: '24230298 4L60E shift solenoid A B',
+    asin: 'B0013FZSUS', search: '24230298 4L60E shift solenoid A B',
   },
   {
     id: 'vss-24203876', name: 'Czujnik prędkości ACDelco (GM 24203876)', number: 'ACDelco 24203876',
     fitment: '4L60-E / 4L80-E wg katalogu części strony — zweryfikuj po VIN i napędzie 2WD/4WD',
     note: 'Brak sygnału VSS (P0502/P0503) psuje punkty zmian i blokadę TCC. Śruba czujnika 11 N·m (tom 3, s. 7-25).',
-    search: '24203876 transmission speed sensor GM',
+    asin: 'B009YKAWCI', search: '24203876 transmission speed sensor GM',
   },
   {
     id: 'uszczelka-konwertera-24202535', name: 'Uszczelka konwertera / przednia uszczelka pompy (GM 24202535)', number: 'ACDelco 24202535',
