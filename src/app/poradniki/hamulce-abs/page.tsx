@@ -91,6 +91,7 @@ export default function HamulceGuidePage() {
           {[
             ['/poradniki/naped-4x4', 'Przewodnik: napęd 4x4 NVG 246'],
             ['/poradniki/wnetrze', 'Przewodnik: wnętrze'],
+            ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],

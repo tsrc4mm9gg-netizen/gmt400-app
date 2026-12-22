@@ -265,6 +265,10 @@ export default function CzyTaCzescPasujePage() {
             Paczki 5 Encyklopedii (wpisy 01–05). Każda odpowiedź zachowuje status źródła i wskazuje
             wpis w bazie wiedzy.
           </p>
+          <p className="mt-3 text-sm text-neutral-300">
+            Pełna procedura weryfikacji dawcy i biorcy:{' '}
+            <Link href="/poradniki/zamiennosc" className="font-semibold text-amber-300 underline underline-offset-2">przewodnik Zamienność części krok po kroku</Link>.
+          </p>
 
           {/* Zasady bezpieczeństwa danych */}
           <div className="mt-4 p-4 rounded-xl border border-white/10 bg-neutral-900/60 text-xs sm:text-sm text-neutral-300 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
