@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.5"/></pattern>
+<pattern id="c" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7H14M7 0V14" stroke="#6fc3df" stroke-width="1" opacity="0.45"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f"/>
+
+<rect x="130" y="300" width="180" height="180" rx="24" fill="#0a1f38" stroke="#d7e6f5" stroke-width="5"/>
+<circle cx="220" cy="390" r="58" fill="none" stroke="#f5a623" stroke-width="5"/><circle cx="220" cy="390" r="16" fill="none" stroke="#d7e6f5" stroke-width="4"/>
+<path d="M220 390 L220 340 M220 390 L265 420 M220 390 L175 420" stroke="#d7e6f5" stroke-width="5"/>
+<rect x="420" y="170" width="210" height="150" fill="url(#c)" stroke="#6fc3df" stroke-width="5"/>
+<path d="M445 195 V295 M485 195 V295 M525 195 V295 M565 195 V295 M605 195 V295" stroke="#d7e6f5" stroke-width="3"/>
+<rect x="730" y="300" width="170" height="220" fill="url(#h)" stroke="#d7e6f5" stroke-width="5"/>
+<path d="M755 330 H875 M755 380 H875 M755 430 H875 M755 480 H875" stroke="#6fc3df" stroke-width="4"/>
+<rect x="470" y="500" width="110" height="150" rx="45" fill="#0a1f38" stroke="#f5a623" stroke-width="5"/>
+<path d="M310 350 H420 M630 245 H760 L815 300 M730 470 H580 M470 560 H310 L220 480" fill="none" stroke="#f5a623" stroke-width="5" marker-end="url(#ar)"/>
+<circle cx="695" cy="272" r="20" fill="#071426" stroke="#f5a623" stroke-width="4"/><path d="M682 272 H708" stroke="#d7e6f5" stroke-width="4"/>
+<path d="M150 620 H874" stroke="#12304f" stroke-width="3" stroke-dasharray="14 10"/>
+<circle cx="220" cy="300" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="220" cy="300" r="4" fill="#f5a623"/><circle cx="525" cy="170" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="525" cy="170" r="4" fill="#f5a623"/><circle cx="815" cy="300" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="815" cy="300" r="4" fill="#f5a623"/><circle cx="525" cy="500" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="525" cy="500" r="4" fill="#f5a623"/></svg>

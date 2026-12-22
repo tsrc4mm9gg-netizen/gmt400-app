@@ -108,6 +108,7 @@ export default function ChlodzenieGuidePage() {
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/uszczelki-kolektora', 'Przewodnik: uszczelki kolektora'],
+            ['/poradniki/hvac', 'Przewodnik: HVAC (nagrzewnica)'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/diy/wymiana-termostatu', 'DIY: wymiana termostatu'],
             ['/diy/wymiana-pompy-wody', 'DIY: wymiana pompy wody'],

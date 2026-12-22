@@ -93,6 +93,7 @@ export default function WnetrzeGuidePage() {
             ['/modele', 'Modele GMT400'],
             ['/kody-obd', 'Kody błędów (SIR: kody B)'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
+            ['/poradniki/hvac', 'Przewodnik: HVAC'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/momenty-dokrecania', 'Momenty dokręcania'],
             ['/diagnoza', 'Diagnoza objawów'],
