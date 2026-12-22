@@ -90,6 +90,7 @@ export default function NapedGuidePage() {
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {[
             ['/poradniki/hamulce-abs', 'Przewodnik: hamulce i ABS'],
+            ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
             ['/skrzynie/4l60-e', 'Karta skrzyni 4L60-E'],
             ['/skrzynie/4l80-e', 'Karta skrzyni 4L80-E'],

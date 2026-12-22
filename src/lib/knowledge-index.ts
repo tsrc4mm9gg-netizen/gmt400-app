@@ -226,6 +226,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'wnetrze deska rozdzielcza peknieta nakladka DashSkin Coverlay LMC 39-2442 39-2443 SPID RPO 52I kolor trim fotele pianka poszycie pokrowce panel drzwi podsufitka dywan wygluszenie wilgoc skrzypienia SIR poduszka',
       href: '/poradniki/wnetrze',
     },
+    {
+      id: 'przewodnik:zamiennosc',
+      Nazwa: 'Zamienność części GMT400 między rocznikami — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000 (C/K, Tahoe, Yukon, Suburban, Blazer)',
+      Opis: 'Drzewko decyzyjne zamienności: VIN i SPID/RPO dawcy i biorcy, numery OE i supersesje, TBI vs Vortec, przejściowy 1995, skrzynie, reduktory, mosty, hamulce, zawieszenie, blachy, wnętrze, PCM i koła. Werdykty: pasuje, z przeróbką, nie pasuje, zweryfikuj numer.',
+      Objawy: 'czy ta część pasuje, część z innego rocznika, dawca, swap silnika, skrzynia z innego roku, drzwi z innego modelu, koła nie pasują',
+      Rozwiązanie: 'identyfikacja VIN/SPID, numer OE z katalogu GM, komplet dawcy przy przeróbce, pomiar wypustów/pinów/rozstawu',
+      Lata: '1988–2000',
+      Slowa: 'zamienność części czy pasuje interchange rocznik dawca VIN SPID RPO numer OE supersesja TBI Vortec 1995 4L60E NV4500 reduktor most hamulce JB deska PCM koła rozstaw',
+      href: '/poradniki/zamiennosc',
+    },
   ];
 }
 

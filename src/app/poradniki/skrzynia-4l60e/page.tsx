@@ -107,6 +107,7 @@ export default function SkrzyniaGuidePage() {
             ['/kody-obd/p0740', 'Kod P0740'],
             ['/kody-obd/p0751', 'Kod P0751'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
+            ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/chlodzenie', 'Przewodnik: chłodzenie'],

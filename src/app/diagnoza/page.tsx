@@ -163,6 +163,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Wnętrze" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'Deska · SPID · SIR' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/zamiennosc" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Zamienność części — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Czy część z innego rocznika/modelu pasuje? VIN i SPID/RPO, numer OE, epoki TBI/1995/Vortec, werdykt: pasuje, z przeróbką, nie pasuje, zweryfikuj numer.</span>
+            <EntryBadges label="Zakres przewodnika Zamienność części" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '1988–2000 · VIN/RPO' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">
