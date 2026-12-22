@@ -1,3 +1,17 @@
+# Mobile WebKit + kluczowe ścieżki UX, shardowane per projekt Playwright.
+#
+# Dlaczego shardy: jeden job (dwa buildy + ~1000 instancji UX, workers 2,
+# retries 1 w CI) pracował na granicy timeout-minutes 45 i flaky retry
+# przekraczały limit. Teraz każdy projekt UX to osobny równoległy job,
+# a core WebKit ma własny job; każdy shard jest samowystarczalny
+# (checkout, npm ci, buildy, mock Notion, serwery, tylko jego przeglądarka).
+#
+# Wymagany check na main nazywa się DOKŁADNIE "Mobile WebKit regression
+# verification" — tę nazwę nosi wyłącznie końcowa bramka (job gate), która
+# pobiera artefakty shardów i stosuje dotychczasową logikę: flaky odzyskany
+# retry akceptowany, unexpected odrzucany, pominięcia WebKit odrzucane,
+# w UX pominięcia tylko desktopowe z powodem. Brak artefaktu sharda
+# (np. timeout) = bramka FAIL. Nazwy jobów shardów celowo inne niż bramki.
 name: Mobile WebKit regression verification
 
 on:
@@ -20,10 +34,143 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  mobile-webkit:
-    name: Mobile WebKit regression verification
+  webkit:
+    name: Mobile WebKit core
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - id: install
+        timeout-minutes: 12
+        run: |
+          # npm ci z jedną ponowną próbą (zawieszenia rejestru npm na runnerze)
+          timeout 300 npm ci --no-audit --no-fund || { echo 'npm ci: ponowna próba'; rm -rf node_modules; timeout 300 npm ci --no-audit --no-fund; }
+
+      - id: build
+        run: npm run build
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          # Klucz osobny per przeglądarka: shard instaluje tylko swoją, więc wspólny
+          # klucz mógłby zapisać cache bez drugiej przeglądarki i zepsuć inny shard.
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-webkit
+
+      - id: tooling
+        timeout-minutes: 15
+        env:
+          BROWSER: webkit
+        run: |
+          # Każda próba ograniczona czasowo, jedna ponowna próba — wcześniej krok potrafił wisieć do limitu joba
+          install_tooling() {
+            timeout 240 npm install --no-save --package-lock=false --no-audit --no-fund "@playwright/test@${PLAYWRIGHT_VERSION}" &&
+            timeout 360 npx playwright install --with-deps "$BROWSER"
+          }
+          install_tooling || { echo 'Instalacja Playwright: ponowna próba'; sleep 10; install_tooling; }
+
+      - id: server
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/mobile-webkit-server.log 2>&1 &
+          for gmt_loop_attempt in $(seq 1 60); do
+            printf 'Attempt %s\n' "$gmt_loop_attempt"
+            if curl -fsS http://127.0.0.1:3100 >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+
+      - id: tests
+        continue-on-error: true
+        run: npx playwright test --config=playwright.webkit.config.cjs --reporter=json > /tmp/mobile-webkit-tests.json 2>/tmp/mobile-webkit-errors.log
+
+      - name: Generate shard report
+        if: always()
+        env:
+          SHARD_KIND: webkit
+          SHARD_PROJECT: webkit-core
+          RESULTS_FILE: /tmp/mobile-webkit-tests.json
+          STAGES_JSON: '{"install": "${{ steps.install.outcome }}", "build": "${{ steps.build.outcome }}", "tooling": "${{ steps.tooling.outcome }}", "server": "${{ steps.server.outcome }}", "tests": "${{ steps.tests.outcome }}"}'
+        run: |
+          mkdir -p .diagnostics
+          cp /tmp/mobile-webkit-errors.log .diagnostics/ 2>/dev/null || true
+          cp /tmp/mobile-webkit-server.log .diagnostics/ 2>/dev/null || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          fs.mkdirSync('.diagnostics', { recursive: true });
+          const kind = process.env.SHARD_KIND;
+          const project = process.env.SHARD_PROJECT;
+          let stages = {};
+          try { stages = JSON.parse(process.env.STAGES_JSON || '{}'); } catch { stages = {}; }
+          let raw = {}, parseError = '';
+          try { raw = JSON.parse(fs.readFileSync(process.env.RESULTS_FILE, 'utf8')); } catch (error) { parseError = error.message; }
+          try { fs.copyFileSync(process.env.RESULTS_FILE, '.diagnostics/playwright-results.json'); } catch {}
+          const tests = [];
+          function walk(suites) { for (const suite of suites || []) { for (const spec of suite.specs || []) for (const test of spec.tests || []) tests.push({ title: spec.title, file: spec.file || suite.file || '', project: test.projectName || '', status: test.status, skipReason: (test.annotations || []).filter(item => item.type === 'skip').map(item => item.description || '').join(' '), attempts: (test.results || []).map(result => ({ status: result.status, error: String(result.error?.message || '').slice(0, 6000) })) }); walk(suite.suites); } }
+          walk(raw.suites);
+          const stats = raw.stats || {};
+          const stagesOk = Object.keys(stages).length > 0 && Object.values(stages).every(value => value === 'success');
+          let passed = stagesOk && !parseError && !(raw.errors || []).length;
+          let coverage = [];
+          if (kind === 'webkit') {
+            const minima = {'vehicle-filters.spec.cjs':2,'knowledge-categories.spec.cjs':3,'navigation.spec.cjs':5,'navigation-polish.spec.cjs':1,'diy-restoration.spec.cjs':1,'notion-pagination.spec.cjs':2,'notion-content.spec.cjs':3,'new-tools.spec.cjs':12,'parts-api.spec.cjs':5,'maintenance-api.spec.cjs':4,'tools-audit.spec.cjs':15};
+            coverage = Object.entries(minima).map(([file, minimum]) => ({ file, minimum, count: tests.filter(test => test.file.split(/[\\/]/).pop() === file).length }));
+            // Flaky odzyskany retry jest akceptowany; unexpected i skipped odrzucane.
+            passed = passed && coverage.every(item => item.count >= item.minimum) && ((stats.expected || 0) + (stats.flaky || 0)) === tests.length && (stats.unexpected || 0) === 0 && (stats.skipped || 0) === 0 && tests.every(test => test.status === 'expected' || test.status === 'flaky');
+          } else {
+            // Pominięte mogą być tylko testy dotyku/telefonu w projektach desktopowych (z powodem).
+            passed = passed && tests.length > 0 && tests.every(test => test.project === project) && tests.filter(test => test.project === project && test.status === 'expected').length >= 10 && (stats.unexpected || 0) === 0 && tests.every(test => test.status === 'expected' || test.status === 'flaky' || (test.status === 'skipped' && test.project.endsWith('-desktop') && test.skipReason));
+          }
+          fs.writeFileSync('.diagnostics/shard-report.json', JSON.stringify({ kind, project, codeSha: process.env.GITHUB_SHA, runId: process.env.GITHUB_RUN_ID, checkedAt: new Date().toISOString(), passed, stages, stats, coverage, parseError, runnerErrors: raw.errors || [], tests }, null, 2) + '\n');
+          const lines = ['Shard ' + kind + ' / ' + project + ': ' + (passed ? 'PASS' : 'FAIL'), '', 'Stages: `' + JSON.stringify(stages) + '`', '', 'Stats: `' + JSON.stringify(stats) + '`', '', 'Parse error: ' + (parseError || 'brak'), '', 'Runner errors: `' + JSON.stringify(raw.errors || []) + '`'];
+          const failingTests = tests.filter(test => test.status !== 'expected' && !(kind === 'ux' && test.status === 'skipped' && test.project.endsWith('-desktop') && test.skipReason));
+          if (failingTests.length) {
+            lines.push('', '## Nieudane testy sharda');
+            failingTests.forEach(test => {
+              const error = test.attempts.map(item => item.error).filter(Boolean).join('\n');
+              lines.push('', '### ' + test.title, '', 'Plik: `' + test.file + '`', 'Projekt: `' + test.project + '`', 'Status: `' + test.status + '`', '', (error ? '```text\n' + error + '\n```' : 'Brak zapisanego komunikatu błędu.'));
+            });
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          NODE
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-webkit-core-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .diagnostics
+            test-results
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Require shard verification
+        if: always()
+        run: node -e "if (!require('./.diagnostics/shard-report.json').passed) process.exit(1)"
+
+  ux:
+    name: UX ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      # Bez fail-fast: awaria jednego projektu nie kasuje pozostałych shardów,
+      # bramka ma dostać komplet raportów i wskazać wszystkie problemy naraz.
+      fail-fast: false
+      matrix:
+        include:
+          - project: chromium-mobile
+            browser: chromium
+          - project: chromium-desktop
+            browser: chromium
+          - project: webkit-mobile
+            browser: webkit
+          - project: webkit-desktop
+            browser: webkit
     steps:
       - uses: actions/checkout@v4
 
@@ -63,15 +210,19 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-webkit-chromium
+          # Klucz osobny per przeglądarka: shard instaluje tylko swoją, więc wspólny
+          # klucz mógłby zapisać cache bez drugiej przeglądarki i zepsuć inny shard.
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-${{ matrix.browser }}
 
       - id: tooling
         timeout-minutes: 15
+        env:
+          BROWSER: ${{ matrix.browser }}
         run: |
           # Każda próba ograniczona czasowo, jedna ponowna próba — wcześniej krok potrafił wisieć do limitu joba
           install_tooling() {
             timeout 240 npm install --no-save --package-lock=false --no-audit --no-fund "@playwright/test@${PLAYWRIGHT_VERSION}" &&
-            timeout 360 npx playwright install --with-deps webkit chromium
+            timeout 360 npx playwright install --with-deps "$BROWSER"
           }
           install_tooling || { echo 'Instalacja Playwright: ponowna próba'; sleep 10; install_tooling; }
 
@@ -95,50 +246,156 @@ jobs:
 
       - id: tests
         continue-on-error: true
-        run: npx playwright test --config=playwright.webkit.config.cjs --reporter=json > /tmp/mobile-webkit-tests.json 2>/tmp/mobile-webkit-errors.log
-
-      - id: ux
-        continue-on-error: true
         env:
           SSR_LISTS: '1'
+          # UX_BASE: serwer z danymi Notion (mock); test diagnoza dodatkowo
+          # używa serwera bez danych na 3100 (NODATA_BASE, domyślnie 3100).
           UX_BASE: http://127.0.0.1:3101
-        run: npx playwright test --config=playwright.ux.config.cjs --reporter=json > /tmp/ux-key-paths.json 2>/tmp/ux-key-paths-errors.log
+        run: npx playwright test --config=playwright.ux.config.cjs --project=${{ matrix.project }} --reporter=json > /tmp/ux-key-paths.json 2>/tmp/ux-key-paths-errors.log
+
+      - name: Generate shard report
+        if: always()
+        env:
+          SHARD_KIND: ux
+          SHARD_PROJECT: ${{ matrix.project }}
+          RESULTS_FILE: /tmp/ux-key-paths.json
+          STAGES_JSON: '{"install": "${{ steps.install.outcome }}", "build": "${{ steps.build.outcome }}", "mock": "${{ steps.mock.outcome }}", "build_ssr": "${{ steps.build_ssr.outcome }}", "tooling": "${{ steps.tooling.outcome }}", "server": "${{ steps.server.outcome }}", "server_ssr": "${{ steps.server_ssr.outcome }}", "tests": "${{ steps.tests.outcome }}"}'
+        run: |
+          mkdir -p .diagnostics
+          cp /tmp/ux-key-paths-errors.log .diagnostics/ 2>/dev/null || true
+          cp /tmp/mobile-webkit-server.log .diagnostics/ 2>/dev/null || true
+          cp /tmp/mobile-webkit-server-ssr.log .diagnostics/ 2>/dev/null || true
+          cp /tmp/mock-notion.log .diagnostics/ 2>/dev/null || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          fs.mkdirSync('.diagnostics', { recursive: true });
+          const kind = process.env.SHARD_KIND;
+          const project = process.env.SHARD_PROJECT;
+          let stages = {};
+          try { stages = JSON.parse(process.env.STAGES_JSON || '{}'); } catch { stages = {}; }
+          let raw = {}, parseError = '';
+          try { raw = JSON.parse(fs.readFileSync(process.env.RESULTS_FILE, 'utf8')); } catch (error) { parseError = error.message; }
+          try { fs.copyFileSync(process.env.RESULTS_FILE, '.diagnostics/playwright-results.json'); } catch {}
+          const tests = [];
+          function walk(suites) { for (const suite of suites || []) { for (const spec of suite.specs || []) for (const test of spec.tests || []) tests.push({ title: spec.title, file: spec.file || suite.file || '', project: test.projectName || '', status: test.status, skipReason: (test.annotations || []).filter(item => item.type === 'skip').map(item => item.description || '').join(' '), attempts: (test.results || []).map(result => ({ status: result.status, error: String(result.error?.message || '').slice(0, 6000) })) }); walk(suite.suites); } }
+          walk(raw.suites);
+          const stats = raw.stats || {};
+          const stagesOk = Object.keys(stages).length > 0 && Object.values(stages).every(value => value === 'success');
+          let passed = stagesOk && !parseError && !(raw.errors || []).length;
+          let coverage = [];
+          if (kind === 'webkit') {
+            const minima = {'vehicle-filters.spec.cjs':2,'knowledge-categories.spec.cjs':3,'navigation.spec.cjs':5,'navigation-polish.spec.cjs':1,'diy-restoration.spec.cjs':1,'notion-pagination.spec.cjs':2,'notion-content.spec.cjs':3,'new-tools.spec.cjs':12,'parts-api.spec.cjs':5,'maintenance-api.spec.cjs':4,'tools-audit.spec.cjs':15};
+            coverage = Object.entries(minima).map(([file, minimum]) => ({ file, minimum, count: tests.filter(test => test.file.split(/[\\/]/).pop() === file).length }));
+            // Flaky odzyskany retry jest akceptowany; unexpected i skipped odrzucane.
+            passed = passed && coverage.every(item => item.count >= item.minimum) && ((stats.expected || 0) + (stats.flaky || 0)) === tests.length && (stats.unexpected || 0) === 0 && (stats.skipped || 0) === 0 && tests.every(test => test.status === 'expected' || test.status === 'flaky');
+          } else {
+            // Pominięte mogą być tylko testy dotyku/telefonu w projektach desktopowych (z powodem).
+            passed = passed && tests.length > 0 && tests.every(test => test.project === project) && tests.filter(test => test.project === project && test.status === 'expected').length >= 10 && (stats.unexpected || 0) === 0 && tests.every(test => test.status === 'expected' || test.status === 'flaky' || (test.status === 'skipped' && test.project.endsWith('-desktop') && test.skipReason));
+          }
+          fs.writeFileSync('.diagnostics/shard-report.json', JSON.stringify({ kind, project, codeSha: process.env.GITHUB_SHA, runId: process.env.GITHUB_RUN_ID, checkedAt: new Date().toISOString(), passed, stages, stats, coverage, parseError, runnerErrors: raw.errors || [], tests }, null, 2) + '\n');
+          const lines = ['Shard ' + kind + ' / ' + project + ': ' + (passed ? 'PASS' : 'FAIL'), '', 'Stages: `' + JSON.stringify(stages) + '`', '', 'Stats: `' + JSON.stringify(stats) + '`', '', 'Parse error: ' + (parseError || 'brak'), '', 'Runner errors: `' + JSON.stringify(raw.errors || []) + '`'];
+          const failingTests = tests.filter(test => test.status !== 'expected' && !(kind === 'ux' && test.status === 'skipped' && test.project.endsWith('-desktop') && test.skipReason));
+          if (failingTests.length) {
+            lines.push('', '## Nieudane testy sharda');
+            failingTests.forEach(test => {
+              const error = test.attempts.map(item => item.error).filter(Boolean).join('\n');
+              lines.push('', '### ' + test.title, '', 'Plik: `' + test.file + '`', 'Projekt: `' + test.project + '`', 'Status: `' + test.status + '`', '', (error ? '```text\n' + error + '\n```' : 'Brak zapisanego komunikatu błędu.'));
+            });
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          NODE
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-ux-${{ matrix.project }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .diagnostics
+            test-results
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Require shard verification
+        if: always()
+        run: node -e "if (!require('./.diagnostics/shard-report.json').passed) process.exit(1)"
+
+  gate:
+    # Nazwa DOKŁADNIE jak dotychczasowy wymagany check — nie zmieniać.
+    name: Mobile WebKit regression verification
+    needs: [webkit, ux]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: shard-artifacts
 
       - name: Generate report
         if: always()
         env:
-          INSTALL: ${{ steps.install.outcome }}
-          BUILD: ${{ steps.build.outcome }}
-          TOOLING: ${{ steps.tooling.outcome }}
-          SERVER: ${{ steps.server.outcome }}
-          TESTS: ${{ steps.tests.outcome }}
-          UX: ${{ steps.ux.outcome }}
+          NEEDS_JSON: ${{ toJSON(needs) }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          let raw = {}, parseError = '';
-          try { raw = JSON.parse(fs.readFileSync('/tmp/mobile-webkit-tests.json','utf8')); } catch (error) { parseError = error.message; }
-          const tests = [];
-          function walk(suites) { for (const suite of suites || []) { for (const spec of suite.specs || []) for (const test of spec.tests || []) tests.push({ title:spec.title,file:spec.file || suite.file || '',status:test.status,attempts:(test.results || []).map(result => ({status:result.status,error:String(result.error?.message || '').slice(0,6000)})) }); walk(suite.suites); } }
-          walk(raw.suites);
-          const stages = Object.fromEntries(['INSTALL','BUILD','TOOLING','SERVER','TESTS','UX'].map(key => [key,process.env[key]]));
+          const path = require('node:path');
+          fs.mkdirSync('.diagnostics', { recursive: true });
+          let needs = {};
+          try { needs = JSON.parse(process.env.NEEDS_JSON || '{}'); } catch { needs = {}; }
+          function findFile(dir, name) {
+            if (!fs.existsSync(dir)) return '';
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isFile() && entry.name === name) return full;
+              if (entry.isDirectory()) { const found = findFile(full, name); if (found) return found; }
+            }
+            return '';
+          }
+          function walkTests(suites, tests) { for (const suite of suites || []) { for (const spec of suite.specs || []) for (const test of spec.tests || []) tests.push({ title: spec.title, file: spec.file || suite.file || '', project: test.projectName || '', status: test.status, skipReason: (test.annotations || []).filter(item => item.type === 'skip').map(item => item.description || '').join(' '), attempts: (test.results || []).map(result => ({ status: result.status, error: String(result.error?.message || '').slice(0, 6000) })) }); walkTests(suite.suites, tests); } }
+          const root = 'shard-artifacts';
+          const shardDirs = fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => path.join(root, entry.name)).sort() : [];
+          const shards = shardDirs.map(dir => {
+            let report = null, reportError = '';
+            const reportPath = findFile(dir, 'shard-report.json');
+            try { report = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch (error) { reportError = error.message; }
+            let raw = {}, parseError = '';
+            const resultsPath = reportPath ? path.join(path.dirname(reportPath), 'playwright-results.json') : findFile(dir, 'playwright-results.json');
+            try { raw = JSON.parse(fs.readFileSync(resultsPath, 'utf8')); } catch (error) { parseError = error.message; }
+            const tests = [];
+            walkTests(raw.suites, tests);
+            return { dir, report, reportError, raw, parseError, tests };
+          });
+          const expectedUxProjects = ['chromium-mobile', 'chromium-desktop', 'webkit-mobile', 'webkit-desktop'];
+          const coreShards = shards.filter(shard => shard.report && shard.report.kind === 'webkit');
+          const uxShards = shards.filter(shard => shard.report && shard.report.kind === 'ux');
+          const brokenShards = shards.filter(shard => !shard.report);
+          const uxProjectsFound = uxShards.map(shard => shard.report.project);
+          const shardSetOk = brokenShards.length === 0 && coreShards.length === 1 && uxShards.length === expectedUxProjects.length && expectedUxProjects.every(project => uxProjectsFound.includes(project)) && new Set(uxProjectsFound).size === expectedUxProjects.length;
+          const stagesOk = shards.length === 5 && shards.every(shard => shard.report && Object.keys(shard.report.stages || {}).length > 0 && Object.values(shard.report.stages).every(value => value === 'success'));
+          const shardReportsOk = shards.length === 5 && shards.every(shard => shard.report && shard.report.passed === true);
+          // WebKit core: dotychczasowa logika bramki (flaky po retry OK, unexpected i skipped odrzucane).
+          const core = coreShards[0] || { raw: {}, parseError: 'brak sharda webkit', tests: [] };
           const minima = {'vehicle-filters.spec.cjs':2,'knowledge-categories.spec.cjs':3,'navigation.spec.cjs':5,'navigation-polish.spec.cjs':1,'diy-restoration.spec.cjs':1,'notion-pagination.spec.cjs':2,'notion-content.spec.cjs':3,'new-tools.spec.cjs':12,'parts-api.spec.cjs':5,'maintenance-api.spec.cjs':4,'tools-audit.spec.cjs':15};
-          const coverage = Object.entries(minima).map(([file,minimum]) => ({file,minimum,count:tests.filter(test => test.file.split(/[\\/]/).pop() === file).length}));
-          const stats = raw.stats || {};
-          let passed = Object.values(stages).every(value => value === 'success') && !parseError && !(raw.errors || []).length && coverage.every(item => item.count >= item.minimum) && (stats.expected + (stats.flaky || 0)) === tests.length && stats.unexpected === 0 && stats.skipped === 0 && tests.every(test => test.status === 'expected' || test.status === 'flaky');
-          // Kluczowe ścieżki (Chromium + WebKit, telefon + komputer). Pominięte mogą być tylko testy dotyku/telefonu w projektach desktopowych.
-          let ux = {}, uxParseError = '';
-          try { ux = JSON.parse(fs.readFileSync('/tmp/ux-key-paths.json','utf8')); } catch (error) { uxParseError = error.message; }
-          const uxTests = [];
-          function walkUx(suites) { for (const suite of suites || []) { for (const spec of suite.specs || []) for (const test of spec.tests || []) uxTests.push({ title:spec.title,project:test.projectName,status:test.status,skipReason:(test.annotations || []).filter(item => item.type === 'skip').map(item => item.description || '').join(' '),attempts:(test.results || []).map(result => ({status:result.status,error:String(result.error?.message || '').slice(0,6000)})) }); walkUx(suite.suites); } }
-          walkUx(ux.suites);
-          const uxProjects = ['chromium-mobile','chromium-desktop','webkit-mobile','webkit-desktop'];
-          const uxPassed = !uxParseError && !(ux.errors || []).length && uxProjects.every(project => uxTests.filter(test => test.project === project && test.status === 'expected').length >= 10) && (ux.stats || {}).unexpected === 0 && uxTests.every(test => test.status === 'expected' || test.status === 'flaky' || (test.status === 'skipped' && test.project.endsWith('-desktop') && test.skipReason));
-          passed = passed && uxPassed;
-          fs.mkdirSync('.diagnostics',{recursive:true});
-          fs.writeFileSync('.diagnostics/mobile-webkit-report.json',JSON.stringify({codeSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,checkedAt:new Date().toISOString(),scope:'Linux WebKit with mobile viewport and touch; local production build, tools API tests and mocked Notion fixtures. Not physical iPhone, production Safari or live provider certification.',passed,stages,stats,coverage,parseError,runnerErrors:raw.errors || [],tests,ux:{passed:uxPassed,stats:ux.stats || {},parseError:uxParseError,runnerErrors:ux.errors || [],tests:uxTests}},null,2)+'\n');
-          const lines = ['Mobile WebKit verification: ' + (passed ? 'PASS' : 'FAIL'), '', '## Diagnostyka', '', 'Stages: `' + JSON.stringify(stages) + '`', '', 'WebKit parse error: ' + (parseError || 'brak'), 'UX parse error: ' + (uxParseError || 'brak'), '', 'WebKit runner errors: `' + JSON.stringify(raw.errors || []) + '`', '', 'UX runner errors: `' + JSON.stringify(ux.errors || []) + '`'];
-          const failingTests = tests.filter(test => test.status !== 'expected');
+          const coverage = Object.entries(minima).map(([file, minimum]) => ({ file, minimum, count: core.tests.filter(test => test.file.split(/[\\/]/).pop() === file).length }));
+          const stats = core.raw.stats || {};
+          const webkitPassed = !core.parseError && !(core.raw.errors || []).length && coverage.every(item => item.count >= item.minimum) && ((stats.expected || 0) + (stats.flaky || 0)) === core.tests.length && (stats.unexpected || 0) === 0 && (stats.skipped || 0) === 0 && core.tests.every(test => test.status === 'expected' || test.status === 'flaky');
+          // UX: suma czterech shardów projektowych, dotychczasowe reguły.
+          const uxTests = uxShards.flatMap(shard => shard.tests);
+          const uxStats = { expected: 0, flaky: 0, unexpected: 0, skipped: 0 };
+          for (const shard of uxShards) { const shardStats = shard.raw.stats || {}; for (const key of Object.keys(uxStats)) uxStats[key] += shardStats[key] || 0; }
+          const uxParseError = uxShards.map(shard => shard.parseError).filter(Boolean).join('; ');
+          const uxRunnerErrors = uxShards.flatMap(shard => shard.raw.errors || []);
+          const uxPassed = !uxParseError && !uxRunnerErrors.length && uxShards.every(shard => shard.tests.length > 0 && shard.tests.every(test => test.project === shard.report.project)) && expectedUxProjects.every(project => uxTests.filter(test => test.project === project && test.status === 'expected').length >= 10) && uxStats.unexpected === 0 && uxTests.every(test => test.status === 'expected' || test.status === 'flaky' || (test.status === 'skipped' && test.project.endsWith('-desktop') && test.skipReason));
+          const passed = shardSetOk && stagesOk && shardReportsOk && webkitPassed && uxPassed;
+          const stages = Object.fromEntries(shards.map(shard => [shard.report ? shard.report.kind + ':' + shard.report.project : shard.dir, shard.report ? shard.report.stages : { reportError: shard.reportError }]));
+          fs.writeFileSync('.diagnostics/mobile-webkit-report.json', JSON.stringify({ codeSha: process.env.GITHUB_SHA, runId: process.env.GITHUB_RUN_ID, checkedAt: new Date().toISOString(), scope: 'Linux WebKit with mobile viewport and touch; local production build, tools API tests and mocked Notion fixtures. Not physical iPhone, production Safari or live provider certification.', passed, stages, needs, shards: shards.map(shard => ({ dir: shard.dir, kind: shard.report?.kind || '', project: shard.report?.project || '', passed: shard.report?.passed === true, stages: shard.report?.stages || {}, stats: shard.raw.stats || {}, parseError: shard.parseError, reportError: shard.reportError, runnerErrors: shard.raw.errors || [] })), stats, coverage, parseError: core.parseError, runnerErrors: core.raw.errors || [], tests: core.tests, ux: { passed: uxPassed, stats: uxStats, parseError: uxParseError, runnerErrors: uxRunnerErrors, tests: uxTests } }, null, 2) + '\n');
+          const lines = ['Mobile WebKit verification: ' + (passed ? 'PASS' : 'FAIL'), '', '## Shardy', ''];
+          for (const shard of shards) lines.push('- `' + (shard.report ? shard.report.kind + ' / ' + shard.report.project : shard.dir) + '`: ' + (shard.report && shard.report.passed ? 'PASS' : 'FAIL') + ' stages=`' + JSON.stringify(shard.report ? shard.report.stages : { reportError: shard.reportError }) + '` stats=`' + JSON.stringify(shard.raw.stats || {}) + '`');
+          if (shards.length !== 5) lines.push('- UWAGA: znaleziono ' + shards.length + ' artefaktów shardów, oczekiwano 5 (1 webkit + 4 UX).');
+          lines.push('', '## Diagnostyka', '', 'WebKit parse error: ' + (core.parseError || 'brak'), 'UX parse error: ' + (uxParseError || 'brak'), '', 'WebKit runner errors: `' + JSON.stringify(core.raw.errors || []) + '`', '', 'UX runner errors: `' + JSON.stringify(uxRunnerErrors) + '`');
+          const failingTests = core.tests.filter(test => test.status !== 'expected');
           if (failingTests.length) {
             lines.push('', '## Nieudane testy WebKit');
             failingTests.forEach(test => {
@@ -154,7 +411,7 @@ jobs:
               lines.push('', '### ' + test.title, '', 'Projekt: `' + test.project + '`', 'Status: `' + test.status + '`', '', (error ? '```text\n' + error + '\n```' : 'Brak zapisanego komunikatu błędu.'));
             });
           }
-          lines.push('', '## Artefakty', '', 'Raport i logi są dostępne jako artefakt workflow: `mobile-webkit-' + process.env.GITHUB_RUN_ID + '-' + process.env.GITHUB_RUN_ATTEMPT + '`.');
+          lines.push('', '## Artefakty', '', 'Raport zbiorczy: `mobile-webkit-' + process.env.GITHUB_RUN_ID + '-' + process.env.GITHUB_RUN_ATTEMPT + '`; raporty i logi shardów: artefakty `shard-*` z tego samego uruchomienia.');
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
           NODE
 
@@ -162,14 +419,9 @@ jobs:
         if: always()
         with:
           name: mobile-webkit-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            .diagnostics/mobile-webkit-report.json
-            /tmp/mobile-webkit-tests.json
-            /tmp/mobile-webkit-errors.log
-            /tmp/ux-key-paths.json
-            /tmp/ux-key-paths-errors.log
-            /tmp/mobile-webkit-server.log
-            test-results
+          path: .diagnostics
+          retention-days: 14
+          if-no-files-found: warn
 
       - name: Require complete verification
         if: always()
