@@ -250,6 +250,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'gdzie kupić części sklep części USA RockAuto PartUSA USAuta Amerpol Summit LMC cło VAT import części numer OE',
       href: '/poradniki/gdzie-kupic',
     },
+    {
+      id: 'przewodnik:pcm-0411',
+      Nazwa: 'Swap PCM 0411 (12200411) zamiast Black Box — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 Vortec 1996–2000 (4.3/5.0/5.7/7.4)',
+      Opis: 'Drzewko decyzyjne swapu PCM 12200411: czy warto, roczniki 1996/1997 vs 1998–2000, złącza Black Box C1–C4 z manuala GM 1999, własna tabela pinów z manuali obu stron, kalibracja, Passlock, CKP learn P1336, ryzyka emisji. Pinout 0411 tylko z manuala dawcy.',
+      Objawy: 'swap PCM 0411, 12200411, Black Box, tuning Vortec, limit obrotów, wentylatory elektryczne, LS swap sterownik',
+      Rozwiązanie: 'PCM 12200411, złącza 80-pin, kalibracja EFILive HP Tuners, własna tabela pinów, CKP learn, Passlock',
+      Lata: '1996–2000',
+      Slowa: 'pcm 0411 12200411 swap black box vcm tuning kalibracja efIlive hp tuners pinout przepinanie passlock ckp learn p1336 wentylatory elektryczne ls',
+      href: '/poradniki/pcm-0411',
+    },
   ];
 }
 

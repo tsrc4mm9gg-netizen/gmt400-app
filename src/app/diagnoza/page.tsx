@@ -177,6 +177,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Gdzie kupić części" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'PL · EU · USA' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/pcm-0411" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Swap PCM 0411 — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">PCM 12200411 zamiast Black Box 1996–2000: czy warto, własna tabela pinów z manuali GM, kalibracja, Passlock i CKP learn P1336.</span>
+            <EntryBadges label="Zakres przewodnika Swap PCM 0411" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '12200411 · 1996–2000' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">
