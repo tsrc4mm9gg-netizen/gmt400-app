@@ -28,9 +28,10 @@ describe('przewodnik Gdzie kupić części — drzewko decyzyjne', () => {
     expect(GDZIE_SHOPS.filter(s => s.region === 'PL')).toHaveLength(4);
     expect(GDZIE_SHOPS.filter(s => s.region === 'EU')).toHaveLength(3);
     expect(GDZIE_SHOPS.filter(s => s.region === 'USA')).toHaveLength(3);
+    // Sklepy bez linków (decyzja Pawła 22.12.2026): tylko nazwa i notatka
     for (const shop of GDZIE_SHOPS) {
-      expect(shop.href).toMatch(/^https:\/\//);
-      expect(shop.href).not.toMatch(/allegro|olx|facebook/);
+      expect(shop).not.toHaveProperty('href');
+      expect(shop.name).not.toMatch(/allegro|olx|facebook/i);
     }
     const text = JSON.stringify(GDZIE_NODES) + JSON.stringify(GDZIE_VALUES);
     for (const needle of ['RockAuto', '12.08.2026', 'PPWR', '19.12.2026', 'PartUSA', 'USAuta', 'Amerpol', 'Summit', 'LMC', 'numer OE', 'Czerwone flagi', 'nie porada podatkowa']) {
@@ -38,11 +39,12 @@ describe('przewodnik Gdzie kupić części — drzewko decyzyjne', () => {
     }
   });
 
-  it('afiliacja Amazon z tagiem, bez ASIN i bez cen', () => {
+  it('afiliacja Amazon z tagiem, ASIN tylko zweryfikowane, bez cen', () => {
+    expect(GDZIE_PARTS).toHaveLength(9);
     for (const part of GDZIE_PARTS) {
-      expect(part.asin, part.id).toBeUndefined();
-      expect(partHref(part)).toContain('amazon.de/s?k=');
+      expect(partHref(part)).toContain('amazon.de/');
       expect(partHref(part)).toContain('tag=gmt400pl-20');
+      if (!part.asin) expect(partHref(part)).toContain('amazon.de/s?k=');
     }
     for (const tool of GDZIE_TOOLS) expect(toolHref(tool)).toContain('tag=gmt400pl-20');
   });

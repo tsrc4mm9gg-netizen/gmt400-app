@@ -118,19 +118,49 @@ export default function GdzieKupicGuidePage() {
         <GuideTree nodes={GDZIE_NODES} startId={GDZIE_START} parts={GDZIE_PARTS} tools={GDZIE_TOOLS} graphics={GDZIE_GRAPHICS} />
       </div>
 
+      <section aria-labelledby="czesci-gdzie-kupic" className="mt-10">
+        <h2 id="czesci-gdzie-kupic" className="text-2xl font-semibold">Przykładowe numery części — klikalne</h2>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. To przykłady numerów z przewodników, nie lista zakupów dla każdego auta: dopasowanie potwierdź po VIN/RPO.</p>
+        <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
+          <ul className="space-y-2.5" data-testid="gdzie-kupic-parts-all">
+            {GDZIE_PARTS.map(part => (
+              <li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300">
+                <a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                </a>
+                <span>
+                  {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
+                  {part.note ? <span className="block text-xs text-neutral-400">{part.note}</span> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-4">
+          <h3 className="text-lg font-semibold">Narzędzia do weryfikacji</h3>
+          <ul className="mt-2 flex flex-wrap gap-2" data-testid="gdzie-kupic-tools-all">
+            {GDZIE_TOOLS.map(tool => (
+              <li key={tool.name}>
+                <a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section aria-labelledby="sklepy-gdzie-kupic" className="mt-10">
         <h2 id="sklepy-gdzie-kupic" className="text-2xl font-semibold">Sklepy zweryfikowane {GDZIE_CHECKED}</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Tylko strony otwarte w sesji przygotowania przewodnika. Dostępność, wysyłkę do Polski i warunki zwrotu potwierdź przy kasie albo mailem z numerem OE i VIN. Bez Allegro/OLX i grup FB na razie — wrócimy do nich osobno.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Tylko strony otwarte w sesji przygotowania przewodnika. Nazwy i miasta podajemy informacyjnie, celowo bez linków — klikalne na tej stronie są numery części z linkami afiliacyjnymi powyżej. Dostępność, wysyłkę do Polski i warunki zwrotu potwierdź przy kasie albo mailem z numerem OE i VIN. Bez Allegro/OLX i grup FB na razie — wrócimy do nich osobno.</p>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {(['PL', 'EU', 'USA'] as const).map(region => (
             <div key={region} className="rounded-2xl border border-white/10 bg-neutral-900 p-4">
               <h3 className="text-lg font-semibold">{region === 'PL' ? 'Polska' : region === 'EU' ? 'Europa' : 'USA'}</h3>
               <ul className="mt-3 space-y-3" data-testid={`gdzie-kupic-shops-${region.toLowerCase()}`}>
                 {GDZIE_SHOPS.filter(s => s.region === region).map(shop => (
-                  <li key={shop.href} className="text-sm text-neutral-300">
-                    <a href={shop.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-amber-300 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                      {shop.name} <span aria-hidden="true" className="opacity-60">↗</span>
-                    </a>
+                  <li key={shop.name} className="text-sm text-neutral-300">
+                    <span className="font-semibold text-neutral-100">{shop.name}</span>
                     <span className="block text-xs leading-relaxed text-neutral-400">{shop.note}</span>
                   </li>
                 ))}
@@ -174,38 +204,6 @@ export default function GdzieKupicGuidePage() {
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section aria-labelledby="czesci-gdzie-kupic" className="mt-10">
-        <h2 id="czesci-gdzie-kupic" className="text-2xl font-semibold">Przykładowe numery części — klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. To przykłady numerów z przewodników, nie lista zakupów dla każdego auta: dopasowanie potwierdź po VIN/RPO.</p>
-        <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
-          <ul className="space-y-2.5" data-testid="gdzie-kupic-parts-all">
-            {GDZIE_PARTS.map(part => (
-              <li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300">
-                <a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
-                </a>
-                <span>
-                  {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
-                  {part.note ? <span className="block text-xs text-neutral-400">{part.note}</span> : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mt-4">
-          <h3 className="text-lg font-semibold">Narzędzia do weryfikacji</h3>
-          <ul className="mt-2 flex flex-wrap gap-2" data-testid="gdzie-kupic-tools-all">
-            {GDZIE_TOOLS.map(tool => (
-              <li key={tool.name}>
-                <a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
