@@ -268,6 +268,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika LS swap" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '5.3 · 6.0 · 4L60-E/4L80-E' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/tips-tricks" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Tips &amp; tricks — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Ukryte funkcje kabiny, tanie naprawy najpierw (masy, klemy, ICM, ECM-B), zestaw do wożenia, zima w Polsce i PassLock relearn bez obchodzenia zabezpieczenia.</span>
+            <EntryBadges label="Zakres przewodnika Tips & tricks" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'DOME OVERRIDE · ICM · PassLock' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">

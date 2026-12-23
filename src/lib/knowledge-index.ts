@@ -406,6 +406,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'ls swap 5.3 6.0 4.8 LM7 LQ4 LQ9 LR4 Gen III Gen IV 24x 58x mocowania miska wiazka PCM paliwo 58 psi skrzynia 4L80E formalnosci rejestracja',
       href: '/poradniki/ls-swap',
     },
+    {
+      id: 'przewodnik:tips-tricks',
+      Nazwa: 'Tips & tricks GMT400 — triki właściciela bez mitów',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000',
+      Opis: 'Drzewko decyzyjne trików właściciela: ukryte funkcje kabiny (DOME OVERRIDE, kompas, synchronizacja pilota), tanie naprawy najpierw (masy, klemy side-post, kopułka, moduł ICM, bezpiecznik ECM-B), zestaw do wożenia, zima i sól w Polsce, zamienniki bez wtopy oraz PassLock wyłącznie jako relearn i diagnostyka.',
+      Objawy: 'miga SECURITY, nie odpala, słabo kręci, pilot nie działa po wymianie baterii, co wozić w aucie, ukryte funkcje, tanie naprawy',
+      Rozwiązanie: 'czyszczenie klem i mas, relearn PassLock 3 × 10 min, synchronizacja pilota LOCK+UNLOCK 5 s, zapasowy ICM z pastą, klucz 5,5 mm, gaśnica i trójkąt',
+      Lata: '1988–2000',
+      Slowa: 'tips tricks triki porady wlasciciela ukryte funkcje dome override kompas pilot synchronizacja passlock security relearn b3031 masy klemy side post icm kopulka ecm-b co wozic zestaw awaryjny zima sol polska grzalka 110v',
+      href: '/poradniki/tips-tricks',
+    },
   ];
 }
 

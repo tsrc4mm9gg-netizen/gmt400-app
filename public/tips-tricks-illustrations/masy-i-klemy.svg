@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.5"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f"/>
+
+<rect x="150" y="250" width="360" height="300" rx="14" fill="none" stroke="#d7e6f5" stroke-width="5"/>
+<path d="M150 330H510M230 250V550M330 250V550M430 250V550" stroke="#12304f" stroke-width="3"/>
+<circle cx="510" cy="330" r="26" fill="#071426" stroke="#f5a623" stroke-width="6"/>
+<circle cx="510" cy="470" r="26" fill="#071426" stroke="#6fc3df" stroke-width="6"/>
+<path d="M536 330 C650 330 660 240 800 240" fill="none" stroke="#f5a623" stroke-width="8"/>
+<path d="M536 355 C640 380 680 320 800 320" fill="none" stroke="#f5a623" stroke-width="5" stroke-dasharray="14 8"/>
+<rect x="790" y="215" width="90" height="130" fill="url(#h)" opacity="0.4" stroke="#d7e6f5" stroke-width="4"/>
+<path d="M536 470 C660 470 700 560 850 560" fill="none" stroke="#6fc3df" stroke-width="8"/>
+<path d="M850 560 V640 M790 640 H910" stroke="#6fc3df" stroke-width="6"/>
+<path d="M330 550 V640 M270 640 H390" stroke="#d7e6f5" stroke-width="5"/>
+<circle cx="330" cy="230" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="330" cy="230" r="4" fill="#f5a623"/><circle cx="600" cy="300" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="600" cy="300" r="4" fill="#f5a623"/><circle cx="700" cy="520" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="700" cy="520" r="4" fill="#f5a623"/><circle cx="850" cy="600" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="850" cy="600" r="4" fill="#f5a623"/></svg>

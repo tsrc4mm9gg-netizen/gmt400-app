@@ -51,4 +51,5 @@ config.testMatch.push('przewodnik-korozja.spec.cjs');
 config.testMatch.push('przewodnik-felgi.spec.cjs');
 config.testMatch.push('przewodnik-tuning.spec.cjs');
 config.testMatch.push('przewodnik-ls-swap.spec.cjs');
+config.testMatch.push('przewodnik-tips-tricks.spec.cjs');
 module.exports = config;
