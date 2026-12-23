@@ -108,6 +108,7 @@ export default function RozruchGuidePage() {
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/chlodzenie', 'Przewodnik: chłodzenie'],
+            ['/poradniki/tips-tricks', 'Przewodnik: tips & tricks'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/diy/wymiana-rozrusznika', 'DIY: wymiana rozrusznika'],
             ['/diy/wymiana-alternatora', 'DIY: wymiana alternatora'],
