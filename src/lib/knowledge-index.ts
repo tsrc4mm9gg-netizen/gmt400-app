@@ -382,6 +382,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'felgi opony rozmiar ET backspacing 6x139.7 M14x1.5 285/75R16 lift klucze skrętne moment nakrętek ciśnienie rotacja zapas SPID',
       href: '/poradniki/felgi-opony',
     },
+    {
+      id: 'przewodnik:tuning',
+      Nazwa: 'Tuning GMT400 — Vortec i TBI bez mitów',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 Vortec L31/L29 1996–2000 i TBI L05/L19 1988–1995',
+      Opis: 'Drzewko decyzyjne tuningu: zdrowa baza, PCM tune Black Box vs 0411, headers shorty/long tube, dolot i stożki, wałek i limit wzniosu głowic Vortec, głowice na TBI, chip PROM, kompresor/turbo, skrzynia i przełożenia, paliwo CSFI/MPFI, realne przyrosty, chip-boxy, koszty składnikowo i przepisy PL ogólnie.',
+      Objawy: 'za mało mocy, tuning Vortec, chip box, stożek, wałek L31, headers, kompresor Whipple, turbo GMT400, PCM tune',
+      Rozwiązanie: 'wydech i kalibracja PCM, wałek COMP 08-501-8 ze sprężynami 26915, MPFI 217-3029, PCM 12200411, głowice Vortec z kolektorem 2116',
+      Lata: '1988–2000',
+      Slowa: 'tuning vortec tbi l31 l05 l19 l29 pcm tune black box 0411 walek glowice headers wydech dolot stozek chip box kompresor turbo whipple moc przyrost',
+      href: '/poradniki/tuning',
+    },
   ];
 }
 

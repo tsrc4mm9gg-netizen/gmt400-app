@@ -98,6 +98,7 @@ export default function Pcm0411GuidePage() {
             ['/poradniki/naped-4x4', 'Przewodnik: napęd 4x4'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność'],
             ['/poradniki/gdzie-kupic', 'Przewodnik: gdzie kupić'],
+            ['/poradniki/tuning', 'Przewodnik: tuning'],
             ['/silniki', 'Karty silników'],
             ['/skrzynie', 'Karty skrzyń'],
             ['/kody-obd', 'Kody OBD'],

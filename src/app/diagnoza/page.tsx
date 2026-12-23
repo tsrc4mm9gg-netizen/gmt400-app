@@ -254,6 +254,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Felgi i opony" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '6×139,7 · M14×1,5' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/tuning" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Tuning — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Vortec i TBI bez mitów: PCM tune Black Box vs 0411, wałek i limit wzniosu głowic, headers, dolot, głowice, kompresor/turbo, chip-boxy i przepisy PL.</span>
+            <EntryBadges label="Zakres przewodnika Tuning" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L31 · L05 · 0411' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">

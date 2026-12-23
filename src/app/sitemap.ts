@@ -73,6 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/poradniki/drac-vssb`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/korozja-progow`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/poradniki/felgi-opony`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/poradniki/tuning`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/kody-obd`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/kody-obd/obd1`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/modele`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },

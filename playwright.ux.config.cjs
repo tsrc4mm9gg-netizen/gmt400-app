@@ -49,4 +49,5 @@ config.testMatch.push('przewodnik-przewody-oleju.spec.cjs');
 config.testMatch.push('przewodnik-drac.spec.cjs');
 config.testMatch.push('przewodnik-korozja.spec.cjs');
 config.testMatch.push('przewodnik-felgi.spec.cjs');
+config.testMatch.push('przewodnik-tuning.spec.cjs');
 module.exports = config;
