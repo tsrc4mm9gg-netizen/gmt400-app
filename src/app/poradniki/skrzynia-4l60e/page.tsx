@@ -111,6 +111,7 @@ export default function SkrzyniaGuidePage() {
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/chlodzenie', 'Przewodnik: chłodzenie'],
+            ['/poradniki/ls-swap', 'Przewodnik: LS swap'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/diy/wymiana-filtra-atf', 'DIY: wymiana filtra ATF'],
             ['/diy/wymiana-czujnika-vss', 'DIY: wymiana czujnika VSS'],
