@@ -394,6 +394,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'tuning vortec tbi l31 l05 l19 l29 pcm tune black box 0411 walek glowice headers wydech dolot stozek chip box kompresor turbo whipple moc przyrost',
       href: '/poradniki/tuning',
     },
+    {
+      id: 'przewodnik:ls-swap',
+      Nazwa: 'LS swap w GMT400 — przewodnik krok po kroku',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000, dawcy LS truck 4.8/5.3/6.0 Gen III/IV',
+      Opis: 'Drzewko decyzyjne LS swapu: wybór dawcy 4.8/5.3/6.0, skrzynia 4L60-E/4L80-E i manual, mocowania Dirty Dingo, miska, wiązka i PCM 24x/58x, zegary i DRAC, paliwo 58 psi, chłodzenie i steam port, wydech, klimatyzacja, koszty orientacyjne USD/PLN i polskie formalności rejestracji.',
+      Objawy: 'LS swap, wymiana silnika na LS, 5.3 LM7, 6.0 LQ4, brak mocy Vortec, swap silnika GMT400',
+      Rozwiązanie: 'kompletny dawca pullout, mocowania DD-2550C DD-2575-4, miska Holley 302-1, pompa EP381, spacer 12563532, kalibracja PCM, badanie po zmianach konstrukcyjnych',
+      Lata: '1988–2000',
+      Slowa: 'ls swap 5.3 6.0 4.8 LM7 LQ4 LQ9 LR4 Gen III Gen IV 24x 58x mocowania miska wiazka PCM paliwo 58 psi skrzynia 4L80E formalnosci rejestracja',
+      href: '/poradniki/ls-swap',
+    },
   ];
 }
 

@@ -99,6 +99,7 @@ export default function Pcm0411GuidePage() {
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność'],
             ['/poradniki/gdzie-kupic', 'Przewodnik: gdzie kupić'],
             ['/poradniki/tuning', 'Przewodnik: tuning'],
+            ['/poradniki/ls-swap', 'Przewodnik: LS swap'],
             ['/silniki', 'Karty silników'],
             ['/skrzynie', 'Karty skrzyń'],
             ['/kody-obd', 'Kody OBD'],
