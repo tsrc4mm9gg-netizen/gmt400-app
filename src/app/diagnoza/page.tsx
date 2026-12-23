@@ -255,6 +255,13 @@ export default async function Page() {
           </Link>
         </li>
         <li>
+          <Link href="/poradniki/tuning" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">Tuning — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Vortec i TBI bez mitów: PCM tune Black Box vs 0411, wałek i limit wzniosu głowic, headers, dolot, głowice, kompresor/turbo, chip-boxy i przepisy PL.</span>
+            <EntryBadges label="Zakres przewodnika Tuning" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: 'L31 · L05 · 0411' }]} />
+          </Link>
+        </li>
+        <li>
           <Link href="/poradniki/ls-swap" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
             <span className="font-semibold">LS swap — drzewko decyzyjne</span>
             <span className="text-xs leading-relaxed text-neutral-300">Dawca 4.8/5.3/6.0, skrzynia, mocowania, wiązka i PCM, paliwo 58 psi, zegary. Koszty USD/PLN i formalności w Polsce.</span>
