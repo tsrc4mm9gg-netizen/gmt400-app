@@ -254,6 +254,13 @@ export default async function Page() {
             <EntryBadges label="Zakres przewodnika Felgi i opony" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '6×139,7 · M14×1,5' }]} />
           </Link>
         </li>
+        <li>
+          <Link href="/poradniki/ls-swap" className="flex h-full min-h-11 flex-col justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm text-silver-100 transition hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <span className="font-semibold">LS swap — drzewko decyzyjne</span>
+            <span className="text-xs leading-relaxed text-neutral-300">Dawca 4.8/5.3/6.0, skrzynia, mocowania, wiązka i PCM, paliwo 58 psi, zegary. Koszty USD/PLN i formalności w Polsce.</span>
+            <EntryBadges label="Zakres przewodnika LS swap" badges={[{ label: '29 węzłów', tone: 'accent' }, { label: '5.3 · 6.0 · 4L60-E/4L80-E' }]} />
+          </Link>
+        </li>
       </ul>
     </section>
     <section data-testid="diag-guides" aria-labelledby="poradniki-gm" className="mx-auto w-full max-w-5xl px-4 pb-8">
