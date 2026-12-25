@@ -1,10 +1,12 @@
 /**
  * Monetyzacja nieagresywna GMT400.pl: checklista zakupowa i newsletter.
  *
- * Zasady: rdzeń wiedzy darmowy, płatna tylko głębia; bez płatności,
- * bez konta zewnętrznego i bez wysyłki, dopóki właściciel nie potwierdzi
- * narzędzi. Formularz newslettera niczego nie wysyła ani nie zapisuje
- * na serwerze — to przygotowany interfejs zapisu.
+ * Zasady: rdzeń wiedzy darmowy, płatna tylko głębia.
+ * Newsletter: Buttondown (plan darmowy do 100 subskrybentów, sprawdzone
+ * 25.12.2026). Formularz wysyła zapis do Buttondown dopiero, gdy właściciel
+ * założy konto i ustawi NEXT_PUBLIC_BUTTONDOWN_USERNAME na nazwę swojego
+ * newslettera — bez tej zmiennej niczego nie wysyła ani nie zapisuje.
+ * Instrukcja aktywacji: docs/newsletter-aktywacja.md.
  */
 
 export const CHECKLIST_PDF = {
@@ -73,11 +75,23 @@ export const NEWSLETTER = {
     'Część, która drożeje albo znika z rynku — z numerem OE.',
     'Zdjęcie auta czytelnika i zapowiedź kolejnego tematu.',
   ],
-  // Zapisy nie są jeszcze aktywne: formularz niczego nie wysyła.
-  signupActive: false,
+  provider: 'Buttondown',
+  // Nazwa newslettera właściciela w Buttondown; pusta = zapisy nieaktywne.
+  usernameEnv: 'NEXT_PUBLIC_BUTTONDOWN_USERNAME',
   rodo:
-    'Gdy zapisy ruszą, administratorem danych będzie właściciel GMT400.pl, a adres e-mail posłuży wyłącznie do wysyłki newslettera na podstawie Twojej zgody. Zgodę wycofasz w każdej chwili linkiem w stopce wiadomości. Dziś formularz jest przygotowany technicznie, ale nie zbiera ani nie wysyła adresów.',
+    'Administratorem danych jest właściciel GMT400.pl. Adres e-mail posłuży wyłącznie do wysyłki newslettera na podstawie Twojej zgody, a zapis obsługuje Buttondown jako podmiot przetwarzający. Po zapisie dostaniesz e-mail z potwierdzeniem (double opt-in) — bez kliknięcia w link nie trafisz na listę. Zgodę wycofasz w każdej chwili linkiem w stopce każdej wiadomości. Dopóki zapisy nie zostaną włączone, formularz nie zbiera ani nie wysyła adresów.',
 } as const;
+
+/**
+ * Adres zapisu Buttondown dla nazwy newslettera właściciela.
+ * Zwraca null, gdy nazwa jest pusta lub nieprawidłowa — wtedy formularz
+ * ma pozostać nieaktywny i niczego nie wysyłać.
+ */
+export function getNewsletterSignupAction(username: string | undefined): string | null {
+  const value = (username ?? '').trim();
+  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(value)) return null;
+  return `https://buttondown.com/api/emails/embed-subscribe/${value}`;
+}
 
 export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());

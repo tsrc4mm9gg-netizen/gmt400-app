@@ -77,4 +77,6 @@ config.testMatch.push('przewodnik-klimatyzacja-r12.spec.cjs');
 config.testMatch.push('przewodnik-konwersje-grille-deska.spec.cjs');
 config.testMatch.push('przewodnik-przekladnia.spec.cjs');
 config.testMatch.push('przewodnik-zbiornik-pompa.spec.cjs');
+// Newsletter: formularz Buttondown, nieaktywny bez zmiennej właściciela.
+config.testMatch.push('newsletter.spec.cjs');
 module.exports = config;

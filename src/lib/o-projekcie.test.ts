@@ -3,16 +3,16 @@ import {
   AFFILIATE_DISCLOSURE,
   AFFILIATE_TAG,
   CHECKLIST_SHORTCUT,
-  COFFEE_PLACEHOLDER,
+  COFFEE,
   PROJECT_TILES,
 } from './o-projekcie';
 
 describe('strona /o-projekcie — wsparcie i afiliacja', () => {
-  it('kawa to placeholder: bez adresu płatności, jawnie „wkrótce”', () => {
-    expect(COFFEE_PLACEHOLDER).not.toHaveProperty('href');
-    expect(COFFEE_PLACEHOLDER.badge).toBe('Wkrótce');
-    expect(COFFEE_PLACEHOLDER.text).toContain('nie przyjmujemy wpłat');
-    expect(JSON.stringify(COFFEE_PLACEHOLDER)).not.toMatch(/buymeacoffee|https?:\/\//i);
+  it('kawa aktywna: potwierdzone konto właściciela, wsparcie dobrowolne', () => {
+    expect(COFFEE.href).toBe('https://www.buymeacoffee.com/gmt400');
+    expect(COFFEE.badge).toBe('Dobrowolnie');
+    expect(COFFEE.text).toContain('dobrowolnie');
+    expect(COFFEE.text).toContain('darmowe');
   });
 
   it('afiliacja jawna: tag, prowizja i „nie płacisz więcej” wprost', () => {

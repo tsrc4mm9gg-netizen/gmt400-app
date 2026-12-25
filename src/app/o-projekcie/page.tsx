@@ -4,7 +4,7 @@ import Breadcrumbs from '../ui/Breadcrumbs';
 import {
   AFFILIATE_DISCLOSURE,
   CHECKLIST_SHORTCUT,
-  COFFEE_PLACEHOLDER,
+  COFFEE,
   PROJECT_RULES,
   PROJECT_TILES,
 } from '@/lib/o-projekcie';
@@ -76,23 +76,23 @@ export default function OProjekciePage() {
         <div className="mt-3 grid gap-3 lg:grid-cols-3">
           <article
             className="premium-card p-5"
-            data-testid="coffee-placeholder"
+            data-testid="coffee-support"
             aria-labelledby="o-projekcie-kawa"
           >
             <p className="inline-flex rounded-full border border-amber-500/60 px-2.5 py-1 text-xs font-semibold text-amber-300">
-              {COFFEE_PLACEHOLDER.badge}
+              {COFFEE.badge}
             </p>
             <h3 id="o-projekcie-kawa" className="mt-3 text-lg font-bold text-white">
-              {COFFEE_PLACEHOLDER.title}
+              {COFFEE.title}
             </h3>
             <p className="mt-2 text-sm leading-6 text-neutral-300">
-              {COFFEE_PLACEHOLDER.text}
+              {COFFEE.text}
             </p>
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="mt-4 inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-full border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-neutral-400"
+            <a
+              href={COFFEE.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-amber-500/60 bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition-colors motion-reduce:transition-none hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
             >
               <svg
                 aria-hidden="true"
@@ -110,8 +110,8 @@ export default function OProjekciePage() {
                 <line x1="10" y1="1" x2="10" y2="4" />
                 <line x1="14" y1="1" x2="14" y2="4" />
               </svg>
-              Postaw kawę — wkrótce
-            </button>
+              {COFFEE.label}
+            </a>
           </article>
 
           <article
