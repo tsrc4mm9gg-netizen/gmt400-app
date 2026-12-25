@@ -18,15 +18,15 @@ const noHorizontalScroll = async page =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 const isMobile = testInfo => testInfo.project.use.viewport.width < 768;
 
-test('/poradniki: indeks 43 przewodników w kategoriach, wyszukiwarka i filtry, wpisy Notion poniżej', async ({ page }) => {
+test('/poradniki: indeks 47 przewodników w kategoriach, wyszukiwarka i filtry, wpisy Notion poniżej', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/poradniki');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1, name: /Przewodniki GMT400/ })).toBeVisible();
-  await expect(page.getByText('43 przewodników decyzyjnych w 6 kategoriach.')).toBeVisible();
+  await expect(page.getByText('47 przewodników decyzyjnych w 6 kategoriach.')).toBeVisible();
 
   const cards = page.getByTestId('guide-card');
-  await expect(cards).toHaveCount(43);
+  await expect(cards).toHaveCount(47);
   for (const slug of ['skrzynia-4l60e', 'zaplon', 'hamulce-abs', 'ls-swap', 'tips-tricks']) {
     await expect(page.locator(`[data-testid="guide-card"][data-guide-slug="${slug}"]`))
       .toHaveAttribute('href', `/poradniki/${slug}`);
@@ -44,19 +44,19 @@ test('/poradniki: indeks 43 przewodników w kategoriach, wyszukiwarka i filtry, 
   await search.fill('miekki pedal');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toHaveAttribute('data-guide-slug', 'hamulce-abs');
-  await expect(page.getByText('Widoczne przewodniki: 1 z 43.')).toBeVisible();
+  await expect(page.getByText('Widoczne przewodniki: 1 z 47.')).toBeVisible();
 
   // Brak wyników: pusty stan z drogą powrotną.
   await search.fill('zzzzbrak');
   await expect(page.getByTestId('guide-index-empty')).toBeVisible();
   await page.getByRole('button', { name: 'Pokaż wszystkie przewodniki' }).click();
-  await expect(cards).toHaveCount(43);
+  await expect(cards).toHaveCount(47);
 
   // Filtr kategorii.
   await page.getByRole('button', { name: 'Skrzynia i napęd · 6' }).click();
   await expect(cards).toHaveCount(6);
-  await page.getByRole('button', { name: 'Wszystkie · 43' }).click();
-  await expect(cards).toHaveCount(43);
+  await page.getByRole('button', { name: 'Wszystkie · 47' }).click();
+  await expect(cards).toHaveCount(47);
   await noHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
@@ -98,25 +98,25 @@ test('nawigacja: „Przewodniki” w menu głównym i mobilnym prowadzi do indek
   expect(errors).toEqual([]);
 });
 
-test('strona główna: statystyki 43 przewodników i 298 kodów OBD oraz sekcja przewodników', async ({ page }) => {
+test('strona główna: statystyki 47 przewodników i 298 kodów OBD oraz sekcja przewodników', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/');
   const stats = page.getByLabel('Skala bazy wiedzy');
-  await expect(stats).toContainText('43');
+  await expect(stats).toContainText('47');
   await expect(stats).toContainText('przewodników');
   await expect(stats).toContainText('298');
   await expect(stats).toContainText('kart kodów OBD');
 
   const section = page.getByTestId('home-guides');
   await section.scrollIntoViewIfNeeded();
-  await expect(section.getByRole('heading', { level: 2, name: '43 przewodników krok po kroku' })).toBeVisible();
+  await expect(section.getByRole('heading', { level: 2, name: '47 przewodników krok po kroku' })).toBeVisible();
   await expect(section.getByTestId('home-guide-card')).toHaveCount(6);
-  await expect(section.getByRole('link', { name: /Wszystkie 43 przewodników/ })).toHaveAttribute('href', '/poradniki');
+  await expect(section.getByRole('link', { name: /Wszystkie 47 przewodników/ })).toHaveAttribute('href', '/poradniki');
   await expect(section.getByRole('link', { name: /298 kart kodów OBD/ })).toHaveAttribute('href', '/kody-obd');
   await expect(section.getByRole('link', { name: /Silnik i osprzęt/ })).toHaveAttribute('href', '/poradniki#kategoria-silnik-i-osprzet');
   await noHorizontalScroll(page);
 
-  await section.getByRole('link', { name: /Wszystkie 43 przewodników/ }).click();
+  await section.getByRole('link', { name: /Wszystkie 47 przewodników/ }).click();
   await expect(page).toHaveURL(BASE + '/poradniki');
   expect(errors).toEqual([]);
 });

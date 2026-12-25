@@ -526,6 +526,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/evap-wydech',
     },
     {
+      id: 'przewodnik:zbiornik-pompa-paliwa',
+      Nazwa: 'Zbiornik i pompa paliwa GMT400 — moduł, sender, wskazówka P0461–P0463',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000, bak wg nadwozia 98–166,6 l',
+      Opis: 'Drzewko decyzyjne strony zbiornika: moduł pompy i sender, wskazówka poziomu i kody P0461–P0463 (sygnał ok. 5 V), masa i złącze przy baku, wycieki, szyjka wlewu, przewody nylonowe 3/8 i 5/16 cala, pasy baku 13 N·m, opuszczanie baku albo podnoszenie paki, czyszczenie zbiornika i bezpieczeństwo paliwa.',
+      Objawy: 'wskazówka paliwa kłamie, P0461, P0462, P0463, pompy nie słychać, zapach paliwa przy baku, wyciek ze zbiornika, gaśnie na niskim poziomie, wymiana pompy paliwa',
+      Rozwiązanie: 'pomiar sendera i masy, moduł dobrany po VIN i nadwoziu, nowa uszczelka i sitko, pasy nowymi śrubami 13 N·m, kontrola szczelności ON 2 s OFF 10 s ON',
+      Lata: '1988–2000',
+      Slowa: 'zbiornik bak pompa paliwa modul sender wskazowka poziomu p0461 p0462 p0463 wlew filler neck pasy straps sitko strainer opuszczanie baku paka czyszczenie zbiornika dual tank pompa balansowa',
+      href: '/poradniki/zbiornik-pompa-paliwa',
+    },
+    {
       id: 'przewodnik:zakup-w-polsce',
       Nazwa: 'Zakup GMT400 w Polsce — bez drogich niespodzianek',
       Typ: 'Przewodnik',
@@ -584,6 +596,18 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Lata: '1988–2000',
       Slowa: 'holowanie przyczepa hak gcwr vr4 z82 kc4 knp 14-bolt semi float full float swap nacisk kemping laweta b+e kod 96 13-pin',
       href: '/poradniki/holowanie-14-bolt',
+    },
+    {
+      id: 'przewodnik:przekladnia-kierownicza',
+      Nazwa: 'Przekładnia kierownicza i wspomaganie GMT400 — pompa, EVO, hydroboost',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000, przekładnia Saginaw 700/708, EVO ok. 1997+, hydroboost heavy duty/diesel',
+      Opis: 'Drzewko decyzyjne hydrauliki wspomagania: ciężki skręt, wycie i syk pompy, wyciek i piana w zbiorniku, ściąganie i brak powrotu, luz wewnętrzny przekładni. Poziom FULL COLD/FULL HOT, płyn GM 9985010/1050017 i Ravenol PSF-Y, odpowietrzanie próżnią 68 kPa, płukanie, test ciśnienia 1350–1450 psi (C3500HD 1465–1515), EVO i czujnik kolumny, hydroboost, regulacja preloadów na stole. Luz mechaniczny drążków w przewodniku kierownica-zawieszenie.',
+      Objawy: 'ciężko się kręci, brak wspomagania, pompa wyje jęczy, wyciek płynu wspomagania, piana w zbiorniku, ściąga, kierownica nie wraca, luz w przekładni',
+      Rozwiązanie: 'poziom i płyn 9985010, pasek, lokalizacja wycieku, odpowietrzenie 68 kPa, test ciśnienia pompa kontra przekładnia, naprawa EVO albo obejście, regulacja preloadów na stole',
+      Lata: '1988–2000',
+      Slowa: 'przekladnia kierownicza wspomaganie pompa power steering gear box saginaw evo hydroboost plyn 9985010 1050017 ravenol psf-y wyciek piana odpowietrzanie cisnienie',
+      href: '/poradniki/przekladnia-kierownicza',
     },
   ];
 }

@@ -73,4 +73,8 @@ config.testMatch.push('przewodnik-tempomat.spec.cjs');
 config.testMatch.push('przewodnik-szyby-zamki.spec.cjs');
 config.testMatch.push('przewodnik-sruby-kolektora.spec.cjs');
 config.testMatch.push('przewodnik-holowanie.spec.cjs');
+config.testMatch.push('przewodnik-klimatyzacja-r12.spec.cjs');
+config.testMatch.push('przewodnik-konwersje-grille-deska.spec.cjs');
+config.testMatch.push('przewodnik-przekladnia.spec.cjs');
+config.testMatch.push('przewodnik-zbiornik-pompa.spec.cjs');
 module.exports = config;

@@ -263,6 +263,26 @@ export const DECISION_GUIDES: DecisionGuide[] = [
     description: 'Ile wolno holować: masy, GCWR, RPO VR4/Z82/KC4/KNP, hak i elektryka 7/13-pin, hamulec najazdowy, przygotowanie auta, 14-bolt SF 9,5 i FF 10,5, swap z 10-bolt, przepisy PL.',
     scope: 'VR4 · SF 9,5" · FF 10,5"', badgeLabel: 'Zakres przewodnika holowania i 14-bolt', category: 'skrzynia-i-naped', keywords: 'holowanie przyczepa hak gcwr vr4 z82 kc4 knp 14-bolt semi-float full-float swap nacisk na hak kemping laweta b+e kod 96',
   },
+  {
+    slug: 'klimatyzacja-r12-r134a', title: 'Klimatyzacja retrofit R12→R134a', treeTitle: 'Klimatyzacja retrofit R12→R134a — drzewko decyzyjne',
+    description: 'Konwersja czynnika 1988–1993: rozpoznanie po etykiecie i portach, odzysk tylko przez uprawniony serwis, olej ester/PAG, akumulator, rurka rozprężna, oringi HNBR, próżnia, napełnienie wagą 80–90% masy R12, black death i słabe chłodzenie po konwersji.',
+    scope: 'R12 · R134a · CCOT', badgeLabel: 'Zakres przewodnika klimatyzacji retrofit R12 R134a', category: 'nadwozie-i-wnetrze', keywords: 'klimatyzacja klima r12 r134a retrofit konwersja czynnik freon olej ester pag akumulator orifice tube hnbr proznia black death sprezarka r4',
+  },
+  {
+    slug: 'konwersje-grille-deska', title: 'Konwersje grille i deski', treeTitle: 'Konwersje grille i deski — drzewko decyzyjne',
+    description: 'Praktyczna zamienność: grille sealed beam/composite 1994+, Chevy↔GMC, core support i filler, deska 1988–1994 kontra 1995–1998, zegary, wiązka, HVAC, SIR, VIN, front clip Escalade/Denali.',
+    scope: 'grille 94+ · deska 95+ · clip', badgeLabel: 'Zakres przewodnika konwersji grille i deski', category: 'modyfikacje-czesci-zakupy', keywords: 'konwersja grille deska sealed beam composite core support filler chevy gmc escalade denali front clip vin airbag swap przodu kokpit',
+  },
+  {
+    slug: 'przekladnia-kierownicza', title: 'Przekładnia i wspomaganie', treeTitle: 'Przekładnia i wspomaganie — drzewko decyzyjne',
+    description: 'Ciężki skręt, wycie pompy, wyciek i piana, ściąganie. Poziom i płyn GM 9985010, test ciśnienia 1350–1450 psi, odpowietrzanie 68 kPa, EVO, hydroboost, regulacja przekładni Saginaw na stole.',
+    scope: '9985010 · EVO · hydroboost', badgeLabel: 'Zakres przewodnika Przekładnia i wspomaganie', category: 'hamulce-kierownica-kola', keywords: 'przekładnia wspomaganie pompa wyje ciężko kierownica płyn 9985010 ravenol psf-y evo hydroboost wyciek piana odpowietrzanie steering gear',
+  },
+  {
+    slug: 'zbiornik-pompa-paliwa', title: 'Zbiornik i pompa paliwa', treeTitle: 'Zbiornik i pompa paliwa — drzewko decyzyjne',
+    description: 'Moduł pompy i sender, wskazówka poziomu i P0461–P0463, wycieki przy baku, wlew i przewody, pasy 13 N·m, opuszczanie baku albo paka, czyszczenie zbiornika.',
+    scope: 'P0461 · moduł · bak 98–166,6 l', badgeLabel: 'Zakres przewodnika Zbiornik i pompa paliwa', category: 'silnik-i-osprzet', keywords: 'zbiornik bak pompa paliwa modul sender wskazowka poziomu p0461 p0462 p0463 wlew pasy sitko strainer opuszczanie baku paka',
+  },
 ];
 
 export const guideHref = (guide: DecisionGuide) => `/poradniki/${guide.slug}`;
