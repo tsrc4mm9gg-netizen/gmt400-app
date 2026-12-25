@@ -11,9 +11,9 @@ import {
 } from './guide-index';
 
 describe('indeks przewodników decyzyjnych', () => {
-  it('ma 43 przewodników o unikalnych slugach, każdy z istniejącą stroną', () => {
-    expect(DECISION_GUIDES).toHaveLength(43);
-    expect(new Set(DECISION_GUIDES.map(g => g.slug)).size).toBe(43);
+  it('ma 47 przewodników o unikalnych slugach, każdy z istniejącą stroną', () => {
+    expect(DECISION_GUIDES).toHaveLength(47);
+    expect(new Set(DECISION_GUIDES.map(g => g.slug)).size).toBe(47);
     for (const guide of DECISION_GUIDES) {
       expect(guideHref(guide)).toBe(`/poradniki/${guide.slug}`);
       expect(
@@ -46,7 +46,7 @@ describe('indeks przewodników decyzyjnych', () => {
     expect(searchGuides('P0300').map(g => g.slug)).toContain('zaplon');
     expect(searchGuides('korozja').map(g => g.slug)).toEqual(['korozja-progow']);
     expect(searchGuides('zzzzbrak')).toEqual([]);
-    expect(searchGuides('')).toHaveLength(43);
+    expect(searchGuides('')).toHaveLength(47);
   });
 
   it('filtr kategorii zawęża wyniki wyszukiwania', () => {
