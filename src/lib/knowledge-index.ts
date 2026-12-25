@@ -561,6 +561,30 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Slowa: 'historia wersje konwersje grille deska rozdzielcza escalade denali tempomat cruise holowanie przyczepa 14-bolt most swap front clip',
       href: '/poradniki/historia-wersje-konwersje',
     },
+    {
+      id: 'przewodnik:tempomat',
+      Nazwa: 'Tempomat GMT400 (cruise control K34) — manetka, włącznik stopu, stepper',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000 z RPO K34, benzyna stepper + linka, diesel 6.5 DS4 przez PCM',
+      Opis: 'Drzewko decyzyjne tempomatu: nie włącza się, wypada, nie trzyma prędkości, brak RESUME, nie rozłącza hamulcem, test drogowy GM, bezpieczniki CRUISE/BRAKE/STOP-HAZ, manetka i łamiące się przewody, włącznik stopu o dwóch kontaktach (obwody 17 i 420), sygnał VSS 4000 PPM, luz linki 0,0–1,0 mm, kody diesla P0567/P0568/P0571 i dokładka K34.',
+      Objawy: 'tempomat nie działa, cruise control nie włącza się, wypada tempomat, nie trzyma prędkości, resume nie działa, nie rozłącza hamulcem, P0567, P0568, P0571',
+      Rozwiązanie: 'test drogowy powyżej 40 km/h, bezpieczniki, pomiar obwodów 17 i 420 włącznika stopu, sygnały manetki ON 397 SET 84 RESUME 87, regulacja linki, moduł stepper na końcu',
+      Lata: '1988–2000',
+      Slowa: 'tempomat cruise control k34 manetka stalk multifunction wlacznik stopu brake switch stepper modul linka vss 4000 ppm p0567 p0568 p0571 resume set coast tap up',
+      href: '/poradniki/tempomat',
+    },
+    {
+      id: 'przewodnik:holowanie-14-bolt',
+      Nazwa: 'Holowanie i tylny most 14-bolt GMT400 — masy, hak, swap SF/FF',
+      Typ: 'Przewodnik',
+      Model: 'GMT400 1988–2000, 1500/2500/3500, mosty 10-bolt i 14-bolt',
+      Opis: 'Drzewko decyzyjne holowania: masy i GCWR, RPO VR4/Z82/KC4/KNP, hak i elektryka 7/13-pin, hamulec najazdowy kontra elektryczny USA, przygotowanie auta (chłodzenie, skrzynia, hamulce, opony, przełożenie), 14-bolt semi-float 9,5 cala kontra full-float 10,5 cala, swap z 10-bolt i przepisy PL ogólnie (B, kod 96, B+E).',
+      Objawy: 'ile wolno holować, przyczepa kempingowa laweta, nacisk na hak, bujanie zestawu, grzanie z przyczepą, mocniejszy most, swap 14-bolt',
+      Rozwiązanie: 'policz masy i kategorię, hak z wpisem i gniazdo 7/13-pin, chłodzenie KC4/KNP, nacisk zmierzony wagą, dawca SF z tym samym przełożeniem',
+      Lata: '1988–2000',
+      Slowa: 'holowanie przyczepa hak gcwr vr4 z82 kc4 knp 14-bolt semi float full float swap nacisk kemping laweta b+e kod 96 13-pin',
+      href: '/poradniki/holowanie-14-bolt',
+    },
   ];
 }
 

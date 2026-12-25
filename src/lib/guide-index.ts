@@ -22,7 +22,7 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
   { id: 'silnik-i-osprzet', label: 'Silnik i osprzęt', description: 'Zapłon, paliwo CSFI i TBI, chłodzenie, EGR, EVAP, diesel 6.5 i uszczelki — od objawu i pomiaru do przyczyny.' },
   { id: 'skrzynia-i-naped', label: 'Skrzynia i napęd', description: 'Skrzynie 700R4/4L60-E/4L80-E i manuale, napęd 4x4 NP241/NP243 i NVG 246 oraz tylny most z blokadą G80.' },
   { id: 'hamulce-kierownica-kola', label: 'Hamulce, kierownica i koła', description: 'Pedał hamulca i ABS, luz w kierownicy, zawieszenie i geometria oraz dobór felg i opon.' },
-  { id: 'elektryka-i-elektronika', label: 'Elektryka i elektronika', description: 'Rozruch i ładowanie, masy, Passlock i piloty, skaner, sterowniki, licznik, światła i wycieraczki.' },
+  { id: 'elektryka-i-elektronika', label: 'Elektryka i elektronika', description: 'Rozruch i ładowanie, masy, Passlock i piloty, skaner, sterowniki, licznik, światła, wycieraczki, tempomat oraz szyby i zamki.' },
   { id: 'nadwozie-i-wnetrze', label: 'Nadwozie i wnętrze', description: 'Drzwi, deska i tapicerka, ogrzewanie i klimatyzacja oraz korozja progów.' },
   { id: 'modyfikacje-czesci-zakupy', label: 'Modyfikacje, części i zakupy', description: 'Tuning i LS swap bez mitów, zamienność części, zakup w Polsce, historia i wersje oraz triki właściciela.' },
 ];
@@ -242,6 +242,26 @@ export const DECISION_GUIDES: DecisionGuide[] = [
     slug: 'historia-wersje-konwersje', title: 'Historia, wersje i konwersje', treeTitle: 'Historia, wersje i konwersje — drzewko decyzyjne',
     description: 'Oś czasu 1988–2000, grille 1994+, deska 1995+, Escalade/Denali, tempomat, holowanie i most 14-bolt.',
     scope: 'grille · deska · 14-bolt', badgeLabel: 'Zakres przewodnika Historia, wersje i konwersje', category: 'modyfikacje-czesci-zakupy', keywords: 'historia wersje grille deska escalade denali tempomat holowanie 14-bolt roczniki',
+  },
+  {
+    slug: 'tempomat', title: 'Tempomat (cruise control)', treeTitle: 'Tempomat (cruise control) — drzewko decyzyjne',
+    description: 'Nie włącza się, wypada, nie trzyma prędkości, brak RESUME, nie rozłącza hamulcem. Manetka i przewody, włącznik stopu o dwóch kontaktach, moduł stepper i linka, diesel 6.5 przez PCM, kody P0567/P0568/P0571.',
+    scope: 'K34 · stepper · 4000 PPM', badgeLabel: 'Zakres przewodnika Tempomat', category: 'elektryka-i-elektronika', keywords: 'tempomat cruise control k34 manetka stalk włącznik stopu brake switch stepper linka vss p0567 p0568 p0571 resume set coast',
+  },
+  {
+    slug: 'szyby-elektryczne-zamki', title: 'Szyby elektryczne i zamki', treeTitle: 'Szyby elektryczne i zamki — drzewko decyzyjne',
+    description: 'Martwa lub wolna szyba, centralny zamek, master switch i lockout, breakery 30 A, wiązka przelotu drzwi, pomiary napięć pod obciążeniem, regulator na nitach i siłowniki.',
+    scope: 'Master szeregowo · 30 A', badgeLabel: 'Zakres przewodnika Szyby elektryczne i zamki', category: 'elektryka-i-elektronika', keywords: 'szyby elektryczne power windows zamki centralny zamek silniczek regulator master switch lockout siłownik wiązka drzwi wolna szyba',
+  },
+  {
+    slug: 'sruby-kolektora-wydechowego', title: 'Urwane śruby kolektora wydechowego', treeTitle: 'Urwane śruby kolektora wydechowego — drzewko decyzyjne',
+    description: 'Tykanie na zimno, demontaż bez urywania, ekstrakcja kikuta: szczypce, spawanie nakrętki, lewe wiertła, gwint 3/8-16, uszczelki i momenty Vortec/TBI/7.4 z manuali GM.',
+    scope: 'Vortec 15→30 N·m · 3/8-16', badgeLabel: 'Zakres przewodnika śrub kolektora wydechowego', category: 'silnik-i-osprzet', keywords: 'kolektor wydechowy urwana śruba tykanie kikut spawanie nakrętki lewe wiertła gwint uszczelka moment vortec tbi 7.4',
+  },
+  {
+    slug: 'holowanie-14-bolt', title: 'Holowanie i tylny most 14-bolt', treeTitle: 'Holowanie i tylny most 14-bolt — drzewko decyzyjne',
+    description: 'Ile wolno holować: masy, GCWR, RPO VR4/Z82/KC4/KNP, hak i elektryka 7/13-pin, hamulec najazdowy, przygotowanie auta, 14-bolt SF 9,5 i FF 10,5, swap z 10-bolt, przepisy PL.',
+    scope: 'VR4 · SF 9,5" · FF 10,5"', badgeLabel: 'Zakres przewodnika holowania i 14-bolt', category: 'skrzynia-i-naped', keywords: 'holowanie przyczepa hak gcwr vr4 z82 kc4 knp 14-bolt semi-float full-float swap nacisk na hak kemping laweta b+e kod 96',
   },
 ];
 

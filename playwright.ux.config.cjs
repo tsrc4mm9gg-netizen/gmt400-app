@@ -69,4 +69,8 @@ config.testMatch.push('przewodnik-historia-konwersje.spec.cjs');
 // Audyt pkt 4: DIY jako skróty do drzewek + katalog części (Eksploatacja+Polecane).
 config.testMatch.push('diy-katalog-czesci.spec.cjs');
 config.testMatch.push('o-projekcie.spec.cjs');
+config.testMatch.push('przewodnik-tempomat.spec.cjs');
+config.testMatch.push('przewodnik-szyby-zamki.spec.cjs');
+config.testMatch.push('przewodnik-sruby-kolektora.spec.cjs');
+config.testMatch.push('przewodnik-holowanie.spec.cjs');
 module.exports = config;

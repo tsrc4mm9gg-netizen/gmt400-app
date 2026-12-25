@@ -9,7 +9,7 @@ import { getListEntries, itemListJsonLd } from '../../lib/notion-entries';
 import { OBD_CODES } from '../../lib/obd-codes';
 
 export const metadata: Metadata = {
-  title: 'Przewodniki GMT400 — 39 drzewek decyzyjnych: skrzynia, zapłon, hamulce, chłodzenie | Tahoe, Suburban',
+  title: 'Przewodniki GMT400 — 43 drzewek decyzyjnych: skrzynia, zapłon, hamulce, chłodzenie | Tahoe, Suburban',
   description: 'Wszystkie przewodniki decyzyjne GMT400 w jednym miejscu: od objawu, przez pomiary z manuali GM, do rozwiązania. Skrzynia 4L60-E, zapłon Vortec, paliwo CSFI, hamulce i ABS, napęd 4x4, LS swap i więcej — plus wpisy z bazy wiedzy.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki' },
   openGraph: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: 'GMT400',
     url: 'https://www.gmt400.pl/poradniki',
     title: 'Przewodniki GMT400 — drzewka decyzyjne krok po kroku',
-    description: '39 przewodników decyzyjnych dla Tahoe, Suburban, Silverado i innych GMT400: objaw → pomiary → rozwiązanie, z wartościami z manuali GM.',
+    description: '43 przewodników decyzyjnych dla Tahoe, Suburban, Silverado i innych GMT400: objaw → pomiary → rozwiązanie, z wartościami z manuali GM.',
   },
 };
 

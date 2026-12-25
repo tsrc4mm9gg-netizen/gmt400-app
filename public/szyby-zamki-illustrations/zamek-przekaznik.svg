@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.5"/></pattern></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<g fill="none" stroke="#9fd8ef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="100" y="180" width="150" height="90" rx="12"/><rect x="100" y="470" width="150" height="90" rx="12"/>
+<rect x="400" y="300" width="190" height="170" rx="16"/><circle cx="460" cy="370" r="26"/><circle cx="535" cy="370" r="26"/><path d="M430 430 h130"/>
+<rect x="730" y="150" width="150" height="105" rx="12"/><rect x="730" y="330" width="150" height="105" rx="12"/><rect x="730" y="510" width="150" height="105" rx="12"/>
+<path d="M250 225 H400 M250 515 H400 M590 350 H730 M590 385 H730 M590 420 H730"/>
+<path d="M805 150 v-35 M775 202 h60 M775 382 h60 M775 562 h60"/>
+<!--amber--><path d="M590 350 H730 M590 420 H730"/>
+</g>
+<g fill="none" stroke="#f5b942" stroke-width="4" stroke-linecap="round">
+<path d="M590 350 H730 M590 420 H730"/>
+</g></svg>

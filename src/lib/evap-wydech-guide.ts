@@ -594,6 +594,10 @@ export const EVAP_WYDECH_NODES: Record<string, GuideNode> = {
     "graphic": "kolektor-sruby",
     "links": [
       {
+        "href": "/poradniki/sruby-kolektora-wydechowego",
+        "label": "Przewodnik: urwane śruby kolektora (pełna procedura)"
+      },
+      {
         "href": "/poradniki/uszczelki-kolektora",
         "label": "Przewodnik: uszczelki kolektora"
       },
