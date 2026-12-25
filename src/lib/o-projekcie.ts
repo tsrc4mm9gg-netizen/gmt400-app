@@ -32,9 +32,9 @@ export const AFFILIATE_DISCLOSURE = {
 /** Skrót do istniejącej, interaktywnej checklisty na oględziny auta. */
 export const CHECKLIST_SHORTCUT = {
   title: 'Checklista kupującego — skrót',
-  text: 'Kupujesz Tahoe, Suburban albo Silverado? Otwórz listę kontrolną na oględziny: VIN i dokumenty, rdza ramy i progów, skrzynia 4L60-E, silnik i napęd 4WD. Punkty odhaczasz na telefonie, zostają tylko w Twojej przeglądarce.',
-  href: '/poradnik-kupujacego',
-  label: 'Otwórz checklistę',
+  text: 'Kupujesz Tahoe, Suburban albo Silverado? Pobierz darmową checklistę PDF na oględziny i pierwsze 30 dni: VIN i dokumenty, rdza ramy i progów, skrzynia 4L60-E, silnik i napęd 4WD. Pełna interaktywna lista jest w Poradniku kupującego.',
+  href: '/checklista',
+  label: 'Otwórz checklistę PDF',
 } as const;
 
 export const PROJECT_TILES = [

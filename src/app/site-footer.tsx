@@ -33,6 +33,8 @@ const linkGroups = [
     heading: 'Informacje',
     links: [
       { href: '/o-projekcie', label: 'O projekcie i wsparcie' },
+      { href: '/checklista', label: 'Checklista PDF' },
+      { href: '/newsletter', label: 'Newsletter' },
       { href: '/polityka-prywatnosci', label: 'Polityka prywatności' },
     ],
   },

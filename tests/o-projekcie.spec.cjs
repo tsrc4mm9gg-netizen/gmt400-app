@@ -27,7 +27,7 @@ test('strona /o-projekcie: projekt, kawa placeholder, afiliacja, checklista', as
   const checklist = page.getByTestId('checklist-shortcut');
   await expect(checklist.getByRole('link', { name: 'Otwórz checklistę' })).toHaveAttribute(
     'href',
-    '/poradnik-kupujacego',
+    '/checklista',
   );
 
   await expect(
@@ -37,10 +37,10 @@ test('strona /o-projekcie: projekt, kawa placeholder, afiliacja, checklista', as
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 
-test('skrót checklisty prowadzi do poradnika kupującego', async ({ page }) => {
+test('skrót checklisty prowadzi do checklisty zakupowej', async ({ page }) => {
   await page.goto(BASE + '/o-projekcie');
   await page.getByTestId('checklist-shortcut').getByRole('link', { name: 'Otwórz checklistę' }).click();
-  await expect(page).toHaveURL(/\/poradnik-kupujacego$/);
-  await expect(page.getByRole('heading', { level: 1, name: /Poradnik kupującego/ })).toBeVisible();
+  await expect(page).toHaveURL(/\/checklista$/);
+  await expect(page.getByRole('heading', { level: 1, name: /Checklista zakupowa/ })).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
