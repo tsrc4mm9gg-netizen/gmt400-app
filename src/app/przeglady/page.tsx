@@ -64,10 +64,10 @@ export default function PrzegladyPage() {
           <ul className="list-inside list-disc space-y-2 text-neutral-300">
             <li>Filtr oleju: <PartLink partNumber="PF52" /></li>
             <li>Filtr powietrza Vortec: <PartLink partNumber="A1300C" /></li>
-            <li>Filtr paliwa: <PartLink partNumber="GF626" /></li>
+            <li>Filtr paliwa: <PartLink partNumber="GF652" /></li>
             <li>Filtr ATF 4L60-E: <PartLink partNumber="TF289" /></li>
             <li>Świece platynowe: <PartLink partNumber="41-932" /></li>
-            <li>Przewody zapłonowe: <PartLink partNumber="9718D" /></li>
+            <li>Przewody zapłonowe V8 Vortec 1996–1999: <PartLink partNumber="9718Q" /></li>
           </ul>
         </AccordionSection>
 

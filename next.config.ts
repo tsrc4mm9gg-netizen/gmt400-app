@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/tips', destination: '/porady-wlasciciela', permanent: true },
+      // Audyt pkt 4: Eksploatacja + Polecane połączone w katalog części — stare adresy żyją jako przekierowania.
+      { source: '/eksploatacja', destination: '/katalog-czesci', permanent: true },
+      { source: '/polecane', destination: '/katalog-czesci', permanent: true },
       { source: '/baza/problemy-z-rozrusznikiem-gmt400', destination: '/baza/rozrusznik-klika-i-nie-kreci-kreci-wolno-albo-nie-wylacza-sie-diagnostyka-spadko', permanent: true },
       { source: '/baza/3fad7bf1c1398100b7e0cd224833baf9', destination: '/baza/rozrusznik-klika-i-nie-kreci-kreci-wolno-albo-nie-wylacza-sie-diagnostyka-spadko', permanent: true },
       { source: '/baza/3fad7bf1-c139-8100-b7e0-cd224833baf9', destination: '/baza/rozrusznik-klika-i-nie-kreci-kreci-wolno-albo-nie-wylacza-sie-diagnostyka-spadko', permanent: true },

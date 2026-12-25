@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Zapłon Vortec 5.7 L31 — przewodnik krok po kroku | GMT400',
+  title: 'Zapłon Vortec 5.7 L31 — przewodnik krok po kroku',
   description:
     'Drzewko decyzyjne zapłonu Vortec 5.7 L31 (1996–2000): nie odpala, wypadanie zapłonów P0300–P0308, gaśnięcie po nagrzaniu, P1345 i cam retard. Testy iskry, kopułka, palec, cewka, ICM, CKP/CMP, wartości z manuali GM i numery części.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zaplon' },
@@ -75,7 +75,7 @@ export default function ZaplonGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Zapłon Vortec 5.7' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Zapłon Vortec 5.7' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -105,6 +105,7 @@ export default function ZaplonGuidePage() {
             ['/swiece', 'Świece — dobór'],
             ['/momenty-dokrecania', 'Momenty dokręcania'],
             ['/poradniki/konwersja-mpfi', 'Przewodnik: konwersja CSFI→MPFI'],
+            ['/poradniki/tbi', 'Przewodnik: TBI 1988–1995'],
           ].map(([href, label]) => (
             <li key={href}>
               <Link href={href} className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-neutral-200 transition hover:border-amber-400/60 hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">

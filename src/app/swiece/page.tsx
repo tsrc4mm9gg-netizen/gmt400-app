@@ -38,7 +38,7 @@ const faqItems = [
   },
   {
     question: 'Jakie przewody zapłonowe do GMT400?',
-    answer: 'ACDelco 9718D to standardowy zestaw do V8. Sprawdź długość i kolejność podłączenia. Zużyte przewody powodują wypadanie zapłonu i problemy z rozruchem.',
+    answer: 'ACDelco 9718Q to komplet do V8 Vortec 1996–1999 (8 przewodów + przewód cewki). Do V8 TBI 1994–1995 jest inny zestaw: 9718D. Sprawdź długość i kolejność podłączenia; zużyte przewody powodują wypadanie zapłonu i problemy z rozruchem.',
   },
 ];
 
@@ -124,7 +124,7 @@ export default function SparkPlugsPage() {
         <h2 className="text-xl font-semibold">Części zapłonu</h2>
         <ul className="mt-3 list-inside list-disc space-y-2 text-neutral-300">
           <li>Świece platynowe: <PartLink partNumber="41-932" /></li>
-          <li>Przewody zapłonowe V8: <PartLink partNumber="9718D" /></li>
+          <li>Przewody zapłonowe V8: <PartLink partNumber="9718Q" /></li>
           <li>Cewka zapłonowa Vortec: <PartLink partNumber="D577" /></li>
           <li>Rozdzielacz (TBI 1988–1995): sprawdź numer na starej części</li>
         </ul>
@@ -134,7 +134,7 @@ export default function SparkPlugsPage() {
         title="Przydatne przy wymianie świec"
         items={[
           { name: 'Świece ACDelco 41-932', search: 'ACDelco 41-932' },
-          { name: 'Przewody zapłonowe 9718D', search: 'ACDelco 9718D' },
+          { name: 'Przewody zapłonowe 9718Q', search: 'ACDelco 9718Q' },
           { name: 'Szczelinomierz', search: 'feeler gauge spark plug' },
           { name: 'Klucz do świec', search: 'spark plug socket 5/8' },
         ]}

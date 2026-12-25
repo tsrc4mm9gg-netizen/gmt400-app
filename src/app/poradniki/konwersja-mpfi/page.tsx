@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Konwersja CSFI→MPFI Vortec — przewodnik krok po kroku | GMT400',
+  title: 'Konwersja CSFI→MPFI Vortec — przewodnik krok po kroku',
   description:
     'Drzewko decyzyjne konwersji CSFI→MPFI Vortec 4.3/5.0/5.7 (1996–2000): objawy poppetów, kody P0300/P0171/P0174, test ciśnienia 60–66 psi i bilansu, TSB 00-06-04-003B, zestawy ACDelco 217-3029/217-3028, demontaż górnego kolektora, momenty 5→10 N·m, pierwszy rozruch i problemy po montażu.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/konwersja-mpfi' },
@@ -75,7 +75,7 @@ export default function MpfiGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Konwersja CSFI→MPFI' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Konwersja CSFI→MPFI' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>

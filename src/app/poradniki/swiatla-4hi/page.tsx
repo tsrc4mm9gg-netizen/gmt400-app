@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Światła 4-Hi GMT400 — mijania z drogowymi, wiązka przekaźnikowa | GMT400',
+  title: 'Światła 4-Hi GMT400 — mijania z drogowymi, wiązka przekaźnikowa',
   description: 'Drzewko decyzyjne 4-Hi: jeden przekaźnik (30 z akumulatora przez bezpiecznik, 87 na mijania obwód 12 tan, 86 z drogowych obwód 11 jasnozielony, 85 masa) albo pełna wiązka 2 przekaźników. Pomiary napięcia, masy G112/G113, żarówki HB4/9006 i HB3/9005, DRL, ustawianie na ekranie 7,62 m oraz zastrzeżenie o homologacji i przeglądzie w Polsce.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/swiatla-4hi' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function Swiatla4HiGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Światła 4-Hi' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Światła 4-Hi' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>

@@ -191,7 +191,7 @@ export const SKRZYNIA_NODES: Record<string, GuideNode> = {
       },
     ],
     codes: ['P1870', 'P0740', 'P0751', 'P0700'],
-    links: [L.karta60, L.karta80, L.l31, L.diagnoza, L.diyFiltr, L.pojemnosci],
+    links: [L.karta60, L.karta80, L.l31, L.diagnoza, L.diyFiltr, L.pojemnosci, { href: '/poradniki/skrzynie-swapy', label: 'Przewodnik: skrzynie i swapy (700R4 TV, 4L80-E, NV3500/NV4500)' }],
     answers: [
       { label: 'Ślizga się / obroty rosną bez przyspieszenia (flare)', next: 'A1' },
       { label: 'Kod P1870, brak blokady konwertera, szarpanie TCC', next: 'A2' },

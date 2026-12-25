@@ -769,7 +769,7 @@ export const PALIWO_NODES: Record<string, GuideNode> = {
     ],
     partIds: ['filtr-gf652', 'filtr-oring'],
     toolNames: ['Klucze do przewodów paliwowych (flare nut)', 'Pojemnik zatwierdzony na benzynę', 'Gaśnica proszkowa klasy B'],
-    links: [{ href: '/pojemnosci', label: 'Pojemności i płyny — filtr GF626' }],
+    links: [{ href: '/pojemnosci', label: 'Pojemności i płyny — filtr GF652' }],
     answers: [],
     sources: [`${GM99}, s. 6-1434–6-1436`, KATALOG],
   },

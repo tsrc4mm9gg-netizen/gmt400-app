@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Chłodzenie i przegrzewanie GMT400 — termostat, pompa, sprzęgło, DEX-COOL | GMT400',
+  title: 'Chłodzenie i przegrzewanie GMT400 — termostat, pompa, sprzęgło, DEX-COOL',
   description:
     'Drzewko decyzyjne chłodzenia GMT400 Vortec 5.0 L30 / 5.7 L31 / 7.4 L29 (1996–2000): przegrzewanie w korku i na autostradzie, brak ogrzewania, termostat 87–97 °C, pompa wody, sprzęgło wentylatora, chłodnica, korek 103 kPa, odpowietrzanie i DEX-COOL. Wartości z manuala GM 1999 tom 2.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/chlodzenie' },
@@ -75,7 +75,7 @@ export default function ChlodzenieGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Chłodzenie i przegrzewanie' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Chłodzenie i przegrzewanie' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -110,6 +110,7 @@ export default function ChlodzenieGuidePage() {
             ['/poradniki/uszczelki-kolektora', 'Przewodnik: uszczelki kolektora'],
             ['/poradniki/hvac', 'Przewodnik: HVAC (nagrzewnica)'],
             ['/poradniki/przewody-chlodnicy-oleju', 'Przewodnik: przewody chłodnicy oleju'],
+            ['/poradniki/diesel-65', 'Przewodnik: diesel 6.5'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/diy/wymiana-termostatu', 'DIY: wymiana termostatu'],
             ['/diy/wymiana-pompy-wody', 'DIY: wymiana pompy wody'],

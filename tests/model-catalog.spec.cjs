@@ -12,11 +12,14 @@ test('family grouping preserves every source record and combines descriptions wi
   expect(groups.find(group => group.id === 'other').entries).toHaveLength(1);
   expect(modelWarning(extra[5])).not.toBe('');
 });
-test('Sierra and ambiguous GMC Suburban names are separated without relabelling source records', () => {
-  const records = [item(1,'GMC Sierra 1500','C/K'), item(2,'GMC Yukon XL (odpowiednik Suburban)','Suburban')];
+test('Sierra, Silverado and Yukon XL have their own families without relabelling source records', () => {
+  const records = [item(1,'GMC Sierra 1500','C/K'), item(2,'GMC Yukon XL (odpowiednik Suburban)','Suburban'), item(3,'Chevrolet C/K 1500 Silverado','C/K'), item(4,'Chevrolet C/K 2500','C/K')];
   const groups = groupModels(records);
-  expect(groups.find(group => group.id === 'pickups').entries[0].Nazwa).toBe(records[0].Nazwa);
-  expect(groups.find(group => group.id === 'suburban').entries[0].Nazwa).toBe(records[1].Nazwa);
+  expect(groups.find(group => group.id === 'sierra').entries[0].Nazwa).toBe(records[0].Nazwa);
+  expect(groups.find(group => group.id === 'yukon-xl').entries[0].Nazwa).toBe(records[1].Nazwa);
+  expect(groups.find(group => group.id === 'silverado').entries[0].Nazwa).toBe(records[2].Nazwa);
+  expect(groups.find(group => group.id === 'pickups').entries[0].Nazwa).toBe(records[3].Nazwa);
+  expect(groups.flatMap(group => group.entries)).toHaveLength(records.length);
   expect(modelWarning(records[1])).not.toBe('');
 });
 async function prepare(page) {
@@ -44,4 +47,14 @@ test('engine search exposes technical descriptions and clearing restores all fam
   await expect(catalog.getByRole('button', { name: 'Chevrolet Tahoe', exact: true })).toBeVisible();
   await expect(catalog.getByRole('button', { name: 'Suburban', exact: true })).toBeVisible();
   await expect(catalog.getByRole('button', { name: 'Silniki — dane techniczne', exact: true })).toBeVisible();
+});
+
+test('name cards explain Sierra, Silverado and Yukon XL and no Notion disclaimer is shown', async ({ page }) => {
+  const catalog = await prepare(page);
+  const cards = catalog.getByRole('region', { name: 'Sierra, Silverado i Yukon XL — co znaczą te nazwy w GMT400', exact: true });
+  await expect(cards.getByText('GMC Sierra', { exact: true })).toBeVisible();
+  await expect(cards.getByText(/najwyższa wersja wyposażenia pickupa C\/K/)).toBeVisible();
+  await expect(cards.getByText(/nazywał się GMC Suburban \(1992–1999\)/)).toBeVisible();
+  await expect(cards.getByRole('link', { name: 'Strona modelu Sierra (GMC Sierra)', exact: true })).toHaveAttribute('href', '/modele/sierra');
+  await expect(catalog.getByText(/pochodzą z Notion/)).toHaveCount(0);
 });

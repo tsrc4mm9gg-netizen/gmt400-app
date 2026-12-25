@@ -4,6 +4,7 @@ import Breadcrumbs from '../../ui/Breadcrumbs';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
+import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 export const metadata: Metadata = {
   title: 'Wymiana czujnika ABS GMT400 — instrukcja krok po kroku',
@@ -44,6 +45,7 @@ export default function WymianaCzujnikaABSPage() {
           Instrukcja wymiany czujnika ABS w GMT400. Czujnik znajduje się przy kole.
         </p>
       </header>
+      <DiyGuideShortcut slug="wymiana-czujnika-abs" />
 
       <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-950/20 p-4">
         <p className="text-sm text-amber-200">

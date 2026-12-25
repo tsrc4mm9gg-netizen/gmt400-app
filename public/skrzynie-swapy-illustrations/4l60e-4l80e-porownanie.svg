@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f"/>
+<path d="M110 210 L250 150 L430 150 L500 215 L470 330 L180 330 L110 285 Z" fill="none" stroke="#6fc3df" stroke-width="5"/>
+<rect x="250" y="330" width="110" height="34" fill="none" stroke="#6fc3df" stroke-width="4"/>
+<line x1="500" y1="240" x2="590" y2="240" stroke="#6fc3df" stroke-width="8"/>
+<circle cx="610" cy="240" r="24" fill="none" stroke="#6fc3df" stroke-width="5"/>
+<path d="M110 500 L285 420 L560 420 L650 500 L610 640 L210 640 L110 580 Z" fill="none" stroke="#f5a623" stroke-width="5"/>
+<rect x="470" y="640" width="120" height="34" fill="none" stroke="#f5a623" stroke-width="4"/>
+<line x1="650" y1="530" x2="760" y2="530" stroke="#f5a623" stroke-width="10"/>
+<circle cx="790" cy="530" r="30" fill="none" stroke="#f5a623" stroke-width="5"/>
+<line x1="110" y1="380" x2="610" y2="380" stroke="#12304f" stroke-width="3" stroke-dasharray="8 8"/>
+<line x1="305" y1="364" x2="305" y2="396" stroke="#6fc3df" stroke-width="4"/>
+<line x1="530" y1="690" x2="530" y2="722" stroke="#f5a623" stroke-width="4"/>
+<g stroke-width="10" stroke-linecap="round">
+<line x1="720" y1="150" x2="940" y2="150" stroke="#6fc3df"/>
+<line x1="720" y1="195" x2="860" y2="195" stroke="#6fc3df" opacity="0.75"/>
+<line x1="720" y1="240" x2="800" y2="240" stroke="#6fc3df" opacity="0.55"/>
+<line x1="720" y1="285" x2="760" y2="285" stroke="#6fc3df" opacity="0.4"/>
+<line x1="720" y1="420" x2="900" y2="420" stroke="#f5a623"/>
+<line x1="720" y1="465" x2="840" y2="465" stroke="#f5a623" opacity="0.75"/>
+<line x1="720" y1="510" x2="800" y2="510" stroke="#f5a623" opacity="0.55"/>
+<line x1="720" y1="555" x2="775" y2="555" stroke="#f5a623" opacity="0.4"/>
+</g>
+<circle cx="150" cy="110" r="15" fill="none" stroke="#f5a623" stroke-width="2.5"/>
+<circle cx="150" cy="400" r="15" fill="none" stroke="#f5a623" stroke-width="2.5"/>
+<circle cx="530" cy="657" r="26" fill="none" stroke="#f5a623" stroke-width="2"/>
+<circle cx="880" cy="110" r="15" fill="none" stroke="#f5a623" stroke-width="2.5"/>
+</svg>

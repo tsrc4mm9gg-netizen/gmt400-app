@@ -12,7 +12,7 @@ test('przewodnik /poradniki/hamulce-abs: hero, drzewko, grafiki, części', asyn
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('hamulce-abs-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
+  await expect(page.getByTestId('hamulce-abs-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(13);
   await expect(page.getByTestId('hamulce-abs-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText(/12377967/).first()).toBeVisible();

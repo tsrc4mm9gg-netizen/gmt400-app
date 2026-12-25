@@ -56,7 +56,7 @@ describe('karty silników', () => {
     expect(verifiedParts(lh6.partTokens).length).toBeGreaterThanOrEqual(20);
     expect(engineServiceParts(lh6.slug).length).toBeGreaterThan(0);
     const l31parts = verifiedParts(l31.partTokens).map(p => p.oem);
-    for (const token of ['GF626', 'A1300C', '131-113', '213-4581', 'AFS105']) {
+    for (const token of ['GF652', 'A1300C', '131-113', '213-4581', 'AFS105']) {
       expect(l31parts.some(oem => oem.includes(token))).toBe(true);
     }
     for (const slug of ['7-4-v8-tbi-l19', '7-4-vortec-l29']) {

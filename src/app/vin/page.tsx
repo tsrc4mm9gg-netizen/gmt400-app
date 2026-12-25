@@ -38,7 +38,7 @@ const faqItems = [
   },
   {
     question: 'Jakie części pasują do mojego VIN?',
-    answer: 'Po zdekodowaniu VIN poznasz rocznik i silnik. Większość części eksploatacyjnych (filtry, świece, płyny) pasuje do całej rodziny GMT400. Sprawdź stronę Eksploatacja dla uniwersalnych części.',
+    answer: 'Po zdekodowaniu VIN poznasz rocznik i silnik. Większość części eksploatacyjnych (filtry, świece, płyny) pasuje do całej rodziny GMT400. Sprawdź katalog części dla uniwersalnych części.',
   },
 ];
 
@@ -67,10 +67,10 @@ export default function VinPage() {
           <ul className="list-inside list-disc space-y-2 text-neutral-300">
             <li>Filtr oleju: <PartLink partNumber="PF52" /></li>
             <li>Świece Vortec (1996+): <PartLink partNumber="41-932" /></li>
-            <li>Przewody zapłonowe: <PartLink partNumber="9718D" /></li>
-            <li>Klocki hamulcowe: <PartLink partNumber="14D52" /></li>
+            <li>Przewody zapłonowe V8 Vortec 1996–1999: <PartLink partNumber="9718Q" /></li>
+            <li>Klocki hamulcowe: <PartLink partNumber="17D369MH" /></li>
           </ul>
-          <Link href="/eksploatacja" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-silver-300 underline-offset-2 hover:underline">
+          <Link href="/katalog-czesci" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-silver-300 underline-offset-2 hover:underline">
             Wszystkie części eksploatacyjne →
           </Link>
         </AccordionSection>

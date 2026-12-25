@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'HVAC GMT400 — siłowniki klap, nagrzewnica, parownik, dmuchawa | GMT400',
+  title: 'HVAC GMT400 — siłowniki klap, nagrzewnica, parownik, dmuchawa',
   description: 'Drzewko decyzyjne HVAC GMT400: klikanie pod deską i trzy siłowniki klap (tryb, temperatura, recyrkulacja), powietrze tylko na szybę, brak ogrzewania, słaba klimatyzacja, dmuchawa i rezystor, nagrzewnica, parownik, zapach i tylny układ C69. Wartości i procedury z manuala GM 1999 tom 1, rozdział 1.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/hvac' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function HvacGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'HVAC' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'HVAC' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -152,7 +152,7 @@ export default function HvacGuidePage() {
 
       <section aria-labelledby="czesci-hvac" className="mt-10">
         <h2 id="czesci-hvac" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery przykładowe wymagają potwierdzenia rocznika, pozycji i złącza.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy. Konkretny produkt (ASIN) tylko dla siłownika Dorman 604-107; pozostałe numery wymagają potwierdzenia rocznika, pozycji i złącza.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="hvac-parts-all">
             {HVAC_PARTS.map(part => (

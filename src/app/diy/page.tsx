@@ -8,6 +8,8 @@ import FAQ from '../ui/FAQ';
 import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
 import { getListEntries, itemListJsonLd } from '../../lib/notion-entries';
+import { DECISION_GUIDES, guideHref } from '../../lib/guide-index';
+import { diyShortcutBySlug } from '../../lib/diy-shortcuts';
 
 export const metadata: Metadata = {
   title: 'DIY GMT400 — naprawy Tahoe, Suburban, Silverado krok po kroku',
@@ -58,6 +60,7 @@ const FEATURED_GUIDES = [
   { href: '/diy/wymiana-amortyzatorow', title: 'Wymiana amortyzatorów', desc: 'Jak wymienić amortyzatory (parami)' },
   { href: '/diy/wymiana-filtra-powietrza', title: 'Wymiana filtra powietrza', desc: 'Jak wymienić filtr powietrza' },
   { href: '/diy/wymiana-oleju-silnikowego', title: 'Wymiana oleju silnikowego', desc: 'Jak wymienić olej silnikowy — pojemności' },
+  { href: '/diy/procedury', title: 'Konkretne procedury', desc: 'Termostat, pompa wody i czujnik CKP w jednym miejscu' },
 ];
 
 const TOOLS_LIST = [
@@ -119,16 +122,45 @@ export default async function Page() {
   return <>
     <Encyclopedia initialTab="diy" initialItems={items} />
     <div className="mx-auto max-w-3xl px-4">
-      <AccordionSection title="Poradniki krok po kroku" defaultOpen>
+      <AccordionSection title="Jak korzystać: najpierw drzewko, potem skrót" defaultOpen>
+        <p className="text-sm leading-6 text-neutral-300">
+          Strony DIY to <strong className="text-silver-200">skróty wykonawcze</strong>: pokazują samą wymianę
+          i zakładają, że przyczyna jest już znana. Jeśli nie masz pewności, co jest winne, najpierw przejdź
+          przewodnik decyzyjny — od objawu i pomiaru do przyczyny — a dopiero potem wróć do skrótu.
+          Przy każdej pozycji poniżej jest link do właściwego drzewka, a części znajdziesz w{' '}
+          <Link href="/katalog-czesci" className="font-medium text-amber-400 hover:text-amber-300 hover:underline">katalogu części</Link>.
+        </p>
+        <p className="mt-3">
+          <Link href="/poradniki" className="inline-flex min-h-11 items-center rounded-full bg-amber-600 px-4 text-sm font-semibold text-white transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+            Wszystkie przewodniki decyzyjne →
+          </Link>
+        </p>
+      </AccordionSection>
+
+      <AccordionSection title="Skróty wykonawcze krok po kroku" defaultOpen>
         <ul className="space-y-2">
-          {FEATURED_GUIDES.map(g => (
-            <li key={g.href}>
-              <Link href={g.href} className="block rounded-lg border border-white/10 bg-neutral-800 p-3 hover:border-silver-500">
-                <h3 className="font-semibold text-silver-200">{g.title}</h3>
-                <p className="mt-1 text-sm text-neutral-400">{g.desc}</p>
-              </Link>
-            </li>
-          ))}
+          {FEATURED_GUIDES.map(g => {
+            const shortcut = diyShortcutBySlug(g.href.replace('/diy/', ''));
+            const guide = shortcut ? DECISION_GUIDES.find(d => d.slug === shortcut.guides[0]) : undefined;
+            return (
+              <li key={g.href} className="rounded-lg border border-white/10 bg-neutral-800 p-3">
+                <Link href={g.href} className="block rounded hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+                  <h3 className="font-semibold text-silver-200">{g.title}</h3>
+                  <p className="mt-1 text-sm text-neutral-400">{g.desc}</p>
+                </Link>
+                {guide && (
+                  <Link
+                    href={guideHref(guide)}
+                    data-testid="diy-index-guide-link"
+                    data-guide-slug={guide.slug}
+                    className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-amber-400 hover:text-amber-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                  >
+                    Niepewna przyczyna? Najpierw drzewko: {guide.title} →
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </AccordionSection>
 
@@ -172,8 +204,8 @@ export default async function Page() {
         <ul className="list-inside list-disc space-y-2 text-neutral-300">
           <li>Filtr oleju: <PartLink partNumber="PF52" /></li>
           <li>Świece zapłonowe: <PartLink partNumber="41-932" /></li>
-          <li>Przewody zapłonowe: <PartLink partNumber="9718D" /></li>
-          <li>Klocki hamulcowe: <PartLink partNumber="14D52" /></li>
+          <li>Przewody zapłonowe V8 Vortec 1996–1999: <PartLink partNumber="9718Q" /></li>
+          <li>Klocki hamulcowe: <PartLink partNumber="17D369MH" /></li>
           <li>Filtr ATF: <PartLink partNumber="TF289" /></li>
           <li>Pompa wody: <PartLink partNumber="252-711" /></li>
         </ul>

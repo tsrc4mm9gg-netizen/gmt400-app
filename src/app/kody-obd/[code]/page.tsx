@@ -8,6 +8,8 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import { CODE_FAMILIES } from '@/lib/obd-code-families';
 import { findObdCode, getRelatedObdCodes, OBD_CODES } from '@/lib/obd-codes';
 import { SYMPTOMS } from '@/lib/diagnosis';
+import { guideLinksForCode } from '@/lib/code-guide-links';
+import { hasMode06Monitor, mode06MonitorFor } from '@/lib/mode06';
 
 // Strona w pełni statyczna (bez ISR). Nieznany kod spoza listy poniżej to 404.
 export const dynamic = 'force-static';
@@ -121,6 +123,8 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
     return <MissingCode code={code.toUpperCase()} entryHref={MISSING_CODE_ENTRY[code.toUpperCase()]} />;
   }
   const relatedCodes = getRelatedObdCodes(item.code, 3);
+  const guideLinks = guideLinksForCode(item.code);
+  const mode06 = mode06MonitorFor(item.code);
   const severity = severityVisual[item.severity];
   // Odznaki tylko z istniejących pól danych (severity, systems, compatibility).
   // Karta kodu nie ma pól trudności/czasu ani źródła/weryfikacji — nie dopowiadamy ich.
@@ -197,6 +201,34 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
               </li>
             ))}
           </ul>
+        </section>
+      )}
+      {guideLinks.length > 0 && (
+        <section className="mt-8" data-testid="obd-guide-links">
+          <h2 className="text-xl text-silver-400">Przewodnik krok po kroku dla tego kodu</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {guideLinks.map(link => (
+              <li key={link.href} className="rounded-xl border border-amber-500/30 bg-neutral-900/60 p-4">
+                <Link href={link.href} className="inline-flex min-h-11 items-center font-semibold text-amber-200 underline">{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {(mode06 || hasMode06Monitor(item.code)) && (
+        <section className="mt-8 rounded-xl border border-white/10 bg-neutral-900/60 p-4" data-testid="obd-mode06">
+          <h2 className="text-lg text-silver-400">Mode $06 — próg monitora (1999 5.7 L31)</h2>
+          {mode06 ? (
+            <p className="mt-2 text-neutral-300">
+              {mode06.monitor}: {mode06.threshold}. Typ DTC: <strong className="text-amber-200">{mode06.milType}</strong>
+              {mode06.milType === 'B' ? ' (MIL po dwóch kolejnych tripach z błędem)' : mode06.milType === 'A' ? ' (MIL po pierwszym tripie z błędem)' : ' (zależy od poziomu: emisja B, katalizator A)'}.
+            </p>
+          ) : (
+            <p className="mt-2 text-neutral-300">Ten kod ma monitor w dokumencie GM Mode 6 dla 1999 5.7 L31 — próg i warunki testu są w dokumencie dla Twojego rocznika/silnika.</p>
+          )}
+          <Link href="/kody-obd/mode-06" className="mt-2 inline-flex min-h-11 items-center text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            Wszystkie progi Mode $06 →
+          </Link>
         </section>
       )}
       {(item.sources?.length || item.notes?.length) ? (

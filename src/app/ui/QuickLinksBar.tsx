@@ -8,7 +8,7 @@ const QUICK_LINKS = [
   { href: '/diagnoza', label: 'Diagnoza', icon: 'D' },
   { href: '/usterki', label: 'Usterki', icon: 'U' },
   { href: '/diy', label: 'DIY', icon: 'DIY' },
-  { href: '/eksploatacja', label: 'Części', icon: 'C' },
+  { href: '/katalog-czesci', label: 'Części', icon: 'C' },
 ];
 
 export default function QuickLinksBar() {

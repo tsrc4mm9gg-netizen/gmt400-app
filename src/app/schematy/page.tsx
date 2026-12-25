@@ -134,7 +134,7 @@ export default function SchematyPage() {
       <section aria-labelledby="schematy-czesci" className="premium-card mt-8 min-w-0 p-4 sm:p-6">
         <h2 id="schematy-czesci" className="text-xl font-semibold text-silver-300">Przydatne części</h2>
         <ul className="mt-3 grid gap-2 text-neutral-200 sm:grid-cols-2">
-          <li className="flex min-h-11 flex-wrap items-center gap-2">Filtr paliwa: <PartLink partNumber="GF626" className="min-h-11 px-3" /></li>
+          <li className="flex min-h-11 flex-wrap items-center gap-2">Filtr paliwa: <PartLink partNumber="GF652" className="min-h-11 px-3" /></li>
           <li className="flex min-h-11 flex-wrap items-center gap-2">Pompa paliwa: <PartLink partNumber="EP381" className="min-h-11 px-3" /></li>
           <li className="flex min-h-11 flex-wrap items-center gap-2">Termostat: <PartLink partNumber="131-113" className="min-h-11 px-3" /></li>
           <li className="flex min-h-11 flex-wrap items-center gap-2">Pompa wody: <PartLink partNumber="252-711" className="min-h-11 px-3" /></li>

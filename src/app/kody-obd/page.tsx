@@ -33,9 +33,9 @@ const systemCounts = Object.fromEntries(
 );
 
 const CODE_PARTS = [
-  { code: 'P0300', name: 'Wypadanie zapłonu', parts: ['41-932', '9718D', 'D577'] },
-  { code: 'P0171', name: 'Uboga mieszanka', parts: ['A1300C', 'GF626', 'EP381'] },
-  { code: 'P0174', name: 'Uboga mieszanka (bank 2)', parts: ['A1300C', 'GF626'] },
+  { code: 'P0300', name: 'Wypadanie zapłonu', parts: ['41-932', '9718Q', 'D577'] },
+  { code: 'P0171', name: 'Uboga mieszanka', parts: ['A1300C', 'GF652', 'EP381'] },
+  { code: 'P0174', name: 'Uboga mieszanka (bank 2)', parts: ['A1300C', 'GF652'] },
   { code: 'P0440', name: 'EVAP', parts: [] },
   { code: 'P0442', name: 'Mały wyciek EVAP', parts: [] },
   { code: 'P0700', name: 'Skrzynia biegów', parts: ['TF289'] },
@@ -83,6 +83,11 @@ export default function ObdCodesPage({ searchParams }: { searchParams: Promise<{
           <h1 className="mt-1 text-3xl font-bold text-white">Kody błędów GMT400 — {OBD_CODES.length} kart (1996+)</h1>
           <p className="mt-3 max-w-2xl text-neutral-300">Komplet kodów DTC z manuali GM C/K Truck 1999 (silnik, skrzynia, ABS, poduszki, napęd 4x4, immobilizer) oraz kody występujące tylko w manualach 1996/1997. Każda karta: objawy, przyczyny, kolejność testów, grafika układu i źródło z tomem oraz stroną manuala. Kody 1988–1995 (OBD-I) są na osobnej stronie. Przed wymianą części potwierdź usterkę pomiarami.</p>
           <p className="mt-3 max-w-2xl text-neutral-300">Wybierz system, aby zawęzić listę kodów.</p>
+          <p className="mt-3 max-w-2xl text-neutral-300">
+            <Link href="/kody-obd/mode-06" className="inline-flex min-h-11 items-center font-semibold text-amber-200 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+              Mode $06 — progi monitorów GM (przy jakiej wartości PCM zgłasza kod) →
+            </Link>
+          </p>
           <nav aria-label="Filtry systemów" className="mt-4">
             <ul className="flex flex-wrap gap-2">
               {systemFilters.map(system => {
@@ -130,10 +135,10 @@ export default function ObdCodesPage({ searchParams }: { searchParams: Promise<{
         <AccordionSection title="Części do kodów OBD">
           <ul className="space-y-2 text-neutral-300">
             <li className="flex items-center gap-2">Świece (P0300): <PartLink partNumber="41-932" /></li>
-            <li className="flex items-center gap-2">Przewody zapłonowe: <PartLink partNumber="9718D" /></li>
+            <li className="flex items-center gap-2">Przewody zapłonowe V8 Vortec 1996–1999: <PartLink partNumber="9718Q" /></li>
             <li className="flex items-center gap-2">Cewka zapłonowa: <PartLink partNumber="D577" /></li>
             <li className="flex items-center gap-2">Filtr powietrza (P0171): <PartLink partNumber="A1300C" /></li>
-            <li className="flex items-center gap-2">Filtr paliwa: <PartLink partNumber="GF626" /></li>
+            <li className="flex items-center gap-2">Filtr paliwa: <PartLink partNumber="GF652" /></li>
             <li className="flex items-center gap-2">Pompa paliwa: <PartLink partNumber="EP381" /></li>
             <li className="flex items-center gap-2">Termostat (P0128): <PartLink partNumber="131-113" /></li>
             <li className="flex items-center gap-2">Filtr ATF (P0700): <PartLink partNumber="TF289" /></li>

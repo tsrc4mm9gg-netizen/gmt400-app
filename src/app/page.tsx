@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import HomeHero from './HomeHero';
 import JsonLd from './ui/JsonLd';
+import { OBD_CODES } from '../lib/obd-codes';
+import { DECISION_GUIDES } from '../lib/guide-index';
 
 export const metadata: Metadata = {
   title: { absolute: 'GMT400: Tahoe, Suburban, Silverado 1988–2000 — usterki, VIN, poradniki' },
-  description: 'Polska encyklopedia Chevroleta i GMC GMT400 (Tahoe, Suburban, Silverado, Sierra, Yukon, Blazer, 1988–2000): dekoder VIN, usterki, DIY oraz poradniki o LPG, imporcie z USA, światłach i żółtych tablicach.',
-  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title: 'GMT400: Tahoe, Suburban, Silverado 1988–2000 — usterki, VIN, poradniki', description: 'Dekoder VIN, usterki, DIY i poradniki dla właściciela Chevroleta/GMC GMT400 w Polsce: LPG, import z USA, światła, żółte tablice.', url: 'https://www.gmt400.pl/' },
+  description: `Polska encyklopedia Chevroleta i GMC GMT400 (Tahoe, Suburban, Silverado, Sierra, Yukon, Blazer, 1988–2000): ${DECISION_GUIDES.length} przewodników decyzyjnych, ${OBD_CODES.length} kart kodów OBD, dekoder VIN, usterki i DIY.`,
+  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title: 'GMT400: Tahoe, Suburban, Silverado 1988–2000 — usterki, VIN, poradniki', description: `${DECISION_GUIDES.length} przewodników decyzyjnych, ${OBD_CODES.length} kart kodów OBD, dekoder VIN, usterki i DIY dla właściciela Chevroleta/GMC GMT400 w Polsce.`, url: 'https://www.gmt400.pl/' },
   alternates: { canonical: 'https://www.gmt400.pl/' },
 };
 
@@ -29,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'GMT400', url: 'https://www.gmt400.pl/', inLanguage: 'pl-PL', potentialAction: { '@type': 'SearchAction', target: 'https://www.gmt400.pl/szukaj?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} />
-      <HomeHero />
+      <HomeHero obdCount={OBD_CODES.length} />
     </>
   );
 }

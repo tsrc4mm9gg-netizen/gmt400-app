@@ -75,7 +75,7 @@ describe('przewodnik Wycieraczki — drzewko decyzyjne', () => {
     for (const href of [
       '/diagnoza',
       '/schematy',
-      '/eksploatacja',
+      '/katalog-czesci#wycieraczki',
       '/poradniki/wnetrze',
       '/poradniki/rozruch-ladowanie',
       '/poradniki/zamiennosc',

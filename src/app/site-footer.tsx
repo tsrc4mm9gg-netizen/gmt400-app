@@ -13,6 +13,7 @@ const linkGroups = [
       { href: '/diy', label: 'DIY' },
       { href: '/usterki', label: 'Usterki' },
       { href: '/diagnoza', label: 'Diagnoza' },
+      { href: '/poradniki', label: 'Przewodniki' },
     ],
   },
   {
@@ -23,15 +24,17 @@ const linkGroups = [
       { href: '/kody-obd', label: 'Kody OBD' },
       { href: '/dla-wlasciciela', label: 'Dla właściciela' },
       { href: '/poradnik-kupujacego', label: 'Poradnik kupującego' },
-      { href: '/eksploatacja', label: 'Eksploatacja' },
-      { href: '/polecane', label: 'Polecane' },
+      { href: '/katalog-czesci', label: 'Katalog części' },
       { href: '/szukaj', label: 'Szukaj' },
     ],
   },
   {
     id: 'stopka-informacje',
     heading: 'Informacje',
-    links: [{ href: '/polityka-prywatnosci', label: 'Polityka prywatności' }],
+    links: [
+      { href: '/o-projekcie', label: 'O projekcie i wsparcie' },
+      { href: '/polityka-prywatnosci', label: 'Polityka prywatności' },
+    ],
   },
 ];
 

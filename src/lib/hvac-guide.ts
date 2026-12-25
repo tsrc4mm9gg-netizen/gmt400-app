@@ -1,4 +1,5 @@
 import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from './guide-tree';
+import { canonicalGuidePart } from './parts-canonical';
 
 /**
  * Przewodnik HVAC GMT400 — drzewko decyzyjne.
@@ -11,7 +12,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * parownik) — streszczone, z linkami, bez kopiowania tekstu i zdjęć.
  * Numery części z katalogów wtórnych otwartych w sesji; przy rozjazdach
  * (siłownik recirc, nagrzewnica) treść każe weryfikować złącze/wariant.
- * Bez wymyślonych ASIN i cen — linki do wyszukiwania Amazon.
+ * Bez wymyślonych ASIN i cen — jeden zweryfikowany ASIN z rejestru (Dorman 604-107), reszta wyszukiwanie Amazon.
  */
 
 export const HVAC_GRAPHICS: Record<string, GuideGraphic> = {
@@ -54,12 +55,7 @@ export const HVAC_GRAPHICS: Record<string, GuideGraphic> = {
 };
 
 export const HVAC_PARTS: GuidePart[] = [
-  {
-    id: 'silownik-604107', name: 'Siłownik klapy trybu/temperatury', number: 'Dorman 604-107',
-    fitment: 'katalogi wtórne: tryb i temperatura, głównie 1995–1999 C/K, Tahoe, Suburban; przed zakupem porównaj złącze, liczbę pinów i zakres ruchu ze starym siłownikiem',
-    note: 'Forum jest niejednoznaczne co do recyrkulacji: jedni podają ten sam numer, inni 3-pinowe złącze recirc inne niż 4-pinowe pozostałych. Nie zamawiaj recirc z samego numeru 604-107.',
-    search: 'Dorman 604-107 HVAC air door actuator GMT400',
-  },
+  canonicalGuidePart('silownik-hvac-604-107', { id: 'silownik-604107' }),
   {
     id: 'silownik-recirc', name: 'Siłownik klapy recyrkulacji (air inlet)', number: 'siłownik recirc wg złącza',
     fitment: 'dobieraj po roczniku, pozycji nad dmuchawą i liczbie pinów złącza; sfotografuj stary siłownik i wtyczkę przed zamówieniem',

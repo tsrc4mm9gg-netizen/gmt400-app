@@ -38,3 +38,29 @@ test('OBD-I: grafika ALDL i listy ABS RWAL/4WAL oraz 4L80-E 1991', async ({ page
 });
 
 // Ponowny przebieg CI po oblaniu Mobile WebKit bez czytelnej przyczyny; lokalnie zestaw kodów 12/12.
+
+test('Mode $06: progi monitorów, typ DTC i lista kodów dokumentu GM', async ({ page }) => {
+  const res = await page.goto(BASE + '/kody-obd/mode-06');
+  expect(res.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1, name: /Mode \$06 — progi monitorów/ })).toBeVisible();
+  await expect(page.getByTestId('mode06-table')).toContainText('P0171');
+  await expect(page.getByTestId('mode06-table')).toContainText('1,20');
+  await expect(page.getByTestId('mode06-source')).toContainText('99t57R_LD_tE.doc');
+  expect(await noHScroll(page)).toBeLessThanOrEqual(1);
+});
+
+test('karta P0171: polski tytuł, linki ?krok= do przewodników i próg Mode $06', async ({ page }) => {
+  await page.goto(BASE + '/kody-obd/p0171');
+  await expect(page.getByRole('heading', { level: 1, name: /P0171 — Mieszanka zbyt uboga — bank 1/ })).toBeVisible();
+  const guideLinks = page.getByTestId('obd-guide-links').locator('a');
+  await expect(guideLinks.first()).toBeVisible();
+  expect(await guideLinks.first().getAttribute('href')).toMatch(/^\/poradniki\/[a-z0-9-]+\?krok=/);
+  await expect(page.getByTestId('obd-mode06')).toContainText('Typ DTC: B');
+  expect(await noHScroll(page)).toBeLessThanOrEqual(1);
+});
+
+test('deep-link ?krok= otwiera wskazany węzeł drzewka przewodnika', async ({ page }) => {
+  await page.goto(BASE + '/poradniki/zaplon?krok=M1');
+  await expect(page.getByTestId('guide-node-title')).toHaveText('Odczytaj kody OBD — co pokazuje skaner?');
+  await expect(page.getByTestId('guide-trail')).toBeVisible();
+});

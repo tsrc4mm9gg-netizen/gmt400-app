@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Wnętrze GMT400 — pęknięta deska, kolor RPO, fotele, tapicerka | GMT400',
+  title: 'Wnętrze GMT400 — pęknięta deska, kolor RPO, fotele, tapicerka',
   description: 'Drzewko decyzyjne wnętrza GMT400: pęknięta deska (nakładka DashSkin/Coverlay, naprawa, nowa LMC 39-2442/39-2443, używana), generacje 88–94/95–96/97–99 i poduszka pasażera, kolor ze SPID/RPO (52I niepewne), fotele, panele drzwi, podsufitka, dywan, wilgoć, skrzypienia i czyszczenie. Procedury i momenty z manuala GM 1999 tom 4.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/wnetrze' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function WnetrzeGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Wnętrze' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Wnętrze' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>

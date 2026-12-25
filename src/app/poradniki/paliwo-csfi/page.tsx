@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Paliwo CSFI Vortec — przewodnik krok po kroku | GMT400',
+  title: 'Paliwo CSFI Vortec — przewodnik krok po kroku',
   description:
     'Drzewko decyzyjne układu paliwowego CSFI Vortec 4.3/5.0/5.7 (1996–2000): trudny rozruch, misfire, gaśnięcie, kody P0171/P0174 i P0300. Ciśnienie paliwa 60–66 psi, pompa, regulator, filtr, przekaźnik, zawór zwrotny, wtryski poppet i konwersja CSFI→MFI wg TSB 00-06-04-003B.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/paliwo-csfi' },
@@ -75,7 +75,7 @@ export default function PaliwoGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Paliwo CSFI Vortec' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Paliwo CSFI Vortec' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -106,6 +106,7 @@ export default function PaliwoGuidePage() {
             ['/kody-obd/p0300', 'Kod P0300'],
             ['/poradniki/zaplon', 'Przewodnik: zapłon'],
             ['/poradniki/konwersja-mpfi', 'Przewodnik: konwersja CSFI→MPFI'],
+            ['/poradniki/tbi', 'Przewodnik: TBI 1988–1995'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/pojemnosci', 'Pojemności i płyny'],
           ].map(([href, label]) => (

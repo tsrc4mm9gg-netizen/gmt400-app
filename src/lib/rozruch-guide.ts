@@ -1,11 +1,12 @@
 import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from './guide-tree';
+import { canonicalGuidePart } from './parts-canonical';
 
 /**
  * Przewodnik Rozruch i ładowanie — drzewko decyzyjne dla GMT400
  * (benzyna 4.3 L35 / 5.0 L30 / 5.7 L31 / 7.4 L29, z notami o dieslu 6.5).
  * Treść własnymi słowami; przy wartościach dokument i strona manuala
  * GM 1999 tom 2, rozdział Engine Electrical (s. 6-732–6-843).
- * Ceny świadomie nie są pokazywane. ASIN-ów nie podano — wszystkie linki
+ * Ceny świadomie nie są pokazywane. Jeden zweryfikowany ASIN z rejestru kanonicznego (bolty klem Dorman 60307); pozostałe linki
  * afiliacyjne prowadzą do wyszukiwania Amazon po nazwie/numerze;
  * akumulator dobrano z tabeli manuala, resztę „zweryfikuj po VIN/RPO”.
  */
@@ -80,12 +81,7 @@ export const ROZRUCH_PARTS: GuidePart[] = [
     note: 'Słabe masy manual wymienia wśród przyczyn awarii akumulatora i ładowania (tom 2, s. 6-748). Czyść do gołego metalu, zabezpiecz po montażu.',
     search: 'engine ground strap braided GM',
   },
-  {
-    id: 'bolty-klem', name: 'Bolty klem bocznych (side terminal bolts)', number: 'side terminal bolt',
-    fitment: 'akumulator grupy 78 z klemami bocznymi',
-    note: 'Procedura manuala: dokręcenie 15 N·m, odkręcanie kontrolne 10–20 N·m (tom 2, s. 6-773); opis na s. 6-840 podaje 12 N·m — rozbieżność manuala, nie przeciągaj gwintu w ołowiu.',
-    search: 'side terminal battery bolt GM',
-  },
+  canonicalGuidePart('bolty-klem-60307', { id: 'bolty-klem', note: 'Procedura manuala: dokręcenie 15 N·m, odkręcanie kontrolne 10–20 N·m (tom 2, s. 6-773); opis na s. 6-840 podaje 12 N·m — rozbieżność manuala, nie przeciągaj gwintu w ołowiu. Zmierz długość starych boltów przed zakupem.' }),
   {
     id: 'pasek', name: 'Pasek napędowy (serpentynowy)', number: 'pasek wg silnika i osprzętu',
     fitment: 'dobierz po silniku, klimatyzacji i roczniku — zweryfikuj po VIN',

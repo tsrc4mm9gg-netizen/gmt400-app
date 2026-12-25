@@ -86,7 +86,7 @@ test('grupuje wyniki wg typu z nagłówkami grup i odznakami, ranking na czele',
     ['diy', 'DIY / Porady', 'Wspólna fraza — porada testowa'],
     ['obd', 'Kody OBD', 'Wspólna fraza — kod testowy'],
     ['modele', 'Modele', 'Wspólna fraza — model testowy'],
-    ['poradniki', 'Poradniki', 'Wspólna fraza — poradnik testowy'],
+    ['poradniki', 'Przewodniki', 'Wspólna fraza — poradnik testowy'],
     ['pozostale', 'Pozostałe', 'Wspólna fraza — wpis testowy'],
   ];
   for (const [id, label, name] of groups) {

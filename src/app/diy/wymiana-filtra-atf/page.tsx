@@ -4,6 +4,7 @@ import Breadcrumbs from '../../ui/Breadcrumbs';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
+import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 export const metadata: Metadata = {
   title: 'Wymiana filtra ATF i płynu skrzyni GMT400 — instrukcja krok po kroku',
@@ -44,6 +45,7 @@ export default function WymianaFiltraATFPage() {
           Instrukcja wymiany filtra ATF i płynu w skrzyni 4L60E/4L80E w GMT400.
         </p>
       </header>
+      <DiyGuideShortcut slug="wymiana-filtra-atf" />
 
       <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-950/20 p-4">
         <p className="text-sm text-amber-200">

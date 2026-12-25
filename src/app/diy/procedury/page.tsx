@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../../ui/Breadcrumbs';
 import AffiliateBox from '../../ui/AffiliateBox';
+import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 export const metadata: Metadata = {
   title: 'Procedury DIY GMT400 — wymiana termostatu, pompy wody, czujnika',
@@ -82,6 +83,7 @@ export default function ProceduresPage() {
           Krok po kroku. Wartości momentów i pojemności sprawdź w swoim roczniku.
         </p>
       </header>
+      <DiyGuideShortcut slug="procedury" />
 
       <div className="mt-6 space-y-6">
         {PROCEDURES.map(proc => (

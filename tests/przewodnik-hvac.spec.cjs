@@ -27,7 +27,7 @@ test('drzewko: klikanie → test siłownika → wymiana finał', async ({ page }
   await answer(page, 'R1', 'siłownik trybu/temperatury wymieniony');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-silownik-604107');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', 'https://www.amazon.de/dp/B001C6OYF8?tag=gmt400pl-20');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

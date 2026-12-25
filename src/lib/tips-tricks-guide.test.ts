@@ -48,7 +48,7 @@ describe('przewodnik Tips & tricks — drzewko decyzyjne', () => {
       'ECM-B',
       '41-932',
       'D577',
-      'GF626',
+      'GF652',
       '5,5 mm',
       '110 V',
       '230 V',

@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Uszczelki kolektora dolotowego Vortec — przewodnik krok po kroku | GMT400',
+  title: 'Uszczelki kolektora dolotowego Vortec — przewodnik krok po kroku',
   description:
     'Drzewko decyzyjne uszczelek kolektora dolotowego Vortec 5.0 L30 / 5.7 L31 (1996–2000): ubytek płynu, wyciek w narożnikach kolektora, płyn w oleju, misfire, przegrzewanie. Test ciśnieniowy, block test, kompresja, DEX-COOL, momenty 3→12→15 N·m i kolejność 1–8 z manuala GM 1999.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/uszczelki-kolektora' },
@@ -75,7 +75,7 @@ export default function UszczelkiGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Uszczelki kolektora Vortec' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Uszczelki kolektora Vortec' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
