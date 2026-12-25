@@ -145,6 +145,7 @@ const L = {
   naped: { href: '/poradniki/naped-4x4', label: 'Przewodnik: napęd 4x4 NVG 246' },
   hamulce: { href: '/poradniki/hamulce-abs', label: 'Przewodnik: hamulce i ABS' },
   zamiennosc: { href: '/poradniki/zamiennosc', label: 'Przewodnik: zamienność części' },
+  holowanie: { href: '/poradniki/holowanie-14-bolt', label: 'Przewodnik: holowanie i 14-bolt (masy, hak, swap)' },
   gdzieKupic: { href: '/poradniki/gdzie-kupic', label: 'Przewodnik: gdzie kupić części' },
   skrzynia: { href: '/poradniki/skrzynia-4l60e', label: 'Przewodnik: skrzynia 4L60-E' },
   rpo: { href: '/narzedzia/rpo', label: 'Dekoder RPO (G80, GU6, GT4, GT5)' },
@@ -349,7 +350,7 @@ export const MOST_NODES: Record<string, GuideNode> = {
       },
     ],
     partIds: ['uszczelniacz-kola', 'cylinderki', 'olej-80w90', 'uszczelka-14bolt'],
-    links: [L.zamiennosc, L.hamulce, L.naped, L.gdzieKupic],
+    links: [L.holowanie, L.zamiennosc, L.hamulce, L.naped, L.gdzieKupic],
     answers: [
       { label: 'Checklista zgodności przed zakupem dawcy', next: 'T9' },
       { label: '„Gov-bomb” w 10-bolt vs trwałość w 14-bolt', next: 'T10' },
