@@ -35,7 +35,7 @@ const QUICK_CHECKS = [
       'Czy pompa paliwa buczy przy włączeniu zapłonu?',
       'Sprawdź iskrę (świece, cewka)',
     ],
-    parts: ['EP381', '41-932', 'D577', 'GF626'],
+    parts: ['EP381', '41-932', 'D577', 'GF652'],
   },
   {
     symptom: 'Szarpie / gaśnie',
@@ -45,7 +45,7 @@ const QUICK_CHECKS = [
       'Sprawdź świece i przewody',
       'Sprawdź ciśnienie paliwa (60–66 psi Vortec)',
     ],
-    parts: ['41-932', '9718D', 'A1300C', 'GF626', 'EP381'],
+    parts: ['41-932', '9718Q', 'A1300C', 'GF652', 'EP381'],
   },
   {
     symptom: 'Skrzynia ślizga',
@@ -75,7 +75,7 @@ const QUICK_CHECKS = [
       'Sprawdź amortyzatory',
       'Sprawdź łączniki stabilizatora',
     ],
-    parts: ['14D52'],
+    parts: [],
   },
   {
     symptom: 'Hałas z kół',
@@ -85,17 +85,17 @@ const QUICK_CHECKS = [
       'Sprawdź tarcze',
       'Sprawdź opony',
     ],
-    parts: ['14D52'],
+    parts: [],
   },
 ];
 
 const COMMON_PARTS = [
   { name: 'Pompa paliwa', part: 'EP381' },
-  { name: 'Filtr paliwa', part: 'GF626' },
+  { name: 'Filtr paliwa', part: 'GF652' },
   { name: 'Świece zapłonowe', part: '41-932' },
-  { name: 'Przewody zapłonowe', part: '9718D' },
+  { name: 'Przewody zapłonowe', part: '9718Q' },
   { name: 'Cewka zapłonowa', part: 'D577' },
-  { name: 'Klocki hamulcowe', part: '14D52' },
+  { name: 'Klocki hamulcowe', part: '17D369MH' },
   { name: 'Filtr oleju', part: 'PF52' },
   { name: 'Filtr powietrza', part: 'A1300C' },
   { name: 'Filtr ATF', part: 'TF289' },

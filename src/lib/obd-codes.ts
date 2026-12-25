@@ -1,5 +1,6 @@
 import { DTC_ENTRIES } from './dtc-entries';
 import { familyForCode, severityForCode } from './obd-code-families';
+import { MANUAL_CODE_TITLES, polishCodeTitle } from './dtc-titles';
 
 export type ObdSeverity = 'info' | 'warning' | 'critical';
 
@@ -268,13 +269,16 @@ const richByCode = new Map(RICH_OBD_CODES.map(item => [item.code, item]));
 export const OBD_CODES: ObdCode[] = DTC_ENTRIES.map(entry => {
   const family = familyForCode(entry);
   const rich = richByCode.get(entry.code);
+  // Tytuł PL: ręczny top 40 > tytuł rozbudowanej karty > programowy z titleEn
+  // (dtc-titles.ts). Dawne entry.titlePl było sałatką słowną i nie jest już używane.
+  const title = MANUAL_CODE_TITLES[entry.code] ?? rich?.title ?? polishCodeTitle(entry.titleEn);
   const base: ObdCode = {
     code: entry.code,
-    title: entry.titlePl,
+    title,
     titleEn: entry.titleEn,
     severity: severityForCode(entry),
     systems: entry.systems,
-    description: `Sterownik zgłasza: ${entry.titlePl.charAt(0).toLowerCase()}${entry.titlePl.slice(1)}. Kod dotyczy układu: ${family.label.toLowerCase()}. Procedura diagnostyczna GM dla tego kodu jest w manualu wskazanym w źródłach poniżej.`,
+    description: `Sterownik zgłasza: ${title.charAt(0).toLowerCase()}${title.slice(1)}. Kod dotyczy układu: ${family.label.toLowerCase()}. Procedura diagnostyczna GM dla tego kodu jest w manualu wskazanym w źródłach poniżej.`,
     commonCauses: family.causes,
     diagnosticSteps: family.steps,
     symptoms: family.symptoms,
@@ -284,7 +288,7 @@ export const OBD_CODES: ObdCode[] = DTC_ENTRIES.map(entry => {
     notes: entry.notes,
     familyId: family.id,
   };
-  return rich ? { ...base, ...rich, titleEn: entry.titleEn, applies: entry.applies, sources: entry.sources, notes: entry.notes, familyId: family.id, symptoms: family.symptoms, systems: [...new Set([...rich.systems, ...entry.systems])] } : base;
+  return rich ? { ...base, ...rich, title, titleEn: entry.titleEn, applies: entry.applies, sources: entry.sources, notes: entry.notes, familyId: family.id, symptoms: family.symptoms, systems: [...new Set([...rich.systems, ...entry.systems])] } : base;
 }).concat(RICH_OBD_CODES.filter(item => !DTC_ENTRIES.some(entry => entry.code === item.code)).map(item => ({
   ...item,
   notes: ['Kod ogólny OBD-II; w manualu GM 1999 C/K nie ma osobnej procedury o tym numerze — diagnozuj kody towarzyszące i procedurę układu wskazaną w źródłach kart powiązanych.'],

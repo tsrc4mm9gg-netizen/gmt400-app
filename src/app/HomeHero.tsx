@@ -6,6 +6,7 @@ import CategoryGrid from './CategoryGrid';
 import HomeSearch from './HomeSearch';
 import HomeStart from './HomeStart';
 import HomeIntro from './HomeIntro';
+import HomeGuides from './HomeGuides';
 import HomeQuickLinks from './HomeQuickLinks';
 import HomeBuyerGuide from './HomeBuyerGuide';
 import OwnerEssentials from './OwnerEssentials';
@@ -15,7 +16,6 @@ import { findBody } from '../lib/body-styles';
 import RecentlyViewed from './RecentlyViewed';
 import HomeTorque from './HomeTorque';
 import HomeFAQ from './HomeFAQ';
-import AffiliateBox from './ui/AffiliateBox';
 import SearchWithSuggestions from './ui/SearchWithSuggestions';
 
 function AccordionSection({ title, children }: { title: string; children: React.ReactNode }) {
@@ -94,13 +94,13 @@ function HomeHowTo() {
   );
 }
 
-export default function HomeHero() {
+export default function HomeHero({ obdCount }: { obdCount: number }) {
   const { bodyId, filters, clearSelection, setSelection } = useModelSelection();
   const body = findBody(bodyId);
 
   return (
     <div className="mx-auto w-full max-w-3xl pb-28">
-      <HomeIntro />
+      <HomeIntro obdCount={obdCount} />
       <SearchWithSuggestions />
       <ModelHero />
       {body && (
@@ -128,6 +128,8 @@ export default function HomeHero() {
 
       <HomeHowTo />
 
+      <HomeGuides obdCount={obdCount} />
+
       <AccordionSection title="Najczęstsze problemy">
         <HomeProblems />
       </AccordionSection>
@@ -149,17 +151,6 @@ export default function HomeHero() {
         <HomeFAQ />
       </AccordionSection>
 
-      <div className="mx-4 mt-4">
-        <AffiliateBox
-          title="Popularne części i narzędzia"
-          items={[
-            { name: 'ACDelco PF52 — filtr oleju', search: 'ACDelco PF52' },
-            { name: 'Skaner OBD2', search: 'OBD2 scanner' },
-            { name: 'Klucz dynamometryczny', search: 'torque wrench' },
-            { name: 'MANNOL Dexron III ATF', search: 'MANNOL Dexron III ATF' },
-          ]}
-        />
-      </div>
 
       <div className="mx-4 my-6 rounded-xl border border-amber-500/50 bg-amber-950/40 px-4 py-4 text-center">
         <p className="text-sm text-neutral-300">

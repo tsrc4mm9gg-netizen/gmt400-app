@@ -26,7 +26,7 @@ test('drzewko: opadają → test luzu → zestaw sworzni finał', async ({ page 
   await answer(page, 'R1', 'zestaw sworzni i tulei');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-zestaw-dorman-38416');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', 'https://www.amazon.de/dp/B0002JMRXC?tag=gmt400pl-20');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

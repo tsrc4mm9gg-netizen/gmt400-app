@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.5"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f"/>
+
+<g fill="none" stroke="#d7e6f5" stroke-width="6">
+<path d="M180 140 C180 330 300 360 430 380 L880 380"/><path d="M180 620 C180 440 300 430 430 420 L880 420"/>
+<rect x="120" y="300" width="110" height="170" rx="16"/><path d="M150 300 v-70 M190 300 v-70 M150 470 v70 M190 470 v70"/></g>
+<g fill="url(#h)" stroke="#f5a623" stroke-width="5"><rect x="520" y="335" width="180" height="60" rx="28"/><rect x="520" y="405" width="180" height="60" rx="28"/></g>
+<g stroke="#6fc3df" stroke-width="5" fill="none"><path d="M455 380 l-25 -55 M455 420 l-25 55 M760 380 l25 -55 M760 420 l25 55"/></g>
+<g fill="#071426" stroke="#6fc3df" stroke-width="5"><rect x="405" y="295" width="34" height="42" rx="8"/><rect x="405" y="463" width="34" height="42" rx="8"/><rect x="770" y="295" width="34" height="42" rx="8"/><rect x="770" y="463" width="34" height="42" rx="8"/></g>
+<circle cx="175" cy="385" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="175" cy="385" r="4" fill="#f5a623"/><circle cx="422" cy="316" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="422" cy="316" r="4" fill="#f5a623"/><circle cx="610" cy="365" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="610" cy="365" r="4" fill="#f5a623"/><circle cx="787" cy="316" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="787" cy="316" r="4" fill="#f5a623"/></svg>

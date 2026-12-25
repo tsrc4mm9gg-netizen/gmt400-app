@@ -6,7 +6,14 @@ import { BODY_STYLES, bodyYears } from '../lib/body-styles';
 import { bodyImage, modelHref } from '../lib/model-images';
 import { groupModels, modelWarning, normalizeModel, type ModelRecord } from '../lib/model-catalog';
 import EntryBadges from './ui/EntryBadges';
-const PHOTOS: Record<string, string> = { tahoe: '/carousel-tahoe-gold.jpg?v=4', suburban: '/carousel-suburban-navy.jpg?v=4', pickups: '/ck-1500-blue.jpg', yukon: '/yukon-white.jpg' };
+const PHOTOS: Record<string, string> = { tahoe: '/carousel-tahoe-gold.jpg?v=4', suburban: '/carousel-suburban-navy.jpg?v=4', 'yukon-xl': '/carousel-suburban-navy.jpg?v=4', pickups: '/ck-1500-blue.jpg', silverado: '/ck-1500-blue.jpg', sierra: '/sierra-burgundy.jpg', yukon: '/yukon-white.jpg' };
+// Karty nazw, których brakuje w siatce nadwozi: Sierra ma własną stronę modelu, a Silverado
+// i Yukon XL to nazwy mylone z GMT400 (wersja wyposażenia C/K / nazwa dopiero od GMT800).
+const NAME_CARDS = [
+  { name: 'GMC Sierra', badge: '1988–1998 · GMT400', image: '/sierra-burgundy.jpg', text: 'Pickup GMC na platformie GMT400 — techniczny bliźniak Chevroleta C/K. Serie 1500, 2500 i 3500, kabiny Regular i Extended Cab.', href: '/modele/sierra', link: 'Strona modelu Sierra' },
+  { name: 'Chevrolet Silverado', badge: 'Wersja wyposażenia C/K', image: '/ck-1500-blue.jpg', text: 'W GMT400 Silverado to najwyższa wersja wyposażenia pickupa C/K (1988–1998, w 1999 jako Classic), a nie osobny model. Nazwa modelu Silverado zaczyna się od generacji GMT800 (1999).', href: '/modele/ck-reg', link: 'Zobacz pickupy C/K' },
+  { name: 'GMC Yukon XL', badge: 'Nazwa od 2000 · GMT800', image: '/carousel-suburban-navy.jpg', text: 'Długi SUV GMC w generacji GMT400 nazywał się GMC Suburban (1992–1999). Nazwę Yukon XL wprowadzono w 2000 roku w generacji GMT800, więc wpisy z tą nazwą sprawdzaj po roczniku i VIN.', href: '/modele/suburban', link: 'Zobacz Suburbana GMT400' },
+];
 export default function ModelCatalog({ items, onChoose }: { items: ModelRecord[]; onChoose?: (item: ModelRecord) => void }) {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
@@ -21,6 +28,18 @@ export default function ModelCatalog({ items, onChoose }: { items: ModelRecord[]
       <h3 id="body-pages-title" className="text-base font-semibold">Strony modeli — zdjęcie, lata, silniki, usterki i DIY</h3>
       <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">{BODY_STYLES.map(body => <li key={body.id}><Link href={modelHref(body)} aria-label={`${body.name}, lata ${bodyYears(body)}`} className="block min-h-11 overflow-hidden rounded-2xl border border-white/15 bg-neutral-900 hover:border-silver-600/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b96f04]"><span className="studio block"><Image src={bodyImage(body)} alt="" width={320} height={180} sizes="(max-width: 640px) 45vw, 300px" loading="lazy" className="aspect-video h-auto w-full object-cover" /></span><span className="block px-2.5 pt-2 text-sm font-semibold text-neutral-100">{body.name}</span><span className="block px-2.5 pb-2.5 pt-1.5"><EntryBadges label={`Dane modelu ${body.name}`} badges={[{ label: bodyYears(body), tone: 'accent' }, ...(body.note ? [{ label: body.note }] : [])]} /></span></Link></li>)}</ul>
     </nav>
+    <section aria-labelledby="name-cards-title" className="premium-paper rounded-3xl p-4">
+      <h3 id="name-cards-title" className="text-base font-semibold">Sierra, Silverado i Yukon XL — co znaczą te nazwy w GMT400</h3>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-3">{NAME_CARDS.map(card => <li key={card.name} className="premium-card overflow-hidden">
+        <span className="studio block"><Image src={card.image} alt="" width={320} height={180} sizes="(max-width: 640px) 90vw, 300px" loading="lazy" className="aspect-video h-auto w-full object-cover" /></span>
+        <span className="block p-3.5">
+          <span className="block text-base font-semibold text-neutral-100">{card.name}</span>
+          <span className="mt-2 block"><EntryBadges label={`Dane karty ${card.name}`} badges={[{ label: card.badge, tone: 'accent' }]} /></span>
+          <span className="mt-2.5 block text-sm leading-relaxed text-neutral-300">{card.text}</span>
+          <Link href={card.href} aria-label={`${card.link} (${card.name})`} className="mt-2 inline-flex min-h-11 items-center rounded px-1 text-sm font-medium text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{card.link} →</Link>
+        </span>
+      </li>)}</ul>
+    </section>
     <label className="block text-sm">Szukaj rodziny, wersji lub silnika<input type="search" value={query} onChange={event => setQuery(event.target.value)} maxLength={120} className="mt-2 block min-h-11 w-full rounded-xl border border-white/20 bg-neutral-900 p-3 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400" /></label>
     {query && <button type="button" onClick={() => setQuery('')} className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">Wyczyść wyszukiwanie</button>}
     <p className="text-sm text-neutral-400">Najpierw wybierz rodzinę, potem rozwiń odmianę. Powtarzające się opisy pozostają dostępne pod wspólną odmianą.</p>
@@ -44,6 +63,6 @@ export default function ModelCatalog({ items, onChoose }: { items: ModelRecord[]
       </details>)}
     </section>)}
     {items.some(item => item.id) && <details className="rounded-2xl border border-white/10 bg-neutral-950 p-3"><summary className="flex min-h-11 cursor-pointer items-center rounded-lg text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">Wszystkie wpisy o modelach i silnikach ({items.filter(item => item.id).length})</summary><ul className="mt-2 grid gap-x-6 sm:grid-cols-2">{items.filter(item => item.id).map(item => <li key={item.id}><a href={'/baza/' + encodeURIComponent(item.id as string)} className="flex min-h-11 flex-col justify-center rounded py-1 text-sm text-neutral-200 underline decoration-neutral-600 underline-offset-4 hover:text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"><span>{item.Nazwa}</span><span className="text-xs text-neutral-400 no-underline">{[item.Model, item.Lata].filter(Boolean).join(' · ')}</span></a></li>)}</ul></details>}
-    {onChoose && <p className="text-xs text-neutral-500">Wybór wersji ustawia filtr katalogu. Nie nadpisuje zapisanego profilu auta. Dane i nazwy pochodzą z Notion i mogą wymagać weryfikacji.</p>}
+    {onChoose && <p className="text-xs text-neutral-500">Wybór wersji ustawia filtr katalogu. Nie nadpisuje zapisanego profilu auta.</p>}
   </section>;
 }

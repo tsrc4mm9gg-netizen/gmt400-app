@@ -111,7 +111,7 @@ export function PartSourceNote({ part }: { part: Part }) {
   );
 }
 
-const QUICK = ['AC Delco PF1218', 'AC Delco PF52', 'AC Delco A1300C', 'AC Delco GF626', 'AC Delco TF289', 'AC Delco 41-932', 'AC Delco 131-113', 'AC Delco 252-711'];
+const QUICK = ['AC Delco PF1218', 'AC Delco PF52', 'AC Delco A1300C', 'AC Delco GF652', 'AC Delco TF289', 'AC Delco 41-932', 'AC Delco 131-113', 'AC Delco 252-711'];
 
 export function OemQuickList({ filtersOnly = false }: { filtersOnly?: boolean }) {
   const items = PARTS.filter(p => QUICK.includes(p.oem) && (!filtersOnly || p.kat === 'filtry'));

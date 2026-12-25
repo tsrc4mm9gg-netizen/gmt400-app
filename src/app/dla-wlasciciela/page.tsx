@@ -82,7 +82,7 @@ export default function GuidesHub() {
             <ul className="space-y-2 text-neutral-300">
               <li className="flex flex-wrap items-center gap-2">Filtr oleju: <PartLink partNumber="PF52" className="min-h-11 px-3" /></li>
               <li className="flex flex-wrap items-center gap-2">Filtr powietrza: <PartLink partNumber="A1300C" className="min-h-11 px-3" /></li>
-              <li className="flex flex-wrap items-center gap-2">Filtr paliwa: <PartLink partNumber="GF626" className="min-h-11 px-3" /></li>
+              <li className="flex flex-wrap items-center gap-2">Filtr paliwa: <PartLink partNumber="GF652" className="min-h-11 px-3" /></li>
               <li className="flex flex-wrap items-center gap-2">Świece zapłonowe: <PartLink partNumber="41-932" className="min-h-11 px-3" /></li>
             </ul>
           </AccordionSection>
@@ -98,16 +98,6 @@ export default function GuidesHub() {
             />
           </AccordionSection>
 
-          <AccordionSection title="Przydatne dla właściciela">
-            <AffiliateBox
-              title=""
-              items={[
-                { name: 'Skaner OBD2', search: 'OBD2 scanner' },
-                { name: 'Klucz dynamometryczny', search: 'torque wrench' },
-                { name: 'Zestaw kluczy', search: 'socket set metric' },
-              ]}
-            />
-          </AccordionSection>
 
           <AccordionSection title="Częste pytania">
             <FAQ items={faqItems} />

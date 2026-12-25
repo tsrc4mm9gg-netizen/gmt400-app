@@ -1,11 +1,12 @@
 import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from './guide-tree';
+import { canonicalGuidePart } from './parts-canonical';
 
 /**
  * Przewodnik Hamulce i ABS — drzewko decyzyjne dla GMT400
  * (układ hydrauliczny JB/JD, ABS 4WAL trzyczujnikowy, bębny i postojowy).
  * Treść własnymi słowami; przy wartościach dokument i strona manuala
  * GM 1999 tom 1, rozdział Brakes (s. 5-1–5-272).
- * Ceny świadomie nie są pokazywane. ASIN-ów nie podano — wszystkie linki
+ * Ceny świadomie nie są pokazywane. Jeden zweryfikowany ASIN z rejestru kanonicznego (pompa 18M1492, tylko vacuum JB5/JB6); pozostałe linki
  * afiliacyjne prowadzą do wyszukiwania Amazon po nazwie/numerze;
  * części dobieraj po kodzie układu JB/JD, RPO i VIN.
  * Treść ogólna dla modelu — nie diagnozuje konkretnego egzemplarza.
@@ -72,6 +73,7 @@ export const HAMULCE_PARTS: GuidePart[] = [
     note: 'Wersje z serwem vacuum mają quick take-up dla zacisków low-drag (tom 1, s. 5-82); przed montażem bench bleeding (s. 5-57).',
     search: '1999 Chevrolet Suburban brake master cylinder',
   },
+  canonicalGuidePart('pompa-hamulcowa-18m1492', { id: 'pompa-18m1492' }),
   {
     id: 'waz-przod', name: 'Wąż hamulcowy elastyczny przód', number: 'wąż hamulcowy przód 4WD',
     fitment: 'osobne wersje 2WD i 4WD oraz strony — zweryfikuj po VIN; wymieniaj parami, gdy gumy są spękane',
@@ -841,7 +843,7 @@ export const HAMULCE_NODES: Record<string, GuideNode> = {
         ],
       },
     ],
-    partIds: ['pompa-hamulcowa', 'plyn-dot3'],
+    partIds: ['pompa-hamulcowa', 'pompa-18m1492', 'plyn-dot3'],
     toolNames: ['Klucz dynamometryczny ok. 5–50 N·m'],
     links: [L.momenty, L.diyOdpowietrzanie],
     answers: [

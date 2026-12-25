@@ -52,4 +52,21 @@ config.testMatch.push('przewodnik-felgi.spec.cjs');
 config.testMatch.push('przewodnik-tuning.spec.cjs');
 config.testMatch.push('przewodnik-ls-swap.spec.cjs');
 config.testMatch.push('przewodnik-tips-tricks.spec.cjs');
+// Indeks przewodników /poradniki + nawigacja i sekcja na stronie głównej.
+config.testMatch.push('przewodniki-indeks.spec.cjs');
+config.testMatch.push('przewodnik-tbi.spec.cjs');
+config.testMatch.push('przewodnik-elektryka.spec.cjs');
+config.testMatch.push('przewodnik-passlock-rke.spec.cjs');
+config.testMatch.push('przewodnik-p1345.spec.cjs');
+config.testMatch.push('przewodnik-np241-np243.spec.cjs');
+config.testMatch.push('przewodnik-skrzynie-swapy.spec.cjs');
+config.testMatch.push('przewodnik-zawieszenie.spec.cjs');
+config.testMatch.push('przewodnik-diesel65.spec.cjs');
+config.testMatch.push('przewodnik-evap-wydech.spec.cjs');
+config.testMatch.push('przewodnik-zakup.spec.cjs');
+config.testMatch.push('przewodnik-skaner.spec.cjs');
+config.testMatch.push('przewodnik-historia-konwersje.spec.cjs');
+// Audyt pkt 4: DIY jako skróty do drzewek + katalog części (Eksploatacja+Polecane).
+config.testMatch.push('diy-katalog-czesci.spec.cjs');
+config.testMatch.push('o-projekcie.spec.cjs');
 module.exports = config;

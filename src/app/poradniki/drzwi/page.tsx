@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Opadające drzwi GMT400 — sworznie, tuleje, rolka, zamek, zawiasy | GMT400',
+  title: 'Opadające drzwi GMT400 — sworznie, tuleje, rolka, zamek, zawiasy',
   description: 'Drzewko decyzyjne opadających drzwi GMT400: test luzu, wymiana sworzni i tulei (Dorman 38416, LMC 31-2701, GM 16632192, Cunningham), rolka i sprężyna ogranicznika, zamek i striker, klamki, uszczelki oraz zawiasy spawane i przykręcane. Szczeliny i momenty z manuala GM 1999 tom 4.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/drzwi' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function DrzwiGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Opadające drzwi' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Opadające drzwi' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -149,7 +149,7 @@ export default function DrzwiGuidePage() {
 
       <section aria-labelledby="czesci-drzwi" className="mt-10">
         <h2 id="czesci-drzwi" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery LMC pochodzą z katalogu 1988–98 i dla 1999–2000 wymagają potwierdzenia.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy. Konkretny produkt (ASIN) tylko dla zestawu Dorman 38416; numery LMC pochodzą z katalogu 1988–98 i dla 1999–2000 wymagają potwierdzenia.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="drzwi-parts-all">
             {DRZWI_PARTS.map(part => (

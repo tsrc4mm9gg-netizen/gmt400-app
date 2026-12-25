@@ -23,7 +23,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Gdzie kupić części do GMT400 — Polska, Europa, USA, RockAuto | GMT400',
+  title: 'Gdzie kupić części do GMT400 — Polska, Europa, USA, RockAuto',
   description: 'Drzewko decyzyjne zakupu części GMT400: numer OE, VIN i RPO, OE vs zamiennik vs używana, sklepy PL (PartUSA, USAuta, Amerpol), EU i USA (Summit, LMC), status RockAuto po 12.08.2026, cło/VAT ogólnie, zwroty i czerwone flagi. Sklepy sprawdzone 19.12.2026.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/gdzie-kupic' },
   openGraph: {
@@ -72,7 +72,7 @@ export default function GdzieKupicGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Gdzie kupić części' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Gdzie kupić części' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>

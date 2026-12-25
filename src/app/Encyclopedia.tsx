@@ -884,7 +884,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
                 <h3 className="font-semibold text-silver-400 mb-3">Co 30-50 tys. km</h3>
                 <ul className="text-sm text-neutral-300 space-y-1">
                   <li>• Filtr powietrza (A1300C — V8 1996+)</li>
-                  <li>• Filtr paliwa (GF626 — 1996+; 1995: GF481)</li>
+                  <li>• Filtr paliwa (fabrycznie GF626 — 1996+; numer zakupowy po supersesji: GF652; 1995: GF481)</li>
                   <li>• ATF + filtr (TF289)</li>
                   <li>• Świece zapłonowe (41-932 — Vortec 1996+)</li>
                   <li>• Olej dyferencjału</li>
@@ -1347,7 +1347,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
                     <p className="text-sm font-medium">Filtr paliwa</p>
                     <p className="text-xs text-neutral-500">Co 50 tys. km</p>
                   </div>
-                  <span className="text-silver-400 text-sm">GF626</span>
+                  <span className="text-silver-400 text-sm">GF652 (fabrycznie GF626)</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-white/5 pb-2">
                   <div>

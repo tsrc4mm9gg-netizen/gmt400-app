@@ -78,10 +78,12 @@ export const PARTS: Part[] = [
   { kat: 'filtry', nazwa: 'Filtr oleju V8 / 6.5 diesel', oem: 'AC Delco PF1218', opis: 'Filtr oleju silnikowego. Dokręć wg instrukcji na filtrze (GM nie podaje momentu dla benzyny). Wymiana co 5-8 tys. km.', model: '5.0/5.7/7.4 V8 2WD 1995–1999, 6.5 diesel; 4WD benzyna: PF52', status: 'poprawione', src: ['OM95', 'OM99', 'SM99_OIL'], img: '/part-filter.jpg' },
   { kat: 'filtry', nazwa: 'Filtr oleju 4.3L / 4WD', oem: 'AC Delco PF52', opis: 'Filtr oleju 4.3L V6 oraz V8 z napędem 4WD', model: '4.3L (1995); V8 4WD 1995–1999', status: 'poprawione', src: ['OM95', 'OM99'], uwaga: 'Wcześniej: PF47 — instrukcja GM 1995 podaje PF52.' },
   { kat: 'filtry', nazwa: 'Filtr powietrza V8 1996+', oem: 'AC Delco A1300C', opis: 'Filtr powietrza silnika (wersja o większej pojemności: A1301C)', model: 'Vortec 4.3/5.0/5.7/7.4 1998–1999 (wg instrukcji GM); 1995 V8: A348C, 1995 4.3L: A1178CW', status: 'poprawione', src: ['OM99', 'OM95'], uwaga: 'Wcześniej: A1163C — katalogi przypisują go S10/Blazer/Astro, nie C/K.' },
-  { kat: 'filtry', nazwa: 'Filtr paliwa', oem: 'AC Delco GF626', opis: 'Filtr paliwa w linii', model: '1996–1999 (wg OM99); 1995: GF481', status: 'poprawione', src: ['OM99', 'OM95'] },
+  { kat: 'filtry', nazwa: 'Filtr paliwa', oem: 'AC Delco GF652', opis: 'Filtr paliwa w linii (GM 25171792). Fabrycznie AC GF626 wg instrukcji obsługi 1998/1999; GF652 to późniejszy numer zakupowy po supersesji — rejestr: parts-canonical.ts (filtr-gf652).', model: 'Vortec 1996–2000 (zastępuje GF626 i GF481)', status: 'poprawione', src: ['OM99', 'OM95'] },
   { kat: 'filtry', nazwa: 'Filtr ATF 4L60E', oem: 'AC Delco TF289', opis: 'Zestaw filtra skrzyni (płytka miska, 16 śrub)', model: '4L60E 1993–1999, płytka miska', status: 'potwierdzone', src: ['TF289'] },
   { kat: 'silnik', nazwa: 'Świece zapłonowe Vortec', oem: 'AC Delco 41-932', opis: 'Szczelina 1,52 mm (0.060"). Moment: nowa głowica 30 Nm (22 lb-ft); używana głowica 15–20 Nm (GM SM podaje 15 Nm w Engine Mechanical i 20 Nm w Engine Electrical).', model: 'Vortec 1996–1999 (1998–1999 wg instrukcji GM); 1995: CR43TS', status: 'poprawione', src: ['OM99', 'SM96_PLUG', 'SM96_FTS', 'OM95'], img: '/part-plugs.jpg' },
-  { kat: 'silnik', nazwa: 'Termostat', oem: 'AC Delco 131-113', opis: 'Termostat 195°F (91°C)', model: 'C/K 1500 1996–1999 5.0/5.7', status: 'potwierdzone', src: ['T131113'] },
+  { kat: 'silnik', nazwa: 'Termostat', oem: 'AC Delco 131-113', opis: 'Termostat 195°F (91°C). Uwaga: 131-122 to termostat m.in. S10/Sonoma 2.2/2.8, nie C/K Vortec — rejestr: parts-canonical.ts (termostat-131-113).', model: 'C/K 1500 1996–1999 5.0/5.7', status: 'potwierdzone', src: ['T131113'] },
+  { kat: 'silnik', nazwa: 'Przewody zapłonowe V8 Vortec', oem: 'AC Delco 9718Q', opis: 'Komplet 8 przewodów + przewód cewki (GM 88862381). Rejestr: parts-canonical.ts (przewody-9718q).', model: 'V8 Vortec 5.0/5.7 1996–1999', status: 'potwierdzone', uwaga: '9718D to zestaw do TBI 1994–1995, nie do Vortec.' },
+  { kat: 'silnik', nazwa: 'Przewody zapłonowe V8 TBI', oem: 'AC Delco 9718D', opis: 'Komplet przewodów (GM 88862388). Rejestr: parts-canonical.ts (przewody-9718d-tbi).', model: 'V8 TBI 1994–1995', status: 'potwierdzone', uwaga: 'Do Vortec 1996+ właściwy jest 9718Q.' },
   { kat: 'silnik', nazwa: 'Pompa wody', oem: 'AC Delco 252-711', opis: 'Pompa wody (GM 88926225)', model: '4.3/5.0/5.7 Vortec 1996–1999', status: 'poprawione', src: ['WP252711', 'WP252611', 'WP252707'], uwaga: 'Wcześniej: 252-611 (Corvette LT1) i 252-707 (Cadillac 4.6) — nie pasują do GMT400.' },
   { kat: 'silnik', nazwa: 'Czujnik MAF', oem: 'GM / AC Delco 213-4581', opis: 'Czujnik przepływu powietrza (zestaw)', model: 'Vortec: C/K 1500 1996–1999, C/K 2500/3500 1996–2000, Suburban/Tahoe/Yukon 1996–1999 (wg katalogu)', status: 'poprawione', src: ['MAF2134581'], uwaga: 'Wcześniej: 213-252 — katalogi przypisują go innym autom (Camaro/Firebird).' },
   { kat: 'silnik', nazwa: 'Czujnik O2', oem: 'AC Delco AFS105', opis: 'Sonda lambda przed katalizatorem (upstream)', model: 'C1500 1996–1999: 4.3 L35, 5.0 L30, 5.7 L31 (wg katalogu); inne wersje — sprawdź po VIN', status: 'poprawione', src: ['AFS105'], uwaga: 'Wcześniej: 213-1555 bez potwierdzenia dla GMT400.' },
@@ -248,3 +250,17 @@ export const STATUS_LABEL: Record<PartStatus, string> = {
   poprawione: 'poprawione wg źródła',
   niezweryfikowane: 'niezweryfikowane — sprawdź w manualu',
 };
+
+// Rejestr kanoniczny numerów zakupowych i afiliacji — jedno źródło prawdy.
+export {
+  AFFILIATE_TAG,
+  AFFILIATE_DISCLOSURE,
+  CANONICAL_PARTS,
+  SUPERSEDED_OR_WRONG,
+  affiliateHref,
+  canonicalGuidePart,
+  canonicalPart,
+  resolveCanonicalByNumber,
+  type CanonicalPart,
+  type CanonicalPartId,
+} from './parts-canonical';

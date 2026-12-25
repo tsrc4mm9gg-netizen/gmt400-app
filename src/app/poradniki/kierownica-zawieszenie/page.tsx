@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400 | GMT400',
+  title: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400',
   description: 'Drzewko decyzyjne luzu kierownicy GMT400 1988–2000: test dry park, pitman i idler (limit 2 mm), końcówki drążków, sworznie wahaczy (limit 3,18 mm, trzy warianty dolnego), rag joint i wałek Jeep XJ, przekładnia, tuleje, geometria kół i momenty dokręcania z manuala GM 1999.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/kierownica-zawieszenie' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function KierownicaGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Kierownica i zawieszenie' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Kierownica i zawieszenie' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -90,6 +90,7 @@ export default function KierownicaGuidePage() {
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {[
             ['/diagnoza', 'Diagnoza objawów'],
+            ['/poradniki/zawieszenie-geometria', 'Przewodnik: zawieszenie i geometria'],
             ['/poradniki/hamulce-abs', 'Przewodnik: hamulce i ABS'],
             ['/poradniki/naped-4x4', 'Przewodnik: napęd 4x4'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
@@ -158,7 +159,7 @@ export default function KierownicaGuidePage() {
 
       <section aria-labelledby="czesci-kierownica" className="mt-10">
         <h2 id="czesci-kierownica" className="text-2xl font-semibold">Części i narzędzia</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki afiliacyjne Amazon (tag gmt400pl-20) — nie płacisz więcej. Bez wymyślonych ASIN i cen: link prowadzi do wyszukiwania po numerze/nazwie. Numery Mevotech/Moog/Rancho/Bilstein pochodzą z wątków forum — dopasowanie zawsze potwierdź po VIN, GVW, liczbie śrub koła i typie wahacza.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki afiliacyjne Amazon (tag gmt400pl-20) — nie płacisz więcej. Cen nie pokazujemy. Konkretny produkt (ASIN) tylko dla amortyzatora skrętu Rancho RS77401 z rejestru kanonicznego; pozostałe linki prowadzą do wyszukiwania po numerze/nazwie. Numery Mevotech/Moog/Rancho/Bilstein pochodzą z wątków forum — dopasowanie zawsze potwierdź po VIN, GVW, liczbie śrub koła i typie wahacza.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="kierownica-parts-all">
             {KIEROWNICA_PARTS.map(part => (

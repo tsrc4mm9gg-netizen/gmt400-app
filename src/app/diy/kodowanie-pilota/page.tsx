@@ -4,6 +4,7 @@ import Breadcrumbs from '../../ui/Breadcrumbs';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
+import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 export const metadata: Metadata = {
   title: 'Kodowanie pilota centralnego zamka GMT400 — instrukcja krok po kroku',
@@ -81,6 +82,7 @@ export default function KodowaniePilotaPage() {
           Instrukcja programowania pilota do centralnego zamka w GMT400 (1996–2000). Procedura wymaga tylko spinacza i działa na fabrycznym systemie (kod RPO AU0).
         </p>
       </header>
+      <DiyGuideShortcut slug="kodowanie-pilota" />
 
       <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-950/20 p-4">
         <p className="text-sm text-amber-200">

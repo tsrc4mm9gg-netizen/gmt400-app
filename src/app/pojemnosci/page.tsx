@@ -211,7 +211,7 @@ export default function PojemnosciPage() {
               items={[
                 { name: 'ACDelco PF52 — filtr oleju', search: 'ACDelco PF52' },
                 { name: 'Filtr powietrza A1300C', search: 'ACDelco A1300C' },
-                { name: 'Filtr paliwa GF626', search: 'ACDelco GF626' },
+                { name: 'Filtr paliwa GF652', search: 'ACDelco GF652' },
                 { name: 'Filtr ATF TF289', search: 'ACDelco TF289' },
               ]}
             />

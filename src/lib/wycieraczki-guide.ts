@@ -166,7 +166,7 @@ const L = {
   diagnoza: { href: '/diagnoza', label: 'Diagnoza objawów' },
   usterki: { href: '/usterki', label: 'Baza usterek' },
   schematy: { href: '/schematy', label: 'Schematy i bezpieczniki' },
-  eksploatacja: { href: '/eksploatacja', label: 'Części eksploatacyjne (pióra)' },
+  eksploatacja: { href: '/katalog-czesci#wycieraczki', label: 'Katalog części (pióra)' },
   wnetrze: { href: '/poradniki/wnetrze', label: 'Przewodnik: wnętrze i deska' },
   rozruch: { href: '/poradniki/rozruch-ladowanie', label: 'Przewodnik: rozruch i ładowanie' },
   zamiennosc: { href: '/poradniki/zamiennosc', label: 'Przewodnik: zamienność części' },

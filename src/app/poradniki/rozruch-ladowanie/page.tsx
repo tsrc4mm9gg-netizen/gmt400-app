@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Rozruch i ładowanie GMT400 — akumulator, rozrusznik, alternator, masy | GMT400',
+  title: 'Rozruch i ładowanie GMT400 — akumulator, rozrusznik, alternator, masy',
   description:
     'Drzewko decyzyjne rozruchu i ładowania GMT400: nie kręci, klika i kręci wolno, akumulator pada na postoju, kontrolka ładowania, spadki napięcia 0,5 V, pobór prądu RC/4, alternator CS130D/CS144 i rozrusznik PG260. Wartości z manuala GM 1999 tom 2.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/rozruch-ladowanie' },
@@ -75,7 +75,7 @@ export default function RozruchGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Rozruch i ładowanie' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Rozruch i ładowanie' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -109,6 +109,8 @@ export default function RozruchGuidePage() {
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/chlodzenie', 'Przewodnik: chłodzenie'],
             ['/poradniki/tips-tricks', 'Przewodnik: tips & tricks'],
+            ['/poradniki/elektryka-masy', 'Przewodnik: elektryka i masy'],
+            ['/poradniki/diesel-65', 'Przewodnik: diesel 6.5'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/diy/wymiana-rozrusznika', 'DIY: wymiana rozrusznika'],
             ['/diy/wymiana-alternatora', 'DIY: wymiana alternatora'],
@@ -175,10 +177,10 @@ export default function RozruchGuidePage() {
       <section aria-labelledby="czesci-rozruch" className="mt-10">
         <h2 id="czesci-rozruch" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">
-          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) —
-          nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich
-          zweryfikować w tej sesji; parametry akumulatora i alternatorów pochodzą z tabel manuala,
-          pozostałe części dobieraj po silniku, RPO i VIN.
+          Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki afiliacyjne
+          (tag gmt400pl-20) — nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy.
+          Konkretny produkt (ASIN) tylko dla boltów klem Dorman 60307; parametry akumulatora
+          i alternatorów pochodzą z tabel manuala, pozostałe części dobieraj po silniku, RPO i VIN.
         </p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="rozruch-parts-all">

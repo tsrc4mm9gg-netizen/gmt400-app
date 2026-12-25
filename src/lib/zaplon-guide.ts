@@ -594,6 +594,7 @@ export const ZAPLON_NODES: Record<string, GuideNode> = {
     ],
     codes: ['P1345'],
     toolNames: ['Skaner OBD-II (kody, cam retard, liczniki misfire)', 'Adapter Bluetooth OBD (DashCommand / CarGauge Pro)'],
+    links: [{ href: '/poradniki/p1345-cmp-retard', label: 'Przewodnik: P1345 / CMP retard krok po kroku' }],
     answers: [{ label: 'Ustaw cam retard / zamontuj rozdzielacz jeszcze raz', next: 'R8' }],
     sources: [GM98, GM99, FORUM],
   },

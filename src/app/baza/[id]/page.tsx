@@ -32,7 +32,7 @@ import { getListEntries } from '../../../lib/notion-entries';
 const SECTION_OF: Record<string, Crumb> = {
   'Usterka': { href: '/usterki', label: 'Usterki' },
   'Kod błędu': { href: '/kody-obd', label: 'Kody OBD' },
-  'Porada': { href: '/poradniki', label: 'Poradniki' },
+  'Porada': { href: '/poradniki', label: 'Przewodniki' },
   'Model': { href: '/modele', label: 'Modele' },
 };
 const DATABASE = '746973771d604f1e8276502851176af2';

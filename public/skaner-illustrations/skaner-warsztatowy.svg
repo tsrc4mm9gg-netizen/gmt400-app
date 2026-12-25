@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img">
+<rect width="1024" height="768" fill="#071426"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#12304f" stroke-width="1"/></pattern>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6fc3df" stroke-width="1.4" opacity="0.5"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker></defs>
+<rect width="1024" height="768" fill="url(#g)"/>
+<rect x="26" y="26" width="972" height="716" fill="none" stroke="#8fb3cc" stroke-width="1.6"/>
+<rect x="36" y="36" width="952" height="696" fill="none" stroke="#12304f"/>
+<rect x="300" y="140" width="430" height="480" rx="36" fill="none" stroke="#d7e6f5" stroke-width="7"/>
+<rect x="360" y="210" width="310" height="230" rx="14" fill="url(#h)" stroke="#6fc3df" stroke-width="5"/>
+<path d="M390 380 L470 290 L540 340 L640 250" fill="none" stroke="#f5a623" stroke-width="6"/>
+<circle cx="430" cy="540" r="34" fill="none" stroke="#f5a623" stroke-width="6"/>
+<circle cx="600" cy="540" r="34" fill="none" stroke="#6fc3df" stroke-width="6"/>
+<path d="M300 500 C190 500 180 620 120 640 M730 500 C830 500 840 600 910 630" fill="none" stroke="#6fc3df" stroke-width="6"/>
+<rect x="80" y="610" width="110" height="60" rx="10" fill="none" stroke="#d7e6f5" stroke-width="5"/>
+<rect x="850" y="600" width="110" height="60" rx="10" fill="none" stroke="#f5a623" stroke-width="5"/><circle cx="515" cy="325" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="515" cy="325" r="4" fill="#f5a623"/><circle cx="430" cy="540" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="430" cy="540" r="4" fill="#f5a623"/><circle cx="905" cy="630" r="15" fill="#071426" stroke="#f5a623" stroke-width="2.5"/><circle cx="905" cy="630" r="4" fill="#f5a623"/></svg>

@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Zamienność części GMT400 między rocznikami — czy pasuje? | GMT400',
+  title: 'Zamienność części GMT400 między rocznikami — czy pasuje?',
   description: 'Drzewko decyzyjne zamienności części GMT400 1988–2000: VIN i SPID/RPO dawcy i biorcy, numery OE i supersesje, TBI vs Vortec, przejściowy 1995, skrzynie 4L60-E/NV3500/NV4500, reduktory NP241/243/246, mosty, hamulce JB/JD, zawieszenie 2WD/4WD, blachy, wnętrze, PCM i koła 5/6/8 śrub. Werdykty: pasuje, z przeróbką, nie pasuje, zweryfikuj numer.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zamiennosc' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function ZamiennoscGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Zamienność części' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Zamienność części' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>

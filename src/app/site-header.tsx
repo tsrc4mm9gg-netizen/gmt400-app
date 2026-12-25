@@ -13,6 +13,7 @@ const prefetchSearch = () => { void loadOverlay().then(m => m.prefetchSearchInde
 
 const primaryLinks = [
   { href: '/diagnoza', label: 'Diagnoza' },
+  { href: '/poradniki', label: 'Przewodniki' },
   { href: '/diy', label: 'Naprawy' },
   { href: '/modele', label: 'Modele' },
   { href: '/kody-obd', label: 'Kody OBD' },
@@ -23,9 +24,10 @@ const primaryLinks = [
 // Pełna lista zostaje w menu mobilnym i stopce — nic nie znika z nawigacji.
 const links = [
   { href: '/', label: 'Strona główna' },
+  { href: '/poradniki', label: 'Przewodniki' },
   { href: '/vin', label: 'Sprawdź VIN' },
   { href: '/modele', label: 'Modele' },
-  { href: '/eksploatacja', label: 'Eksploatacja' },
+  { href: '/katalog-czesci', label: 'Katalog części' },
   { href: '/dla-wlasciciela', label: 'Dla właściciela' },
   { href: '/baza', label: 'Baza wiedzy' },
   { href: '/kody-obd', label: 'Kody OBD' },
@@ -198,7 +200,7 @@ export default function SiteHeader() {
         </div>
 
         <nav aria-label="Nawigacja główna" className="hidden w-full overflow-x-auto border-b border-white/10 bg-[#081426]/90 px-2 text-white lg:block lg:w-auto lg:flex-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0">
-          <ul className="flex items-center gap-x-1 whitespace-nowrap text-sm lg:justify-end lg:gap-x-1 xl:gap-x-2">
+          <ul className="flex items-center gap-x-0 whitespace-nowrap text-[13px] lg:justify-end 2xl:gap-x-1 2xl:text-sm">
             {primaryLinks.map(({ href, label }) => {
               const active = isActive(pathname, href);
 
@@ -207,7 +209,7 @@ export default function SiteHeader() {
                   <Link
                     href={href}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-full px-3 underline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-500 ${
+                    className={`inline-flex min-h-11 items-center rounded-full px-1.5 underline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-500 2xl:px-3 ${
                       active
                           ? 'bg-silver-600/20 font-semibold text-silver-200 ring-1 ring-silver-500/50'
                           : 'text-neutral-200 hover:bg-white/5 hover:text-silver-300'

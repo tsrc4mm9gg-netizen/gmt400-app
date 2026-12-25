@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Napęd 4x4 NVG 246 GMT400 — brak napędu, enkoder, AutoTrak II | GMT400',
+  title: 'Napęd 4x4 NVG 246 GMT400 — brak napędu, enkoder, AutoTrak II',
   description: 'Drzewko decyzyjne napędu 4x4 NVG 246 (NP8) GMT400: brak napędu na przód, nie przełącza trybów, SERVICE 4WD, AUTO nie koryguje poślizgu, kody C0300–C0387, silnik i enkoder, płyn AutoTrak II 12378396, różnice NVG 241/243. Wartości z manuala GM 1999 tom 1.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/naped-4x4' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function NapedGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Napęd 4x4 NVG 246' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Napęd 4x4 NVG 246' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -89,6 +89,7 @@ export default function NapedGuidePage() {
         </div>
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {[
+            ['/poradniki/naped-4x4-np241-np243', 'Przewodnik: NP241/NP243 przed 246'],
             ['/poradniki/hamulce-abs', 'Przewodnik: hamulce i ABS'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],
             ['/poradniki/gdzie-kupic', 'Przewodnik: gdzie kupić części'],

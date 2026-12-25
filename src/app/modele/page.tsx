@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Encyclopedia from '../Encyclopedia';
 import JsonLd from '../ui/JsonLd';
-import AffiliateBox from '../ui/AffiliateBox';
 import FAQ from '../ui/FAQ';
 import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
@@ -80,26 +79,16 @@ export default async function Page() {
         </div>
       </AccordionSection>
 
-      <AccordionSection title="Uniwersalne części do GMT400">
+      <AccordionSection title="Części eksploatacyjne — sprawdź wariant">
         <ul className="list-inside list-disc space-y-2 text-neutral-300">
-          <li>Filtr oleju: <PartLink partNumber="PF52" /></li>
+          <li>Filtr oleju 4.3/V8 4WD: <PartLink partNumber="PF52" /> (V8 2WD: PF1218)</li>
           <li>Świece Vortec: <PartLink partNumber="41-932" /></li>
-          <li>Przewody zapłonowe: <PartLink partNumber="9718D" /></li>
-          <li>Klocki hamulcowe: <PartLink partNumber="14D52" /></li>
+          <li>Przewody zapłonowe V8 Vortec 1996–1999: <PartLink partNumber="9718Q" /> (TBI 1994–1995: 9718D)</li>
+          <li>Klocki hamulcowe: <PartLink partNumber="17D369MH" /></li>
           <li>Filtr powietrza Vortec: <PartLink partNumber="A1300C" /></li>
         </ul>
       </AccordionSection>
 
-      <AccordionSection title="Przydatne przy każdym modelu">
-        <AffiliateBox
-          title=""
-          items={[
-            { name: 'ACDelco PF52 — filtr oleju', search: 'ACDelco PF52' },
-            { name: 'Skaner OBD2', search: 'OBD2 scanner' },
-            { name: 'Klucz dynamometryczny', search: 'torque wrench' },
-          ]}
-        />
-      </AccordionSection>
 
       <AccordionSection title="Częste pytania">
         <FAQ items={faqItems} />

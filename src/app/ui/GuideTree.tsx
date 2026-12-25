@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import GuideGraphic from './GuideGraphic';
 import {
@@ -35,6 +35,27 @@ const chip =
 const partChip =
   'inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
 
+// Deep-link ?krok=<id węzła>: karty kodów i inne strony linkują wprost do
+// kroku drzewka. Ścieżkę odtwarzamy BFS-em od startu po odpowiedziach.
+function findPath(nodes: Record<string, GuideNode>, startId: string, targetId: string): string[] | null {
+  if (!nodes[targetId]) return null;
+  if (targetId === startId) return [startId];
+  const queue: string[][] = [[startId]];
+  const seen = new Set([startId]);
+  while (queue.length) {
+    const current = queue.shift()!;
+    for (const answer of nodes[current[current.length - 1]]?.answers ?? []) {
+      if (seen.has(answer.next) || !nodes[answer.next]) continue;
+      const nextPath = [...current, answer.next];
+      if (answer.next === targetId) return nextPath;
+      seen.add(answer.next);
+      queue.push(nextPath);
+    }
+  }
+  // Węzeł istnieje, ale nieosiągalny ze startu — pokaż go samego, z powrotem do startu.
+  return [startId, targetId];
+}
+
 /**
  * Drzewko decyzyjne przewodnika: kafelki objawów, kroki pomiarowe, liście
  * rozwiązań z częściami (linki afiliacyjne) i linkami wewnętrznymi.
@@ -42,17 +63,41 @@ const partChip =
  */
 export default function GuideTree({ nodes, startId, parts, tools, graphics }: Props) {
   const [path, setPath] = useState<string[]>([startId]);
+
+  useEffect(() => {
+    const krok = new URLSearchParams(window.location.search).get('krok');
+    if (!krok) return;
+    const deepPath = findPath(nodes, startId, krok);
+    // Jednorazowa synchronizacja z URL (system zewnętrzny) po hydracji —
+    // inicjalizator useState z window dałby mismatch SSR/klient.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (deepPath) setPath(deepPath);
+    // Tylko przy wejściu na stronę — dalszą nawigację prowadzi użytkownik.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const syncUrl = (nextPath: string[]) => {
+    const url = new URL(window.location.href);
+    const current = nextPath[nextPath.length - 1];
+    if (current && current !== startId) url.searchParams.set('krok', current);
+    else url.searchParams.delete('krok');
+    window.history.replaceState(null, '', url);
+  };
+  const applyPath = (nextPath: string[]) => {
+    setPath(nextPath);
+    syncUrl(nextPath);
+  };
   const headingRef = useRef<HTMLHeadingElement>(null);
   const partById = useMemo(() => new Map(parts.map(p => [p.id, p])), [parts]);
   const toolByName = useMemo(() => new Map(tools.map(t => [t.name, t])), [tools]);
   const node = nodes[path[path.length - 1]] ?? nodes[startId];
 
   const go = (next: string) => {
-    setPath(prev => [...prev, next]);
+    applyPath([...path, next]);
     requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: false }));
   };
-  const back = () => setPath(prev => (prev.length > 1 ? prev.slice(0, -1) : prev));
-  const restart = () => setPath([startId]);
+  const back = () => applyPath(path.length > 1 ? path.slice(0, -1) : path);
+  const restart = () => applyPath([startId]);
 
   const nodeParts = (node.partIds ?? []).map(id => partById.get(id)).filter((p): p is GuidePart => Boolean(p));
   const nodeTools = (node.toolNames ?? []).map(name => toolByName.get(name)).filter((t): t is GuideTool => Boolean(t));
@@ -67,7 +112,7 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
               <li key={`${id}-${i}`} className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setPath(path.slice(0, i + 1))}
+                  onClick={() => applyPath(path.slice(0, i + 1))}
                   aria-current={i === path.length - 1 ? 'step' : undefined}
                   className={`min-h-11 rounded-full border px-3 py-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${i === path.length - 1 ? 'border-amber-400/60 bg-amber-600/10 font-semibold text-amber-200' : 'border-white/15 hover:border-amber-400/50'}`}
                 >
@@ -157,8 +202,8 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[10px] text-neutral-500">
-            Link afiliacyjny Amazon (tag gmt400pl-20) — nie płacisz więcej. Cen nie pokazujemy: nie udało się ich zweryfikować na Amazon.de.
+          <p className="mt-2 text-[11px] leading-4 text-neutral-400">
+            Linki afiliacyjne Amazon (tag gmt400pl-20) — nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy; konkretny produkt tylko przy zweryfikowanym ASIN z rejestru części, inaczej wyszukiwanie po numerze.
           </p>
         </div>
       )}

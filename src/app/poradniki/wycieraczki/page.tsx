@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Wycieraczki GMT400 — pulse board, zimne luty, parkowanie, spryskiwacz | GMT400',
+  title: 'Wycieraczki GMT400 — pulse board, zimne luty, parkowanie, spryskiwacz',
   description: 'Drzewko decyzyjne wycieraczek GMT400: parkowanie gdzie popadnie, brak wyłączania, brak trybu przerywanego i spryskiwacza to zwykle zimne luty płytki pulse board. Przelutowanie zamiast wymiany, pomiary pinów A–E, warianty 1988–1990 i 1991+, mechanika ramion i tylna wycieraczka SUV. Wartości z manuala GM 1999 tom 4, rozdział 8.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/wycieraczki' },
   openGraph: {
@@ -70,7 +70,7 @@ export default function WycieraczkiGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Wycieraczki' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Wycieraczki' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>
@@ -91,7 +91,7 @@ export default function WycieraczkiGuidePage() {
           {[
             ['/diagnoza', 'Diagnoza objawów'],
             ['/schematy', 'Schematy i bezpieczniki'],
-            ['/eksploatacja', 'Części eksploatacyjne (pióra)'],
+            ['/katalog-czesci#wycieraczki', 'Katalog części (pióra)'],
             ['/poradniki/wnetrze', 'Przewodnik: wnętrze i deska'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],

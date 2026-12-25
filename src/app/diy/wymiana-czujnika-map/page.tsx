@@ -4,6 +4,7 @@ import Breadcrumbs from '../../ui/Breadcrumbs';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
+import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 export const metadata: Metadata = {
   title: 'Wymiana czujnika MAP GMT400 — instrukcja krok po kroku',
@@ -44,6 +45,7 @@ export default function WymianaCzujnikaMAPPage() {
           Instrukcja wymiany czujnika MAP w GMT400. Czujnik znajduje się na kolektorze dolotowym.
         </p>
       </header>
+      <DiyGuideShortcut slug="wymiana-czujnika-map" />
 
       <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-950/20 p-4">
         <p className="text-sm text-amber-200">

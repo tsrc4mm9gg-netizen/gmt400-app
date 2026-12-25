@@ -51,7 +51,7 @@ test('karta L31: sekcje tematyczne, dane 1998, części, schemat poglądowy, can
   await expect(page.getByText(/CMP retard/).first()).toBeVisible();
   await expect(page.getByText(/4,8 l/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Karta skrzyni 4L60-E/ })).toHaveAttribute('href', '/skrzynie/4l60-e');
-  await expect(page.getByText('GF626').first()).toBeVisible();
+  await expect(page.getByText('GF652').first()).toBeVisible();
   await expect(page.locator('link[rel="canonical"]'))
     .toHaveAttribute('href', 'https://www.gmt400.pl/silniki/5-7-vortec-l31');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);

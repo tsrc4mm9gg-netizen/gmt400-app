@@ -11,14 +11,14 @@ const data = [
 ];
 // /modele, /usterki, /kody-obd i /schematy mają teraz własne strony (testy w ux-key-paths.spec.cjs).
 for (const [path, title, expected] of [
-  ['poradniki', 'Poradniki', ['TEST PORADA', 'TEST Punkty masy']],
+  ['poradniki', 'Przewodniki GMT400', ['TEST PORADA', 'TEST Punkty masy']],
 ]) {
   test(`category ${path} shows correct entries and permalinks`, async ({ page }) => {
     await page.route('**/api/notion', route => route.fulfill({ json: { results: data, count: data.length, complete: true } }));
     await page.goto(`${BASE}/${path}`);
     await expect(page.getByRole('heading', { name: title, exact: true, level: 1 })).toBeVisible();
     for (const item of data) {
-      const heading = page.getByRole('heading', { name: item.Nazwa, exact: true, level: 2 });
+      const heading = page.getByRole('heading', { name: item.Nazwa, exact: true, level: 3 });
       if (expected.includes(item.Nazwa)) {
         await expect(heading).toBeVisible();
         await expect(heading.getByRole('link')).toHaveAttribute('href', '/baza/' + item.id);
@@ -44,7 +44,7 @@ test('fetch failure is distinct from empty data and retry works', async ({ page 
   const serverHtml = await (await page.request.get(`${BASE}/poradniki`)).text();
   const hasInitialItems = /href="\/baza\/[0-9a-f-]{36}"/.test(serverHtml);
   if (hasInitialItems) {
-    const headingHtml = serverHtml.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+    const headingHtml = [...serverHtml.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)].find(m => /href="\/baza\/[0-9a-f-]{36}"/i.test(m[1]));
     const entryHref = headingHtml?.[1]?.match(/href="(\/baza\/[0-9a-f-]{36})"/i)?.[1];
     const entryTitle = headingHtml?.[1]?.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
     if (!entryHref || !entryTitle) throw new Error('Nie udało się odczytać pierwszego wpisu wyrenderowanego przez serwer');

@@ -1,4 +1,5 @@
 import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from './guide-tree';
+import { canonicalGuidePart } from './parts-canonical';
 
 /**
  * Przewodnik Opadające drzwi GMT400 — drzewko decyzyjne.
@@ -12,7 +13,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * tuleja GM 16632192 z parts.chevrolet.com, zestaw Dorman 38416
  * z katalogu sprzedawcy (Chevrolet/GMC 1988–2000).
  * Forum gmt400.com streszczone własnymi słowami, z linkami.
- * Bez wymyślonych ASIN i cen — linki do wyszukiwania Amazon.
+ * Bez wymyślonych ASIN i cen — jeden zweryfikowany ASIN z rejestru (Dorman 38416), reszta wyszukiwanie Amazon.
  */
 
 export const DRZWI_GRAPHICS: Record<string, GuideGraphic> = {
@@ -55,12 +56,7 @@ export const DRZWI_GRAPHICS: Record<string, GuideGraphic> = {
 };
 
 export const DRZWI_PARTS: GuidePart[] = [
-  {
-    id: 'zestaw-dorman-38416', name: 'Zestaw sworzeń + tuleje (1 sworzeń)', number: 'Dorman 38416',
-    fitment: 'Chevrolet/GMC 1988–2000 wg katalogu sprzedawcy; zestaw to 1 sworzeń, 2 tuleje i klips — na jedne drzwi potrzeba 2 zestawy',
-    note: 'Forum ostrzega, że tanie zamienniki bywają gorsze od oryginału/Cunninghama. Porównaj średnice tulei ze starymi przed montażem.',
-    search: 'Dorman 38416 door hinge pin bushing kit',
-  },
+  canonicalGuidePart('zestaw-drzwi-38416', { id: 'zestaw-dorman-38416' }),
   {
     id: 'zestaw-lmc-31-2701', name: 'Zestaw sworzni zawiasów LMC', number: 'LMC 31-2701',
     fitment: 'Chevy/GMC 88–98 wg katalogu LMC; ilość w katalogu: 2 na auto (po jednym zestawie na stronę — potwierdź zawartość)',

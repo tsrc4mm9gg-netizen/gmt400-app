@@ -1,4 +1,5 @@
 import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from './guide-tree';
+import { canonicalGuidePart } from './parts-canonical';
 
 /**
  * Przewodnik: luz w układzie kierowniczym i przednim zawieszeniu GMT400.
@@ -7,7 +8,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * diagnostyka zawieszenia s. 3-3–3-18, geometria s. 3-19–3-30, zawieszenie
  * przednie s. 3-31–3-86 (plik 1999__CK_Truck_SM_Volume_1.pdf) oraz publiczne
  * wątki gmt400.com wymienione przy węzłach (streszczenia, bez kopiowania).
- * Bez wymyślonych ASIN i cen; numery części tylko z forum/manuala, z dopiskiem
+ * Bez wymyślonych ASIN i cen (jeden zweryfikowany ASIN z rejestru: Rancho RS77401); numery części tylko z forum/manuala, z dopiskiem
  * o weryfikacji dopasowania po VIN/RPO/GVW. Afiliacja: wyszukiwanie Amazon.
  */
 
@@ -61,7 +62,7 @@ export const KIEROWNICA_PARTS: GuidePart[] = [
   { id: 'txk6291', name: 'Sworzeń dolny przykręcany Mevotech TTX', number: 'Mevotech TXK6291', fitment: 'wg forum: wariant bolt-in, 6 i 8 śrub', note: 'Numer z wątku gmt400.com „Front end rebuild”.', search: 'Mevotech TXK6291 ball joint' },
   { id: 'txms50570', name: 'Sworzeń dolny Mevotech TTX (wahacz kuty)', number: 'Mevotech TXMS50570', fitment: 'wg forum: 8-śrubowy, wahacz kuty (forged arm)', note: 'Trzeci wariant dolnego sworznia — pomyłka = zwrot i przestój.', search: 'Mevotech TXMS50570 ball joint' },
   { id: 'k201426', name: 'Odbojnik wahacza górnego Moog (heavy duty)', number: 'Moog K201426', fitment: 'wg forum: 1500/2500/3500; zweryfikuj dopasowanie', note: 'Brakujący odbojnik zmienia pracę zawieszenia — sprawdź przy remoncie.', search: 'Moog K201426 bump stop' },
-  { id: 'rs77401', name: 'Amortyzator skrętu Rancho', number: 'Rancho RS77401', fitment: 'tylko auta z fabrycznym mocowaniem damperu; zweryfikuj rocznik/napęd', note: 'Numer z wątku forum; damper maskuje luz, nie usuwa go.', search: 'Rancho RS77401 steering damper' },
+  canonicalGuidePart('damper-rs77401', { id: 'rs77401' }),
   { id: 'bilstein-damper', name: 'Amortyzator skrętu Bilstein', number: 'Bilstein 33-174525', fitment: 'wg forum do GMT400 z damperem; zweryfikuj mocowania', note: 'Numer z wątku gmt400.com „Front end rebuild”.', search: 'Bilstein 33-174525 steering damper' },
   { id: 'tuleje-poli', name: 'Tuleje wahaczy poliuretanowe (wkładki)', number: 'Poly bushings GMT400', fitment: 'wkładki w oryginalne tuleje zewnętrzne; dobór po 2WD/4WD i serii', note: 'Forum: łatwiejszy montaż niż guma, twardsza praca, czasem skrzypienie.', search: 'GMT400 polyurethane control arm bushings' },
   { id: 'laczniki-stab', name: 'Łączniki i gumy stabilizatora', number: 'Sway bar links GMT400', fitment: 'komplet na obie strony; długość zależy od napędu/wysokości', note: 'Moment nakrętek łączników 18 N·m (manual s. 3-31).', search: 'GMT400 sway bar end links bushings' },

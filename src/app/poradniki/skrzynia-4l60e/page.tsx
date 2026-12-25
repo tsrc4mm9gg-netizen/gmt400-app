@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Skrzynia 4L60-E GMT400 — ślizganie, P1870, solenoidy, płyn i filtr | GMT400',
+  title: 'Skrzynia 4L60-E GMT400 — ślizganie, P1870, solenoidy, płyn i filtr',
   description:
     'Drzewko decyzyjne skrzyni 4L60-E (RPO M30) GMT400: ślizganie, kod P1870 i poślizg TCC, solenoidy A/B/PC/TCC, płyn DEXRON-III i filtr, brak biegów i tryb awaryjny, test ciśnienia liniowego i elektryki, różnice 4L80-E. Wartości z manuala GM 1999 tom 3.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/skrzynia-4l60e' },
@@ -75,7 +75,7 @@ export default function SkrzyniaGuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Skrzynia 4L60-E' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Skrzynia 4L60-E' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>

@@ -20,7 +20,8 @@ for (const [path, , hasItemList] of PAGES) {
     expect(html).toMatch(/<title>[^<]{15,}<\/title>/);
     if (hasItemList) {
       const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-      const list = blocks.find(b => b['@type'] === 'ItemList');
+      // /poradniki ma dwie listy ItemList: przewodniki decyzyjne i wpisy Notion — tu sprawdzamy wpisy.
+      const list = blocks.find(b => b['@type'] === 'ItemList' && b.itemListElement?.some(el => /\/baza\//.test(el.url || '')));
       expect(list, 'brak JSON-LD ItemList').toBeTruthy();
       expect(list.numberOfItems).toBe(list.itemListElement.length);
       expect(list.itemListElement.length).toBeGreaterThanOrEqual(10);

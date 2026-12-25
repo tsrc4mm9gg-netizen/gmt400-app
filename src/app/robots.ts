@@ -8,5 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ['/api/', '/admin/', '/przekieruj/'],
     },
     sitemap: 'https://www.gmt400.pl/sitemap.xml',
+    host: 'https://www.gmt400.pl',
   }
 }
