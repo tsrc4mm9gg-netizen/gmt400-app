@@ -72,7 +72,7 @@ export default function Pcm0411GuidePage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-transparent px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
-      <Breadcrumbs items={[{ label: 'Poradniki', href: '/poradniki' }, { label: 'Swap PCM 0411' }]} />
+      <Breadcrumbs items={[{ label: 'Przewodniki', href: '/poradniki' }, { label: 'Swap PCM 0411' }]} />
 
       <header className="premium-card mt-3 p-4 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-silver-400">Przewodnik krok po kroku · drzewko decyzyjne</p>

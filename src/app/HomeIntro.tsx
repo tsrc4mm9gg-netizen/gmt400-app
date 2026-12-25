@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { DECISION_GUIDES } from '../lib/guide-index';
 
 /**
  * Premium pierwszy ekran strony głównej („Apple”): duży tytuł, jedno zdanie,
@@ -8,7 +9,7 @@ import Image from 'next/image';
  * Kolejność zachowana: intencje (w tym „Sprawdź VIN” nad zgięciem na telefonie)
  * → wyszukiwarka → wybór modelu (testy etap2/vin-full).
  */
-export default function HomeIntro() {
+export default function HomeIntro({ obdCount }: { obdCount: number }) {
   return (
     <section aria-labelledby="home-title" className="px-3 pt-3 pb-3 sm:px-4 sm:pt-4 sm:pb-3">
       <div className="home-hero overflow-hidden rounded-[28px] border border-white/15 px-4 pt-5 pb-4 text-center shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:px-8 sm:pt-7 sm:pb-5">
@@ -40,7 +41,7 @@ export default function HomeIntro() {
         </figure>
 
         <nav aria-label="Od czego zacząć" className="mx-auto mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[13px] font-semibold sm:mt-4 sm:gap-2" style={{ padding: 0 }}>
-          {[['Diagnoza objawów', '/diagnoza'], ['Kody OBD i RPO', '/kody-obd'], ['Sprawdź VIN', '/vin'], ['Momenty i płyny GM', '/momenty-dokrecania'], ['Poradniki PL', '/dla-wlasciciela']].map(([label, href], i) => (
+          {[['Diagnoza objawów', '/diagnoza'], ['Przewodniki', '/poradniki'], ['Kody OBD i RPO', '/kody-obd'], ['Sprawdź VIN', '/vin'], ['Momenty i płyny GM', '/momenty-dokrecania'], ['Poradniki PL', '/dla-wlasciciela']].map(([label, href], i) => (
             <a
               key={href}
               href={href}
@@ -55,11 +56,11 @@ export default function HomeIntro() {
       </div>
 
       {/* Jasna sekcja „paper”: liczby zaufania, ciemny tekst na #f5f7fa (kontrast AA). */}
-      <dl aria-label="Skala bazy wiedzy" className="premium-paper mx-auto mt-3 grid grid-cols-4 rounded-[24px] px-2 py-2.5 text-center sm:py-3">
-        {[['736', 'kodów RPO'], ['930', 'momentów GM'], ['9', 'modeli'], ['1988–2000', 'roczniki']].map(([value, label]) => (
+      <dl aria-label="Skala bazy wiedzy" className="premium-paper mx-auto mt-3 grid grid-cols-3 gap-y-2 rounded-[24px] px-2 py-2.5 text-center sm:grid-cols-6 sm:py-3">
+        {[[String(DECISION_GUIDES.length), 'przewodników'], [String(obdCount), 'kart kodów OBD'], ['736', 'kodów RPO'], ['930', 'momentów GM'], ['9', 'modeli'], ['1988–2000', 'roczniki']].map(([value, label]) => (
           <div key={label} className="flex flex-col px-1">
             <dt className="order-2 mt-0.5 block text-[11px] font-semibold uppercase tracking-wide text-[#3d5875]">{label}</dt>
-            <dd className="order-1 m-0 text-xl font-extrabold tracking-tight text-[#7c4a03] sm:text-2xl">{value}</dd>
+            <dd className="order-1 m-0 whitespace-nowrap text-lg font-extrabold tracking-tight text-[#7c4a03] sm:text-xl">{value}</dd>
           </div>
         ))}
       </dl>

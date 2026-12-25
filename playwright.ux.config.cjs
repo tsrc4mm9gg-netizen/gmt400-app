@@ -52,4 +52,6 @@ config.testMatch.push('przewodnik-felgi.spec.cjs');
 config.testMatch.push('przewodnik-tuning.spec.cjs');
 config.testMatch.push('przewodnik-ls-swap.spec.cjs');
 config.testMatch.push('przewodnik-tips-tricks.spec.cjs');
+// Indeks przewodników /poradniki + nawigacja i sekcja na stronie głównej.
+config.testMatch.push('przewodniki-indeks.spec.cjs');
 module.exports = config;

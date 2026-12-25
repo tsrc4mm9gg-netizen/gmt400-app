@@ -6,6 +6,7 @@ import { OBD_CODES } from '@/lib/obd-codes'
 import { getKnowledgeSlugs } from '@/lib/knowledge-slugs'
 import { getListEntries } from '@/lib/notion-entries'
 import { ENGINE_CARDS, GEARBOX_CARDS } from '../lib/powertrain-cards'
+import { DECISION_GUIDES, guideHref } from '../lib/guide-index'
 
 const BASE = 'https://www.gmt400.pl'
 const UPDATED = new Date()
@@ -48,34 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/diy/wymiana-uszczelki-kolektora`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/diy/wymiana-wlacznika-stop`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/diy/wymiana-zaworu-egr`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/poradniki`, lastModified: UPDATED, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${BASE}/poradniki/skrzynia-4l60e`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/chlodzenie`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/uszczelki-kolektora`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/zaplon`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/paliwo-csfi`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/egr`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/rozruch-ladowanie`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/hamulce-abs`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/naped-4x4`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/tylny-most`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/konwersja-mpfi`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/wnetrze`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/zamiennosc`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/gdzie-kupic`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/hvac`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/drzwi`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/swiatla-4hi`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/kierownica-zawieszenie`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/pcm-0411`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/wycieraczki`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/przewody-chlodnicy-oleju`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/drac-vssb`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/korozja-progow`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/felgi-opony`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/tuning`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/ls-swap`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/poradniki/tips-tricks`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/poradniki`, lastModified: UPDATED, changeFrequency: 'weekly', priority: 0.9 },
+    ...DECISION_GUIDES.map(guide => ({ url: `${BASE}${guideHref(guide)}`, lastModified: UPDATED, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${BASE}/kody-obd`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/kody-obd/obd1`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/modele`, lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.8 },

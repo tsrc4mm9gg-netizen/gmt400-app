@@ -28,7 +28,7 @@ const RESULT_GROUP_LABELS: Record<ResultGroupId, string> = {
   diy: 'DIY / Porady',
   obd: 'Kody OBD',
   modele: 'Modele',
-  poradniki: 'Poradniki',
+  poradniki: 'Przewodniki',
   pozostale: 'Pozostałe',
 };
 

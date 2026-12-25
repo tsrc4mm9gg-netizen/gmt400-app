@@ -6,6 +6,7 @@ import CategoryGrid from './CategoryGrid';
 import HomeSearch from './HomeSearch';
 import HomeStart from './HomeStart';
 import HomeIntro from './HomeIntro';
+import HomeGuides from './HomeGuides';
 import HomeQuickLinks from './HomeQuickLinks';
 import HomeBuyerGuide from './HomeBuyerGuide';
 import OwnerEssentials from './OwnerEssentials';
@@ -94,13 +95,13 @@ function HomeHowTo() {
   );
 }
 
-export default function HomeHero() {
+export default function HomeHero({ obdCount }: { obdCount: number }) {
   const { bodyId, filters, clearSelection, setSelection } = useModelSelection();
   const body = findBody(bodyId);
 
   return (
     <div className="mx-auto w-full max-w-3xl pb-28">
-      <HomeIntro />
+      <HomeIntro obdCount={obdCount} />
       <SearchWithSuggestions />
       <ModelHero />
       {body && (
@@ -127,6 +128,8 @@ export default function HomeHero() {
       <RecentlyViewed />
 
       <HomeHowTo />
+
+      <HomeGuides obdCount={obdCount} />
 
       <AccordionSection title="Najczęstsze problemy">
         <HomeProblems />

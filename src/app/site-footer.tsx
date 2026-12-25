@@ -13,6 +13,7 @@ const linkGroups = [
       { href: '/diy', label: 'DIY' },
       { href: '/usterki', label: 'Usterki' },
       { href: '/diagnoza', label: 'Diagnoza' },
+      { href: '/poradniki', label: 'Przewodniki' },
     ],
   },
   {

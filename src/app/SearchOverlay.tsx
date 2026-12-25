@@ -18,7 +18,7 @@ const GROUPS: { id: SearchGroup; label: string }[] = [
   { id: 'diy', label: 'DIY / Porady' },
   { id: 'obd', label: 'Kody OBD' },
   { id: 'modele', label: 'Modele' },
-  { id: 'poradniki', label: 'Poradniki' },
+  { id: 'poradniki', label: 'Przewodniki' },
   { id: 'strony', label: 'Strony i narzędzia' },
 ];
 

@@ -154,7 +154,7 @@ test('menu w nagłówku: każda sekcja się otwiera, aktywna pozycja i przycisk 
     await expect(page.getByTestId('header-menu-toggle')).toBeVisible();
     expect(await page.evaluate(() => getComputedStyle(document.querySelector('nav[aria-label="Nawigacja główna"]')).display)).toBe('none');
   }
-  for (const [label, url] of [['Sprawdź VIN', '/vin'], ['Modele', '/modele'], ['Baza wiedzy', '/baza'], ['Kody OBD', '/kody-obd'], ['Schematy', '/schematy']]) {
+  for (const [label, url] of [['Przewodniki', '/poradniki'], ['Sprawdź VIN', '/vin'], ['Modele', '/modele'], ['Baza wiedzy', '/baza'], ['Kody OBD', '/kody-obd'], ['Schematy', '/schematy']]) {
     if (mobile) await page.getByTestId('header-menu-toggle').click();
     await nav.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp('^' + BASE.replace(/[.]/g, '\\.') + url + '(\\?tab=[a-z-]+)?$'));
@@ -190,7 +190,7 @@ test('menu mobilne: hamburger otwiera listę, zamykanie (Escape, tło, przycisk,
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('nav[aria-label="Nawigacja główna"]')).display)).toBe('none');
   await noHorizontalScroll(page);
   const menu = page.getByRole('navigation', { name: 'Menu mobilne' });
-  const labels = ['Strona główna', 'Sprawdź VIN', 'Modele', 'Eksploatacja', 'Dla właściciela', 'Baza wiedzy', 'Kody OBD', 'Schematy', 'Mój samochód', 'Kolekcje'];
+  const labels = ['Strona główna', 'Przewodniki', 'Sprawdź VIN', 'Modele', 'Eksploatacja', 'Dla właściciela', 'Baza wiedzy', 'Kody OBD', 'Schematy', 'Mój samochód', 'Kolekcje'];
   // Otwórz → wszystkie pozycje widoczne, cele ≥44 px, strona pod spodem zablokowana.
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
