@@ -90,6 +90,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...stories.map(story => ({ url: `${BASE}/swiat-gmt400/${story.slug}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
     { url: `${BASE}/kontakt`, changeFrequency: 'monthly', priority: 0.3 },
     { url: `${BASE}/o-projekcie`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/checklista`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE}/newsletter`, changeFrequency: 'monthly', priority: 0.5 },
   ]
 
   const obdRoutes: MetadataRoute.Sitemap = OBD_CODES.map(code => ({

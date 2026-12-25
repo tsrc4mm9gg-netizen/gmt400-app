@@ -28,7 +28,7 @@ describe('strona /o-projekcie — wsparcie i afiliacja', () => {
   });
 
   it('checklista: skrót do istniejącego poradnika kupującego', () => {
-    expect(CHECKLIST_SHORTCUT.href).toBe('/poradnik-kupujacego');
+    expect(CHECKLIST_SHORTCUT.href).toBe('/checklista');
     expect(CHECKLIST_SHORTCUT.text).toContain('4L60-E');
   });
 
