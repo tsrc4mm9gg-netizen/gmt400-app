@@ -1,20 +1,21 @@
-// Strona /o-projekcie: kawa jako nieaktywny placeholder (bez linku płatności),
+// Strona /o-projekcie: aktywny przycisk kawy (potwierdzone konto właściciela),
 // jawna afiliacja Amazon i skrót do checklisty kupującego. Brak przewijania w bok.
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-test('strona /o-projekcie: projekt, kawa placeholder, afiliacja, checklista', async ({ page }) => {
+test('strona /o-projekcie: projekt, kawa aktywna, afiliacja, checklista', async ({ page }) => {
   const res = await page.goto(BASE + '/o-projekcie');
   expect(res.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1, name: 'O projekcie' })).toBeVisible();
 
-  const coffee = page.getByTestId('coffee-placeholder');
+  const coffee = page.getByTestId('coffee-support');
   await expect(coffee).toBeVisible();
-  await expect(coffee.getByText('Wkrótce', { exact: true })).toBeVisible();
-  await expect(coffee.getByRole('button', { name: /Postaw kawę/ })).toBeDisabled();
-  // Placeholder znaczy: żaden link płatności w karcie kawy.
-  await expect(coffee.locator('a')).toHaveCount(0);
+  await expect(coffee.getByText('Dobrowolnie', { exact: true })).toBeVisible();
+  await expect(coffee.getByRole('link', { name: 'Postaw kawę' })).toHaveAttribute(
+    'href',
+    'https://www.buymeacoffee.com/gmt400',
+  );
 
   const affiliate = page.getByTestId('affiliate-disclosure');
   await expect(affiliate).toContainText('gmt400pl-20');

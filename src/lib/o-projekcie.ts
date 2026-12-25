@@ -2,18 +2,18 @@
  * Dane strony /o-projekcie: wsparcie projektu, jawna afiliacja i skrót
  * do checklisty kupującego.
  *
- * Kawa to świadomie PLACEHOLDER: nie ma tu adresu płatności. Link podepniemy
- * dopiero po potwierdzeniu konta przez właściciela — nie wymyślamy adresu
- * zbiórki i nie przyjmujemy wpłat „na próbę".
+ * Kawa: właściciel potwierdził 25.12.2026, że konto
+ * buymeacoffee.com/gmt400 należy do niego, więc przycisk jest aktywny.
  */
 
 export const AFFILIATE_TAG = 'gmt400pl-20';
 
-export const COFFEE_PLACEHOLDER = {
+export const COFFEE = {
   title: 'Postaw kawę',
-  badge: 'Wkrótce',
-  text: 'Miejsce na dobrowolne wsparcie projektu jest przygotowane, ale link do płatności podepniemy dopiero po potwierdzeniu konta. Na razie tą drogą nie przyjmujemy wpłat — przycisk jest nieaktywny celowo.',
-  // Brak href jest zamierzony (placeholder, nie link).
+  badge: 'Dobrowolnie',
+  text: 'Jeśli przewodnik oszczędził Ci czasu albo błędnej części, możesz dobrowolnie wesprzeć projekt symboliczną kawą. Treści zostają darmowe dla wszystkich — wsparcie nie odblokowuje dodatkowych materiałów.',
+  href: 'https://www.buymeacoffee.com/gmt400',
+  label: 'Postaw kawę',
 } as const;
 
 export const AFFILIATE_DISCLOSURE = {
