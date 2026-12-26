@@ -75,7 +75,7 @@ export default function RpoPage() {
         <div className="min-w-0 sm:col-span-2">
           <label htmlFor="rpo-query" className="mb-1 block text-sm font-medium text-white">Kody RPO lub szukana fraza</label>
           <div className="flex items-stretch gap-2" data-testid="rpo-input-row">
-            <Input mono id="rpo-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="Wpisz kod lub szukaną frazę" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" className="m-0! h-12 min-w-0 flex-1" />
+            <Input mono id="rpo-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="G80 Z71 GU6 L31" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" className="m-0! h-12 min-w-0 flex-1" />
             <ScanButtons scan={scan} />
           </div>
           <p className="mt-1 text-xs text-neutral-400" data-testid="rpo-scan-privacy">Zdjęcie jest przetwarzane tylko w Twojej przeglądarce.</p>
