@@ -55,3 +55,6 @@ Ten plik czytasz na początku każdej pracy. Obowiązuje we wszystkich katalogac
     - na PR zielone: Mobile WebKit regression verification, Verify complete instruction rendering oraz Quality gate;
     - jeśli czegoś nie dało się sprawdzić, napisz wprost "nie zweryfikowano" zamiast zgadywać.
 27. Merge tylko po wyraźnym "Merge" od właściciela w tej rozmowie (pkt 6).
+
+## 8. Design (obowiązkowe)
+28. Każda zmiana UI musi być zgodna z `DESIGN.md` w korzeniu repozytorium (Precision Automotive Manual: granat + bursztyn, ostre promienie, zakaz pigułkozy, liczby techniczne mono + tabular-nums). Przed zmianą wyglądu przeczytaj `DESIGN.md`.
