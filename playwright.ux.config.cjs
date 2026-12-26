@@ -82,4 +82,5 @@ config.testMatch.push('newsletter.spec.cjs');
 config.testMatch.push('pr4-tools.spec.cjs');
 config.testMatch.push('pr5-images.spec.cjs');
 config.testMatch.push('pr6-content.spec.cjs');
+config.testMatch.push('pr7-seo.spec.cjs');
 module.exports = config;

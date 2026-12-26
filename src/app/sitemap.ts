@@ -59,7 +59,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/modele`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/schematy`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/vin`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/moj-samochod`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/przeglady`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/pojemnosci`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/momenty-dokrecania`, changeFrequency: 'monthly', priority: 0.6 },
