@@ -12,7 +12,6 @@ import * as Sentry from '@sentry/nextjs';
 import { bodyForEntry } from '../../../lib/model-images';
 import { notionFetch, NotionUnavailableError } from '../../../lib/notion-fetch';
 import NotionUnavailable from './NotionUnavailable';
-import { findObdCode } from '../../../lib/obd-codes';
 import Breadcrumbs, { type Crumb } from '../../ui/Breadcrumbs';
 import BackLink from '../../ui/BackLink';
 import { SCHEMATICS } from '../../../lib/schematics';
@@ -22,6 +21,8 @@ import SaveOfflineButton from '../../pwa/SaveOfflineButton';
 import EntryFigure from './EntryFigure';
 import EntryHeaderMeta from './EntryHeaderMeta';
 import DiyBrief from './DiyBrief';
+import FlagshipLinks from './FlagshipLinks';
+import { flagshipLinksForEntry } from '../../../lib/baza-flagship-links';
 import RecentTracker from '../../RecentTracker';
 import { recentTypeLabel } from '../../../lib/recent-viewed';
 import ContextualAffiliate from '../../ui/ContextualAffiliate';
@@ -105,10 +106,6 @@ function relatedSchematics(title: string, forced?: string[]): { id: string; titl
   return ids.map(id => SCHEMATICS.find(s => s.id === id)).filter((s): s is NonNullable<typeof s> => Boolean(s)).slice(0, 3).map(s => ({ id: s.id, title: s.title }));
 }
 const hasImage = (blocks: any[]): boolean => blocks.some(block => block.type === 'image' || hasImage(block.children || []));
-const obdCode = (entry: { Nazwa: string; Opis: string; Objawy: string; Rozwiązanie: string }): string | null => {
-  const source = `${entry.Nazwa} ${entry.Opis} ${entry.Objawy} ${entry.Rozwiązanie}`;
-  return source.match(/\b([POBU][0-3][0-9]{3})\b/i)?.[1]?.toLowerCase() || null;
-};
 const lead = (entry: { Opis: string; Objawy: string }): string => {
   const source = (entry.Opis || entry.Objawy).replace(/\s+/g, ' ').trim();
   return source.length > 180 ? `${source.slice(0, 177).trimEnd()}…` : source;
@@ -190,8 +187,6 @@ export default async function KnowledgeEntry({ params }: Props) {
   const drawings = (media?.figures || []).filter(f => !f.credit);
   const topicPhoto = !media && (entry.Typ === 'Porada' || entry.Typ === 'Usterka') && !hasImage(blocks) ? topicPhotoFor(entry.Nazwa) : null;
   const materialLead = lead(entry);
-  const rawCode = obdCode(entry);
-  const code = rawCode && findObdCode(rawCode) ? rawCode : null;
   const body = entry.Typ === 'Kod błędu' ? null : bodyForEntry(entry);
   return <div className="mx-auto min-h-screen max-w-4xl bg-transparent px-5 py-10 pb-28 text-white">
     <StructuredData title={entry.Nazwa} description={materialLead || entry.Nazwa} url={canonicalUrl} edited={entry.edited} breadcrumbs={breadcrumbs} />
@@ -211,7 +206,7 @@ export default async function KnowledgeEntry({ params }: Props) {
       {body && <div className="flex flex-wrap items-center gap-3"><ModelThumb body={body} size="md" /><span className="text-xs text-neutral-500">Zdjęcie poglądowe modelu z katalogu</span></div>}
       <h1 className="text-3xl text-silver-400">{entry.Nazwa}</h1>
       {materialLead && <p className="text-lg leading-relaxed text-neutral-200">{materialLead}</p>}
-      {code && <p className="rounded border border-silver-600/40 bg-silver-600/10 px-3 text-sm"><a className="inline-flex min-h-11 items-center font-semibold text-silver-300 underline" href={`/kody-obd/${code}`}>Otwórz kartę kodu OBD {code.toUpperCase()}</a></p>}
+      <FlagshipLinks links={flagshipLinksForEntry(canonicalSlug, entry.Nazwa)} />
       <VehicleMatchBadge item={entry} />
       <DiyBrief entry={entry} blocks={blocks} />
       <MaterialContents entryId={entry.id} />

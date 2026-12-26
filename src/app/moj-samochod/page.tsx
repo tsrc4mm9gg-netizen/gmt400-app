@@ -6,6 +6,8 @@ export const metadata = {
   title: 'Mój samochód',
   description: 'Zapisz swoje GMT400 (VIN albo model i rocznik) w przeglądarce i zobacz bezpieczniki, usterki, DIY, porady, części i kody RPO dopasowane do auta.',
   alternates: { canonical: 'https://www.gmt400.pl/moj-samochod' },
+  // Strona osobista (dane w przeglądarce): działa normalnie, ale poza indeksem Google.
+  robots: { index: false, follow: true },
 };
 
 export default function MojSamochodPage() {
