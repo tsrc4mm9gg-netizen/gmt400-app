@@ -91,7 +91,7 @@ function contrast(foreground, background) {
  const a = luminance(foreground), b = luminance(background); return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
 }
 for (const tool of [
- {path:'rpo',placeholder:'Wpisz kod lub szukaną frazę',query:'G80',button:'Sprawdź kody'},
+ {path:'rpo',placeholder:'G80 Z71 GU6 L31',query:'G80',button:'Sprawdź kody'},
  {path:'diagnostyka',placeholder:'Wpisz kod błędu lub objaw',query:'P0300',button:'Sprawdź kod'},
  {path:'kalkulatory',button:'Porównaj opony'}
 ]) {
