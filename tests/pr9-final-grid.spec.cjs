@@ -23,3 +23,5 @@ test('PR9: placeholder RPO krótki i pole dostępne po etykiecie', async ({ page
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+// Retrigger CI po diagnozie flaky (etap 9, 26.12.2026).
