@@ -8,6 +8,10 @@ import AffiliateBox from '../ui/AffiliateBox';
 import FAQ from '../ui/FAQ';
 import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
+import { Badge } from '../../components/ui/badge';
+import { Button } from '../../components/ui/button';
+import { Input } from '../../components/ui/input';
+import { StatusNotice } from '../../components/ui/status-notice';
 
 export const metadata: Metadata = {
   title: 'Kody błędów GMT400 — silnik, skrzynia, ABS, poduszki | Tahoe, Suburban, Silverado',
@@ -94,7 +98,7 @@ export default function ObdCodesPage({ searchParams }: { searchParams: Promise<{
                 const isActive = query === system;
                 return (
                   <li key={system}>
-                    <Link href={`/kody-obd?q=${encodeURIComponent(system)}`} aria-current={isActive ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded border px-4 py-2 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${isActive ? 'border-silver-600 bg-silver-600 font-semibold text-neutral-950' : 'border-white/20 bg-neutral-950 text-silver-400'}`}>{system} — {systemCounts[system]}<span className="sr-only">kodów</span>{isActive && <span className="sr-only">(aktywny filtr)</span>}</Link>
+                    <Link href={`/kody-obd?q=${encodeURIComponent(system)}`} aria-current={isActive ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded-md border px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${isActive ? 'border-silver-600 bg-silver-600 font-semibold text-neutral-950' : 'border-white/20 bg-neutral-950 text-silver-400'}`}>{system} — <span className="tech-num font-mono">{systemCounts[system]}</span><span className="sr-only">kodów</span>{isActive && <span className="sr-only">(aktywny filtr)</span>}</Link>
                   </li>
                 );
               })}
@@ -108,7 +112,7 @@ export default function ObdCodesPage({ searchParams }: { searchParams: Promise<{
             {CODE_PARTS.map(item => (
               <div key={item.code} className="rounded-lg border border-white/10 bg-neutral-800 p-3">
                 <div className="flex items-center gap-2">
-                  <Link href={`/kody-obd/${item.code.toLowerCase()}`} className="font-semibold text-silver-300 hover:underline">{item.code}</Link>
+                  <Link href={`/kody-obd/${item.code.toLowerCase()}`} aria-label={`Kod ${item.code}`}><Badge variant="accent" className="tech-num text-sm font-bold">{item.code}</Badge></Link>
                   <span className="text-neutral-400">— {item.name}</span>
                 </div>
                 {item.parts.length > 0 && (
@@ -179,23 +183,23 @@ export default function ObdCodesPage({ searchParams }: { searchParams: Promise<{
 
         <form role="search" className="mb-6 flex flex-wrap gap-3">
           <label htmlFor="obd-search" className="sr-only">Szukaj kodu OBD</label>
-          <input id="obd-search" name="q" type="search" defaultValue={query} placeholder="Szukaj kodu lub systemu, np. P0300" className="min-h-12 min-w-0 flex-1 rounded border border-white/20 bg-neutral-900 px-4 py-3 text-white" />
-          <button type="submit" className="min-h-12 rounded bg-silver-600 px-5 font-semibold text-neutral-950">Filtruj</button>
+          <Input mono id="obd-search" name="q" type="search" defaultValue={query} placeholder="Szukaj kodu lub systemu, np. P0300" className="min-h-12 min-w-0 flex-1 px-4 py-3" />
+          <Button type="submit" variant="primary" size="lg" className="px-5">Filtruj</Button>
           <RandomCodeLink />
         </form>
         {query && <p className="mb-4 text-sm text-neutral-400">Aktywny filtr: <strong className="text-neutral-200">{query}</strong>{typeof activeSystemCount === 'number' && <> · {activeSystemCount} kodów</>} · <Link href="/kody-obd" className="text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Wyczyść filtr</Link></p>}
         <p className="mb-4 text-sm text-neutral-400">Wyświetlanie {results.length} z {OBD_CODES.length} kodów.</p>
         <ul className="grid gap-4 sm:grid-cols-2">
           {results.map(item => (
-            <li key={item.code} className="rounded-xl border border-white/10 bg-neutral-900/60 p-4">
-              <Link href={`/kody-obd/${item.code.toLowerCase()}`} className="inline-flex min-h-11 items-center text-lg font-semibold text-silver-400 underline">{item.code}</Link>
+            <li key={item.code} className="rounded-lg border border-white/10 bg-[#0c1b30] p-4">
+              <Link href={`/kody-obd/${item.code.toLowerCase()}`} aria-label={`Kod ${item.code}`} className="inline-flex min-h-11 items-center"><Badge variant="accent" className="tech-num text-base font-bold">{item.code}</Badge></Link>
               <p className="mt-1 text-neutral-200">{item.title}</p>
               <p className="mt-2 text-xs uppercase tracking-wide text-neutral-400">{item.systems.join(' · ')}</p>
             </li>
           ))}
         </ul>
-        {!results.length && query && <p className="rounded border border-white/10 bg-neutral-900/60 p-4 text-neutral-300">Brak wyników dla filtra: <strong className="text-neutral-200">{query}</strong>. <Link href="/kody-obd" className="text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Wyczyść filtr</Link>, aby zobaczyć wszystkie kody.</p>}
-        {!results.length && !query && <p className="rounded border border-white/10 bg-neutral-900/60 p-4 text-neutral-300">Brak wyników. Spróbuj samego kodu, np. „P0300”, albo krótszej frazy.</p>}
+        {!results.length && query && <StatusNotice className="p-4">Brak wyników dla filtra: <strong className="text-neutral-200">{query}</strong>. <Link href="/kody-obd" className="text-silver-400 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Wyczyść filtr</Link>, aby zobaczyć wszystkie kody.</StatusNotice>}
+        {!results.length && !query && <StatusNotice className="p-4">Brak wyników. Spróbuj samego kodu, np. „P0300”, albo krótszej frazy.</StatusNotice>}
 
         <PowertrainCardLinks />
 

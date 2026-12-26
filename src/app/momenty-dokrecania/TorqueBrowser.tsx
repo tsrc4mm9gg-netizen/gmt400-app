@@ -3,12 +3,15 @@
 import { useMemo, useState } from 'react';
 import { SYSTEM_LABEL, TORQUE_DOCS, TORQUE_ROWS, TORQUE_SYSTEMS, foldText, yearsLabel } from '@/lib/torque-gm';
 import EntryBadges from '../ui/EntryBadges';
+import { Button } from '../../components/ui/button';
+import { Input } from '../../components/ui/input';
+import { StatusNotice } from '../../components/ui/status-notice';
 
 const ENGINES = ['4.3L', '5.0L', '5.7L', '7.4L', '6.2L', '6.5L'];
 const INDEX = TORQUE_ROWS.map(r => foldText(`${r.name} ${r.original} ${r.variant} ${r.appliesTo} ${r.system} ${SYSTEM_LABEL[r.system] ?? ''}`));
 const PAGE = 60;
 
-const field = 'min-h-11 w-full rounded-xl border border-white/15 bg-neutral-900 px-3 text-base text-white focus:border-silver-500 focus:outline-none focus:ring-2 focus:ring-silver-600/40';
+const field = 'min-h-11 w-full rounded-md border border-white/15 bg-[#060f1e] px-3 text-base text-white focus:border-[#ffb340]/60 focus:outline-none focus:ring-2 focus:ring-[#ffb340]/25';
 
 export default function TorqueBrowser() {
   const [q, setQ] = useState('');
@@ -34,7 +37,7 @@ export default function TorqueBrowser() {
     <section className="mt-6" aria-label="Wyszukiwarka momentów" data-testid="torque-browser">
       <div className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
         <label className="min-w-0 text-sm text-neutral-300">Szukaj części
-          <input type="search" value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE); }} placeholder="np. miska olejowa, kolektor, zawias" className={`${field} mt-1`} data-testid="torque-search" />
+          <Input type="search" value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE); }} placeholder="np. miska olejowa, kolektor, zawias" className={`${field} mt-1`} data-testid="torque-search" />
         </label>
         <label className="min-w-0 text-sm text-neutral-300">Układ
           <select value={sys} onChange={e => { setSys(e.target.value); setLimit(PAGE); }} className={`${field} mt-1`} data-testid="torque-system">
@@ -49,11 +52,11 @@ export default function TorqueBrowser() {
           </select>
         </label>
       </div>
-      <p className="mt-2 text-xs text-neutral-400" aria-live="polite" data-testid="torque-count">
+      <p className="tech-num mt-2 font-mono text-xs text-neutral-400" aria-live="polite" data-testid="torque-count">
         {hits.length === TORQUE_ROWS.length ? `${hits.length} pozycji` : `Znaleziono ${hits.length} z ${TORQUE_ROWS.length}`}
         {eng ? ' · przy filtrze silnika widać też pozycje bez podanego silnika' : ''}
       </p>
-      {hits.length === 0 && <p className="mt-4 text-neutral-300">Brak pozycji. Spróbuj innego słowa (po polsku lub angielsku, np. „hinge”).</p>}
+      {hits.length === 0 && <StatusNotice className="mt-4">Brak pozycji. Spróbuj innego słowa (po polsku lub angielsku, np. „hinge”).</StatusNotice>}
       {groups.map(g => (
         <div key={g.s} className="mt-6">
           <h2 className="text-xl font-semibold text-silver-300">{SYSTEM_LABEL[g.s] ?? g.s}</h2>
@@ -74,16 +77,16 @@ export default function TorqueBrowser() {
                     {r.sources.map((s, i) => <span key={s.doc + s.page} title={TORQUE_DOCS[s.doc]}>{i ? '; ' : ''}{s.doc} s. PDF {s.page}</span>)}
                   </p>
                 </div>
-                <p className="whitespace-nowrap text-lg font-semibold text-white sm:text-right">{r.nm.replace('.', ',')} Nm<span className="block text-xs font-normal text-neutral-400">({r.imperial})</span></p>
+                <p className="tech-num whitespace-nowrap font-mono text-lg font-semibold text-white sm:text-right">{r.nm.replace('.', ',')} <span className="text-sm text-[#a9bcd4]">Nm</span><span className="block text-xs font-normal text-neutral-400">({r.imperial})</span></p>
               </li>
             ))}
           </ul>
         </div>
       ))}
       {hits.length > limit && (
-        <button type="button" onClick={() => setLimit(l => l + PAGE * 2)} className="mt-4 min-h-11 w-full rounded-full border border-silver-600/60 px-4 text-sm font-semibold text-white hover:border-silver-400" data-testid="torque-more">
+        <Button type="button" variant="outline" onClick={() => setLimit(l => l + PAGE * 2)} className="mt-4 w-full" data-testid="torque-more">
           Pokaż więcej ({hits.length - limit})
-        </button>
+        </Button>
       )}
       <details className="premium-card mt-8 p-3 text-sm text-neutral-300">
         <summary className="flex min-h-11 cursor-pointer items-center font-medium text-white">Skróty dokumentów GM</summary>

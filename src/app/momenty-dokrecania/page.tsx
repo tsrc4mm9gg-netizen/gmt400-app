@@ -58,7 +58,7 @@ export default function MomentyPage() {
         podzespołu, wersji i rocznika (linia „Dotyczy”) na podstawie stron instrukcji. Wartości, których nie da się jednoznacznie
         przypisać, oraz te dotyczące zespołów spoza GMT400 nie są publikowane. Momenty kół i świec znajdziesz też w <Link href="/pojemnosci" className="text-silver-300 underline">Pojemnościach i płynach</Link>.
       </p>
-      <p className="mt-2 rounded-3xl border border-silver-600/40 bg-silver-950/30 p-4 text-sm text-neutral-200">
+      <p className="mt-2 rounded-lg border border-white/10 bg-[#0c1b30] p-4 text-sm text-neutral-200">
         Sprawdź w swoim aucie: wersja silnika, skrzyni i mostu oraz rocznik muszą się zgadzać. Część wartości pochodzi z podręczników
         podzespołów (Unit Repair) — dotyczą danego zespołu, montowanego także w innych autach GM. Przy śrubach dokręcanych kątowo lub
         jednorazowych postępuj według procedury z instrukcji.
@@ -68,7 +68,7 @@ export default function MomentyPage() {
         <AccordionSection title="Wskazówki dokręcania" defaultOpen>
           <div className="space-y-3">
             {TIPS.map(item => (
-              <div key={item.title} className="rounded-2xl border border-white/10 bg-neutral-950 p-3">
+              <div key={item.title} className="rounded-lg border border-white/10 bg-[#0c1b30] p-3">
                 <h3 className="font-semibold text-silver-200">{item.title}</h3>
                 <p className="mt-1 text-sm text-neutral-300">{item.tip}</p>
               </div>
@@ -77,7 +77,7 @@ export default function MomentyPage() {
         </AccordionSection>
 
         <AccordionSection title="Najczęstsze momenty">
-          <div className="overflow-x-auto rounded-2xl border border-white/10">
+          <div className="overflow-x-auto rounded-lg border border-white/10">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Najczęstsze momenty dokręcania: połączenie, moment i uwagi</caption>
               <thead className="bg-neutral-800 text-neutral-300">
@@ -91,7 +91,7 @@ export default function MomentyPage() {
                 {COMMON_TORQUES.map(row => (
                   <tr key={row.name} className="border-t border-white/10">
                     <th scope="row" className="break-words p-3 font-medium">{row.name}</th>
-                    <td className="break-words p-3 font-semibold text-silver-300">{row.torque}</td>
+                    <td className="tech-num break-words p-3 font-mono font-semibold text-white">{row.torque}</td>
                     <td className="p-3 text-neutral-400">{row.note}</td>
                   </tr>
                 ))}
