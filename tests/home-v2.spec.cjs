@@ -183,3 +183,19 @@ test('wspólny moduł pobiera kolejne strony i odrzuca zastąpione wpisy', async
     global.fetch = original;
   }
 });
+
+test('home hero: zdjęcie Suburbana zachowuje proporcje źródła (bez ściskania)', async ({ page }) => {
+  const errors = await setup(page);
+  await page.goto(BASE + '/');
+  const figure = page.locator('figure', { has: page.locator('figcaption', { hasText: 'Suburban 1992–1999' }) });
+  await expect(figure).toHaveCount(1);
+  const box = await figure.boundingBox();
+  expect(box).not.toBeNull();
+  // Źródło carousel-suburban-navy.jpg: 1168x784.
+  expect(Math.abs(box.width / box.height - 1168 / 784)).toBeLessThan(0.02);
+  const img = figure.locator('img');
+  await expect(img).toHaveAttribute('alt', /Chevrolet Suburban GMT400/);
+  expect(await img.evaluate(el => getComputedStyle(el).objectFit)).toBe('cover');
+  await noHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

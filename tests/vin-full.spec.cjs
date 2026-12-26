@@ -268,7 +268,7 @@ test('VIN łatwo znaleźć: wejście na stronie głównej i w menu', async ({ pa
   await page.goto(BASE + '/');
   // Premium strona główna: kafelek intencji „Sprawdź VIN” jest nad zgięciem na telefonie;
   // karta „VIN / Dekoder VIN” w siatce szybkich skrótów pod karuzelą zostaje jako drugi wejście.
-  const cta = page.locator('main').getByRole('link', { name: 'Sprawdź VIN', exact: true }).and(page.locator('a[href="/vin"]')).first();
+  const cta = page.locator('main').getByRole('link', { name: 'Sprawdź VIN / RPO', exact: true }).and(page.locator('a[href="/vin"]')).first();
   await expect(cta).toBeVisible();
   const box = await cta.boundingBox();
   if (page.viewportSize().width <= 500) expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize().height - 20);

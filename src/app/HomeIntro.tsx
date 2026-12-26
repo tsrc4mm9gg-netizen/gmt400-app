@@ -44,10 +44,10 @@ export default function HomeIntro({ obdCount, rpoCount, torqueCount }: { obdCoun
             <Link href="/vin" className={buttonVariants({ variant: 'outline', size: 'lg' })}>Sprawdź VIN / RPO</Link>
           </div>
         </div>
-        <figure className="relative m-0 min-h-56 overflow-hidden lg:min-h-96" style={{ margin: 0 }}>
+        <figure className="relative m-0 aspect-[1168/784] w-full overflow-hidden" style={{ margin: 0 }}>
           <Image
             src="/carousel-suburban-navy.jpg"
-            alt="Suburban (1992–1999)"
+            alt="Chevrolet Suburban GMT400 (1992–1999), widok z boku"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 640px"
@@ -61,6 +61,7 @@ export default function HomeIntro({ obdCount, rpoCount, torqueCount }: { obdCoun
         </figure>
       </div>
       <StatBar
+        ariaLabel="Skala bazy wiedzy"
         className="mt-6"
         items={[
           { value: String(DECISION_GUIDES.length), label: 'przewodników' },

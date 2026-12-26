@@ -5,9 +5,9 @@ export interface StatItem {
   label: string;
 }
 
-export function StatBar({ items, className }: { items: StatItem[]; className?: string }) {
+export function StatBar({ items, className, ariaLabel }: { items: StatItem[]; className?: string; ariaLabel?: string }) {
   return (
-    <dl
+    <dl aria-label={ariaLabel}
       className={cn(
         "grid grid-cols-2 divide-white/10 rounded-lg border border-white/10 bg-[#0c1b30] sm:grid-cols-4 sm:divide-x",
         className,
