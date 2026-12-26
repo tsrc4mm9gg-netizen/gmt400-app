@@ -517,7 +517,7 @@ test.describe('GA4 Basic Consent Mode i Polityka prywatności', () => {
       });
     }
 
-    // 2. Pomiar na '/polityka-prywatnosci' (MobileTabBar + ToolsLauncher + BackToTop po przewinięciu)
+    // 2. Pomiar na '/polityka-prywatnosci' (MobileTabBar + BackToTop po przewinięciu)
     const policyMetrics = await measureLayoutOnRoute(page, '/polityka-prywatnosci', true);
     console.log(
       `[BANNER_METRIC route=/polityka-prywatnosci project=${testInfo.project.name}] banner=${JSON.stringify(policyMetrics.banner)}`,
