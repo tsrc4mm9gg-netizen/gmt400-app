@@ -100,22 +100,21 @@ export default async function ModelPage({ params }: Props) {
 
       <ModelMaterials bodyId={body.id} bodyName={body.name} />
 
-      {/* Jasna sekcja paper: cały tekst poniżej ma jawnie ciemne kolory (kontrast na #f5f7fa);
-          karty danych mechanicznych zachowują własne ciemne tło. */}
-      <section aria-labelledby="engines-title" className="premium-paper mt-8 rounded-3xl p-4 sm:p-6">
+      {/* Ciemna sekcja wg DESIGN.md (bez białej wstawki --paper). */}
+      <section aria-labelledby="engines-title" className="rounded-xl border border-white/10 bg-[var(--surface)] mt-8 p-4 sm:p-6">
         <h2 id="engines-title" className="text-2xl font-semibold">Silniki</h2>
-        <p className="mt-1 text-sm text-[#33475e]">Typowe opcje w latach {bodyYears(body)}. Dostępność zależy od serii (1500/2500/3500), GVWR i rynku.</p>
-        <div className="mt-3 overflow-x-auto rounded-2xl border border-[#0b1c30]/20 bg-white">
+        <p className="mt-1 text-sm text-neutral-300">Typowe opcje w latach {bodyYears(body)}. Dostępność zależy od serii (1500/2500/3500), GVWR i rynku.</p>
+        <div className="mt-3 overflow-x-auto rounded-lg border border-white/10 bg-[var(--surface-strong)]">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Silniki modelu {body.name}: nazwa, kod RPO, lata i moc / moment</caption>
             <thead className="bg-[#0e2138]"><tr><th scope="col" className="p-2.5 text-[#ffd98a] sm:p-3">Silnik</th><th scope="col" className="p-2.5 text-[#ffd98a] sm:p-3">RPO</th><th scope="col" className="p-2.5 text-[#ffd98a] sm:p-3">Lata</th><th scope="col" className="p-2.5 text-[#ffd98a] sm:p-3">Moc / moment</th></tr></thead>
             <tbody>
               {engines.map(engine => (
-                <tr key={engine.rpo + engine.name} className="border-t border-[#0b1c30]/15 align-top">
-                  <th scope="row" className="break-words p-2.5 font-semibold text-[#0b1c30] sm:p-3">{(() => { const card = engineCardForRpo(engine.rpo); return card ? <Link href={engineCardHref(card)} aria-label={`Karta silnika ${engine.name} (RPO ${engine.rpo})`} className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-[#7c4a03] underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b96f04]">{engine.name}</Link> : engine.name; })()}</th>
-                  <td className="p-2.5 font-medium text-[#7c4a03] sm:p-3">{engine.rpo}</td>
-                  <td className="whitespace-nowrap p-2.5 text-[#0b1c30] sm:p-3">{engine.years}</td>
-                  <td className="break-words p-2.5 text-[#0b1c30] sm:p-3">{engine.output}{engine.note && <span className="block text-xs text-[#44586e]">{engine.note}</span>}</td>
+                <tr key={engine.rpo + engine.name} className="border-t border-white/10 align-top">
+                  <th scope="row" className="break-words p-2.5 font-semibold text-neutral-100 sm:p-3">{(() => { const card = engineCardForRpo(engine.rpo); return card ? <Link href={engineCardHref(card)} aria-label={`Karta silnika ${engine.name} (RPO ${engine.rpo})`} className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-amber-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">{engine.name}</Link> : engine.name; })()}</th>
+                  <td className="tech-num p-2.5 font-medium text-amber-300 sm:p-3">{engine.rpo}</td>
+                  <td className="whitespace-nowrap p-2.5 text-neutral-100 sm:p-3">{engine.years}</td>
+                  <td className="break-words p-2.5 text-neutral-100 sm:p-3">{engine.output}{engine.note && <span className="block text-xs text-neutral-400">{engine.note}</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -124,7 +123,7 @@ export default async function ModelPage({ params }: Props) {
         {mech.length > 0 && (
           <div className="mt-5" data-testid="engine-mech">
             <h3 className="text-lg font-semibold">Dane mechaniczne silników {mechHasDiesel ? 'Vortec i 6.5 TD' : 'Vortec'} (instrukcja GM 1998)</h3>
-            <p className="mt-1 text-sm text-[#33475e]">Wybrane dane ogólne z tabel „Engine Mechanical Specifications”. Dotyczą rocznika 1998 — w latach 1996–97 i 1999 mogą się różnić.</p>
+            <p className="mt-1 text-sm text-neutral-300">Wybrane dane ogólne z tabel „Engine Mechanical Specifications”. Dotyczą rocznika 1998 — w latach 1996–97 i 1999 mogą się różnić.</p>
             <div className="mt-3 space-y-2">
               {mech.map(m => (
                 <details key={m.rpo} className="rounded-xl border border-white/10 bg-neutral-950">
@@ -136,12 +135,12 @@ export default async function ModelPage({ params }: Props) {
                 </details>
               ))}
             </div>
-            <p className="mt-2 text-xs text-[#44586e]">Źródło: {MECH_SOURCE} (strony przy każdym silniku). Wartości graniczne (luzy, średnice) i próby sprężania — w instrukcji; jak czytać hałasy i ciśnienie oleju: <Link href="/diagnoza/halas-silnika" className="inline-flex min-h-11 items-center rounded px-1 font-medium text-[#7c4a03] underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b96f04]">hałasy silnika</Link> · <Link href="/diagnoza/zuzycie-oleju-wycieki" className="inline-flex min-h-11 items-center rounded px-1 font-medium text-[#7c4a03] underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b96f04]">olej i wycieki</Link>.</p>
+            <p className="mt-2 text-xs text-neutral-400">Źródło: {MECH_SOURCE} (strony przy każdym silniku). Wartości graniczne (luzy, średnice) i próby sprężania — w instrukcji; jak czytać hałasy i ciśnienie oleju: <Link href="/diagnoza/halas-silnika" className="inline-flex min-h-11 items-center rounded px-1 font-medium text-amber-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">hałasy silnika</Link> · <Link href="/diagnoza/zuzycie-oleju-wycieki" className="inline-flex min-h-11 items-center rounded px-1 font-medium text-amber-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">olej i wycieki</Link>.</p>
           </div>
         )}
-        {has4wd && <p className="mt-3 text-sm text-[#33475e]">{TRANSFER_CASES}</p>}
-        <p className="mt-3 rounded-xl border border-[#b96f04]/50 bg-white p-3 text-sm text-[#0b1c30]">⚠ {CHECK_NOTE} Kod silnika (RPO) znajdziesz na naklejce Service Parts Identification w schowku.</p>
-        <p className="mt-2 text-xs text-[#44586e]">Źródła: <a className="inline-flex min-h-11 items-center rounded px-1 font-medium text-[#7c4a03] underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b96f04]" href={SOURCES.W1.url} target="_blank" rel="noopener noreferrer">{SOURCES.W1.label}</a> · <a className="inline-flex min-h-11 items-center rounded px-1 font-medium text-[#7c4a03] underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b96f04]" href={SOURCES.W2.url} target="_blank" rel="noopener noreferrer">{SOURCES.W2.label}</a></p>
+        {has4wd && <p className="mt-3 text-sm text-neutral-300">{TRANSFER_CASES}</p>}
+        <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100">⚠ {CHECK_NOTE} Kod silnika (RPO) znajdziesz na naklejce Service Parts Identification w schowku.</p>
+        <p className="mt-2 text-xs text-neutral-400">Źródła: <a className="inline-flex min-h-11 items-center rounded px-1 font-medium text-amber-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400" href={SOURCES.W1.url} target="_blank" rel="noopener noreferrer">{SOURCES.W1.label}</a> · <a className="inline-flex min-h-11 items-center rounded px-1 font-medium text-amber-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400" href={SOURCES.W2.url} target="_blank" rel="noopener noreferrer">{SOURCES.W2.label}</a></p>
       </section>
 
       {schematics.length > 0 && (
@@ -163,13 +162,13 @@ export default async function ModelPage({ params }: Props) {
       <section aria-labelledby="other-title" className="mt-10">
         <h2 id="other-title" className="text-2xl font-semibold">Inne nadwozia GMT400</h2>
         <div className="mt-3 flex justify-between gap-2 text-sm">
-          <Link href={modelHref(prev)} aria-label={`Poprzednie nadwozie: ${prev.name}`} className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-neutral-200 hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">← {prev.name}</Link>
-          <Link href={modelHref(next)} aria-label={`Następne nadwozie: ${next.name}`} className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-right text-neutral-200 hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{next.name} →</Link>
+          <Link href={modelHref(prev)} aria-label={`Poprzednie nadwozie: ${prev.name}`} className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-4 text-neutral-200 hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">← {prev.name}</Link>
+          <Link href={modelHref(next)} aria-label={`Następne nadwozie: ${next.name}`} className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-4 text-right text-neutral-200 hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{next.name} →</Link>
         </div>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {BODY_STYLES.filter(b => b.id !== body.id).map(b => (
             <li key={b.id}>
-              <Link href={modelHref(b)} aria-label={`${b.name}, lata ${bodyYears(b)}`} className="block min-h-11 overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+              <Link href={modelHref(b)} aria-label={`${b.name}, lata ${bodyYears(b)}`} className="block min-h-11 overflow-hidden rounded-lg border border-white/10 bg-neutral-950 hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
                 <Image src={bodyImage(b)} alt="" width={320} height={180} sizes="(max-width: 640px) 45vw, 300px" loading="lazy" className="aspect-video h-auto w-full object-cover" />
                 <span className="block p-2.5 text-sm font-semibold text-neutral-100">{b.name}</span>
                 <span className="block px-2.5 pb-2.5"><EntryBadges label={`Dane modelu ${b.name}`} badges={[{ label: bodyYears(b), tone: 'accent' }, ...(b.note ? [{ label: b.note }] : [])]} /></span>

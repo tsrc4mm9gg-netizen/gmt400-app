@@ -54,12 +54,12 @@ export default async function Page() {
   const list = (items ?? []).filter(entry => entry.Typ === 'Model');
   return <>
     <Encyclopedia initialTab="modele" initialItems={items} />
-    {/* Jasna sekcja paper: karty akordeonów zachowują własne ciemne tło, więc kontrast tekstu w środku się nie zmienia. */}
-    <section aria-label="Wskazówki, części i częste pytania o modelach" className="premium-paper mx-auto mt-6 max-w-3xl rounded-3xl px-4 py-5 sm:px-5">
+    {/* Ciemna sekcja wg DESIGN.md (bez białej wstawki --paper). */}
+    <section aria-label="Wskazówki, części i częste pytania o modelach" className="rounded-xl border border-white/10 bg-[var(--surface)] mx-auto mt-6 max-w-3xl px-4 py-5 sm:px-5">
       <div className="mb-4">
         <Link
           href="/porownanie"
-          className="paper-link inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-3 font-medium"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 bg-[var(--surface-strong)] px-4 py-3 font-medium text-neutral-100 hover:border-amber-400/50"
         >
           <svg aria-hidden="true" focusable="false" className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />

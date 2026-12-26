@@ -31,7 +31,7 @@ button { min-height:var(--control-height); }
 
 
 /* === Premium granat + bursztyn (decyzja właściciela 2026-12-18) === */
-/* Karty: grafitowy gradient z delikatnym połyskiem, cienka jasna ramka, duże zaokrąglenia. */
+/* legacy: używane przez starsze trasy na klasach neutral-* (grep 2026-12-26: setki użyć); nowe widoki używają prymitywów ui/. */
 :is(.bg-neutral-900,.bg-neutral-950,.bg-neutral-900\/60,.bg-neutral-900\/50):is(.border,[class*='rounded']) { background-image:var(--card-gradient); }
 .bg-neutral-950:is(input,select,textarea) { background-image:none; }
 .bg-neutral-900.border, .bg-neutral-950.border, .bg-neutral-900\/60.border, .bg-neutral-900\/50.border { border-color:rgba(255,255,255,.14); box-shadow:var(--card-sheen); }
@@ -52,7 +52,7 @@ html { scroll-padding-top: 5rem; }
 @media (min-width: 1024px) { html { scroll-padding-top: 6rem; } }
 
 /* === Ikony kategorii i zdjęcia „studyjne” (bez grafik AI — tylko CSS) === */
-.icon-tile { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:2.75rem; height:2.75rem; border-radius:.9rem; border:1px solid rgba(255,255,255,.2); background:linear-gradient(155deg,#1d3a5c 0%,#10243e 55%,#081426 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px rgba(0,0,0,.45); color:#ffd98a; }
+.icon-tile { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:2.75rem; height:2.75rem; border-radius:var(--radius-lg); border:1px solid rgba(255,255,255,.2); background:linear-gradient(155deg,#1d3a5c 0%,#10243e 55%,#081426 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px rgba(0,0,0,.45); color:#ffd98a; }
 a:hover > .icon-tile, a:focus-visible > .icon-tile { border-color:rgba(255,255,255,.4); color:#fff; }
 /* Zdjęcie auta na ciemnym tle studyjnym: białe/szare tło zdjęcia „wtapia się” w radialny gradient (multiply), winieta, lekkie przyciemnienie. */
 .studio { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse 100% 90% at 50% 56%,#c3d2e6 0%,#5f7fa6 40%,#16304f 74%,#060f1e 100%); }
@@ -92,13 +92,12 @@ a { text-underline-offset:3px; }
 :focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
 table { border-collapse:separate; border-spacing:0; }
 th { color:var(--accent-soft); }
-input,select,textarea { border-radius:14px; }
+input,select,textarea { border-radius:var(--radius-md); }
 .premium-paper { background:var(--paper); color:#0b1c30; }
 .premium-paper h1,.premium-paper h2,.premium-paper h3 { color:#0b1c30; }
 /* Ciemne karty wewnątrz jasnej sekcji: nagłówki zostają jasne (kontrast na granacie). */
 .premium-paper .premium-card h1,.premium-paper .premium-card h2,.premium-paper .premium-card h3 { color:#f5f7fa; }
-.premium-card { background:var(--card-gradient); border:1px solid var(--border); border-radius:24px; box-shadow:var(--card-sheen),0 18px 40px rgba(0,0,0,.35); }
-.premium-pill { border-radius:999px; }
+.premium-card { background:var(--card-gradient); border:1px solid var(--border); border-radius:var(--radius-xl); box-shadow:var(--card-sheen),0 18px 40px rgba(0,0,0,.35); }
 @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
 
 /* === Strona główna: hero „Apple” + jasne sekcje paper (zadanie A) === */

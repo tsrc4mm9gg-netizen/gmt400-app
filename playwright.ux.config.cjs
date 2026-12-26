@@ -81,4 +81,5 @@ config.testMatch.push('przewodnik-zbiornik-pompa.spec.cjs');
 config.testMatch.push('newsletter.spec.cjs');
 config.testMatch.push('pr4-tools.spec.cjs');
 config.testMatch.push('pr5-images.spec.cjs');
+config.testMatch.push('pr6-content.spec.cjs');
 module.exports = config;

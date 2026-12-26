@@ -84,14 +84,14 @@ export function CardSources({ sources }: { sources: CardSource[] }) {
 /** Tabela danych technicznych w jasnej sekcji premium-paper. */
 export function SpecTable({ caption, rows }: { caption: string; rows: [string, string][] }) {
   return (
-    <div className="mt-3 overflow-x-auto rounded-2xl border border-[#0b1c30]/20 bg-white">
+    <div className="mt-3 overflow-x-auto rounded-lg border border-white/10 bg-[var(--surface-strong)]">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <tbody>
           {rows.map(([key, value]) => (
-            <tr key={key} className="border-t border-[#0b1c30]/15 align-top first:border-t-0">
-              <th scope="row" style={{ color: '#0b1c30' }} className="w-2/5 break-words p-2.5 font-semibold sm:p-3">{key}</th>
-              <td className="break-words p-2.5 text-[#0b1c30] sm:p-3">{value}</td>
+            <tr key={key} className="border-t border-white/10 align-top first:border-t-0">
+              <th scope="row" className="w-2/5 break-words p-2.5 font-semibold text-neutral-200 sm:p-3">{key}</th>
+              <td className="tech-num break-words p-2.5 text-neutral-100 sm:p-3">{value}</td>
             </tr>
           ))}
         </tbody>
@@ -202,7 +202,7 @@ export function FaultNoteList({ notes }: { notes: FaultNote[] }) {
           <p className="mt-1 text-neutral-300"><span className="font-medium text-silver-300">Przyczyna:</span> {note.cause}</p>
           <p className="mt-1 text-neutral-300"><span className="font-medium text-silver-300">Co sprawdzić:</span> {note.check}</p>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Link href={note.href} className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-3 font-medium text-neutral-100 hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+            <Link href={note.href} className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-3 font-medium text-neutral-100 hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
               {note.hrefLabel} →
             </Link>
             {note.sourceUrl ? (

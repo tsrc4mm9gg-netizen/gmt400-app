@@ -123,7 +123,7 @@ export default async function EngineCardPage({ params }: Props) {
         )}
       </header>
 
-      <section aria-labelledby="dane-title" className="premium-paper mt-8 rounded-3xl p-4 sm:p-6">
+      <section aria-labelledby="dane-title" className="rounded-xl border border-white/10 bg-[var(--surface)] mt-8 p-4 sm:p-6">
         <SectionHeading id="dane-title" icon="specs">Dane techniczne</SectionHeading>
         <SpecTable
           caption={`Dane techniczne silnika ${spec.name}: RPO, lata, moc, paliwo i zasilanie`}
@@ -299,15 +299,15 @@ export default async function EngineCardPage({ params }: Props) {
         <CardLinkList links={schematics} />
       </section>
 
-      <section aria-labelledby="rozpoznanie-title" className="premium-paper mt-8 rounded-3xl p-4 sm:p-6">
+      <section aria-labelledby="rozpoznanie-title" className="rounded-xl border border-white/10 bg-[var(--surface)] mt-8 p-4 sm:p-6">
         <SectionHeading id="rozpoznanie-title" icon="vin">Jak rozpoznać ten silnik</SectionHeading>
-        <p className="mt-2 text-sm leading-relaxed text-[#0b1c30]">{card.recognition}</p>
+        <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-neutral-200">{card.recognition}</p>
         <p className="mt-2 text-sm leading-relaxed text-[#33475e]">
           Kod RPO znajdziesz na naklejce Service Parts Identification w schowku. Znaczenie kodów:{' '}
-          <Link href="/narzedzia/rpo" className="paper-link inline-flex min-h-11 items-center rounded-full px-3 font-semibold">dekoder RPO</Link>{' '}
-          <Link href="/vin" className="paper-link inline-flex min-h-11 items-center rounded-full px-3 font-semibold">dekoder VIN</Link>
+          <Link href="/narzedzia/rpo" className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[var(--surface-strong)] px-3 font-semibold text-neutral-100 hover:border-amber-400/50">dekoder RPO</Link>{' '}
+          <Link href="/vin" className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[var(--surface-strong)] px-3 font-semibold text-neutral-100 hover:border-amber-400/50">dekoder VIN</Link>
         </p>
-        <p className="mt-3 rounded-xl border border-[#b96f04]/50 bg-white p-3 text-sm text-[#0b1c30]">⚠ {CHECK_NOTE}</p>
+        <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100">⚠ {CHECK_NOTE}</p>
       </section>
 
       <FAQ items={faqItems} title={`Pytania o silnik ${spec.name}`} />
@@ -337,7 +337,7 @@ export default async function EngineCardPage({ params }: Props) {
             ))}
           </ul>
           <p className="mt-4">
-            <Link href="/silniki" className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm text-neutral-200 hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+            <Link href="/silniki" className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-4 text-sm text-neutral-200 hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
               ← Wszystkie silniki i skrzynie
             </Link>
           </p>

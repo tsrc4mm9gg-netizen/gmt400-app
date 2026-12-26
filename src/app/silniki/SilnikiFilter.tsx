@@ -37,7 +37,7 @@ export default function SilnikiFilter({ tiles }: { tiles: EngineTile[] }) {
             type="button"
             aria-pressed={filter === item.id}
             onClick={() => setFilter(item.id)}
-            className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ${
+            className={`inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ${
               filter === item.id
                 ? 'border-silver-500 bg-silver-600/20 text-silver-200'
                 : 'border-white/15 text-neutral-200 hover:border-silver-600'
