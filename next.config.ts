@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   // Osobny katalog buildu dla CI: drugi build z atrapą Notion (testy SSR list) obok zwykłego bez danych (test błędu pobierania).
   distDir: process.env.NEXT_DIST_DIR || '.next',
   cacheComponents: false,
+  images: { formats: ['image/avif', 'image/webp'] },
   env: {
     // Tylko prawdziwe VERCEL_ENV — wcześniej fallback na NODE_ENV dawał „production” w każdym lokalnym/CI buildzie,
     // przez co testy na 127.0.0.1 raportowały do Sentry jako produkcja.

@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useVehicleProfile } from '../VehicleProfileProvider';
 import { ILLUSTRATED_TIPS, ILLUSTRATED_TIPS_MANUAL } from '../AdditionalTips';
 import { ILLUSTRATED_SCOPE, OWNER_TIPS, OWNER_TIP_CATEGORIES, ownerTipFit, type OwnerTip, type OwnerTipFit } from '@/lib/owner-tips.mjs';
@@ -57,7 +58,7 @@ export default function OwnerTipsList() {
               {tip.image && (
                 <a href={tip.image.src} target="_blank" rel="noopener noreferrer" className="mt-3 block" aria-label={'Powiększ: ' + tip.title}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={tip.image.src} alt={tip.image.alt} loading="lazy" className="h-auto w-full rounded" />
+                  {tip.image.src.endsWith('.svg') ? <img src={tip.image.src} alt={tip.image.alt} loading="lazy" className="h-auto w-full rounded" /> : <Image src={tip.image.src} alt={tip.image.alt} width={1168} height={784} sizes="(max-width: 768px) 100vw, 768px" loading="lazy" className="h-auto w-full rounded" />}
                 </a>
               )}
               <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm leading-6 text-neutral-200">{tip.steps.map(s => <li key={s}>{s}</li>)}</ol>

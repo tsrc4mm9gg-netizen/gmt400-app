@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title, description, url },
-  twitter: { card: 'summary', title, description },
+  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title, description, url, images: ['/opengraph-image'] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
 };
 
 export default function RpoLayout({ children }: { children: ReactNode }) {

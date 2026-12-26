@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 type ArticleImage = {
   src: string;
   alt: string;
@@ -32,11 +34,14 @@ export default function ArticleExtras({
 
       {hasImage && image && (
         <figure>
-          <img
+          <Image
             src={image.src}
             alt={image.alt}
+            width={1168}
+            height={784}
+            sizes="(max-width: 768px) 100vw, 768px"
             loading="lazy"
-            decoding="async"
+            className="h-auto w-full"
           />
           {image.caption && <figcaption>{image.caption}</figcaption>}
         </figure>

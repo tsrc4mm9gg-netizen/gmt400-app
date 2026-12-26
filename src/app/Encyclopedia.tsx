@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import ImageLightbox from './ImageLightbox';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -828,7 +829,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             <div className="space-y-3">
               {PARTS.filter(p => (partsFilter === 'wszystkie' || p.kat === partsFilter) && (!partsQuery || p.nazwa.toLowerCase().includes(partsQuery.toLowerCase()) || p.oem.toLowerCase().includes(partsQuery.toLowerCase()) || p.opis.toLowerCase().includes(partsQuery.toLowerCase()))).map((p, idx) => (
                 <div key={idx} className="bg-neutral-950 border border-white/10 overflow-hidden">
-                  {p.img && <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox(p.img ?? null)}><img loading="lazy" src={p.img} alt={p.nazwa} className="w-full h-32 object-contain bg-white cursor-pointer"  /></button>}
+                  {p.img && <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox(p.img ?? null)}><Image loading="lazy" src={p.img} alt={p.nazwa} width={1168} height={784} sizes="(max-width: 768px) 100vw, 400px" className="w-full h-32 object-contain bg-white cursor-pointer" /></button>}
                   <div className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-semibold">{p.nazwa}</h3>
@@ -850,7 +851,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             
             <EngineTable />
 
-            <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/spec-komora-silnika-chevrolet-1500-1990.webp')}><img loading="lazy" src="/spec-komora-silnika-chevrolet-1500-1990.webp" width={1600} height={1067} alt="Komora silnika Chevroleta 1500 z 1990 roku — zdjęcie poglądowe" className="w-full h-auto cursor-pointer"  /></button>
+            <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/spec-komora-silnika-chevrolet-1500-1990.webp')}><Image loading="lazy" src="/spec-komora-silnika-chevrolet-1500-1990.webp" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 900px" alt="Komora silnika Chevroleta 1500 z 1990 roku — zdjęcie poglądowe" className="w-full h-auto cursor-pointer" /></button>
             <p className="text-xs text-neutral-400 mt-1 mb-6">Zdjęcie poglądowe (zmniejszone) — nie pokazuje punktów płynów; ich położenie sprawdź w swoim aucie / manualu. <a href="https://commons.wikimedia.org/wiki/File:2017_Bois_d%27Arc_Spring_Car_Show_50_(1990_Chevrolet_1500_engine).jpg" className="inline-flex min-h-11 items-center text-silver-300 underline underline-offset-2 hover:text-white">Fot. Michael Barera</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" rel="license" className="inline-flex min-h-11 items-center text-silver-300 underline underline-offset-2 hover:text-white">CC BY-SA 4.0</a></p>
 
             <FluidsTable />
@@ -946,7 +947,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             </div>
 
             <div className="bg-neutral-950 border border-white/10 overflow-hidden mb-4">
-              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/guide-engine.jpg')}><img loading="lazy" src="/guide-engine.jpg" alt="Silnik 5.7L" className="w-full h-48 object-cover cursor-pointer"  /></button>
+              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/guide-engine.jpg')}><Image loading="lazy" src="/guide-engine.jpg" alt="Silnik V8 5.7 litra w komorze GMT400 — ilustracja poglądowa" width={1168} height={784} sizes="(max-width: 768px) 100vw, 600px" className="w-full h-48 object-cover cursor-pointer" /></button>
               <div className="p-4">
                 <h3 className="font-semibold text-silver-400 mb-2">3. SILNIK — CO SPRAWDZIĆ</h3>
                 <ul className="text-sm text-neutral-300 space-y-1">
@@ -1047,7 +1048,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
                 { kat: 'zawieszenie', nazwa: 'Polyurethane bushings', efekt: 'Sztywniejsze zawieszenie', czesci: 'Energy Suspension', koszt: '400-800 PLN', opis: 'Zamiana gumowych tulei na poliuretanowe. Lepsza kontrola.', model: 'Wszystkie' },
               ].filter(m => (tuningFilter === 'wszystkie' || m.kat === tuningFilter) && (!tuningQuery || m.nazwa.toLowerCase().includes(tuningQuery.toLowerCase()) || m.opis.toLowerCase().includes(tuningQuery.toLowerCase()))).map((m, idx) => (
                 <div key={idx} className="bg-neutral-950 border border-white/10 overflow-hidden">
-                  {m.img && <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox(m.img)}><img loading="lazy" src={m.img} alt={m.nazwa} className="w-full h-40 object-cover cursor-pointer"  /></button>}
+                  {m.img && <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox(m.img)}><Image loading="lazy" src={m.img} alt={m.nazwa} width={1168} height={784} sizes="(max-width: 768px) 100vw, 600px" className="w-full h-40 object-cover cursor-pointer" /></button>}
                   <div className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-semibold text-lg">{m.nazwa}</h3>
@@ -1090,7 +1091,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             <AdditionalTips />
             
             <div className="bg-neutral-950 border border-white/10 overflow-hidden mb-4">
-              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-obd.jpg')}><img loading="lazy" src="/tip-obd.jpg" alt="OBD1" className="w-full h-48 object-cover cursor-pointer"  /></button>
+              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-obd.jpg')}><Image loading="lazy" src="/tip-obd.jpg" alt="Złącze diagnostyczne OBD-I w GMT400 — ilustracja poglądowa" width={1168} height={784} sizes="(max-width: 768px) 100vw, 600px" className="w-full h-48 object-cover cursor-pointer" /></button>
               <div className="p-4">
                 <h3 className="font-semibold text-silver-400 mb-2">1. KODY OBD-I BEZ SKANERA (1988-1995)</h3>
                 <p className="text-sm text-neutral-300 mb-2">Odczytaj kody błędów spinaczem — bez skanera!</p>
@@ -1105,7 +1106,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             </div>
 
             <div className="bg-neutral-950 border border-white/10 overflow-hidden mb-4">
-              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-torsion.jpg')}><img loading="lazy" src="/tip-torsion.jpg" alt="Torsion" className="w-full h-48 object-cover cursor-pointer"  /></button>
+              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-torsion.jpg')}><Image loading="lazy" src="/tip-torsion.jpg" alt="Drążki skrętne przedniego zawieszenia 4x4 — ilustracja poglądowa" width={1168} height={784} sizes="(max-width: 768px) 100vw, 600px" className="w-full h-48 object-cover cursor-pointer" /></button>
               <div className="p-4">
                 <h3 className="font-semibold text-silver-400 mb-2">2. POZIOMOWANIE 4x4 (TORSION CRANK)</h3>
                 <p className="text-sm text-neutral-300 mb-2">Podnieś przód o 1-2&quot; bez kitów — fabryczne torsion bars.</p>
@@ -1157,7 +1158,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             </div>
 
             <div className="bg-neutral-950 border border-white/10 overflow-hidden mb-4">
-              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-fuse.jpg')}><img loading="lazy" src="/tip-fuse.jpg" alt="Fuse box" className="w-full h-48 object-cover cursor-pointer"  /></button>
+              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-fuse.jpg')}><Image loading="lazy" src="/tip-fuse.jpg" alt="Skrzynka bezpieczników pod maską GMT400 — ilustracja poglądowa" width={1168} height={784} sizes="(max-width: 768px) 100vw, 600px" className="w-full h-48 object-cover cursor-pointer" /></button>
               <div className="p-4">
                 <h3 className="font-semibold text-silver-400 mb-2">7. SKRZYNKA BEZPIECZNIKÓW POD MASKĄ</h3>
                 <p className="text-sm text-neutral-300 mb-2">Lokalizacja: tył komory silnika, przy zbiorniku hamulcowym.</p>
@@ -1172,7 +1173,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             </div>
 
             <div className="bg-neutral-950 border border-white/10 overflow-hidden mb-4">
-              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-tailgate.jpg')}><img loading="lazy" src="/tip-tailgate.jpg" alt="Tailgate" className="w-full h-48 object-cover cursor-pointer"  /></button>
+              <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox('/tip-tailgate.jpg')}><Image loading="lazy" src="/tip-tailgate.jpg" alt="Klapa tylna pickupa GMT400 — ilustracja poglądowa" width={1168} height={784} sizes="(max-width: 768px) 100vw, 600px" className="w-full h-48 object-cover cursor-pointer" /></button>
               <div className="p-4">
                 <h3 className="font-semibold text-silver-400 mb-2">8. KLAPA NIE OTWIERA SIĘ — TRIK</h3>
                 <p className="text-sm text-neutral-300 mb-2">Typowy problem: zacięty mechanizm lub zerwane klipsy.</p>
