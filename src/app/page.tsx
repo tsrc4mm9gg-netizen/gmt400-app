@@ -7,10 +7,13 @@ import { DECISION_GUIDES } from '../lib/guide-index';
 import { RPO_CATALOG } from '../lib/rpo-catalog';
 import { TORQUE_ROWS } from '../lib/torque-gm';
 
+const HOME_TITLE = 'GMT400: Chevrolet Tahoe, Suburban, Silverado i GMC Yukon';
+const HOME_DESCRIPTION = `Polska baza GMT 400 (Tahoe, Suburban, Silverado): diagnostyka objawów, ${DECISION_GUIDES.length} przewodników, ${OBD_CODES.length} kart OBD, ${RPO_CATALOG.length} kodów RPO, dekoder VIN, momenty GM i DIY.`;
+
 export const metadata: Metadata = {
-  title: { absolute: 'GMT400: Tahoe, Suburban, Silverado 1988–2000 — usterki, VIN, poradniki' },
-  description: `Polska encyklopedia Chevroleta i GMC GMT400 (Tahoe, Suburban, Silverado, Sierra, Yukon, Blazer, 1988–2000): ${DECISION_GUIDES.length} przewodników decyzyjnych, ${OBD_CODES.length} kart kodów OBD, dekoder VIN, usterki i DIY.`,
-  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title: 'GMT400: Tahoe, Suburban, Silverado 1988–2000 — usterki, VIN, poradniki', description: `${DECISION_GUIDES.length} przewodników decyzyjnych, ${OBD_CODES.length} kart kodów OBD, dekoder VIN, usterki i DIY dla właściciela Chevroleta/GMC GMT400 w Polsce.`, url: 'https://www.gmt400.pl/' },
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title: HOME_TITLE, description: HOME_DESCRIPTION, url: 'https://www.gmt400.pl/' },
   alternates: { canonical: 'https://www.gmt400.pl/' },
 };
 
