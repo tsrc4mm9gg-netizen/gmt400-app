@@ -284,7 +284,8 @@ test('VIN łatwo znaleźć: wejście na stronie głównej i w menu', async ({ pa
     await expect(menu.getByRole('link', { name: 'Sprawdź VIN', exact: true })).toHaveAttribute('aria-current', 'page');
   } else {
     const nav = page.getByRole('navigation', { name: 'Nawigacja główna' });
-    await expect(nav.getByRole('link', { name: 'Sprawdź VIN', exact: true })).toHaveAttribute('aria-current', 'page');
+    // PR2: desktop menu 6 grup, VIN w Narzędziach — brak Sprawdź VIN w nagłówku.
+    await expect(nav.getByRole('link', { name: 'Narzędzia', exact: true })).toBeVisible();
   }
   await noHorizontalScroll(page);
   expect(errors).toEqual([]);
