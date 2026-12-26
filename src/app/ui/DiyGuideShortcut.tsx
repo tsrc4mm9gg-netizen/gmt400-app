@@ -33,7 +33,7 @@ export default function DiyGuideShortcut({ slug }: { slug: string }) {
             href={guideHref(guide)}
             data-testid="diy-guide-link"
             data-guide-slug={guide.slug}
-            className="inline-flex min-h-11 items-center rounded-full bg-amber-600 px-4 text-sm font-semibold text-white transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            className="inline-flex min-h-11 items-center rounded-md bg-amber-600 px-4 text-sm font-semibold text-white transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
           >
             Najpierw drzewko: {guide.title} →
           </Link>
@@ -42,7 +42,7 @@ export default function DiyGuideShortcut({ slug }: { slug: string }) {
           <Link
             href={`/katalog-czesci#${shortcut.catalogAnchor}`}
             data-testid="diy-catalog-link"
-            className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 text-sm font-medium text-silver-200 transition hover:border-silver-400 hover:text-silver-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+            className="inline-flex min-h-11 items-center rounded-md border border-white/25 px-4 text-sm font-medium text-silver-200 transition hover:border-silver-400 hover:text-silver-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
           >
             Części w katalogu →
           </Link>

@@ -18,7 +18,7 @@ export default function CategoryChips({ categories, value, onChange, prefix, lab
             aria-pressed={active}
             onClick={() => onChange(c.id)}
             data-testid={`${prefix}-cat-${c.id}`}
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[0.9375rem] font-semibold leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-300 ${active ? 'border-silver-200 bg-silver-600 text-neutral-950' : 'border-white/35 bg-neutral-900 text-white hover:border-silver-300 hover:bg-neutral-800'}`}
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border px-4 text-[0.9375rem] font-semibold leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-300 ${active ? 'border-silver-200 bg-silver-600 text-neutral-950' : 'border-white/35 bg-neutral-900 text-white hover:border-silver-300 hover:bg-neutral-800'}`}
           >
             {active && <span aria-hidden="true">✓</span>}
             {c.label}

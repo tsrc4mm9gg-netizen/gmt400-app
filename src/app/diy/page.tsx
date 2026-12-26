@@ -131,7 +131,7 @@ export default async function Page() {
           <Link href="/katalog-czesci" className="font-medium text-amber-400 hover:text-amber-300 hover:underline">katalogu części</Link>.
         </p>
         <p className="mt-3">
-          <Link href="/poradniki" className="inline-flex min-h-11 items-center rounded-full bg-amber-600 px-4 text-sm font-semibold text-white transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+          <Link href="/poradniki" className="inline-flex min-h-11 items-center rounded-md bg-amber-600 px-4 text-sm font-semibold text-white transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
             Wszystkie przewodniki decyzyjne →
           </Link>
         </p>

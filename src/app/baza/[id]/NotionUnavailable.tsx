@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function NotionUnavailable({ retry }: { retry?: () => void }) {
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center bg-transparent px-5 py-16 text-white">
-      <div className="rounded-2xl border border-silver-600/40 bg-gradient-to-b from-silver-950/40 to-neutral-950 p-6 sm:p-8">
+      <div className="rounded-xl border border-white/10 bg-[var(--surface)] p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-silver-400">Baza wiedzy GMT400</p>
         <h1 className="mt-3 text-2xl font-bold sm:text-3xl">Materiał chwilowo niedostępny</h1>
         <p className="mt-4 leading-relaxed text-neutral-300">Baza wiedzy chwilowo nie odpowiada. To przejściowy problem — wpis istnieje, spróbuj ponownie za chwilę.</p>

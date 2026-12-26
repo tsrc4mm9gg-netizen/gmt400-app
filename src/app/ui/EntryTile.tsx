@@ -19,7 +19,7 @@ interface EntryTileProps {
   children?: ReactNode;
 }
 
-const PILL = 'inline-block max-w-full truncate rounded-full border px-2 py-0.5 text-[11px] leading-4';
+const PILL = 'inline-block max-w-full truncate rounded-sm border px-2 py-0.5 text-[11px] leading-4';
 
 /**
  * Zwarty kafelek listy: miniatura, tytuł, tagi (model + lata), krótki fragment opisu (line-clamp).

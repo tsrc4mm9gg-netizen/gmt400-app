@@ -8,7 +8,7 @@ export default function GuideGraphic({ graphic }: { graphic: GuideGraphicData })
   return (
     <figure
       data-testid="guide-graphic"
-      className="overflow-hidden rounded-2xl border border-amber-400/25 bg-[#071426] shadow-[0_18px_50px_-18px_rgba(0,0,0,0.8)]"
+      className="overflow-hidden rounded-lg border border-amber-400/25 bg-[#071426] shadow-[0_18px_50px_-18px_rgba(0,0,0,0.8)]"
     >
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element -- statyczna ilustracja z public/ */}

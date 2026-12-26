@@ -27,7 +27,7 @@ export default function EntryBadges({ badges, testId, label = 'Informacje o wpis
         <li
           key={badge.label}
           data-testid={badge.testId}
-          className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium leading-relaxed ${TONE_CLASS[badge.tone ?? 'neutral']}`}
+          className={`inline-flex items-center rounded-md border px-3 py-1 text-xs font-medium leading-relaxed ${TONE_CLASS[badge.tone ?? 'neutral']}`}
         >
           {badge.label}
         </li>

@@ -29,7 +29,7 @@ const KIND_LABEL: Record<GuideNode['kind'], string> = {
 };
 
 const tileBtn =
-  'flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-white/15 bg-neutral-950 px-4 py-3 text-left transition hover:border-amber-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
+  'flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border border-white/10 bg-[var(--surface-strong)] px-4 py-3 text-left transition hover:border-amber-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
 const chip =
   'inline-flex min-h-11 items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-neutral-200 transition hover:border-amber-400/60 hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
 const partChip =
@@ -104,7 +104,7 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
   const graphic = node.graphic ? graphics[node.graphic] : undefined;
 
   return (
-    <section aria-label="Drzewko decyzyjne przewodnika" data-testid="guide-tree" className="rounded-3xl border border-white/15 bg-neutral-900 p-4 sm:p-6">
+    <section aria-label="Drzewko decyzyjne przewodnika" data-testid="guide-tree" className="rounded-xl border border-white/10 bg-[var(--surface)] p-4 sm:p-6">
       {path.length > 1 && (
         <nav aria-label="Przebieg drzewka" className="mb-4" data-testid="guide-trail">
           <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-xs text-neutral-400">
@@ -114,7 +114,7 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
                   type="button"
                   onClick={() => applyPath(path.slice(0, i + 1))}
                   aria-current={i === path.length - 1 ? 'step' : undefined}
-                  className={`min-h-11 rounded-full border px-3 py-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${i === path.length - 1 ? 'border-amber-400/60 bg-amber-600/10 font-semibold text-amber-200' : 'border-white/15 hover:border-amber-400/50'}`}
+                  className={`min-h-11 rounded-md border px-3 py-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${i === path.length - 1 ? 'border-amber-400/60 bg-amber-600/10 font-semibold text-amber-200' : 'border-white/15 hover:border-amber-400/50'}`}
                 >
                   {i + 1}. {nodes[id]?.title ?? id}
                 </button>
@@ -141,7 +141,7 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
 
       <div className="mt-4 space-y-3">
         {node.sections.map(section => (
-          <details key={section.heading} className="rounded-2xl border border-white/10 bg-neutral-950/60 px-4 py-2" open={node.kind === 'solution'}>
+          <details key={section.heading} className="rounded-lg border border-white/10 bg-neutral-950/60 px-4 py-2" open={node.kind === 'solution'}>
             <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
               {section.heading}
             </summary>
@@ -163,7 +163,7 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
       </div>
 
       {node.values && node.values.length > 0 && (
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+        <div className="mt-4 overflow-x-auto rounded-lg border border-white/10">
           <table className="w-full min-w-[430px] text-left text-sm">
             <caption className="px-4 py-2 text-left font-semibold text-neutral-100">Wartości zweryfikowane</caption>
             <thead>
@@ -187,7 +187,7 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
       )}
 
       {nodeParts.length > 0 && (
-        <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3" data-testid="guide-parts">
+        <div className="mt-4 rounded-lg border border-amber-500/30 bg-[var(--surface-strong)] px-4 py-3" data-testid="guide-parts">
           <p className="!m-0 text-xs font-semibold uppercase tracking-wide text-amber-400">Części do tego kroku — kliknij numer</p>
           <ul className="mt-2.5 space-y-2">
             {nodeParts.map(part => (
