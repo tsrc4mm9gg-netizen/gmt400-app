@@ -1,10 +1,12 @@
 import { CHECKLIST_SECTIONS } from '@/lib/monetyzacja';
+import { buildChecklistPdfPl } from '@/lib/checklist-pdf';
 
 /**
  * Darmowa checklista PDF generowana z tych samych danych co strona
  * /checklista — jedno źródło prawdy, bez binarnego pliku w repo.
- * Tekst w PDF jest transliterowany do ASCII (font standardowy PDF),
- * pełna polska wersja jest na stronie.
+ * Wersja główna (@react-pdf/renderer) ma polskie znaki; gdyby font
+ * z CDN był niedostępny, wraca awaryjna wersja ASCII poniżej, więc
+ * pobranie nigdy nie kończy się błędem.
  */
 
 function ascii(text: string): string {
@@ -37,6 +39,7 @@ function esc(text: string): string {
   return text.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 }
 
+/** Awaryjna wersja ASCII (font standardowy PDF, bez polskich znaków). */
 export function buildChecklistPdf(): Uint8Array {
   const lines: { text: string; size: number; gap: number }[] = [
     { text: 'GMT400.pl - checklista zakupowa (darmowa)', size: 18, gap: 26 },
@@ -97,8 +100,14 @@ export function buildChecklistPdf(): Uint8Array {
   return new TextEncoder().encode(pdf);
 }
 
-export function GET() {
-  return new Response(buildChecklistPdf() as BodyInit, {
+export async function GET() {
+  let pdf: Uint8Array;
+  try {
+    pdf = await buildChecklistPdfPl();
+  } catch {
+    pdf = buildChecklistPdf();
+  }
+  return new Response(pdf as BodyInit, {
     headers: {
       'Content-Type': 'application/pdf',
       'Content-Disposition': 'attachment; filename="checklista-gmt400.pdf"',
