@@ -5,8 +5,6 @@ import "./globals.css";
 import "./header-reflow.css";
 import VehicleProfileProvider from "./VehicleProfileProvider";
 import BackToTop from './ui/BackToTop';
-import QuickLinksBar from './ui/QuickLinksBar';
-import ToolsLauncher from "./ToolsLauncher";
 import SiteHeader from "./site-header";
 import SiteFooter from "./site-footer";
 import { ModelSelectionProvider } from "./ModelSelectionContext";
@@ -94,14 +92,12 @@ export default function RootLayout({
         </a>
         <ModelSelectionProvider>
           <SiteHeader />
-          <QuickLinksBar />
           <div className="flex-1">
             <main id="main-content" tabIndex={-1} className="outline-none">
               <VehicleProfileProvider>{children}</VehicleProfileProvider>
             </main>
           </div>
           <SiteFooter showCookieSettings={enableGaConsent} />
-          <ToolsLauncher />
           <BackToTop />
           <MobileTabBar />
           <IosInstallHint />

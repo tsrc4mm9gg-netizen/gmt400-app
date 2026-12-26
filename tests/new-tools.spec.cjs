@@ -43,11 +43,12 @@ test('larger tires lower effective ratio and increase actual speed', async ({ re
 test('Tools button is visible and opens the hub and RPO page', async ({ page }) => {
  await page.route('**/api/notion', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) }));
  await page.goto(BASE + '/kody-obd');
- const launcher = page.getByRole('link', { name: 'Narzędzia', exact: true });
+ // PR2: brak pływającego przycisku Narzędzia — dostęp przez menu główne.
+ await page.getByRole('button', { name: 'Otwórz menu' }).click();
+ const launcher = page.getByRole('link', { name: 'Narzędzia', exact: true }).first();
  await expect(launcher).toBeVisible();
  await launcher.click();
  await expect(page.getByRole('heading', { name: 'Narzędzia GMT400' })).toBeVisible();
- await expect(page.getByRole('link', { name: 'Narzędzia', exact: true })).toBeHidden();
  await page.getByRole('link', { name: /Kody RPO/ }).click();
  await expect(page.getByRole('heading', { name: 'Co oznaczają kody RPO?' })).toBeVisible();
 });

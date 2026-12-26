@@ -9,7 +9,7 @@ import { getListEntries, itemListJsonLd } from '../../lib/notion-entries';
 import { OBD_CODES } from '../../lib/obd-codes';
 
 export const metadata: Metadata = {
-  title: 'Przewodniki GMT400 — 47 drzewek decyzyjnych: skrzynia, zapłon, hamulce, chłodzenie | Tahoe, Suburban',
+  title: `Przewodniki GMT400 — ${DECISION_GUIDES.length} drzewek decyzyjnych: skrzynia, zapłon, hamulce, chłodzenie | Tahoe, Suburban`,
   description: 'Wszystkie przewodniki decyzyjne GMT400 w jednym miejscu: od objawu, przez pomiary z manuali GM, do rozwiązania. Skrzynia 4L60-E, zapłon Vortec, paliwo CSFI, hamulce i ABS, napęd 4x4, LS swap i więcej — plus wpisy z bazy wiedzy.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki' },
   openGraph: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: 'GMT400',
     url: 'https://www.gmt400.pl/poradniki',
     title: 'Przewodniki GMT400 — drzewka decyzyjne krok po kroku',
-    description: '47 przewodników decyzyjnych dla Tahoe, Suburban, Silverado i innych GMT400: objaw → pomiary → rozwiązanie, z wartościami z manuali GM.',
+    description: `${DECISION_GUIDES.length} przewodników decyzyjnych dla Tahoe, Suburban, Silverado i innych GMT400: objaw → pomiary → rozwiązanie, z wartościami z manuali GM.`,
   },
 };
 
@@ -52,7 +52,7 @@ export default async function Page() {
     <div className="mx-auto min-h-screen w-full max-w-5xl px-4 py-6 pb-28 text-white sm:px-5 sm:py-10">
       <Breadcrumbs items={[{ label: 'Przewodniki' }]} />
 
-      <div className="home-hero mt-3 overflow-hidden rounded-[28px] border border-white/15 px-5 py-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:px-8 sm:py-8">
+      <div className="home-hero mt-3 overflow-hidden rounded-xl border border-white/15 px-5 py-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:px-8 sm:py-8">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-silver-400" style={{ margin: 0 }}>
           Drzewka decyzyjne
         </p>
@@ -69,9 +69,9 @@ export default async function Page() {
             [String(GUIDE_CATEGORIES.length), 'kategorii'],
             [String(OBD_CODES.length), 'kart kodów OBD'],
           ].map(([value, label]) => (
-            <div key={label} className="flex flex-col rounded-2xl border border-white/10 bg-white/5 px-2 py-3">
-              <dt className="order-2 mt-0.5 block text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{label}</dt>
-              <dd className="order-1 m-0 text-2xl font-extrabold tracking-tight text-silver-300">{value}</dd>
+            <div key={label} className="flex min-w-0 flex-col rounded-lg border border-white/10 bg-[#0c1b30] px-1.5 py-3 sm:px-2">
+              <dt className="order-2 mt-0.5 block whitespace-nowrap text-[9px] font-semibold uppercase leading-tight tracking-tight text-neutral-400 sm:text-[11px]">{label}</dt>
+              <dd className="tech-num order-1 m-0 text-2xl font-extrabold tracking-tight text-silver-300">{value}</dd>
             </div>
           ))}
         </dl>

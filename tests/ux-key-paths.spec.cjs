@@ -154,7 +154,8 @@ test('menu w nagłówku: każda sekcja się otwiera, aktywna pozycja i przycisk 
     await expect(page.getByTestId('header-menu-toggle')).toBeVisible();
     expect(await page.evaluate(() => getComputedStyle(document.querySelector('nav[aria-label="Nawigacja główna"]')).display)).toBe('none');
   }
-  for (const [label, url] of [['Przewodniki', '/poradniki'], ['Sprawdź VIN', '/vin'], ['Modele', '/modele'], ['Baza wiedzy', '/baza'], ['Kody OBD', '/kody-obd'], ['Schematy', '/schematy']]) {
+  const sections = mobile ? [['Przewodniki', '/poradniki'], ['Sprawdź VIN', '/vin'], ['Modele', '/modele'], ['Baza wiedzy', '/baza'], ['Kody OBD', '/kody-obd'], ['Schematy', '/schematy']] : [['Diagnoza', '/diagnoza'], ['Przewodniki', '/poradniki'], ['Naprawy', '/diy'], ['Modele', '/modele'], ['Kody OBD', '/kody-obd'], ['Narzędzia', '/narzedzia']];
+  for (const [label, url] of sections) {
     if (mobile) await page.getByTestId('header-menu-toggle').click();
     await nav.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp('^' + BASE.replace(/[.]/g, '\\.') + url + '(\\?tab=[a-z-]+)?$'));
@@ -168,7 +169,7 @@ test('menu w nagłówku: każda sekcja się otwiera, aktywna pozycja i przycisk 
   await page.goBack();
   await expect(page).toHaveURL(BASE + '/kody-obd');
   await page.goBack();
-  await expect(page).toHaveURL(/\/baza(\?tab=[a-z]+)?$/);
+  await expect(page).toHaveURL(mobile ? /\/baza(\?tab=[a-z]+)?$/ : BASE + '/modele');
   // Pole „Szukaj kodu, objawu…” w nagłówku otwiera nakładkę; Enter prowadzi do pełnych wyników /szukaj.
   await page.getByTestId('header-search').click();
   await page.getByTestId('search-overlay-input').fill('P0300');

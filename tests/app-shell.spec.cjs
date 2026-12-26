@@ -94,3 +94,14 @@ test('kafelek DIY: zdjęcie poglądowe z podpisem autora i licencji', async ({ p
   await expect(tile.getByTestId('tile-thumb').locator('img')).toHaveAttribute('src', /hamulce-przod/);
   await expect(tile.getByTestId('tile-credit')).toContainText(/Fot\. .+ · CC BY-SA 2\.0/);
 });
+
+test('PR2: brak pływającego przycisku Narzędzia i drugiego paska szybkich linków, overflow 0', async ({ page }) => {
+  await page.goto(BASE + '/poradniki');
+  await expect(page.getByRole('navigation', { name: 'Szybkie linki' })).toHaveCount(0);
+  await expect(page.locator('a[href="/narzedzia"]', { hasText: 'Narzędzia' }).filter({ has: page.locator('svg') })).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  const label = page.locator('dl[aria-label="Skala przewodników i kodów"] dt').first();
+  await expect(label).toHaveText(/przewodników/i);
+  const fits = await label.evaluate(node => node.scrollWidth <= node.clientWidth + 1);
+  expect(fits).toBe(true);
+});
