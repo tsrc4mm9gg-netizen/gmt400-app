@@ -16,7 +16,6 @@ import { findBody } from '../lib/body-styles';
 import RecentlyViewed from './RecentlyViewed';
 import HomeTorque from './HomeTorque';
 import HomeFAQ from './HomeFAQ';
-import SearchWithSuggestions from './ui/SearchWithSuggestions';
 
 function AccordionSection({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -94,14 +93,14 @@ function HomeHowTo() {
   );
 }
 
-export default function HomeHero({ obdCount }: { obdCount: number }) {
+export default function HomeHero({ obdCount, rpoCount, torqueCount }: { obdCount: number; rpoCount: number; torqueCount: number }) {
   const { bodyId, filters, clearSelection, setSelection } = useModelSelection();
   const body = findBody(bodyId);
 
   return (
-    <div className="mx-auto w-full max-w-3xl pb-28">
-      <HomeIntro obdCount={obdCount} />
-      <SearchWithSuggestions />
+    <div className="w-full pb-28">
+      <HomeIntro obdCount={obdCount} rpoCount={rpoCount} torqueCount={torqueCount} />
+      <div className="mx-auto w-full max-w-3xl">
       <ModelHero />
       {body && (
         <div data-testid="active-filters" role="region" aria-label="Aktywne filtry" className="mx-4 mb-3 rounded-lg border border-silver-600/30 bg-silver-950/30 px-3 py-2 text-sm text-neutral-300">
@@ -166,6 +165,7 @@ export default function HomeHero({ obdCount }: { obdCount: number }) {
           Postaw kawę
         </a>
         <p className="mt-2 text-xs text-neutral-500">Pomaga utrzymać stronę</p>
+      </div>
       </div>
     </div>
   );
