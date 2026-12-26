@@ -5,7 +5,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   mono?: boolean;
 }
 
-export function Input({ className, mono, ...props }: InputProps) {
+export function Input({ className, mono, placeholder, "aria-label": ariaLabel, ...props }: InputProps) {
   return (
     <input
       className={cn(
@@ -13,6 +13,8 @@ export function Input({ className, mono, ...props }: InputProps) {
         mono && "tech-num font-mono uppercase tracking-wider",
         className,
       )}
+      placeholder={placeholder}
+      aria-label={ariaLabel ?? placeholder}
       {...props}
     />
   );
