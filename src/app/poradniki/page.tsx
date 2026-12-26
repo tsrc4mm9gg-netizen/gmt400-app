@@ -19,7 +19,9 @@ export const metadata: Metadata = {
     url: 'https://www.gmt400.pl/poradniki',
     title: 'Przewodniki GMT400 — drzewka decyzyjne krok po kroku',
     description: `${DECISION_GUIDES.length} przewodników decyzyjnych dla Tahoe, Suburban, Silverado i innych GMT400: objaw → pomiary → rozwiązanie, z wartościami z manuali GM.`,
+    images: ['/opengraph-image'],
   },
+  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
 };
 
 // Strona statyczna (build): indeks przewodników i lista wpisów Notion są w HTML

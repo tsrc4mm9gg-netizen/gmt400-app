@@ -123,3 +123,12 @@ export function codeOgAlt(code: string): string {
   const item = findObdCode(code);
   return item ? `Kod ${item.code}: ${item.title} — GMT400` : `Kod ${code.toUpperCase()} — GMT400`;
 }
+
+export function siteOgImage() {
+  return ogCard({
+    eyebrow: 'POLSKA ENCYKLOPEDIA GMT400',
+    title: 'Tahoe, Suburban, Silverado 1988–2000',
+    description: 'Usterki, kody OBD, dekoder VIN i RPO, momenty dokręcania i przewodniki krok po kroku — po polsku, ze źródłami GM.',
+    footer: '1988–2000',
+  });
+}

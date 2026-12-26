@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Osobny katalog buildu dla CI: drugi build z atrapą Notion (testy SSR list) obok zwykłego bez danych (test błędu pobierania).
   distDir: process.env.NEXT_DIST_DIR || '.next',
   cacheComponents: false,
+  // Tylko WebP: AVIF w CI (sharp bez libheif) daje bledy optymalizatora i czerwone shardy UX.
+  images: { formats: ['image/webp'] },
   env: {
     // Tylko prawdziwe VERCEL_ENV — wcześniej fallback na NODE_ENV dawał „production” w każdym lokalnym/CI buildzie,
     // przez co testy na 127.0.0.1 raportowały do Sentry jako produkcja.

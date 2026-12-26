@@ -64,7 +64,7 @@ test('Specyfikacje: zdjęcie komory silnika (webp) z atrybucją i linkami do pli
   await page.context().route(u => u.pathname.startsWith('/api/notion'), r => r.fulfill({ json: DATA }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(BASE + '/baza?tab=specyfikacje');
-  const img = page.locator('img[src="/spec-komora-silnika-chevrolet-1500-1990.webp"]');
+  const img = page.locator('img[src*="spec-komora-silnika-chevrolet-1500-1990"]');
   await img.scrollIntoViewIfNeeded();
   await expect(img).toHaveAttribute('alt', /zdjęcie poglądowe/);
   await expect(img).not.toHaveAttribute('alt', /punkt|lokalizacj|map/i);

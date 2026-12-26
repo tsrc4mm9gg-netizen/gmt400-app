@@ -1,5 +1,6 @@
 'use client';
 import { useRef } from 'react';
+import Image from 'next/image';
 const MANUAL = 'https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1999/chevrolet/suburban/1999_chevrolet_suburban_owners.pdf';
 const tips = [
  { id: 'second-row', title: 'Składanie drugiego rzędu 60/40', scope: 'Suburban 1999 i Tahoe 1999 czterodrzwiowy z kanapą 60/40.', reference: 'Folding Rear Seats (4-Door Models), 1-10–1-11', steps: ['Na postoju usuń przedmioty spod siedzenia, zabezpiecz środkową klamrę pasa w podłokietniku i wyjmij zagłówki zgodnie z instrukcją.', 'Pętla zwalniająca znajduje się z tyłu zewnętrznej krawędzi siedziska. Pociągnij ją w górę, unieś siedzisko i złóż całkowicie do przodu. Następnie złóż oparcie.', 'Schowaj zagłówki w otworach z tyłu siedziska. Tylko w Suburbanie z odpowiednimi panelami rozłóż panele podłogi nad przestrzenią na nogi.', 'Przywróć panele, siedzenie, zagłówki i pasy. Pociągnij oparcie do przodu oraz siedzisko w górę, sprawdzając zatrzaśnięcie.'], warning: 'Nie przewoź pasażerów na złożonym lub niezatrzaśniętym siedzeniu. Zabezpiecz ładunek.' },
@@ -14,12 +15,12 @@ function Illustration({ id, title }: { id: string; title: string }) {
   return (
     <figure className="my-4">
       <button type="button" className="block w-full" onClick={() => dialog.current?.showModal()} aria-label={'Powiększ ilustrację: ' + title}>
-        <img loading="lazy" src={src} alt={'Ilustracja: ' + title} className="w-full h-auto rounded" />
+        <Image loading="lazy" src={src} alt={'Ilustracja: ' + title} width={1168} height={784} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto rounded" />
       </button>
       <figcaption className="text-xs text-neutral-400 mt-2">Profesjonalna ilustracja poglądowa elementów GMT400. Dotknij, aby powiększyć. Kształt i wyposażenie mogą się różnić w zależności od rocznika i konfiguracji.</figcaption>
       <dialog ref={dialog} className="w-[95vw] max-w-5xl bg-neutral-950 text-white border border-white/20 p-4 backdrop:bg-black/90" aria-label={title}>
         <form method="dialog"><button autoFocus className="border px-4 py-2 mb-4">Zamknij</button></form>
-        <img loading="lazy" src={src} alt={title} className="w-full h-auto" />
+        <Image loading="lazy" src={src} alt={title} width={1168} height={784} sizes="95vw" className="w-full h-auto" />
       </dialog>
     </figure>
   );
