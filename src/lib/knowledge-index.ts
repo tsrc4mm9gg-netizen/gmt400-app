@@ -1,6 +1,7 @@
 import { OBD_CODES } from './obd-codes';
 import { GUIDE_ENTRIES } from './guide-entries.mjs';
 import { prepareQuery, scoreDocument } from './search-aliases.mjs';
+import { fuzzyFallback } from './search-fuzzy.mjs';
 import type { Applicability } from './vehicle-compatibility';
 
 export type KnowledgeEntry = {
@@ -62,7 +63,7 @@ export function searchKnowledge(index: readonly IndexedKnowledge[], query: strin
   const prepared = prepareQuery(query);
   if (prepared.normalized.length < 2 || !prepared.tokens.length) return [];
   const seen = new Set<string>();
-  return index.map((document, originalIndex) => {
+  const results = index.map((document, originalIndex) => {
     const body = [document.searchTitle, document.searchBody, ...document.searchKeywords].join(' ');
     const score = scoreDocument(prepared, { title: document.searchTitle, body, id: document.searchId });
     return { document, score, originalIndex };
@@ -74,6 +75,12 @@ export function searchKnowledge(index: readonly IndexedKnowledge[], query: strin
     })
     .sort((a, b) => b.score - a.score || a.originalIndex - b.originalIndex)
     .map(({ document }) => document);
+  if (results.length) return results;
+  // Literówka w jednowyrazowym zapytaniu („p1354”, „hamulze”) — Fuse.js.
+  return fuzzyFallback(index, query, (document) => ({
+    title: document.searchTitle,
+    body: document.searchBody,
+  }));
 }
 
 export function getObdEntries(): KnowledgeEntry[] {

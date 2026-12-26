@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { prepareQuery, scoreDocument } from '@/lib/search-aliases.mjs';
+import { fuzzyFallback } from '@/lib/search-fuzzy.mjs';
 import { knowledgeFit, type Fit } from '@/lib/my-car.mjs';
 import { useStoredVehicleProfile } from '@/lib/vehicle-profile-store';
 import { vehicleProfileShort, type VehicleProfile } from '@/lib/vehicle-profile';
@@ -160,11 +161,22 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
       if (scope === 'mine' && fit === 'outside') continue;
       rows.push({ doc, score, fit });
     }
+    if (!rows.length) {
+      // Literówka w jednowyrazowym zapytaniu („p1354”, „hamulze”) — Fuse.js.
+      for (const doc of fuzzyFallback(index.docs, trimmed, (d) => ({ title: d.t, body: d.b }))) {
+        const key = `${doc.g}|${doc.u}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const fit = docFit(doc, profile, liters);
+        if (scope === 'mine' && fit === 'outside') continue;
+        rows.push({ doc, score: 1, fit });
+      }
+    }
     return GROUPS.map(group => {
       const list = rows.filter(r => r.doc.g === group.id).sort((a, b) => (scope === 'mine' ? FIT_RANK[a.fit] - FIT_RANK[b.fit] : 0) || b.score - a.score);
       return { ...group, rows: list.slice(0, PER_GROUP), total: list.length };
     }).filter(g => g.total > 0);
-  }, [state.index, prepared, profile, scope]);
+  }, [state.index, prepared, profile, scope, trimmed]);
 
   /* Płaska lista widocznych wyników (w kolejności grup) do nawigacji strzałkami. */
   let optionCursor = 0;
