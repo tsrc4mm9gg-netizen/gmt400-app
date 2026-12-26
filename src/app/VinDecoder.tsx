@@ -7,6 +7,10 @@ import { decodeRpo, findRpo } from '@/lib/rpo-catalog';
 import { EMPTY_VEHICLE_PROFILE, isValidVehicleProfile, normalizeRpoCodes, type VehicleProfile } from '@/lib/vehicle-profile';
 import { useStoredVehicleProfile, writeProfile } from '@/lib/vehicle-profile-store';
 import EntryBadges from './ui/EntryBadges';
+import { Button } from '../components/ui/button';
+import { CopyButton } from '../components/ui/copy-button';
+import { Input } from '../components/ui/input';
+import { Skeleton, StatusNotice } from '../components/ui/status-notice';
 
 const Src = ({ k, short }: { k: VinSourceKey; short?: boolean }) => (
   <a href={VIN_SOURCES[k].url} target="_blank" rel="noopener noreferrer" title={VIN_SOURCES[k].title} className={linkCls}>{short ? VIN_SOURCES[k].short : VIN_SOURCES[k].title}</a>
@@ -99,32 +103,32 @@ export default function VinDecoder({ onDecoded, withRpo = false, prefillFromUrl 
     <div data-testid="vin-decoder" className="min-w-0">
       <form onSubmit={submit} className="premium-card mb-4 p-4 sm:p-5">
         <label htmlFor="vin-input" className="mb-2 block text-sm text-neutral-300">Numer VIN (17 znaków) — u góry deski po stronie kierowcy, pod szybą, albo w dowodzie rejestracyjnym (pole E)</label>
-        <input id="vin-input" aria-label="Numer VIN do dekodowania" aria-describedby="vin-hint" type="text" inputMode="text" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="go"
+        <Input mono id="vin-input" aria-label="Numer VIN do dekodowania" aria-describedby="vin-hint" type="text" inputMode="text" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="go"
           placeholder="np. 1GCEK19R…" value={input} onChange={e => setInput(e.target.value.toUpperCase())} onPaste={onPaste} maxLength={20}
-          className="mb-1 min-h-14 w-full rounded-2xl border border-white/15 bg-neutral-950 px-4 py-3 font-mono text-lg uppercase tracking-wider text-white focus:border-silver-500 focus:outline-none" />
-        <p id="vin-hint" className="mb-3 text-xs text-neutral-400" data-testid="vin-length">{len === 17 ? '17 znaków — gotowe.' : `Wpisano ${len} z 17 znaków.`} Litery I, O i Q nie występują w VIN.</p>
-        <button type="submit" className="min-h-12 w-full bg-silver-600 py-3 text-base font-semibold text-neutral-950 transition hover:bg-silver-500">DEKODUJ VIN</button>
+          className="mb-1 min-h-14 px-4 py-3 text-lg" />
+        <p id="vin-hint" className="mb-3 text-xs text-neutral-400" data-testid="vin-length"><span className="tech-num font-mono">{len} / 17</span>{len === 17 ? ' znaków — gotowe.' : ' znaków.'} Litery I, O i Q nie występują w VIN.</p>
+        <Button type="submit" variant="primary" size="lg" className="w-full">DEKODUJ VIN</Button>
         <p className="mt-2 text-xs text-neutral-400">Dekodowanie odbywa się w przeglądarce. VIN trafia do NHTSA tylko, gdy klikniesz „Pobierz dane z NHTSA vPIC”.</p>
       </form>
       {result && !result.ok && (
-        <div role="alert" className="mb-6 rounded-3xl border border-danger-600/50 bg-danger-600/10 p-4 text-danger-100" data-testid="vin-errors">
+        <StatusNotice tone="error" role="alert" className="mb-6 p-4" data-testid="vin-errors">
           {result.errors.map(e => <p key={e}>{e}</p>)}
-        </div>
+        </StatusNotice>
       )}
       {result && result.ok && (
         <div className="min-w-0 space-y-3" data-testid="vin-result">
           {/* Odznaki na ciemnym tle strony (tony EntryBadges są projektowane na ciemne), karta wyniku paper z jawnie ciemnym tekstem. */}
           <EntryBadges label="Najważniejsze dane z VIN" badges={summaryOf(result).filter(([, value]) => value !== UNKNOWN).slice(0, 3).map(([label, value]) => ({ label: `${label}: ${value}`, tone: 'accent' as const }))} />
-          <div className="premium-paper min-w-0 rounded-3xl p-4 sm:p-5" data-testid="vin-summary">
-            <h3 className="mb-3 text-lg font-bold">TWÓJ VIN W SKRÓCIE</h3>
-            <p className="mb-3 break-all font-mono text-base font-semibold tracking-wider text-[#0b1c30]">{result.vin}</p>
+          <div className="min-w-0 rounded-lg border border-white/10 bg-[#0c1b30] p-4 sm:p-5" data-testid="vin-summary">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h3 className="tech-num font-mono text-sm font-bold tracking-[0.14em] text-white">TWÓJ VIN W SKRÓCIE</h3><CopyButton text={result.vin} label="Kopiuj VIN" /></div>
+            <p className="tech-num mb-3 break-all font-mono text-base font-semibold tracking-wider text-white">{result.vin}</p>
             <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
               {summaryOf(result).map(([label, value]) => (
-                <div key={label} className="min-w-0 border-b border-[#0b1c30]/15 pb-1"><dt className="text-xs uppercase tracking-wide text-[#44586e]">{label}</dt><dd className={`break-words font-medium ${value === UNKNOWN ? 'text-[#7c4a03]' : 'text-[#0b1c30]'}`}>{value}</dd></div>
+                <div key={label} className="min-w-0 border-b border-white/10 pb-1"><dt className="text-xs uppercase tracking-wide text-[#a9bcd4]">{label}</dt><dd className={`break-words font-medium ${value === UNKNOWN ? 'text-[#ffd98a]' : 'text-white'}`}>{value}</dd></div>
               ))}
             </dl>
           </div>
-          <div className={`rounded-3xl border p-4 ${result.check.ok ? 'border-green-600/40 bg-green-600/10' : 'border-silver-600/50 bg-silver-600/10'}`} data-testid="vin-check">
+          <div className={`rounded-lg border p-4 ${result.check.ok ? 'border-green-600/40 bg-green-600/10' : 'border-silver-600/50 bg-silver-600/10'}`} data-testid="vin-check">
             <p className="font-semibold text-white">{result.check.ok ? '✓ Cyfra kontrolna się zgadza' : '✗ Cyfra kontrolna się nie zgadza'}</p>
             <p className="text-sm text-neutral-200">Poz. 9 = <strong className="font-mono">{result.check.value}</strong>, wyliczona = <strong className="font-mono">{result.check.expected}</strong>. {result.check.ok ? 'VIN jest poprawnie zapisany (to nie potwierdza historii auta).' : 'Najczęściej to literówka — porównaj VIN z tabliczką na desce, naklejką na drzwiach i dowodem.'}</p>
           </div>
@@ -152,6 +156,7 @@ export default function VinDecoder({ onDecoded, withRpo = false, prefillFromUrl 
                   {vpic.state === 'loading' ? 'Pobieram…' : 'Pobierz dane z NHTSA vPIC'}
                 </button>
               ) : <p className="mt-2 text-sm text-neutral-400">Najpierw musi się zgadzać rok modelowy (1988–2000).</p>}
+              {vpic.state === 'loading' && <div className="mt-3 space-y-2" role="status" aria-label="Pobieranie danych NHTSA"><Skeleton className="h-4 w-2/3" /><Skeleton className="h-4 w-1/2" /><Skeleton className="h-4 w-3/5" /></div>}
               {vpic.state === 'error' && <p role="alert" className="mt-3 text-sm text-danger-200">{vpic.message}</p>}
               {vpic.state === 'done' && (
                 <div className="mt-3" role="status">
@@ -202,8 +207,8 @@ function VinRpoAndSave({ result }: { result: Extract<VinDecodeResult, { ok: true
     <div className="premium-card min-w-0 p-4 sm:p-5" data-testid="vin-rpo">
       <label htmlFor="vin-rpo-input" className="mb-2 block text-base font-semibold text-white">Dopisz kody RPO z naklejki w schowku <span className="text-sm font-normal text-neutral-400">(opcjonalnie)</span></label>
       <p className="mb-2 text-xs text-neutral-400">Naklejka „Service Parts Identification” — trzyznakowe kody, np. G80 Z71 L31. Oddziel spacją.</p>
-      <input id="vin-rpo-input" type="text" value={rpo} onChange={e => { setRpo(e.target.value.toUpperCase()); setSaved(''); }} placeholder="np. G80 Z71 L31" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
-        className="min-h-12 w-full rounded-2xl border border-white/15 bg-neutral-950 px-4 py-3 font-mono text-base uppercase tracking-wider text-white focus:border-silver-500 focus:outline-none" />
+      <Input mono id="vin-rpo-input" type="text" value={rpo} onChange={e => { setRpo(e.target.value.toUpperCase()); setSaved(''); }} placeholder="np. G80 Z71 L31" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
+        className="min-h-12 px-4 py-3" />
       {decoded && decoded.results.length > 0 && (
         <ul className="mt-3 divide-y divide-white/10 text-sm" data-testid="vin-rpo-results" aria-live="polite">
           {decoded.results.map(r => (
@@ -215,7 +220,7 @@ function VinRpoAndSave({ result }: { result: Extract<VinDecodeResult, { ok: true
           ))}
         </ul>
       )}
-      <button type="button" onClick={save} data-testid="vin-save" className="mt-3 min-h-12 w-full bg-silver-600 px-4 py-3 text-base font-semibold text-neutral-950 transition hover:bg-silver-500 sm:w-auto">Zapisz VIN{rpo.trim() ? ' i RPO' : ''} w „Mój samochód”</button>
+      <Button type="button" onClick={save} data-testid="vin-save" variant="secondary" size="lg" className="mt-3 w-full sm:w-auto">Zapisz VIN{rpo.trim() ? ' i RPO' : ''} w „Mój samochód”</Button>
       {saved && (
         <p role="status" data-testid="vin-save-status" className={`mt-2 text-sm ${saved === 'need-model' ? 'text-silver-200' : 'text-green-200'}`}>
           {saved === 'ok' && <>Zapisano w tej przeglądarce. <Link href="/moj-samochod" className="text-silver-400 underline">Otwórz Mój samochód</Link></>}

@@ -5,6 +5,8 @@ import Breadcrumbs from '../../ui/Breadcrumbs';
 import EntryBadges, { type EntryBadge } from '../../ui/EntryBadges';
 import { CodeGraphic } from '../../ui/CodeGraphic';
 import AffiliateBox from '../../ui/AffiliateBox';
+import { Badge } from '../../../components/ui/badge';
+import { CopyButton } from '../../../components/ui/copy-button';
 import { CODE_FAMILIES } from '@/lib/obd-code-families';
 import { findObdCode, getRelatedObdCodes, OBD_CODES } from '@/lib/obd-codes';
 import { SYMPTOMS } from '@/lib/diagnosis';
@@ -72,7 +74,7 @@ function MissingCode({ code, entryHref }: { code: string; entryHref?: string }) 
       <Breadcrumbs className="mb-4" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { label: code }]} />
       <p className="text-sm uppercase tracking-wide text-silver-400">Kod OBD-II</p>
       <h1 className="mt-1 text-3xl font-bold text-white">{code}</h1>
-      <section className="mt-6 rounded-xl border border-white/10 bg-neutral-900/60 p-5" data-testid="obd-missing">
+      <section className="mt-6 rounded-lg border border-white/10 bg-[#0c1b30] p-5" data-testid="obd-missing">
         {isP0335 ? (
           <>
             <p className="text-neutral-200">P0335 nie występuje w benzynowych GMT400.</p>
@@ -142,8 +144,8 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
       <Breadcrumbs className="mb-4" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { label: item.code }]} />
       <header>
         <p className="text-sm uppercase tracking-wide text-silver-400">Kod OBD-II</p>
-        <h1 className="mt-1 text-3xl font-bold text-white">{item.code} — {item.title}</h1>
-        <section className="mt-4 rounded-2xl border border-silver-600/40 bg-neutral-900/60 p-5" data-testid="obd-verdict" aria-label="Krótka odpowiedź">
+        <div className="mt-1 flex flex-wrap items-center gap-3"><h1 className="text-3xl font-bold text-white"><Badge variant="accent" className="tech-num mr-2 align-middle text-xl font-bold">{item.code}</Badge>— {item.title}</h1><CopyButton text={item.code} label="Kopiuj kod" /></div>
+        <section className="mt-4 rounded-lg border border-white/10 bg-[#0c1b30] p-5" data-testid="obd-verdict" aria-label="Krótka odpowiedź">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-silver-400">Krótka odpowiedź</h2>
           <p className="mt-2 text-lg leading-relaxed text-neutral-100">{item.description}</p>
         </section>
@@ -178,15 +180,15 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
           <h2 className="text-xl text-silver-400">Powiązane kody</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {relatedCodes.map(related => (
-              <li key={related.code} className="rounded-xl border border-white/10 bg-neutral-900/60 p-4">
-                <Link href={`/kody-obd/${related.code.toLowerCase()}`} className="inline-flex min-h-11 items-center font-semibold text-silver-400 underline">{related.code}</Link>
+              <li key={related.code} className="rounded-lg border border-white/10 bg-[#0c1b30] p-4">
+                <Link href={`/kody-obd/${related.code.toLowerCase()}`} aria-label={`Kod ${related.code}`} className="inline-flex min-h-11 items-center"><Badge variant="accent" className="tech-num font-bold">{related.code}</Badge></Link>
                 <p className="mt-1 text-sm text-neutral-300">{related.title}</p>
               </li>
             ))}
           </ul>
         </section>
       )}
-      <section className="mt-8 rounded-xl border border-silver-600/40 bg-neutral-900/60 p-4">
+      <section className="mt-8 rounded-lg border border-white/10 bg-[#0c1b30] p-4">
         <h2 className="text-lg text-silver-400">Powiązane materiały</h2>
         <p className="mt-2 text-neutral-300">Wyszukaj powiązane poradniki i usterki:</p>
         <Link href={`/szukaj?q=${encodeURIComponent(item.relatedSearch)}`} className="mt-2 inline-block min-h-11 rounded bg-silver-600 px-4 py-3 font-semibold text-neutral-950">Szukaj: {item.relatedSearch}</Link>
@@ -196,7 +198,7 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
           <h2 className="text-xl text-silver-400">Powiązane karty i poradniki</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {CODE_FAMILIES[item.familyId].links.map(link => (
-              <li key={link.href} className="rounded-xl border border-white/10 bg-neutral-900/60 p-4">
+              <li key={link.href} className="rounded-lg border border-white/10 bg-[#0c1b30] p-4">
                 <Link href={link.href} className="inline-flex min-h-11 items-center font-semibold text-silver-400 underline">{link.label}</Link>
               </li>
             ))}
@@ -208,7 +210,7 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
           <h2 className="text-xl text-silver-400">Przewodnik krok po kroku dla tego kodu</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {guideLinks.map(link => (
-              <li key={link.href} className="rounded-xl border border-amber-500/30 bg-neutral-900/60 p-4">
+              <li key={link.href} className="rounded-lg border border-white/10 bg-[#0c1b30] p-4">
                 <Link href={link.href} className="inline-flex min-h-11 items-center font-semibold text-amber-200 underline">{link.label}</Link>
               </li>
             ))}
@@ -216,7 +218,7 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
         </section>
       )}
       {(mode06 || hasMode06Monitor(item.code)) && (
-        <section className="mt-8 rounded-xl border border-white/10 bg-neutral-900/60 p-4" data-testid="obd-mode06">
+        <section className="mt-8 rounded-lg border border-white/10 bg-[#0c1b30] p-4" data-testid="obd-mode06">
           <h2 className="text-lg text-silver-400">Mode $06 — próg monitora (1999 5.7 L31)</h2>
           {mode06 ? (
             <p className="mt-2 text-neutral-300">
@@ -232,7 +234,7 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
         </section>
       )}
       {(item.sources?.length || item.notes?.length) ? (
-        <section className="mt-8 rounded-xl border border-white/10 bg-neutral-900/60 p-4" data-testid="obd-sources">
+        <section className="mt-8 rounded-lg border border-white/10 bg-[#0c1b30] p-4" data-testid="obd-sources">
           <h2 className="text-lg text-silver-400">Źródła</h2>
           {item.sources && <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-300">{item.sources.map(src => <li key={src}>{src}</li>)}</ul>}
           {item.notes && item.notes.map(note => <p key={note} className="mt-2 text-sm text-neutral-400">{note}</p>)}
