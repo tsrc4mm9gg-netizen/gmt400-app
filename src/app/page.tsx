@@ -8,7 +8,7 @@ import { RPO_CATALOG } from '../lib/rpo-catalog';
 import { TORQUE_ROWS } from '../lib/torque-gm';
 
 const HOME_TITLE = 'GMT400: Chevrolet Tahoe, Suburban, Silverado i GMC Yukon';
-const HOME_DESCRIPTION = `Polska baza GMT 400: diagnostyka objawów, ${DECISION_GUIDES.length} przewodników, ${OBD_CODES.length} kart OBD, ${RPO_CATALOG.length} kodów RPO, dekoder VIN i momenty dokręcania GM. Znajdź przyczynę usterki.`;
+const HOME_DESCRIPTION = `Polska baza GMT 400 (Tahoe, Suburban, Silverado): diagnostyka objawów, ${DECISION_GUIDES.length} przewodników, ${OBD_CODES.length} kart OBD, ${RPO_CATALOG.length} kodów RPO, dekoder VIN, momenty GM i DIY.`;
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },

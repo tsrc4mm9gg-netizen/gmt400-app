@@ -14,6 +14,8 @@ test('PR8: title i description strony głównej w bezpiecznych długościach', a
   expect(description.length).toBeGreaterThanOrEqual(145);
   expect(description.length).toBeLessThanOrEqual(155);
   expect(description).toContain('GMT 400');
+  expect(description).toContain('Tahoe');
+  expect(description).toContain('Suburban');
   expect(description).toContain('kodów RPO');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
