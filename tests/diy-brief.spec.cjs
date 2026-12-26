@@ -64,3 +64,5 @@ test('inne typy wpisu: bez bloków porady, ale z Źródłami i weryfikacją', as
   await expect(page.locator('#main-content').getByTestId('entry-verify').first()).toBeVisible();
   await expect(page.locator('#main-content').getByTestId('entry-sources').first()).toContainText('Haynes');
 });
+
+// Lokatory zawężone do #main-content: duplikat DOM przy hydratacji pod obciążeniem CI (etap 9).
