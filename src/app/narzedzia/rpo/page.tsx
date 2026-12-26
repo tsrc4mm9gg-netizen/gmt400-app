@@ -5,6 +5,11 @@ import { useVehicleProfile } from '../../VehicleProfileProvider';
 import { ScanButtons, ScanPanel, useStickerScan } from './StickerScan';
 import RpoContentsTile from './RpoContentsTile';
 import EntryBadges from '../../ui/EntryBadges';
+import { Badge } from '../../../components/ui/badge';
+import { Button } from '../../../components/ui/button';
+import { CopyButton } from '../../../components/ui/copy-button';
+import { Input } from '../../../components/ui/input';
+import { StatusNotice } from '../../../components/ui/status-notice';
 import { RPO_AGGREGATOR, RPO_CATALOG, RPO_CATEGORIES, RPO_CONTENTS_NOTE, RPO_DOCS, RPO_VEHICLES, decodeRpo, rpoFit, rpoVehicleFor, type RpoDoc, type RpoEntry, type RpoFit } from '@/lib/rpo-catalog';
 
 const YEARS = Array.from({ length: 13 }, (_, i) => String(1988 + i));
@@ -62,14 +67,15 @@ export default function RpoPage() {
   const fillFromProfile = () => { if (profile?.rpoCodes.length) { setQuery(profile.rpoCodes.join(' ')); setSubmitted({ query: profile.rpoCodes.join(' '), category }); } };
 
   return <div className="mx-auto max-w-4xl space-y-4 p-4">
-    <section className="rounded-xl border p-5">
+    <section className="rounded-lg border border-white/10 bg-[#0c1b30] p-5">
+      <p className="tech-num font-mono text-[11px] tracking-[0.18em] text-[#a9bcd4]">SERVICE PARTS IDENTIFICATION · SPID</p>
       <h1 className="text-2xl font-semibold text-white">Co oznaczają kody RPO?</h1>
       <p className="mt-1 text-sm text-neutral-300">Wklej kody z naklejki <strong>Service Parts Identification</strong> (zwykle w schowku lub na drzwiach), np. <strong>G80 Z71 GU6 L31 M30</strong> — każdy zostanie rozkodowany osobno. Kody możesz też odczytać ze zdjęcia naklejki (ikona aparatu przy polu). Możesz też szukać po nazwie, np. „przełożenie” albo „holowanie”, lub przeglądać kategorię.</p>
       <form onSubmit={event => { event.preventDefault(); setSubmitted({ query, category }); }} className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="min-w-0 sm:col-span-2">
           <label htmlFor="rpo-query" className="mb-1 block text-sm font-medium text-white">Kody RPO lub szukana fraza</label>
           <div className="flex items-stretch gap-2" data-testid="rpo-input-row">
-            <input id="rpo-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="Wpisz kod lub szukaną frazę" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" className="m-0! h-12 min-w-0 flex-1 rounded-lg border px-3 py-2" />
+            <Input mono id="rpo-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="Wpisz kod lub szukaną frazę" autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" className="m-0! h-12 min-w-0 flex-1" />
             <ScanButtons scan={scan} />
           </div>
           <p className="mt-1 text-xs text-neutral-400" data-testid="rpo-scan-privacy">Zdjęcie jest przetwarzane tylko w Twojej przeglądarce.</p>
@@ -78,32 +84,36 @@ export default function RpoPage() {
             onReplace={(from, to) => run(Array.from(new Set(tokensOf(query).map(t => t === from ? to : t))).join(' '))}
             onAdd={code => run(Array.from(new Set([...tokensOf(query), code])).join(' '))} />
         </div>
-        <div className="min-w-0"><label htmlFor="rpo-category" className="mb-1 block text-sm font-medium text-white">Kategoria kodów RPO</label><select id="rpo-category" value={category} onChange={event => setCategory(event.target.value)} className="w-full rounded-lg border px-3 py-2"><option value="">Wszystkie kategorie</option>{RPO_CATEGORIES.map(item => <option key={item} value={item}>{item}</option>)}</select></div>
+        <div className="min-w-0"><label htmlFor="rpo-category" className="mb-1 block text-sm font-medium text-white">Kategoria kodów RPO</label><select id="rpo-category" value={category} onChange={event => setCategory(event.target.value)} className="min-h-11 w-full rounded-md border border-white/15 bg-[#060f1e] px-3 py-2 text-base"><option value="">Wszystkie kategorie</option>{RPO_CATEGORIES.map(item => <option key={item} value={item}>{item}</option>)}</select></div>
         <div className="grid min-w-0 grid-cols-[1fr_6.5rem] gap-3">
-          <div className="min-w-0"><label htmlFor="rpo-vehicle" className="mb-1 block text-sm font-medium text-white">Porównaj z modelem</label><select id="rpo-vehicle" value={vehicle} onChange={event => setVehicleChoice(event.target.value)} className="w-full rounded-lg border px-3 py-2"><option value="">— bez porównania —</option>{RPO_VEHICLES.map(v => <option key={v} value={v}>{v}</option>)}</select></div>
-          <div className="min-w-0"><label htmlFor="rpo-year" className="mb-1 block text-sm font-medium text-white">Rocznik</label><select id="rpo-year" value={year} onChange={event => setYearChoice(event.target.value)} className="w-full rounded-lg border px-3 py-2"><option value="">—</option>{YEARS.map(y => <option key={y} value={y}>{y}</option>)}</select></div>
+          <div className="min-w-0"><label htmlFor="rpo-vehicle" className="mb-1 block text-sm font-medium text-white">Porównaj z modelem</label><select id="rpo-vehicle" value={vehicle} onChange={event => setVehicleChoice(event.target.value)} className="min-h-11 w-full rounded-md border border-white/15 bg-[#060f1e] px-3 py-2 text-base"><option value="">— bez porównania —</option>{RPO_VEHICLES.map(v => <option key={v} value={v}>{v}</option>)}</select></div>
+          <div className="min-w-0"><label htmlFor="rpo-year" className="mb-1 block text-sm font-medium text-white">Rocznik</label><select id="rpo-year" value={year} onChange={event => setYearChoice(event.target.value)} className="min-h-11 w-full rounded-md border border-white/15 bg-[#060f1e] px-3 py-2 text-base"><option value="">—</option>{YEARS.map(y => <option key={y} value={y}>{y}</option>)}</select></div>
         </div>
-        <button type="submit" className="rounded-lg bg-silver-600 px-4 py-2 font-medium text-neutral-950 sm:col-span-2">Sprawdź kody</button>
+        <Button type="submit" variant="primary" className="sm:col-span-2">Sprawdź kody</Button>
       </form>
       <p className="mt-3 text-xs text-neutral-400">Baza: <strong>{RPO_CATALOG.length}</strong> kodów wydrukowanych w dokumentach GM dla GMT400 (Chevrolet C/K, Suburban, Tahoe; GMC Sierra, Suburban, Yukon), lata 1988–2000. Kodów spoza dokumentów nie dopisujemy — pokażemy je jako „nieznany – sprawdź”.</p>
-      {profile && <p className="mt-2 text-sm text-neutral-300">Twoje auto: <Link href="/moj-samochod" className="underline">{profile.brand} {profile.model}{profile.year ? ' ' + profile.year : ''}</Link>{profile.rpoCodes.length > 0 && <> · <button type="button" onClick={fillFromProfile} className="ml-1 inline-flex min-h-11 items-center rounded-full border px-4 py-1 text-sm">Wstaw moje kody RPO ({profile.rpoCodes.length})</button></>}</p>}
+      {profile && <p className="mt-2 text-sm text-neutral-300">Twoje auto: <Link href="/moj-samochod" className="underline">{profile.brand} {profile.model}{profile.year ? ' ' + profile.year : ''}</Link>{profile.rpoCodes.length > 0 && <> · <button type="button" onClick={fillFromProfile} className="ml-1 inline-flex min-h-11 items-center rounded-md border border-white/15 px-4 py-1 text-sm">Wstaw moje kody RPO ({profile.rpoCodes.length})</button></>}</p>}
     </section>
 
     {outcome && outcome.mode !== 'none' && <p className="text-sm text-neutral-300" role="status" data-testid="rpo-count">{outcome.mode === 'decode' ? 'Rozkodowane pozycje' : 'Znaleziono wyników'}: <strong>{outcome.results.length}</strong>{outcome.results.length > LIMIT && ` (pokazano ${LIMIT} — zawęź kategorię lub frazę)`}</p>}
     {outcome?.mode === 'none' && <p className="text-sm text-neutral-300" role="status">Wpisz kody albo wybierz kategorię.</p>}
-    {outcome?.ratioConflict && <p className="rounded-lg border border-danger-600 p-3 text-sm text-danger-200" data-testid="rpo-ratio-conflict">Uwaga: podane kody wskazują różne przełożenia tylnego mostu. Auto ma jedno przełożenie — sprawdź naklejkę jeszcze raz.</p>}
+    {outcome?.ratioConflict && <StatusNotice tone="error" data-testid="rpo-ratio-conflict">Uwaga: podane kody wskazują różne przełożenia tylnego mostu. Auto ma jedno przełożenie — sprawdź naklejkę jeszcze raz.</StatusNotice>}
     {outcome && (outcome.mode === 'search' || outcome.mode === 'browse') && outcome.results.length === 0 && <p className="text-sm text-neutral-300">Brak kodów pasujących do frazy w tej kategorii.</p>}
 
+    {outcome && shown.length > 0 && <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#10243e] px-4 py-2" data-testid="rpo-spid-panel">
+      <p className="tech-num font-mono text-[11px] tracking-[0.18em] text-[#a9bcd4]">GM SERVICE PARTS IDENTIFICATION</p>
+      <CopyButton text={shown.map(i => i.kind === 'entry' ? i.entry.code : i.code).join(' ')} label="Kopiuj listę kodów" />
+    </div>}
     <div ref={resultsRef} className="scroll-mt-4 space-y-3" data-testid="rpo-results">{shown.map((item, index) => item.kind === 'unknown'
-      ? <article key={`u-${item.code}-${index}`} data-testid="rpo-unknown" className="rounded-3xl border p-4 sm:p-5">
-          <p className="text-base font-semibold text-white"><span className="mr-2 font-mono text-lg text-silver-300">{item.code}</span>nieznany – sprawdź</p>
+      ? <article key={`u-${item.code}-${index}`} data-testid="rpo-unknown" className="rounded-lg border border-white/10 bg-[#0c1b30] p-4 sm:p-5">
+          <p className="text-base font-semibold text-white"><Badge variant="danger" className="tech-num mr-2 text-sm font-bold">{item.code}</Badge>nieznany – sprawdź</p>
           <p className="mt-1 text-sm text-neutral-300">{item.hint ?? 'Tego kodu nie ma w dokumentach GM dla GMT400, z których korzystamy. Sprawdź pisownię na naklejce i w instrukcji serwisowej swojego rocznika.'}</p>
-          {item.suggestion && <p className="mt-1 text-sm text-neutral-300">Czy chodziło o <button type="button" className="inline-flex min-h-11 items-center rounded-full border px-3 py-1 font-mono text-sm" onClick={() => { const next = query.toUpperCase().split(/[\s,;|/]+/).map(t => t === item.code ? item.suggestion : t).join(' '); setQuery(next); setSubmitted({ query: next, category }); }}>{item.suggestion}</button>? Na naklejkach i w skanach litera O bywa mylona z zerem, a I z jedynką.</p>}
+          {item.suggestion && <p className="mt-1 text-sm text-neutral-300">Czy chodziło o <button type="button" className="inline-flex min-h-11 items-center rounded-md border border-white/15 px-3 py-1 font-mono text-sm" onClick={() => { const next = query.toUpperCase().split(/[\s,;|/]+/).map(t => t === item.code ? item.suggestion : t).join(' '); setQuery(next); setSubmitted({ query: next, category }); }}>{item.suggestion}</button>? Na naklejkach i w skanach litera O bywa mylona z zerem, a I z jedynką.</p>}
         </article>
       : <RpoCard key={`${item.entry.code}-${index}`} entry={item.entry} vehicle={vehicle || null} year={year ? Number(year) : null} />)}
     </div>
 
-    <section className="rounded-xl border p-5" aria-labelledby="rpo-sources">
+    <section className="rounded-lg border border-white/10 bg-[#0c1b30] p-5" aria-labelledby="rpo-sources">
       <h2 id="rpo-sources" className="text-lg font-semibold text-white">Źródła</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-300">
         <li><strong>GM Service Manual — General Information › RPO Code List</strong> (1998, 1999, 2000; Chevrolet i GMC, także wersje CNG 1997–2000). <a className="underline" href={RPO_DOCS.find(d => d.id === 'SM-1999-Chevrolet')?.url ?? RPO_DOCS[0].url} target="_blank" rel="noopener noreferrer">Przykład: lista RPO 1999</a>.</li>
@@ -127,12 +137,12 @@ function ManualPages({ entry, id }: { entry: RpoEntry; id: string }) {
 function RpoCard({ entry, vehicle, year }: { entry: RpoEntry; vehicle: string | null; year: number | null }) {
   const fit = rpoFit(entry, vehicle, year);
   const contentSources = Array.from(new Map((entry.contents?.groups ?? []).flatMap(g => g.sources).map(doc => [doc.id, doc])).values());
-  return <article className="rounded-3xl border p-4 sm:p-5" data-testid="rpo-result" data-code={entry.code}>
-    <p className="text-base font-medium leading-snug text-white"><span className="mr-2 font-mono text-lg font-bold text-silver-300">{entry.code}</span>{entry.description}</p>
+  return <article className="rounded-lg border border-white/10 bg-[#0c1b30] p-4 sm:p-5" data-testid="rpo-result" data-code={entry.code}>
+    <div className="flex flex-wrap items-start justify-between gap-2"><p className="min-w-0 text-base font-medium leading-snug text-white"><Badge variant="accent" className="tech-num mr-2 text-sm font-bold">{entry.code}</Badge>{entry.description}</p><CopyButton text={entry.code} label={`Kopiuj ${entry.code}`} /></div>
     {entry.hasPolish && <p className="mt-0.5 break-words text-xs text-neutral-400" lang="en" data-testid="rpo-gm-name">GM: {entry.original}</p>}
     <div className="mt-2 flex flex-wrap items-center gap-2">
       <EntryBadges label="Kategoria i status kodu" badges={[{ label: entry.category, tone: 'accent' }, ...(entry.status !== 'verified' ? [{ label: STATUS_LABEL[entry.status], tone: 'warning' as const }] : [])]} />
-      {fit !== 'no-data' && <span data-testid="rpo-fit" data-fit={fit} className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${fit === 'listed' ? 'border-silver-500 text-white' : 'text-neutral-300'}`}>{fit === 'listed' ? '✓ ' : ''}{FIT_LABEL[fit]}</span>}
+      {fit !== 'no-data' && <span data-testid="rpo-fit" data-fit={fit} className={`inline-flex items-center rounded-sm border px-2 py-1 text-xs font-medium ${fit === 'listed' ? 'border-silver-500 text-white' : 'text-neutral-300'}`}>{fit === 'listed' ? '✓ ' : ''}{FIT_LABEL[fit]}</span>}
     </div>
     <RpoContentsTile entry={entry} />
     <details className="mt-1 text-sm" data-testid="rpo-more">
