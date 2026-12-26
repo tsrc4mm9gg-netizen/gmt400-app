@@ -80,5 +80,5 @@ config.testMatch.push('przewodnik-zbiornik-pompa.spec.cjs');
 // Newsletter: formularz Buttondown, nieaktywny bez zmiennej właściciela.
 config.testMatch.push('newsletter.spec.cjs');
 config.testMatch.push('pr4-tools.spec.cjs');
-// pr5-images.spec.cjs: tylko lokalnie — w CI pada na wszystkich shardach mimo zielonego przebiegu lokalnego (optymalizator obrazów/mock Notion); straże HTTP/konsoli pozostałych speców nadal działają.
+config.testMatch.push('pr5-images.spec.cjs');
 module.exports = config;
