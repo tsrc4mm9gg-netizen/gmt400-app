@@ -82,7 +82,7 @@ export default function ModelHero() {
   };
 
   return (
-    <section className="mx-auto w-full max-w-3xl px-4 pt-2 pb-2" aria-label="Wybór modelu">
+    <section className="w-full pt-2 pb-2" aria-label="Wybór modelu">
       <div className="mb-2">
         <h2 className="text-lg font-bold text-white" style={{ margin: 0, fontSize: '1.125rem' }}>Wybierz model</h2>
         <p className="hidden text-xs text-neutral-400 sm:block" style={{ margin: 0, maxWidth: 'none' }}>Przesuń lub użyj strzałek — zawęża usterki, DIY i kody.</p>

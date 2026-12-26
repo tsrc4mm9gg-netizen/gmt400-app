@@ -23,7 +23,7 @@ function AccordionSection({ title, children }: { title: string; children: React.
   const triggerId = `${id}-trigger`;
   const panelId = `${id}-panel`;
   return (
-    <div className="premium-card mx-4 mb-3">
+    <div className="premium-card mb-3">
       <h2 className="m-0 text-base">
         <button
           id={triggerId}
@@ -73,7 +73,7 @@ function HomeHowTo() {
     },
   ];
   return (
-    <section aria-labelledby="home-howto-title" className="premium-paper mx-4 mb-3 rounded-[24px] px-5 py-5 sm:px-6">
+    <section aria-labelledby="home-howto-title" className="premium-paper mb-3 rounded-[24px] px-5 py-5 sm:px-6">
       <h2 id="home-howto-title" className="text-xl font-extrabold tracking-tight" style={{ margin: 0 }}>
         Jak korzystać z encyklopedii
       </h2>
@@ -100,10 +100,10 @@ export default function HomeHero({ obdCount, rpoCount, torqueCount }: { obdCount
   return (
     <div className="w-full pb-28">
       <HomeIntro obdCount={obdCount} rpoCount={rpoCount} torqueCount={torqueCount} />
-      <div className="mx-auto w-full max-w-3xl">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
       <ModelHero />
       {body && (
-        <div data-testid="active-filters" role="region" aria-label="Aktywne filtry" className="mx-4 mb-3 rounded-lg border border-silver-600/30 bg-silver-950/30 px-3 py-2 text-sm text-neutral-300">
+        <div data-testid="active-filters" role="region" aria-label="Aktywne filtry" className="mb-3 rounded-lg border border-silver-600/30 bg-silver-950/30 px-3 py-2 text-sm text-neutral-300">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-neutral-400">Filtr:</span>
             <span className="inline-flex min-h-9 items-center rounded-full bg-silver-600 px-3 font-semibold text-neutral-950">{body.name}</span>
@@ -151,7 +151,7 @@ export default function HomeHero({ obdCount, rpoCount, torqueCount }: { obdCount
       </AccordionSection>
 
 
-      <div className="mx-4 my-6 rounded-xl border border-amber-500/50 bg-amber-950/40 px-4 py-4 text-center">
+      <div className="my-6 rounded-xl border border-amber-500/50 bg-amber-950/40 px-4 py-4 text-center">
         <p className="text-sm text-neutral-300">
           Podoba Ci się GMT400.pl?
         </p>

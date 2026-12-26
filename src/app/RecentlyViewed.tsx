@@ -21,7 +21,7 @@ export default function RecentlyViewed() {
   if (!items.length) return null;
 
   return (
-    <section className="mx-4 mb-6" aria-label="Ostatnio oglądane" data-testid="recently-viewed">
+    <section className="mb-6" aria-label="Ostatnio oglądane" data-testid="recently-viewed">
       <div className="mb-2 flex items-center justify-between gap-3">
         <h2 className="text-lg font-semibold tracking-wide text-silver-300" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Ostatnio oglądane</h2>
         <button type="button" onClick={clearRecent} data-testid="recently-viewed-clear" className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Wyczyść historię</button>

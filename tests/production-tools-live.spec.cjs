@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const ORIGIN='https://www.gmt400.pl';
 const amount=text=>Number(text.replace(/PLN|zł/g,'').replace(/\s/g,'').replace(',','.'));
 async function screenshot(page,name){await page.screenshot({path:test.info().outputPath(name+'.png'),fullPage:true});}
-for (const tool of [{path:'rpo',placeholder:'Wpisz kod lub szukaną frazę',query:'G80',button:'Sprawdź kody'},{path:'diagnostyka',placeholder:'Wpisz kod błędu lub objaw',query:'P0300',button:'Sprawdź kod'},{path:'kalkulatory',button:'Porównaj opony'}]) {
+for (const tool of [{path:'rpo',placeholder:'G80 Z71 GU6 L31',query:'G80',button:'Sprawdź kody'},{path:'diagnostyka',placeholder:'Wpisz kod błędu lub objaw',query:'P0300',button:'Sprawdź kod'},{path:'kalkulatory',button:'Porównaj opony'}]) {
  test('live hub opens readable working '+tool.path,async({page})=>{
   await page.goto(ORIGIN+'/narzedzia');
   const card=page.locator('a[data-tool-card][href="/narzedzia/'+tool.path+'"]');

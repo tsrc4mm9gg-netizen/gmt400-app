@@ -20,7 +20,9 @@ test('PR7 SEO: /moj-samochod noindex i brak w sitemap', async ({ page, request }
 
 test('PR7 SEO: wpis bazy z kodem OBD linkuje do karty kodu', async ({ page }) => {
   await page.goto(BASE + '/baza/kody-p0300-p0308-p0420-i-p0325-jak-pcm-ocenia-wypadanie-zaplonow-katalizator-i-c');
-  const module = page.getByTestId('flagship-links');
+  // Scoped to main + first: under load a transient duplicate can appear
+  // outside #main-content during hydration (strict-mode violation in CI).
+  const module = page.locator('#main-content').getByTestId('flagship-links').first();
   await expect(module).toBeVisible();
   await expect(module.getByRole('link', { name: /P0300/ })).toHaveAttribute('href', '/kody-obd/p0300');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

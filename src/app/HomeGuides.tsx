@@ -10,7 +10,7 @@ import EntryBadges from './ui/EntryBadges';
  */
 export default function HomeGuides({ obdCount }: { obdCount: number }) {
   return (
-    <section aria-labelledby="home-guides-title" data-testid="home-guides" className="premium-card mx-4 mb-3 px-4 py-5 sm:px-6">
+    <section aria-labelledby="home-guides-title" data-testid="home-guides" className="premium-card mb-3 px-4 py-5 sm:px-6">
       <p className="text-xs font-bold uppercase tracking-[0.22em] text-silver-400" style={{ margin: 0 }}>
         Drzewka decyzyjne
       </p>

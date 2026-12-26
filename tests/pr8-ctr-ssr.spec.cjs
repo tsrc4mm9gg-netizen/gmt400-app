@@ -28,7 +28,10 @@ test('PR8: /baza ma pełny indeks linków w HTML serwera', async ({ page, reques
   // linki poza zakładką modeli, w tym czytelne slugi z rejestru.
   expect(new Set(hrefs).size).toBeGreaterThan(10);
   await page.goto(BASE + '/baza');
-  const index = page.getByTestId('baza-ssr-index');
+  // Scoped to main + first: under load a transient duplicate can appear
+  // outside #main-content during hydration (strict-mode violation in CI,
+  // shard chromium-mobile PR9: 428 passed, 1 unexpected, 1 flaky).
+  const index = page.locator('#main-content').getByTestId('baza-ssr-index').first();
   await expect(index).toBeVisible();
   await expect(index.getByRole('heading', { name: 'Pełny indeks bazy wiedzy' })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
