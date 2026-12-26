@@ -4,6 +4,8 @@ import HomeHero from './HomeHero';
 import JsonLd from './ui/JsonLd';
 import { OBD_CODES } from '../lib/obd-codes';
 import { DECISION_GUIDES } from '../lib/guide-index';
+import { RPO_CATALOG } from '../lib/rpo-catalog';
+import { TORQUE_ROWS } from '../lib/torque-gm';
 
 export const metadata: Metadata = {
   title: { absolute: 'GMT400: Tahoe, Suburban, Silverado 1988–2000 — usterki, VIN, poradniki' },
@@ -31,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'GMT400', url: 'https://www.gmt400.pl/', inLanguage: 'pl-PL', potentialAction: { '@type': 'SearchAction', target: 'https://www.gmt400.pl/szukaj?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} />
-      <HomeHero obdCount={OBD_CODES.length} />
+      <HomeHero obdCount={OBD_CODES.length} rpoCount={RPO_CATALOG.length} torqueCount={TORQUE_ROWS.length} />
     </>
   );
 }

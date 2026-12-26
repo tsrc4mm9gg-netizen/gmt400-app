@@ -157,7 +157,7 @@ export default function SearchWithSuggestions() {
       onSubmit={handleSubmit}
       onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) { setShowSuggestions(false); setSelectedIndex(-1); } }}
       role="search"
-      className="relative px-4 pb-4"
+      className="relative"
     >
       <label htmlFor="home-search" className="sr-only">Szukaj w encyklopedii GMT400</label>
       <p id="home-search-hint" className="sr-only">Kod OBD, objaw, część albo model. Strzałki wybierają podpowiedź, Enter otwiera, Escape zamyka podpowiedzi.</p>
@@ -183,9 +183,9 @@ export default function SearchWithSuggestions() {
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
-          className="min-h-14 min-w-0 flex-1 rounded-xl border-2 border-silver-600 bg-neutral-900 px-4 text-lg text-white placeholder:text-neutral-500 focus:border-silver-400 focus:outline-none focus:ring-2 focus:ring-silver-400/50"
+          className="min-h-14 min-w-0 flex-1 rounded-[8px] border border-silver-600 bg-neutral-900 px-4 text-lg text-white placeholder:text-neutral-500 focus:border-silver-400 focus:outline-none focus:ring-2 focus:ring-silver-400/50"
         />
-        <button type="submit" className={`min-h-14 shrink-0 rounded-xl bg-silver-600 px-5 text-lg font-bold text-neutral-950 shadow-lg shadow-silver-600/30 transition hover:bg-silver-500 ${focusRing}`}>
+        <button type="submit" className={`min-h-14 shrink-0 rounded-[8px] bg-[#ffb340] px-5 text-lg font-bold text-neutral-950 shadow-lg shadow-silver-600/30 transition hover:bg-silver-500 ${focusRing}`}>
           Szukaj
         </button>
       </div>
@@ -193,7 +193,7 @@ export default function SearchWithSuggestions() {
       {panelOpen && (
         <div
           ref={suggestionsRef}
-          className="absolute left-4 right-4 top-full z-50 mt-1 max-h-80 overflow-auto rounded-2xl border border-silver-500/30 bg-neutral-950 shadow-2xl shadow-black/50"
+          className="absolute left-0 right-0 top-full z-50 mt-1 max-h-80 overflow-auto rounded-2xl border border-silver-500/30 bg-neutral-950 shadow-2xl shadow-black/50"
         >
           {flatRows.length === 0 ? (
             <div data-testid="home-search-empty" className="px-4 py-4">
