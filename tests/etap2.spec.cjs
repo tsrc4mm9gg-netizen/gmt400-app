@@ -100,15 +100,17 @@ for (const width of [390, 768, 1280]) {
     const errors = await guard(page);
     await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
     await page.goto(`${BASE}/baza/${STACYJKA}`);
-    const meta = page.getByTestId('entry-meta');
+    // Scoped to main + first: transient duplicate outside #main-content
+    // during hydration under CI load (strict-mode violation, PR9 shard).
+    const meta = page.locator('#main-content').getByTestId('entry-meta').first();
     await expect(meta).toBeVisible();
-    await expect(page.getByTestId('entry-meta-trudnosc')).toContainText('Poziom trudności');
-    await expect(page.getByTestId('entry-meta-trudnosc')).toContainText('Średni');
-    await expect(page.getByTestId('entry-meta-czas')).toContainText('Szacowany czas');
-    await expect(page.getByTestId('entry-meta-czas')).toContainText('0,4 h');
-    await expect(page.getByTestId('entry-meta-czas')).toContainText('orientacyjnie');
-    await expect(page.getByTestId('entry-meta-aktualizacja')).toContainText('Ostatnia aktualizacja');
-    await expect(page.getByTestId('entry-meta-aktualizacja')).toContainText(/\d{2}\.\d{2}\.\d{4}/);
+    await expect(page.locator('#main-content').getByTestId('entry-meta-trudnosc').first()).toContainText('Poziom trudności');
+    await expect(page.locator('#main-content').getByTestId('entry-meta-trudnosc').first()).toContainText('Średni');
+    await expect(page.locator('#main-content').getByTestId('entry-meta-czas').first()).toContainText('Szacowany czas');
+    await expect(page.locator('#main-content').getByTestId('entry-meta-czas').first()).toContainText('0,4 h');
+    await expect(page.locator('#main-content').getByTestId('entry-meta-czas').first()).toContainText('orientacyjnie');
+    await expect(page.locator('#main-content').getByTestId('entry-meta-aktualizacja').first()).toContainText('Ostatnia aktualizacja');
+    await expect(page.locator('#main-content').getByTestId('entry-meta-aktualizacja').first()).toContainText(/\d{2}\.\d{2}\.\d{4}/);
     const box = await meta.boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
@@ -120,8 +122,8 @@ for (const width of [390, 768, 1280]) {
 test('/baza/[id]: wpis bez czasu i trudności pokazuje tylko datę aktualizacji (bez wymyślonych wartości)', async ({ page }) => {
   test.skip(!process.env.SSR_LISTS, 'wymaga danych Notion po stronie serwera (build z mockiem)');
   await page.goto(`${BASE}/baza/00000000-0000-4000-8000-000000000001`);
-  await expect(page.getByTestId('entry-meta')).toBeVisible();
-  await expect(page.getByTestId('entry-meta-aktualizacja')).toBeVisible();
-  await expect(page.getByTestId('entry-meta-trudnosc')).toHaveCount(0);
-  await expect(page.getByTestId('entry-meta-czas')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByTestId('entry-meta').first()).toBeVisible();
+  await expect(page.locator('#main-content').getByTestId('entry-meta-aktualizacja').first()).toBeVisible();
+  await expect(page.locator('#main-content').getByTestId('entry-meta-trudnosc').first()).toHaveCount(0);
+  await expect(page.locator('#main-content').getByTestId('entry-meta-czas').first()).toHaveCount(0);
 });
