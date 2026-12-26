@@ -29,38 +29,38 @@ test.describe('DIY: kafelek z obrazkiem z danych', () => {
 test('procedura z uwagami: blok bezpieczeństwa na górze, źródło i weryfikacja w manualu', async ({ page }) => {
   const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await page.goto(`${BASE}/baza/${SIR}`);
-  const safety = page.getByTestId('diy-safety');
+  const safety = page.locator('#main-content').getByTestId('diy-safety').first();
   await expect(safety).toBeVisible();
   await expect(safety).toContainText('wyłączyć układ SIR przed pracami');
   // blok uwag jest nad treścią wpisu (Opis)
   const [sy, oy] = await Promise.all([safety.boundingBox(), page.getByRole('heading', { name: 'Opis', exact: true }).boundingBox()]);
   expect(sy.y).toBeLessThan(oy.y);
   // brak danych o narzędziach → brak pustej checklisty, tylko subtelna informacja
-  await expect(page.getByTestId('diy-checklist')).toHaveCount(0);
-  await expect(page.getByTestId('diy-no-list')).toContainText('Brak listy narzędzi i części');
-  const verify = page.getByTestId('entry-verify');
+  await expect(page.locator('#main-content').getByTestId('diy-checklist')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByTestId('diy-no-list').first()).toContainText('Brak listy narzędzi i części');
+  const verify = page.locator('#main-content').getByTestId('entry-verify').first();
   await expect(verify.getByRole('heading', { name: 'Sprawdź w swoim aucie / manualu' })).toBeVisible();
-  await expect(page.getByTestId('entry-sources')).toContainText('Haynes, Chevrolet & GMC Pick-ups 1988–98');
+  await expect(page.locator('#main-content').getByTestId('entry-sources').first()).toContainText('Haynes, Chevrolet & GMC Pick-ups 1988–98');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
 
 test('procedura z blokami Notion: checklista narzędzi i części', async ({ page }) => {
   await page.goto(`${BASE}/baza/${HEADLIGHT}`);
-  const list = page.getByTestId('diy-checklist');
+  const list = page.locator('#main-content').getByTestId('diy-checklist').first();
   await expect(list).toBeVisible();
-  await expect(page.getByTestId('diy-tools')).toContainText('klucz 10 mm');
-  await expect(page.getByTestId('diy-tools')).toContainText('zestaw nasadek 1/4');
-  await expect(page.getByTestId('diy-parts')).toContainText('żarówka H4 (komplet)');
-  await expect(page.getByTestId('diy-no-list')).toHaveCount(0);
-  await expect(page.getByTestId('diy-safety')).toContainText('Żarówki halogenowe są pod ciśnieniem');
+  await expect(page.locator('#main-content').getByTestId('diy-tools').first()).toContainText('klucz 10 mm');
+  await expect(page.locator('#main-content').getByTestId('diy-tools').first()).toContainText('zestaw nasadek 1/4');
+  await expect(page.locator('#main-content').getByTestId('diy-parts').first()).toContainText('żarówka H4 (komplet)');
+  await expect(page.locator('#main-content').getByTestId('diy-no-list')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByTestId('diy-safety').first()).toContainText('Żarówki halogenowe są pod ciśnieniem');
 });
 
 test('inne typy wpisu: bez bloków porady, ale z Źródłami i weryfikacją', async ({ page }) => {
   await page.goto(`${BASE}/baza/${TIRES}`);
-  await expect(page.getByTestId('diy-safety')).toHaveCount(0);
-  await expect(page.getByTestId('diy-checklist')).toHaveCount(0);
-  await expect(page.getByTestId('diy-no-list')).toHaveCount(0);
-  await expect(page.getByTestId('entry-verify')).toBeVisible();
-  await expect(page.getByTestId('entry-sources')).toContainText('Haynes');
+  await expect(page.locator('#main-content').getByTestId('diy-safety')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByTestId('diy-checklist')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByTestId('diy-no-list')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByTestId('entry-verify').first()).toBeVisible();
+  await expect(page.locator('#main-content').getByTestId('entry-sources').first()).toContainText('Haynes');
 });
