@@ -20,6 +20,11 @@ test('accepts files without credential patterns', () => {
   assert.equal(result.status, 0);
 });
 
+test('accepts Polish slugs containing przycisk- (false positive sk-)', () => {
+  const result = run({ 'redirects.json': '"destination": "/baza/naped-4x4-przycisk-nie-przelacza-skrzynia-rozdzielcza"\n' });
+  assert.equal(result.status, 0);
+});
+
 test('rejects an OpenAI-style key', () => {
   const result = run({ 'unsafe.txt': 'const key = "sk-abcdefghijklmnopqrstuvwxyz123456";\n' });
   assert.equal(result.status, 1);

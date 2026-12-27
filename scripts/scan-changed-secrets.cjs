@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 
 const patterns = [
-  /sk-[A-Za-z0-9_-]{20,}/,
+  /(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}/,
   /ghp_[A-Za-z0-9]{36,}/,
   /github_pat_[A-Za-z0-9_]{20,}/,
   /xox[baprs]-[A-Za-z0-9-]{10,}/,
@@ -19,6 +19,8 @@ for (const file of changed) {
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) continue;
   // public/ocr/ = dołączone pliki tesseract.js (WASM osadzony jako base64, fałszywe trafienia wzorców)
   if (/(^|\/)(package-lock\.json|public\/ocr\/|\.next\/|node_modules\/)/.test(file)) continue;
+  // test skanera zawiera celowe fikstury wzorców, nie prawdziwe sekrety
+  if (/(^|\/)tests\/secret-scanner\.test\.cjs$/.test(file)) continue;
   const lines = fs.readFileSync(file, 'utf8').split('\n');
   lines.forEach((line, index) => {
     for (const pattern of patterns) {

@@ -47,7 +47,8 @@ describe('pokrycie aktywnych wpisów bazy', () => {
     const replaced = new Set(superseded.filter(r => r.source.startsWith('/baza/')).map(r => r.source.slice(6)));
     const active = slugs.filter(entry => !replaced.has(entry.slug));
     const counts = active.map(entry => flagshipLinksForEntry(entry.slug, '').length);
-    expect(active.length).toBe(330);
+    // 330 aktywnych przed etapem 10; 4 cienkie wpisy przekierowane 308.
+    expect(active.length).toBe(326);
     expect(counts.every(count => count <= 3)).toBe(true);
     expect(counts.filter(count => count > 0).length).toBeGreaterThanOrEqual(50);
   });
