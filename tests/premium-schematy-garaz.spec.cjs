@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:3100';
 const noHScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-test('schematy: karty premium, odznaki, źródło paper, dialog ≥44 px', async ({ page }) => {
+test('schematy: karty premium, odznaki, źródło paper, rysunki CAD inline', async ({ page }) => {
   await page.goto(BASE + '/schematy');
   const card = page.getByTestId('schematic-card').first();
   await expect(card).toBeVisible();
@@ -16,19 +16,13 @@ test('schematy: karty premium, odznaki, źródło paper, dialog ≥44 px', async
   expect((await source.getByRole('link').boundingBox()).height).toBeGreaterThanOrEqual(43.5);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 
-  const open = page.getByRole('button', { name: /^Otwórz schemat na pełnym ekranie:/ }).first();
-  await open.scrollIntoViewIfNeeded();
-  await open.click();
-  const dialog = page.getByTestId('schematic-dialog');
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByText('100%')).toBeVisible();
-  for (const name of ['Pomniejsz', 'Powiększ', 'Dopasuj do ekranu', 'Zamknij schemat']) {
-    const box = await dialog.getByRole('button', { name }).boundingBox();
-    expect(box.width, name).toBeGreaterThanOrEqual(43.5);
-    expect(box.height, name).toBeGreaterThanOrEqual(43.5);
-  }
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
+  // Etap 18: wszystkie 16 schematów to inline rysunki CAD — stary
+  // SchematicViewer z dialogiem pełnego ekranu nie jest już używany.
+  await expect(page.locator('figure[data-testid^="cad-"]')).toHaveCount(16);
+  await expect(page.getByRole('button', { name: /^Otwórz schemat na pełnym ekranie:/ })).toHaveCount(0);
+  const cad = page.locator('figure[data-testid^="cad-"]').first();
+  await cad.scrollIntoViewIfNeeded();
+  await expect(cad.locator('svg')).toBeVisible();
 });
 
 test('moj-samochod: pusty stan z następnym krokiem', async ({ page }) => {
