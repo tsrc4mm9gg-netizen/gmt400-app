@@ -154,7 +154,7 @@ const L = {
   kierownica: { href: '/poradniki/kierownica-zawieszenie', label: 'Przewodnik: kierownica i zawieszenie' },
   gdzie: { href: '/poradniki/gdzie-kupic', label: 'Przewodnik: gdzie kupić części' },
   zamiennosc: { href: '/poradniki/zamiennosc', label: 'Przewodnik: zamienność części' },
-  bezpieczniki: { href: '/schematy/bezpieczniki', label: 'Bezpieczniki — pełne tabele' },
+  bezpieczniki: { href: '/schematy', label: 'Bezpieczniki — pełne tabele' },
   rpo: { href: '/narzedzia/rpo', label: 'Dekoder RPO (AU0, AU3)' },
   vin: { href: '/vin', label: 'Dekoder VIN' },
 };

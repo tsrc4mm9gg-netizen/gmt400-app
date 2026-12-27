@@ -61,7 +61,7 @@ describe('przewodnik Elektryka i masy — drzewko decyzyjne', () => {
     const hrefs = Object.values(ELEKTRYKA_NODES).flatMap(n => (n.links ?? []).map(l => l.href));
     for (const href of [
       '/poradniki/rozruch-ladowanie',
-      '/schematy/bezpieczniki',
+      '/schematy',
       '/poradniki/swiatla-4hi',
       '/poradniki/wnetrze',
       '/poradniki/drzwi',

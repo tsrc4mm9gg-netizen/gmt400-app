@@ -97,7 +97,7 @@ export default function TipsTricksGuidePage() {
             ['/poradniki/gdzie-kupic', 'Gdzie kupić części'],
             ['/poradniki/korozja-progow', 'Przewodnik: korozja progów'],
             ['/poradniki/felgi-opony', 'Przewodnik: felgi i opony'],
-            ['/schematy/bezpieczniki', 'Bezpieczniki'],
+            ['/schematy', 'Bezpieczniki'],
             ['/kody-obd', 'Kody błędów'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/narzedzia/rpo', 'Dekoder RPO'],

@@ -157,12 +157,12 @@ const L = {
   hamulce: { href: '/poradniki/hamulce-abs', label: 'Przewodnik: hamulce i ABS' },
   chlodzenie: { href: '/poradniki/chlodzenie', label: 'Przewodnik: chłodzenie' },
   pcm: { href: '/poradniki/pcm-0411', label: 'Przewodnik: swap PCM 0411' },
-  bezpieczniki: { href: '/schematy/bezpieczniki', label: 'Bezpieczniki — pełne tabele' },
+  bezpieczniki: { href: '/schematy', label: 'Bezpieczniki — pełne tabele' },
   rpo: { href: '/narzedzia/rpo', label: 'Dekoder RPO' },
   vin: { href: '/vin', label: 'Dekoder VIN' },
   momenty: { href: '/momenty-dokrecania', label: 'Momenty dokręcania' },
   pojemnosci: { href: '/pojemnosci', label: 'Pojemności i płyny' },
-  przeglad: { href: '/dla-wlasciciela/przeglady', label: 'Przeglądy — dla właściciela' },
+  przeglad: { href: '/przeglady', label: 'Harmonogram przeglądów' },
 };
 
 export const TIPS_START = 'E0';

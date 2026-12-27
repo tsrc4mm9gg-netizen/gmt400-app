@@ -76,7 +76,7 @@ export default function TempomatGuidePage() {
             ['/poradniki/drac-vssb', 'Przewodnik: DRAC/VSSB'],
             ['/poradniki/historia-wersje-konwersje', 'Przewodnik: historia i konwersje'],
             ['/poradniki/wycieraczki', 'Przewodnik: wycieraczki'],
-            ['/schematy/bezpieczniki', 'Bezpieczniki'],
+            ['/schematy', 'Bezpieczniki'],
             ['/kody-obd', 'Kody OBD'],
             ['/kody-obd/p0571', 'Kod P0571'],
             ['/diy/wymiana-wlacznika-stop', 'DIY: włącznik stopu'],

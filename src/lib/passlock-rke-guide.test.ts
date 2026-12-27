@@ -91,7 +91,7 @@ describe('przewodnik Passlock + RKE/BCM — drzewko decyzyjne', () => {
       '/poradniki/paliwo-csfi',
       '/poradniki/pcm-0411',
       '/poradniki/drzwi',
-      '/schematy/bezpieczniki',
+      '/schematy',
       '/diagnoza',
       '/narzedzia/rpo',
     ]) {

@@ -163,8 +163,8 @@ const FORUM = 'Forum gmt400.com, wątek „4 Hi Headlight Mod” (opinie i opis 
 const PRAWO = 'Przepisy PL (informacja ogólna, nie porada prawna): Prawo o ruchu drogowym art. 51 oraz rozporządzenie o warunkach technicznych pojazdów (t.j. Dz.U. 2024 poz. 502), § 10 i załącznik nr 6 — źródła wtórne w sekcji Źródła strony';
 const L = {
   swiatlaEu: { href: '/dla-wlasciciela/swiatla-eu', label: 'Światła europejskie i badanie' },
-  homologacja: { href: '/dla-wlasciciela/homologacja', label: 'Homologacja i przegląd' },
-  przeglady: { href: '/dla-wlasciciela/przeglady', label: 'Przeglądy i badanie techniczne' },
+  homologacja: { href: '/dla-wlasciciela/import', label: 'Import i badanie techniczne' },
+  przeglady: { href: '/przeglady', label: 'Harmonogram przeglądów' },
   rozruch: { href: '/poradniki/rozruch-ladowanie', label: 'Przewodnik: rozruch i ładowanie' },
   gdzieKupic: { href: '/poradniki/gdzie-kupic', label: 'Przewodnik: gdzie kupić części' },
   zamiennosc: { href: '/poradniki/zamiennosc', label: 'Przewodnik: zamienność części' },

@@ -101,7 +101,7 @@ export const ELEKTRYKA_NODES: Record<string, GuideNode> = {
     links: [
       { href: '/poradniki/rozruch-ladowanie', label: 'Przewodnik: rozruch i ładowanie' },
       { href: '/diagnoza', label: 'Diagnoza objawów' },
-      { href: '/schematy/bezpieczniki', label: 'Bezpieczniki' },
+      { href: '/schematy', label: 'Bezpieczniki' },
     ],
     answers: [
       { label: 'Wskazówki szaleją / licznik gaśnie lub kłamie', next: 'A1' },
@@ -192,7 +192,7 @@ export const ELEKTRYKA_NODES: Record<string, GuideNode> = {
         'Fusible link potrafi wyglądać dobrze, a być przerwany w środku albo miękki i rozciągnięty pod izolacją.',
       ] },
     ],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }],
     answers: [
       { label: 'Bezpieczniki, przekaźniki i fusible links', next: 'C7' },
       { label: 'Wiązki, złącza i przetarcia', next: 'C8' },
@@ -365,7 +365,7 @@ export const ELEKTRYKA_NODES: Record<string, GuideNode> = {
     ],
     partIds: ['zarowki-licznika'],
     toolNames: ['Multimetr cyfrowy (mV DC)', 'Próbnik napięcia (test light)'],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }, { href: '/kody-obd', label: 'Kody OBD' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }, { href: '/kody-obd', label: 'Kody OBD' }],
     answers: [
       { label: 'Plan: szalone wskazówki', next: 'R1' },
       { label: 'Plan: regeneracja / wymiana licznika', next: 'R3' },
@@ -408,7 +408,7 @@ export const ELEKTRYKA_NODES: Record<string, GuideNode> = {
       ] },
     ],
     toolNames: ['Multimetr cyfrowy (mV DC)', 'Cęgi prądowe DC (mA–A)'],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }],
     answers: [
       { label: 'Plan: pobór spoczynkowy', next: 'R4' },
       { label: 'Winny obwód znaleziony: wiązki i złącza', next: 'C8' },
@@ -429,7 +429,7 @@ export const ELEKTRYKA_NODES: Record<string, GuideNode> = {
     ],
     partIds: ['fusible-link'],
     toolNames: ['Multimetr cyfrowy (mV DC)', 'Próbnik napięcia (test light)'],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }],
     answers: [
       { label: 'Plan: martwy obwód', next: 'R5' },
       { label: 'Wiązki i przetarcia', next: 'C8' },
@@ -554,7 +554,7 @@ export const ELEKTRYKA_NODES: Record<string, GuideNode> = {
     ],
     partIds: ['sruby-side-post'],
     toolNames: ['Multimetr cyfrowy (mV DC)', 'Cęgi prądowe DC (mA–A)'],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }, { href: '/poradniki/rozruch-ladowanie', label: 'Przewodnik: rozruch i ładowanie' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }, { href: '/poradniki/rozruch-ladowanie', label: 'Przewodnik: rozruch i ładowanie' }],
     answers: [{ label: 'Wróć do startu', next: 'S' }],
     sources: [SRC_DRAW],
   },
@@ -570,7 +570,7 @@ export const ELEKTRYKA_NODES: Record<string, GuideNode> = {
       ] },
     ],
     partIds: ['fusible-link', 'koncowki-oczkowe'],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }],
     answers: [{ label: 'Wróć do startu', next: 'S' }],
     sources: [SRC_DROP],
   },

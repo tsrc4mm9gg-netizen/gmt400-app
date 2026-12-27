@@ -90,7 +90,7 @@ export default function Swiatla4HiGuidePage() {
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {[
             ['/dla-wlasciciela/swiatla-eu', 'Światła europejskie i badanie'],
-            ['/dla-wlasciciela/homologacja', 'Homologacja i przegląd'],
+            ['/dla-wlasciciela/import', 'Import i badanie techniczne'],
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
             ['/poradniki/gdzie-kupic', 'Przewodnik: gdzie kupić części'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność części'],

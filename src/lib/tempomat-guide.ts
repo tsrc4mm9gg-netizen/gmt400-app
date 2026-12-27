@@ -104,7 +104,7 @@ export const TEMPOMAT_NODES: Record<string, GuideNode> = {
     ],
     links: [
       { href: '/diagnoza', label: 'Diagnoza objawów' },
-      { href: '/schematy/bezpieczniki', label: 'Bezpieczniki' },
+      { href: '/schematy', label: 'Bezpieczniki' },
       { href: '/kody-obd', label: 'Kody OBD' },
       { href: '/narzedzia/rpo', label: 'Dekoder RPO (K34)' },
     ],
@@ -132,7 +132,7 @@ export const TEMPOMAT_NODES: Record<string, GuideNode> = {
       ] },
       { heading: 'Najczęstsze przyczyny z tabel i forum', body: ['Spalony bezpiecznik CRUISE/BRAKE/STOP-HAZ, włącznik stopu (kontakt tempomatu martwy mimo świecących świateł stop), połamane przewody manetki w rocznikach do ok. 1994, brak sygnału VSS. Moduł stepper psuje się rzadziej, niż się go wymienia.'] },
     ],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }, { href: '/diy/wymiana-wlacznika-stop', label: 'DIY: wymiana włącznika stopu' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }, { href: '/diy/wymiana-wlacznika-stop', label: 'DIY: wymiana włącznika stopu' }],
     answers: [
       { label: 'Test drogowy krok po kroku (system check)', next: 'C1' },
       { label: 'Bezpieczniki, zasilanie i masa modułu', next: 'C2' },
@@ -368,7 +368,7 @@ export const TEMPOMAT_NODES: Record<string, GuideNode> = {
     ],
     partIds: ['bezpieczniki'],
     toolNames: ['Próbnik napięcia (test light) 12 V'],
-    links: [{ href: '/schematy/bezpieczniki', label: 'Bezpieczniki' }, { href: '/poradniki/elektryka-masy', label: 'Przewodnik: elektryka i masy' }],
+    links: [{ href: '/schematy', label: 'Bezpieczniki' }, { href: '/poradniki/elektryka-masy', label: 'Przewodnik: elektryka i masy' }],
     answers: [
       { label: 'Zasilanie i masa dobre — manetka', next: 'C3' },
       { label: 'Zasilanie dobre — włącznik stopu', next: 'C4' },

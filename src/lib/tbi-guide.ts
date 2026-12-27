@@ -148,7 +148,7 @@ const L = {
   tuning: { href: '/poradniki/tuning', label: 'Przewodnik: tuning' },
   gdzie: { href: '/poradniki/gdzie-kupic', label: 'Przewodnik: gdzie kupić części' },
   zamiennosc: { href: '/poradniki/zamiennosc', label: 'Przewodnik: zamienność części' },
-  bezpieczniki: { href: '/schematy/bezpieczniki', label: 'Bezpieczniki — pełne tabele' },
+  bezpieczniki: { href: '/schematy', label: 'Bezpieczniki — pełne tabele' },
   rpo: { href: '/narzedzia/rpo', label: 'Dekoder RPO' },
   vin: { href: '/vin', label: 'Dekoder VIN' },
 };

@@ -158,12 +158,12 @@ export function TypographicTile({ icon, big, small }: { icon: CategoryIconName; 
   return (
     <div
       data-testid="typographic-tile"
-      className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-silver-600/30 bg-[var(--card-gradient)] p-6 text-center"
+      className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#0c1b30] p-6 text-center"
     >
       <IconTile name={icon} />
-      <span className="break-words text-4xl font-bold tracking-tight text-white sm:text-5xl">{big}</span>
+      <span className="tech-num break-words font-mono text-4xl font-bold tracking-tight text-white tabular-nums sm:text-5xl">{big}</span>
       <span className="text-sm text-neutral-300">{small}</span>
-      <span className="text-xs text-neutral-500">Brak zdjęcia o potwierdzonej licencji w repo — grafika do zweryfikowania.</span>
+      <span className="tech-num font-mono text-[11px] font-bold tracking-[0.18em] text-[#a9bcd4]">KARTA TECHNICZNA GMT400</span>
     </div>
   );
 }

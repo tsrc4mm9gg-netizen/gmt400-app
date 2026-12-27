@@ -105,7 +105,7 @@ export default function PasslockRkeGuidePage() {
             ['/poradniki/paliwo-csfi', 'Przewodnik: paliwo CSFI'],
             ['/poradniki/pcm-0411', 'Przewodnik: PCM 0411'],
             ['/poradniki/drzwi', 'Przewodnik: drzwi'],
-            ['/schematy/bezpieczniki', 'Bezpieczniki'],
+            ['/schematy', 'Bezpieczniki'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/narzedzia/rpo', 'Dekoder RPO'],
             ['/poradniki/gdzie-kupic', 'Gdzie kupić części'],

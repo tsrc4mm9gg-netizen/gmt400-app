@@ -99,7 +99,7 @@ export default function TbiGuidePage() {
             ['/poradniki/tuning', 'Przewodnik: tuning'],
             ['/poradniki/zamiennosc', 'Przewodnik: zamienność'],
             ['/poradniki/gdzie-kupic', 'Gdzie kupić części'],
-            ['/schematy/bezpieczniki', 'Bezpieczniki'],
+            ['/schematy', 'Bezpieczniki'],
             ['/diagnoza', 'Diagnoza objawów'],
             ['/narzedzia/rpo', 'Dekoder RPO'],
           ].map(([href, label]) => (

@@ -80,7 +80,7 @@ describe('przewodnik Tips & tricks — drzewko decyzyjne', () => {
       '/poradniki/gdzie-kupic',
       '/poradniki/korozja-progow',
       '/poradniki/felgi-opony',
-      '/schematy/bezpieczniki',
+      '/schematy',
       '/kody-obd',
       '/diagnoza',
       '/narzedzia/rpo',

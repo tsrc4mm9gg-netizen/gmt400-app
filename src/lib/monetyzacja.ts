@@ -54,18 +54,6 @@ export const CHECKLIST_SECTIONS = [
   },
 ] as const;
 
-export const PAID_PACK = {
-  title: 'Pełny pakiet PDF — w przygotowaniu',
-  badge: 'Wkrótce',
-  priceNote: 'Planowana cena 19–39 zł za pakiet. Sprzedaż ruszy dopiero po uruchomieniu płatności — dziś nic nie kupisz i nic nie płacisz.',
-  items: [
-    'Kompletna checklista oględzin do wydruku z tabelami i polami na notatki.',
-    '„Pierwsze 30 dni” z listą części, płynów i momentów dokręcania.',
-    'Jednostronicowe drzewko „auto nie odpala” do garażu.',
-    'Aktualizacje pakietu w cenie zakupu.',
-  ],
-} as const;
-
 export const NEWSLETTER = {
   title: 'Newsletter „GMT400 po polsku”',
   frequency: 'Jeden e-mail w miesiącu. Bez spamu, bez sprzedaży adresów.',
