@@ -83,7 +83,7 @@ export default function BuyerChecklist() {
 
       <section id="procedury" aria-labelledby="h-procedury" className="premium-paper scroll-mt-20 rounded-3xl p-4 sm:p-5" data-testid="buyer-procedures">
         <h2 id="h-procedury" className="text-xl font-bold">Procedury i opłaty w Polsce</h2>
-        <p className="mt-2 text-sm leading-6 text-[#33475e]">Kwot i procedur nie powtarzamy tutaj — aktualne opłaty z datami i linkami do przepisów są w poradnikach poniżej.</p>
+        <p className="mt-2 text-sm leading-6 text-neutral-300">Kwot i procedur nie powtarzamy tutaj — aktualne opłaty z datami i linkami do przepisów są w poradnikach poniżej.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {BUYER_PL_LINKS.map(([href, label]) => <Link key={href} href={href} className={paperChip}>{label} →</Link>)}
         </div>

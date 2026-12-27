@@ -278,7 +278,7 @@ export default function MyCar() {
         {!profile && (
           <div data-testid="my-car-empty" className="premium-paper mt-6 min-w-0 rounded-3xl p-4 sm:p-6">
             <h2 className="text-xl font-semibold">Dodaj swoje auto</h2>
-            <p className="mt-1 text-[#24384f]">Nie masz jeszcze zapisanego auta. Wystarczy model i rocznik – VIN jest opcjonalny. Uzupełnij formularz poniżej, a materiały dopasujemy do Twojego auta.</p>
+            <p className="mt-1 text-neutral-300">Nie masz jeszcze zapisanego auta. Wystarczy model i rocznik – VIN jest opcjonalny. Uzupełnij formularz poniżej, a materiały dopasujemy do Twojego auta.</p>
             <p className="mt-3 flex flex-wrap gap-2">
               <Link href="/modele" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Przeglądaj modele</Link>
               <Link href="/schematy" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Zobacz schematy</Link>
@@ -305,8 +305,8 @@ export default function MyCar() {
 
 function PrivacyNote() {
   return (
-    <p data-testid="my-car-privacy" className="premium-paper mt-6 min-w-0 rounded-3xl p-4 text-sm text-[#24384f] sm:p-5">
-      <strong className="text-[#0b1c30]">Prywatność:</strong> auta (także VIN) zapisujemy tylko na tym urządzeniu, w pamięci tej przeglądarki — bez konta i bez wysyłania na nasz serwer. VIN dekodujemy w przeglądarce; do bazy NHTSA trafia tylko wtedy, gdy sam klikniesz pobranie danych lub historii w dekoderze. Wyczyszczenie danych witryny usuwa zapisane auta.
+    <p data-testid="my-car-privacy" className="premium-paper mt-6 min-w-0 rounded-3xl p-4 text-sm text-neutral-300 sm:p-5">
+      <strong className="text-neutral-100">Prywatność:</strong> auta (także VIN) zapisujemy tylko na tym urządzeniu, w pamięci tej przeglądarki — bez konta i bez wysyłania na nasz serwer. VIN dekodujemy w przeglądarce; do bazy NHTSA trafia tylko wtedy, gdy sam klikniesz pobranie danych lub historii w dekoderze. Wyczyszczenie danych witryny usuwa zapisane auta.
     </p>
   );
 }

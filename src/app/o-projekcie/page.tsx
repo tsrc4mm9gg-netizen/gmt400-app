@@ -169,12 +169,12 @@ export default function OProjekciePage() {
         <h2 id="o-projekcie-zasady" className="text-xl font-bold">
           Zasady projektu
         </h2>
-        <ul className="mt-3 list-inside list-disc space-y-2 leading-6 text-[#33475e] marker:text-[#b96f04]">
+        <ul className="mt-3 list-inside list-disc space-y-2 leading-6 text-neutral-300 marker:text-[#b96f04]">
           {PROJECT_RULES.map(rule => (
             <li key={rule}>{rule}</li>
           ))}
         </ul>
-        <p className="mt-4 leading-6 text-[#33475e]">
+        <p className="mt-4 leading-6 text-neutral-300">
           Masz pytanie, poprawkę albo pomysł na przewodnik?{' '}
           <Link
             href="/kontakt"

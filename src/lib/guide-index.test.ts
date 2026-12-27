@@ -11,9 +11,9 @@ import {
 } from './guide-index';
 
 describe('indeks przewodników decyzyjnych', () => {
-  it('ma 49 przewodników o unikalnych slugach, każdy z istniejącą stroną', () => {
-    expect(DECISION_GUIDES).toHaveLength(49);
-    expect(new Set(DECISION_GUIDES.map(g => g.slug)).size).toBe(49);
+  it('ma 51 przewodników o unikalnych slugach, każdy z istniejącą stroną', () => {
+    expect(DECISION_GUIDES).toHaveLength(51);
+    expect(new Set(DECISION_GUIDES.map(g => g.slug)).size).toBe(51);
     for (const guide of DECISION_GUIDES) {
       expect(guideHref(guide)).toBe(`/poradniki/${guide.slug}`);
       expect(
@@ -44,9 +44,9 @@ describe('indeks przewodników decyzyjnych', () => {
     expect(searchGuides('miękki pedał').map(g => g.slug)).toContain('hamulce-abs');
     expect(searchGuides('miekki pedal').map(g => g.slug)).toContain('hamulce-abs');
     expect(searchGuides('P0300').map(g => g.slug)).toContain('zaplon');
-    expect(searchGuides('korozja').map(g => g.slug)).toEqual(['korozja-progow']);
+    expect(searchGuides('korozja').map(g => g.slug)).toEqual(['korozja-progow', 'korozja-ramy-przewodow']);
     expect(searchGuides('zzzzbrak')).toEqual([]);
-    expect(searchGuides('')).toHaveLength(49);
+    expect(searchGuides('')).toHaveLength(51);
   });
 
   it('filtr kategorii zawęża wyniki wyszukiwania', () => {

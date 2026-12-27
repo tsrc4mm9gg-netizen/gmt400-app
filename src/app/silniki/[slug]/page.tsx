@@ -141,7 +141,7 @@ export default async function EngineCardPage({ params }: Props) {
         {mech.length > 0 && (
           <div className="mt-5" data-testid="engine-mech">
             <h2 className="text-lg font-semibold">Dane mechaniczne (instrukcja GM 1998)</h2>
-            <p className="mt-1 text-sm text-[#33475e]">
+            <p className="mt-1 text-sm text-neutral-300">
               Wybrane dane ogólne z tabel „Engine Mechanical Specifications” dla rocznika 1998 —
               w innych latach mogą się różnić.
             </p>
@@ -163,13 +163,13 @@ export default async function EngineCardPage({ params }: Props) {
                 </details>
               ))}
             </div>
-            <p className="mt-2 text-xs text-[#44586e]">Źródło: {MECH_SOURCE} (strony przy silniku).</p>
+            <p className="mt-2 text-xs text-neutral-400">Źródło: {MECH_SOURCE} (strony przy silniku).</p>
           </div>
         )}
         {mechEarly.length > 0 && (
           <div className="mt-5" data-testid="engine-mech-early">
             <h2 className="text-lg font-semibold">Dane mechaniczne (manuale GM 1988 / 1994)</h2>
-            <p className="mt-1 text-sm text-[#33475e]">
+            <p className="mt-1 text-sm text-neutral-300">
               Wybrane dane ogólne z tabel „Engine Specifications” — w innych latach mogą się różnić.
             </p>
             <div className="mt-3 space-y-2">
@@ -190,7 +190,7 @@ export default async function EngineCardPage({ params }: Props) {
                 </details>
               ))}
             </div>
-            <p className="mt-2 text-xs text-[#44586e]">Źródło: {MECH_EARLY_SOURCE}.</p>
+            <p className="mt-2 text-xs text-neutral-400">Źródło: {MECH_EARLY_SOURCE}.</p>
           </div>
         )}
       </section>
@@ -302,7 +302,7 @@ export default async function EngineCardPage({ params }: Props) {
       <section aria-labelledby="rozpoznanie-title" className="rounded-xl border border-white/10 bg-[var(--surface)] mt-8 p-4 sm:p-6">
         <SectionHeading id="rozpoznanie-title" icon="vin">Jak rozpoznać ten silnik</SectionHeading>
         <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-neutral-200">{card.recognition}</p>
-        <p className="mt-2 text-sm leading-relaxed text-[#33475e]">
+        <p className="mt-2 text-sm leading-relaxed text-neutral-300">
           Kod RPO znajdziesz na naklejce Service Parts Identification w schowku. Znaczenie kodów:{' '}
           <Link href="/narzedzia/rpo" className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[var(--surface-strong)] px-3 font-semibold text-neutral-100 hover:border-amber-400/50">dekoder RPO</Link>{' '}
           <Link href="/vin" className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[var(--surface-strong)] px-3 font-semibold text-neutral-100 hover:border-amber-400/50">dekoder VIN</Link>

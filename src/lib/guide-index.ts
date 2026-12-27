@@ -19,11 +19,11 @@ export interface GuideCategory {
 }
 
 export const GUIDE_CATEGORIES: GuideCategory[] = [
-  { id: 'silnik-i-osprzet', label: 'Silnik i osprzęt', description: 'Zapłon, paliwo CSFI i TBI, chłodzenie, EGR, EVAP, diesel 6.5 i uszczelki — od objawu i pomiaru do przyczyny.' },
+  { id: 'silnik-i-osprzet', label: 'Silnik i osprzęt', description: 'Zapłon, paliwo CSFI i TBI, LPG, chłodzenie, EGR, EVAP, diesel 6.5 i uszczelki — od objawu i pomiaru do przyczyny.' },
   { id: 'skrzynia-i-naped', label: 'Skrzynia i napęd', description: 'Skrzynie 700R4/4L60-E/4L80-E i manuale, napęd 4x4 NP241/NP243 i NVG 246 oraz tylny most z blokadą G80.' },
   { id: 'hamulce-kierownica-kola', label: 'Hamulce, kierownica i koła', description: 'Pedał hamulca i ABS, luz w kierownicy, zawieszenie i geometria oraz dobór felg i opon.' },
   { id: 'elektryka-i-elektronika', label: 'Elektryka i elektronika', description: 'Rozruch i ładowanie, masy, Passlock i piloty, skaner, sterowniki, licznik, światła, wycieraczki, tempomat oraz szyby i zamki.' },
-  { id: 'nadwozie-i-wnetrze', label: 'Nadwozie i wnętrze', description: 'Drzwi, deska i tapicerka, ogrzewanie i klimatyzacja oraz korozja progów.' },
+  { id: 'nadwozie-i-wnetrze', label: 'Nadwozie i wnętrze', description: 'Drzwi, deska i tapicerka, ogrzewanie i klimatyzacja oraz korozja progów, ramy i przewodów.' },
   { id: 'modyfikacje-czesci-zakupy', label: 'Modyfikacje, części i zakupy', description: 'Tuning i LS swap bez mitów, zamienność części, zakup w Polsce, historia i wersje oraz triki właściciela.' },
 ];
 
@@ -292,6 +292,16 @@ export const DECISION_GUIDES: DecisionGuide[] = [
     slug: 'generacje-elektryki', title: 'Generacje elektryki 1988–2000', treeTitle: 'Generacje elektryki GMT400 — drzewko decyzyjne',
     description: '1988–1994 kontra przejściowy 1995 kontra 1996–2000: ALDL, pin 9, OBD-II VPW, deska 1995, TBI kontra Vortec, poduszki, Passlock i pułapki zamienności części.',
     scope: '1988–1994 · 1995 · 1996–2000', badgeLabel: 'Zakres przewodnika Generacje elektryki', category: 'elektryka-i-elektronika', keywords: 'rocznik 1995 przejściowy aldl obd2 deska tbi vortec generacje elektryka zamienność',
+  },
+  {
+    slug: 'korozja-ramy-przewodow', title: 'Korozja ramy i przewodów', treeTitle: 'Korozja ramy, kabiny i przewodów — przewodnik warsztatowy',
+    description: 'Praktyka warsztatowa: rama nad mostem, wieszaki resorów, mocowania kabiny, gniazda drążków skrętnych, progi, narożniki, core support oraz przewody hamulcowe i paliwowe wzdłuż lewej podłużnicy. Tabela oględzin i zasady konserwacji.',
+    scope: 'Rama · kabina · przewody', badgeLabel: 'Zakres przewodnika korozji ramy i przewodów', category: 'nadwozie-i-wnetrze', keywords: 'korozja rdza rama progi narożniki cab corners core support przewody hamulcowe paliwowe konserwacja wosk baranek oględziny',
+  },
+  {
+    slug: 'lpg-tbi-vortec', title: 'LPG: TBI vs Vortec', treeTitle: 'LPG w GMT400: TBI vs Vortec — przewodnik warsztatowy',
+    description: 'Praktyka warsztatowa: architektura TBI 1988–1995 kontra Vortec CSFI/MPFI 1996–2000, zapłon, korekty STFT/LTFT, P0171/P0174/P0300, pompa paliwa i diagnostyka najpierw na benzynie. Bez marek instalacji.',
+    scope: 'TBI · Vortec · LPG', badgeLabel: 'Zakres przewodnika LPG TBI Vortec', category: 'silnik-i-osprzet', keywords: 'lpg gaz instalacja gazowa tbi vortec csfi mpfi stft ltft p0171 p0174 p0300 zapłon pompa paliwa reduktor sekwencja mikser',
   },
 ];
 

@@ -151,7 +151,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
 
         <section aria-labelledby="summary-title" data-testid="guide-summary" className="premium-paper rounded-3xl p-5 sm:p-6">
           <h2 id="summary-title" className="text-xl font-semibold">W skrócie</h2>
-          <ul className="mt-3 list-disc space-y-3 pl-5 leading-7 text-[#0b1c30] marker:text-[#b96f04]">{guide.summary.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          <ul className="mt-3 list-disc space-y-3 pl-5 leading-7 text-neutral-100 marker:text-[#b96f04]">{guide.summary.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </section>
 
         <p className="premium-card mt-4 p-4 text-sm leading-6 text-neutral-300">

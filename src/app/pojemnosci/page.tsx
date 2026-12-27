@@ -23,7 +23,7 @@ function amazonSearch(query: string) {
 
 function Sources({ src, dark = false }: { src: Cite[]; dark?: boolean }) {
   return (
-    <span className={`text-xs ${dark ? 'text-[#44586e]' : 'text-neutral-500'}`}>
+    <span className={`text-xs ${dark ? 'text-neutral-400' : 'text-neutral-400'}`}>
       {src.map((s, i) => (
         <span key={s.doc + s.page} title={GM_DOCS[s.doc]}>{i > 0 ? '; ' : ''}{s.doc} {s.page}</span>
       ))}
@@ -33,7 +33,7 @@ function Sources({ src, dark = false }: { src: Cite[]; dark?: boolean }) {
 
 const th = 'p-2 text-left font-medium text-silver-400';
 const thPaper = 'p-2.5 text-left font-semibold text-[#ffd98a] sm:p-3';
-const tdPaper = 'p-2.5 align-top text-[#0b1c30] sm:p-3';
+const tdPaper = 'p-2.5 align-top text-neutral-200 sm:p-3';
 const td = 'p-2 align-top';
 
 function extractPartNumber(part: string): string | null {
@@ -115,18 +115,18 @@ export default function PojemnosciPage() {
       {CAPACITY_GROUPS.map(g => (
         <section key={g.id} id={g.id} className="premium-paper mt-8 scroll-mt-20 rounded-3xl p-4 sm:p-6">
           <h2 className="text-xl font-semibold">{g.title}</h2>
-          {g.intro && <p className="mt-1 text-sm text-[#33475e]">{g.intro}</p>}
-          <div className="mt-3 overflow-x-auto rounded-2xl border border-[#0b1c30]/20 bg-white">
+          {g.intro && <p className="mt-1 text-sm text-neutral-300">{g.intro}</p>}
+          <div className="mt-3 overflow-x-auto rounded-lg border border-white/10 bg-[#0c1b30]">
             <table className="w-full min-w-[560px] text-left text-sm">
               <caption className="sr-only">{g.title}: pozycja, wariant, lata, pojemność i źródło</caption>
               <thead className="bg-[#0e2138]"><tr><th scope="col" className={thPaper}>Pozycja</th><th scope="col" className={thPaper}>Wariant</th><th scope="col" className={thPaper}>Lata</th><th scope="col" className={thPaper}>Pojemność</th><th scope="col" className={thPaper}>Źródło</th></tr></thead>
               <tbody>
                 {g.rows.map(r => (
-                  <tr key={r.item + r.variant + r.years} className="border-t border-[#0b1c30]/15">
+                  <tr key={r.item + r.variant + r.years} className="border-t border-white/10">
                     <th scope="row" className={`${tdPaper} break-words font-semibold`}>{r.item}</th>
                     <td className={`${tdPaper} break-words`}>{r.variant}</td>
                     <td className={`${tdPaper} whitespace-nowrap`}>{r.years}</td>
-                    <td className={`${tdPaper} whitespace-nowrap font-semibold`}>{r.value}{r.note && <span className="block whitespace-normal text-xs font-normal text-[#44586e]">{r.note}</span>}</td>
+                    <td className={`${tdPaper} whitespace-nowrap font-semibold`}>{r.value}{r.note && <span className="block whitespace-normal text-xs font-normal text-neutral-400">{r.note}</span>}</td>
                     <td className={tdPaper}><Sources src={r.src} dark /></td>
                   </tr>
                 ))}
@@ -139,14 +139,14 @@ export default function PojemnosciPage() {
       <section id="plyny" className="mt-8 scroll-mt-20">
         <div className="premium-paper rounded-3xl p-4 sm:p-6">
         <h2 className="text-xl font-semibold">Specyfikacje płynów i smarów</h2>
-        <p className="mt-1 text-sm text-[#33475e]">Numery GM to oryginalne opakowania z epoki — dziś kupisz odpowiednik o tej samej specyfikacji. <strong>Kliknij nazwę, aby wyszukać na Amazonie.</strong></p>
-        <div className="mt-3 overflow-x-auto rounded-2xl border border-[#0b1c30]/20 bg-white">
+        <p className="mt-1 text-sm text-neutral-300">Numery GM to oryginalne opakowania z epoki — dziś kupisz odpowiednik o tej samej specyfikacji. <strong>Kliknij nazwę, aby wyszukać na Amazonie.</strong></p>
+        <div className="mt-3 overflow-x-auto rounded-lg border border-white/10 bg-[#0c1b30]">
           <table className="w-full min-w-[520px] text-left text-sm">
             <caption className="sr-only">Specyfikacje płynów i smarów: układ, lata, specyfikacja i źródło</caption>
             <thead className="bg-[#0e2138]"><tr><th scope="col" className={thPaper}>Układ</th><th scope="col" className={thPaper}>Lata</th><th scope="col" className={thPaper}>Specyfikacja</th><th scope="col" className={thPaper}>Źródło</th></tr></thead>
             <tbody>
               {FLUID_SPECS.map(r => (
-                <tr key={r.item + r.years} className="border-t border-[#0b1c30]/15">
+                <tr key={r.item + r.years} className="border-t border-white/10">
                   <th scope="row" className={`${tdPaper} break-words font-semibold`}>{r.item}</th>
                   <td className={`${tdPaper} whitespace-nowrap`}>{r.years}</td>
                   <td className={`${tdPaper} break-words`}>{r.spec}</td>

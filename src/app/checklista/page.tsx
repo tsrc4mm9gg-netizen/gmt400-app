@@ -26,6 +26,10 @@ export default function ChecklistaPage() {
           <Link href="/poradniki/zakup-w-polsce" className="text-amber-300 underline-offset-4 hover:underline">
             przewodnik zakupu w Polsce
           </Link>
+          . Korozję ramy, kabiny i przewodów rozkłada na czynniki pierwsze{' '}
+          <Link href="/poradniki/korozja-ramy-przewodow" className="text-amber-300 underline-offset-4 hover:underline">
+            przewodnik korozji ramy i przewodów
+          </Link>
           .
         </p>
         <a

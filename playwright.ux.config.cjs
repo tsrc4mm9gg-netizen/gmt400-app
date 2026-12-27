@@ -89,4 +89,5 @@ config.testMatch.push('pr10-thin-redirects.spec.cjs');
 config.testMatch.push('pr12-audit-critical-fixes.spec.cjs');
 config.testMatch.push('pr13-guides.spec.cjs');
 config.testMatch.push('pr14-schematics.spec.cjs');
+config.testMatch.push('pr15-dark-workshop.spec.cjs');
 module.exports = config;

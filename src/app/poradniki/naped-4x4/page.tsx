@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { WorkshopNotice } from '../../../components/ui/workshop-notice';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   NAPED_GRAPHICS,
@@ -126,7 +127,7 @@ export default function NapedGuidePage() {
           <p><strong className="text-neutral-100">Gdzie występował.</strong> NVG 246 oznaczony kodem RPO <span className="tech-num">NP8</span> z trybem AUTO występuje w GMT400 od 1998 roku (materiały serwisu; manual GM 1999 tom 1, rozdział Transfer Case – NVG 246-NP8, s. 4-270–4-366). Przycisk AUTO na desce odróżnia go od NP243 (przyciski bez AUTO) i NP241 (dźwignia). Dokładnej listy nadwozi manual nie podaje — rozstrzyga kod NP8 na naklejce SPID i tabliczka reduktora.</p>
           <p><strong className="text-neutral-100">Tryby.</strong> 2HI, Auto 4WD, 4HI i 4LO; w AUTO moduł TCCM dozuje docisk sprzęgła wielopłytkowego na podstawie różnicy prędkości wałów przedniego i tylnego (s. 4-326–4-327, 4-365).</p>
           <p><strong className="text-neutral-100">Płyn — tylko Automatic Transfer Case Fluid GM <span className="tech-num">12378396</span>, ok. 2,3 l.</strong> Manual rozróżnia wprost: skrzynki ręczne Dexron III, automatyczna NVG 246 wyłącznie płyn 12378396 (tom 1, s. 0-44, 4-270). Dexron III nie jest zamiennikiem — sprzęgło AUTO pracuje na charakterystyce tarcia tego płynu; mechanizmu chemicznego manual nie opisuje, więc nie zgadujemy zamienników. Korki tylko aluminiowe i bez udaru: stalowy korek niszczy magnezową obudowę korozją (s. 4-354).</p>
-          <p><strong className="text-neutral-100">Obudowa magnezowa i „pump rub”.</strong> W manualu GM 1999 nie ma opisu przecierania obudowy przez pompę oleju — jedyna uwaga o magnezie dotyczy korozji od stalowych korków. Temat pump rub znamy z literatury warsztatowej późniejszych roczników, bez źródła GM dla GMT400 1998–2000 oznaczamy go jako niezweryfikowany: praktycznie kontroluj poziom płynu i tylną połówkę obudowy pod kątem wycieku przy każdym serwisie, a ubytek płynu bez widocznego wycieku traktuj jako powód do oględzin, nie do dolewania w nieskończoność.</p>
+          <p><strong className="text-neutral-100">Obudowa magnezowa.</strong> Manual GM 1999 ostrzega przed stalowymi korkami w magnezowej obudowie (korozja, s. 4-354). Warsztatowy temat przetarcia obudowy przez pompę oleju (pump rub) opisuje osobny blok praktyki warsztatowej na dole tego przewodnika.</p>
           <p><strong className="text-neutral-100">TCCM.</strong> Moduł pod deską rozdzielczą, mocowany dwiema śrubami do wspornika na wzmocnieniu deski, moment 8 N·m; kalibracja jest powiązana z VIN — przełożenie mostu, skrzynia, opony i silnik (s. 4-363, 4-365).</p>
           <p>Porównanie reduktorów: <Link href="/poradniki/naped-4x4-np241-np243" className="font-semibold text-amber-300 underline underline-offset-2">NP241/NP243 przed 246</Link>; generacje sterowania 4WD: <Link href="/poradniki/generacje-elektryki" className="font-semibold text-amber-300 underline underline-offset-2">generacje elektryki 1988–2000</Link>.</p>
         </div>
@@ -227,6 +228,19 @@ export default function NapedGuidePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+
+      <section aria-labelledby="np246-pump-rub" className="mt-10" data-testid="np246-pump-rub">
+        <h2 id="np246-pump-rub" className="text-2xl font-semibold">NP246: przetarcie obudowy przez pompę oleju (pump rub)</h2>
+        <WorkshopNotice className="mt-4">
+          <p className="m-0">W manualu GM 1999 nie ma opisu pump rub — jedyna uwaga o magnezowej obudowie dotyczy korozji od stalowych korków. Poniższy mechanizm znamy z praktyki warsztatowej przy reduktorach tej rodziny; dla GMT400 1998–2000 oznaczamy go jako doświadczenie eksploatacyjne, nie procedurę producenta.</p>
+        </WorkshopNotice>
+        <div className="mt-4 space-y-4 rounded-lg border border-white/10 bg-[#0c1b30] p-4 text-sm leading-relaxed text-neutral-300 sm:p-5">
+          <p><strong className="text-neutral-100">Mechanizm.</strong> Pompa oleju reduktora jest ustalana wypustami w magnezowej tylnej połowie obudowy. Z czasem wypusty zużywają się i pompa zaczyna pracować w gnieździe, przecierając ściankę obudowy aż do mikropęknięć i wycieku. To zużycie mechaniczne, nie wada płynu — ale jazda na niskim poziomie płynu przyspiesza każdy problem reduktora.</p>
+          <p><strong className="text-neutral-100">Objawy.</strong> Pocenie się albo wyciek niebieskiego płynu AutoTrak II z górnej części tylnej obudowy, ubytek płynu bez śladu na uszczelniaczach wałów i korkach oraz mokry nalot, który wraca po umyciu obudowy. Ubytek płynu bez widocznego wycieku traktuj jako powód do oględzin tylnej połówki, nie do dolewania w nieskończoność.</p>
+          <p><strong className="text-neutral-100">Profilaktyka.</strong> Przy każdym serwisie kontroluj poziom płynu i tylną obudowę. Gdy reduktor jest rozbierany z innego powodu, obejrzyj wypusty ustalające pompę i gniazdo w obudowie pod kątem wyrobienia; warsztaty stosują wzmocnienia ustalenia pompy przy remoncie. Numerów części zamiennych tu nie podajemy — dobór wymaga weryfikacji po numerze reduktora i roczniku, a obudowa przetarta na wylot zwykle kwalifikuje się do wymiany albo regeneracji u specjalisty.</p>
+        </div>
       </section>
 
       <div className="mt-10">
