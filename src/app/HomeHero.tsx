@@ -147,7 +147,6 @@ export default function HomeHero({ obdCount, rpoCount, torqueCount }: { obdCount
         <CategoryGrid />
         <HomeQuickLinks />
         <HomeSearch />
-        <HomeFAQ />
       </AccordionSection>
 
 
@@ -166,6 +165,8 @@ export default function HomeHero({ obdCount, rpoCount, torqueCount }: { obdCount
         </a>
         <p className="mt-2 text-xs text-neutral-500">Pomaga utrzymać stronę</p>
       </div>
+
+      <HomeFAQ />
       </div>
     </div>
   );
