@@ -329,7 +329,7 @@ function FlowRunnerInner({ flow }: { flow: Flow }) {
                     aria-pressed={active}
                     data-testid={`flow-fact-${req.key}-${o.id}`}
                     onClick={() => updateFact(req.key, o.id)}
-                    className={`min-h-11 rounded-full border px-3 py-1 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${active ? 'border-amber-400 bg-amber-400 text-neutral-950' : 'border-white/20 bg-neutral-950 text-neutral-100 hover:border-silver-500'}`}
+                    className={`min-h-11 rounded-full border px-3 py-1 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${active ? 'border-silver-400 bg-silver-400 text-neutral-950' : 'border-white/20 bg-neutral-950 text-neutral-100 hover:border-silver-500'}`}
                   >
                     {o.label}
                   </button>
