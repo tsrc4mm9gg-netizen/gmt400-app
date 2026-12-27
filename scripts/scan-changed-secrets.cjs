@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 
 const patterns = [
-  /sk-[A-Za-z0-9_-]{20,}/,
+  /(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}/,
   /ghp_[A-Za-z0-9]{36,}/,
   /github_pat_[A-Za-z0-9_]{20,}/,
   /xox[baprs]-[A-Za-z0-9-]{10,}/,
