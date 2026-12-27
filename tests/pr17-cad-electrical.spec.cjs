@@ -6,7 +6,9 @@ const noHScroll = page => page.evaluate(() => document.documentElement.scrollWid
 
 test('pr17: rysunki CAD elektryczne, dane bez zmian, bez overflow', async ({ page }) => {
   const errors = [];
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  // Jak ux-key-paths: „Failed to load resource” to m.in. /_vercel/insights/script.js
+  // (404 poza Vercel, także w CI) — nie błąd strony.
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   page.on('pageerror', e => errors.push(String(e)));
   const resp = await page.goto(BASE + '/schematy');
   expect(resp.status()).toBe(200);
