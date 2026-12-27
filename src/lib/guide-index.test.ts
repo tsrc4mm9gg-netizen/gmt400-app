@@ -11,9 +11,9 @@ import {
 } from './guide-index';
 
 describe('indeks przewodników decyzyjnych', () => {
-  it('ma 47 przewodników o unikalnych slugach, każdy z istniejącą stroną', () => {
-    expect(DECISION_GUIDES).toHaveLength(47);
-    expect(new Set(DECISION_GUIDES.map(g => g.slug)).size).toBe(47);
+  it('ma 49 przewodników o unikalnych slugach, każdy z istniejącą stroną', () => {
+    expect(DECISION_GUIDES).toHaveLength(49);
+    expect(new Set(DECISION_GUIDES.map(g => g.slug)).size).toBe(49);
     for (const guide of DECISION_GUIDES) {
       expect(guideHref(guide)).toBe(`/poradniki/${guide.slug}`);
       expect(
@@ -46,12 +46,12 @@ describe('indeks przewodników decyzyjnych', () => {
     expect(searchGuides('P0300').map(g => g.slug)).toContain('zaplon');
     expect(searchGuides('korozja').map(g => g.slug)).toEqual(['korozja-progow']);
     expect(searchGuides('zzzzbrak')).toEqual([]);
-    expect(searchGuides('')).toHaveLength(47);
+    expect(searchGuides('')).toHaveLength(49);
   });
 
   it('filtr kategorii zawęża wyniki wyszukiwania', () => {
     const naped = searchGuides('', 'skrzynia-i-naped');
-    expect(naped.map(g => g.slug).sort()).toEqual(['holowanie-14-bolt', 'naped-4x4', 'naped-4x4-np241-np243', 'skrzynia-4l60e', 'skrzynie-swapy', 'tylny-most']);
+    expect(naped.map(g => g.slug).sort()).toEqual(['holowanie-14-bolt', 'naped-4x4', 'naped-4x4-np241-np243', 'skrzynia-4l60e', 'skrzynia-4l80e', 'skrzynie-swapy', 'tylny-most']);
     expect(searchGuides('skrzynia', 'silnik-i-osprzet').map(g => g.slug)).not.toContain('skrzynia-4l60e');
   });
 });

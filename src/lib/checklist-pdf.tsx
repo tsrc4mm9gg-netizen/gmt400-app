@@ -70,7 +70,7 @@ function ChecklistDocument() {
           </View>
         ))}
         <Text style={styles.footer}>
-          Więcej: gmt400.pl/poradniki — 47 przewodników decyzyjnych, kody OBD i dekoder VIN/RPO.
+          Więcej: gmt400.pl/poradniki — 49 przewodników decyzyjnych, kody OBD i dekoder VIN/RPO.
         </Text>
       </Page>
     </Document>

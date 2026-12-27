@@ -283,6 +283,16 @@ export const DECISION_GUIDES: DecisionGuide[] = [
     description: 'Moduł pompy i sender, wskazówka poziomu i P0461–P0463, wycieki przy baku, wlew i przewody, pasy 13 N·m, opuszczanie baku albo paka, czyszczenie zbiornika.',
     scope: 'P0461 · moduł · bak 98–166,6 l', badgeLabel: 'Zakres przewodnika Zbiornik i pompa paliwa', category: 'silnik-i-osprzet', keywords: 'zbiornik bak pompa paliwa modul sender wskazowka poziomu p0461 p0462 p0463 wlew pasy sitko strainer opuszczanie baku paka',
   },
+  {
+    slug: 'skrzynia-4l80e', title: 'Skrzynia 4L80-E', treeTitle: 'Skrzynia 4L80-E — drzewko decyzyjne',
+    description: 'Cięższy automat MT1: identyfikacja kontra 4L60-E, DEXRON-III 7,3 l z miski, tylko 2. bieg w trybie awaryjnym, solenoidy, TCC i kody P07xx/P18xx z manuala GM 1999.',
+    scope: 'MT1 · 2500/3500', badgeLabel: 'Zakres przewodnika Skrzynia 4L80-E', category: 'skrzynia-i-naped', keywords: '4l80e 4l80-e mt1 automat diesel 7.4 tcc solenoid atf tylko drugi bieg',
+  },
+  {
+    slug: 'generacje-elektryki', title: 'Generacje elektryki 1988–2000', treeTitle: 'Generacje elektryki GMT400 — drzewko decyzyjne',
+    description: '1988–1994 kontra przejściowy 1995 kontra 1996–2000: ALDL, pin 9, OBD-II VPW, deska 1995, TBI kontra Vortec, poduszki, Passlock i pułapki zamienności części.',
+    scope: '1988–1994 · 1995 · 1996–2000', badgeLabel: 'Zakres przewodnika Generacje elektryki', category: 'elektryka-i-elektronika', keywords: 'rocznik 1995 przejściowy aldl obd2 deska tbi vortec generacje elektryka zamienność',
+  },
 ];
 
 export const guideHref = (guide: DecisionGuide) => `/poradniki/${guide.slug}`;
