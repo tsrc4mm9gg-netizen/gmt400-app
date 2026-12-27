@@ -5,10 +5,11 @@ import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
+import { BeltDiagram } from '../../schematy/Pr16Tables';
 
 export const metadata: Metadata = {
-  title: 'Wymiana paska klinowego GMT400 — instrukcja krok po kroku',
-  description: 'Jak wymienić pasek klinowy w GMT400. Procedura, schemat prowadzenia, lista części.',
+  title: 'Wymiana paska wielorowkowego GMT400 — instrukcja krok po kroku',
+  description: 'Jak wymienić pasek wielorowkowy (serpentine) w GMT400: schemat prowadzenia wg silnika z manuali GM, procedura 1996 i 1999, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-paska-klinowego' },
 };
 
@@ -16,10 +17,10 @@ const AFFILIATE_TAG = 'gmt400pl-20';
 
 const STEPS = [
   { step: 1, title: 'Przygotowanie', desc: 'Odłącz minus akumulatora. Zrób zdjęcie schematu prowadzenia paska (naklejka na masce lub silniku).' },
-  { step: 2, title: 'Poluzuj napinacz', desc: 'Użyj klucza lub dźwigni do poluzowania napinacza. Zdejmij pasek z koła napinacza.' },
+  { step: 2, title: 'Odciąż napinacz', desc: '1999 (SM 1999): napęd 3/8" na napinacz, obrót przeciwnie do ruchu wskazówek zegara. 1996 (SM 1996 6B-35): 1/2" breaker na śrubę osi rolki napinacza. Nie pozwól napinaczowi „strzelić” w pozycję swobodną.' },
   { step: 3, title: 'Zdejmij pasek', desc: 'Zdejmij pasek ze wszystkich kół. Sprawdź stan kół (luzy, hałasy).' },
-  { step: 4, title: 'Załóż nowy pasek', desc: 'Załóż nowy pasek zgodnie ze schematem. Zaczynaj od dołu, kończ na napinaczu.' },
-  { step: 5, title: 'Zwolnij napinacz', desc: 'Zwolnij napinacz. Sprawdź, czy pasek jest prawidłowo na wszystkich kołach.' },
+  { step: 4, title: 'Załóż nowy pasek', desc: 'Załóż pasek najpierw na wszystkie koła oprócz napinacza, na końcu na napinacz (SM 1999). Rowki paska muszą pasować do rowków kół; koła oznaczone [gł] pracują gładką stroną.' },
+  { step: 5, title: 'Zwolnij napinacz powoli', desc: 'Zwolnij napinacz powoli i sprawdź osadzenie paska w rowkach każdego koła. Porównaj prowadzenie z naklejką pod maską swojego auta.' },
   { step: 6, title: 'Test', desc: 'Podłącz akumulator. Uruchom silnik. Sprawdź, czy pasek nie piszczy i nie spada.' },
 ];
 
@@ -40,9 +41,9 @@ export default function WymianaPaskaKlinowegoPage() {
       <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { label: 'Wymiana paska klinowego' }]} />
       <header className="mt-4">
         <p className="text-sm uppercase tracking-wide text-silver-400">DIY</p>
-        <h1 className="mt-1 text-3xl font-bold">Wymiana paska klinowego</h1>
+        <h1 className="mt-1 text-3xl font-bold">Wymiana paska wielorowkowego</h1>
         <p className="mt-3 text-neutral-300">
-          Instrukcja wymiany paska klinowego w GMT400. Pasek napędza alternator, pompę wody i inne osprzęt.
+          Instrukcja wymiany paska wielorowkowego (serpentine) w GMT400 wg manuali GM 1996 i 1999. Pasek napędza alternator, pompę wody, wspomaganie, sprężarkę A/C i rolki — dokładny układ zależy od silnika i wyposażenia, wybierz wariant na schemacie poniżej.
         </p>
       </header>
       <DiyGuideShortcut slug="wymiana-paska-klinowego" />
@@ -68,36 +69,16 @@ export default function WymianaPaskaKlinowegoPage() {
           </ol>
         </AccordionSection>
 
-        <AccordionSection title="Schemat — prowadzenie paska">
-          <div className="rounded-lg border border-white/10 bg-neutral-800 p-4">
-            <pre className="overflow-x-auto text-sm text-neutral-300">
-{`
-Widok z przodu silnika (przykład Vortec):
-
-    ┌───────────────────────────────────┐
-    │                                 │
-    │   [ALT]                         │
-    │     │                           │
-    │   [NAP] ← napinacz              │
-    │     │                           │
-    │   [POMPA] ← pompa wody          │
-    │     │                           │
-    │   [WAŁ] ← koło wału            │
-    │                                 │
-    └───────────────────────────────────┘
-
-Dokładny schemat jest na naklejce pod maską.
-Zrób zdjęcie przed zdjęciem paska!
-`}
-            </pre>
-          </div>
+        <AccordionSection title="Schemat — prowadzenie paska wg silnika" defaultOpen>
+          <BeltDiagram />
+          <p className="mt-3 text-sm text-neutral-300">Ten sam schemat jest też w dziale <Link href="/schematy#pasek-wielorowkowy" className="font-semibold text-silver-300 underline">Schematy — pasek wielorowkowy</Link>.</p>
         </AccordionSection>
 
         <AccordionSection title="Czego potrzebujesz" defaultOpen>
           <div className="rounded-lg border border-amber-500/30 bg-amber-950/20 p-4">
             <h3 className="font-semibold text-amber-300">Części</h3>
             <ul className="mt-2 list-inside list-disc text-sm text-neutral-300">
-              <li>Pasek klinowy (sprawdź długość)</li>
+              <li>Pasek wielorowkowy (długość wg silnika i wyposażenia — manuale w sekcji paska jej nie podają, sprawdź naklejkę/stary pasek)</li>
               <li>Napinacz (opcjonalnie)</li>
             </ul>
             <a

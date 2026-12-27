@@ -13,7 +13,7 @@ import EntryBadges from '../ui/EntryBadges';
 
 export const metadata = {
   title: 'Schematy',
-  description: 'Schematy GMT400: ALDL, OBD-II, mapa mas G100–G404, pinouty VCM C1–C4, podciśnienia Vortec, obwód pompy paliwa, Passlock, bezpieczniki, chłodzenie, hamulce i ABS.',
+  description: 'Schematy GMT400: ALDL, OBD-II, mapa mas, pinouty VCM, podciśnienia, pompa paliwa, Passlock, bezpieczniki i przekaźniki 1996/1999, kolejność zapłonu, pasek wielorowkowy, chłodzenie i ABS.',
   alternates: { canonical: 'https://www.gmt400.pl/schematy' },
 };
 
@@ -51,7 +51,7 @@ export default function SchematyPage() {
       <h1 className="text-3xl font-bold text-silver-400">Schematy — GMT400</h1>
       <p className="mt-2 text-neutral-300">Własne, uproszczone schematy i pinouty. Bez skanów FSM ani materiałów © GM. Przy części schematów są prawdziwe zdjęcia z Wikimedia Commons (autor i licencja pod zdjęciem). Każdy rysunek ma podany model i lata — <strong className="text-white">sprawdź w swoim aucie / manualu</strong>, bo GMT400 ma wiele wariantów.</p>
 
-      <section aria-labelledby="schematy-wskazowki" className="premium-paper mt-6 rounded-3xl p-4 sm:p-6">
+      <section aria-labelledby="schematy-wskazowki" className="premium-paper mt-6 p-4 sm:p-6">
         <h2 id="schematy-wskazowki" className="text-xl font-semibold">Wskazówki pracy ze schematami</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {TIPS.map(item => (
@@ -68,7 +68,7 @@ export default function SchematyPage() {
         <ul className="mt-3 flex flex-wrap gap-2">
           {SCHEMATICS.map(item => (
             <li key={item.id} className="min-w-0 max-w-full">
-              <a href={`#${item.id}`} className="inline-flex min-h-11 max-w-full items-center break-words rounded-full border border-white/15 bg-neutral-950 px-4 py-2 text-sm text-neutral-200 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{item.title}</a>
+              <a href={`#${item.id}`} className="inline-flex min-h-11 max-w-full items-center break-words rounded-md border border-white/10 bg-[#10243e] px-3 py-2 text-sm text-neutral-200 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{item.title}</a>
             </li>
           ))}
         </ul>
@@ -98,7 +98,7 @@ export default function SchematyPage() {
           {item.electrical && <ElectricalTables kind={item.electrical} />}
           {item.photos && item.photos.length > 0 && <SchematicPhotos photos={item.photos} title={item.title} />}
           <p className="mt-3 text-neutral-200">{item.description}</p>
-          <div className="mt-4 min-w-0 overflow-x-auto rounded-2xl border border-white/10">
+          <div className="mt-4 min-w-0 overflow-x-auto rounded-lg border border-white/10">
             <table className="w-full min-w-[320px] text-left text-sm">
               <caption className="sr-only">{item.title}</caption>
               <thead>
@@ -120,13 +120,13 @@ export default function SchematyPage() {
           {item.related && item.related.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="text-sm text-neutral-300">Zobacz też:</span>
-              {item.related.map(id => <a key={id} href={`#${id}`} className="inline-flex min-h-11 max-w-full items-center break-words rounded-full border border-white/15 bg-neutral-950 px-4 py-2 text-sm text-silver-300 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{titleOf(id)}</a>)}
+              {item.related.map(id => <a key={id} href={`#${id}`} className="inline-flex min-h-11 max-w-full items-center break-words rounded-md border border-white/10 bg-[#10243e] px-3 py-2 text-sm text-silver-300 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{titleOf(id)}</a>)}
             </div>
           )}
-          <div data-testid="schematic-source" className="premium-paper mt-4 min-w-0 rounded-2xl p-4">
+          <div data-testid="schematic-source" className="premium-paper mt-4 min-w-0 p-4">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-300">
               <span className="font-semibold text-neutral-100">Źródło:</span>
-              <a className="paper-link inline-flex min-h-11 max-w-full items-center break-words rounded-full px-4 py-2 font-medium underline" href={item.source} target="_blank" rel="noopener noreferrer">{item.sourceTitle}</a>
+              <a className="paper-link inline-flex min-h-11 max-w-full items-center break-words rounded-md px-3 py-2 font-medium underline" href={item.source} target="_blank" rel="noopener noreferrer">{item.sourceTitle}</a>
             </p>
             <p className="mt-1 text-sm text-neutral-300">{item.note}</p>
           </div>

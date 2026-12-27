@@ -828,8 +828,8 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
 
             <div className="space-y-3">
               {PARTS.filter(p => (partsFilter === 'wszystkie' || p.kat === partsFilter) && (!partsQuery || p.nazwa.toLowerCase().includes(partsQuery.toLowerCase()) || p.oem.toLowerCase().includes(partsQuery.toLowerCase()) || p.opis.toLowerCase().includes(partsQuery.toLowerCase()))).map((p, idx) => (
-                <div key={idx} className="bg-neutral-950 border border-white/10 overflow-hidden">
-                  {p.img && <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox(p.img ?? null)}><Image loading="lazy" src={p.img} alt={p.nazwa} width={1168} height={784} sizes="(max-width: 768px) 100vw, 400px" className="w-full h-32 object-contain bg-white cursor-pointer" /></button>}
+                <div key={idx} className="bg-neutral-950 border border-white/10 rounded-lg overflow-hidden">
+                  {p.img && <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox(p.img ?? null)}><Image loading="lazy" src={p.img} alt={p.nazwa} width={1168} height={784} sizes="(max-width: 768px) 100vw, 400px" className="w-full h-32 object-contain bg-[#10243e] cursor-pointer" /></button>}
                   <div className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-semibold">{p.nazwa}</h3>
@@ -1047,7 +1047,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
                 { kat: 'zawieszenie', nazwa: 'Sway bar (stabilizator)', efekt: 'Mniej przechyłów', czesci: 'Hellwig / Addco', koszt: '800-1500 PLN', opis: 'Grubszy stabilizator = mniej przechyłów w zakrętach.', model: 'Wszystkie' },
                 { kat: 'zawieszenie', nazwa: 'Polyurethane bushings', efekt: 'Sztywniejsze zawieszenie', czesci: 'Energy Suspension', koszt: '400-800 PLN', opis: 'Zamiana gumowych tulei na poliuretanowe. Lepsza kontrola.', model: 'Wszystkie' },
               ].filter(m => (tuningFilter === 'wszystkie' || m.kat === tuningFilter) && (!tuningQuery || m.nazwa.toLowerCase().includes(tuningQuery.toLowerCase()) || m.opis.toLowerCase().includes(tuningQuery.toLowerCase()))).map((m, idx) => (
-                <div key={idx} className="bg-neutral-950 border border-white/10 overflow-hidden">
+                <div key={idx} className="bg-neutral-950 border border-white/10 rounded-lg overflow-hidden">
                   {m.img && <button type="button" aria-label="Powiększ ilustrację" className="block w-full rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500" onClick={() => setLightbox(m.img)}><Image loading="lazy" src={m.img} alt={m.nazwa} width={1168} height={784} sizes="(max-width: 768px) 100vw, 600px" className="w-full h-40 object-cover cursor-pointer" /></button>}
                   <div className="p-4">
                   <div className="flex justify-between items-start mb-2">

@@ -90,4 +90,5 @@ config.testMatch.push('pr12-audit-critical-fixes.spec.cjs');
 config.testMatch.push('pr13-guides.spec.cjs');
 config.testMatch.push('pr14-schematics.spec.cjs');
 config.testMatch.push('pr15-dark-workshop.spec.cjs');
+config.testMatch.push('pr16-fuses-ignition-ui.spec.cjs');
 module.exports = config;

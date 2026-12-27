@@ -13,13 +13,13 @@ export default function SchematicViewer({ src, alt, width, height, title }: Prop
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Otwórz schemat na pełnym ekranie: ${title}`}
-        className={`group relative block w-full overflow-hidden ${height > width ? 'mx-auto max-w-xl' : ''} min-h-11 rounded-2xl border border-white/15 bg-[#0b1c30] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400`}
+        className={`group relative block w-full overflow-hidden ${height > width ? 'mx-auto max-w-xl' : ''} min-h-11 rounded-lg border border-white/10 bg-[#0c1b30] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400`}
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         {!loaded && <span aria-hidden="true" className="absolute inset-0 animate-pulse bg-white/5" />}
         {/* SVG serwowany bezpośrednio (wektor, bez optymalizacji rastrowej) */}
         <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} className="relative h-auto w-full" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 inline-flex min-h-11 items-center rounded-full bg-[#ffb340] px-4 text-sm font-semibold text-[#241503] ring-1 ring-white/30 group-hover:bg-[#ffd98a]">⤢ Pełny ekran</span>
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 inline-flex min-h-11 items-center rounded-md bg-[#ffb340] px-3 text-sm font-semibold text-[#241503] ring-1 ring-white/30 group-hover:bg-[#ffd98a]">⤢ Pełny ekran</span>
       </button>
       {open && <ZoomDialog src={src} alt={alt} title={title} onClose={() => setOpen(false)} />}
     </>
@@ -84,7 +84,7 @@ function ZoomDialog({ src, alt, title, onClose }: { src: string; alt: string; ti
     gesture.current = rest.length === 1 ? { dist: 0, s: view.s, x: view.x, y: view.y, cx: rest[0].x, cy: rest[0].y } : null;
   };
 
-  const btn = 'inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 px-3 text-lg font-semibold text-white hover:border-silver-400 hover:text-silver-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
+  const btn = 'inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-white/25 bg-white/10 px-3 text-lg font-semibold text-white hover:border-silver-400 hover:text-silver-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
   return (
     <dialog
       ref={dialog}
