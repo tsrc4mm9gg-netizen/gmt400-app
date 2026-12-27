@@ -85,4 +85,5 @@ config.testMatch.push('pr6-content.spec.cjs');
 config.testMatch.push('pr7-seo.spec.cjs');
 config.testMatch.push('pr8-ctr-ssr.spec.cjs');
 config.testMatch.push('pr9-final-grid.spec.cjs');
+config.testMatch.push('pr10-thin-redirects.spec.cjs');
 module.exports = config;

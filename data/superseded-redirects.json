@@ -1380,6 +1380,11 @@
     "permanent": true
   },
   {
+    "source": "/baza/plyny-rekomendacje-gmt400",
+    "destination": "/pojemnosci",
+    "permanent": true
+  },
+  {
     "source": "/baza/problemy-z-4l60e-diagnostyka",
     "destination": "/baza/skrzynia-4l60-e-4l80-e-usterki-kody-dtc-i-diagnostyka-gmt400-1993-2000",
     "permanent": true
@@ -1907,6 +1912,21 @@
   {
     "source": "/baza/wymiana-filtra-paliwa-gmt400-tipy",
     "destination": "/baza/filtr-paliwa-benzyna-liniowy-i-diesel-6-5l-interwal-50-000-km-numery-momenty-pro",
+    "permanent": true
+  },
+  {
+    "source": "/baza/wymiana-filtrow-kabinowych-tipy",
+    "destination": "/baza/wymiana-filtrow-kabinowych-powietrza",
+    "permanent": true
+  },
+  {
+    "source": "/baza/wymiana-filtrow-powietrza-gmt400-tipy",
+    "destination": "/diy/wymiana-filtra-powietrza",
+    "permanent": true
+  },
+  {
+    "source": "/baza/wymiana-filtrow-powietrza-szczegoly",
+    "destination": "/diy/wymiana-filtra-powietrza",
     "permanent": true
   },
   {
