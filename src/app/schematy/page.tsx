@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import { SCHEMATICS } from '@/lib/schematics';
 import SchematicViewer from './SchematicViewer';
+import { PR17_DIAGRAMS } from './Pr17Diagrams';
 import SchematicPhotos from './SchematicPhotos';
 import FuseTable from './FuseTable';
 import ElectricalTables from './ElectricalTables';
@@ -85,15 +86,18 @@ export default function SchematyPage() {
               { label: '⚠ Sprawdź w swoim aucie / manualu', tone: 'warning' as const },
             ]} />
           </div>
-          {[item.diagram, ...(item.extraDiagrams ?? [])].filter(d => d !== undefined).map(d => (
+          {[item.diagram, ...(item.extraDiagrams ?? [])].filter(d => d !== undefined).map(d => {
+            const CadDiagram = PR17_DIAGRAMS[d.src];
+            return (
             <figure key={d.src} className="mt-4">
               <div className="mb-2">
                 <EntryBadges label={`Model i lata rysunku: ${item.title}`} badges={[{ label: `Model i lata: ${d.models}`, tone: 'accent' }]} />
               </div>
-              <SchematicViewer src={d.src} alt={d.alt} width={d.width} height={d.height} title={item.extraDiagrams?.length ? `${item.title} — ${d.models}` : item.title} />
-              <figcaption className="mt-2 text-sm text-neutral-300">Stuknij schemat, aby otworzyć go na pełnym ekranie i powiększyć dwoma palcami. Rysunek poglądowy — nie zastępuje FSM.</figcaption>
+              {CadDiagram ? <CadDiagram /> : <SchematicViewer src={d.src} alt={d.alt} width={d.width} height={d.height} title={item.extraDiagrams?.length ? `${item.title} — ${d.models}` : item.title} />}
+              <figcaption className="mt-2 text-sm text-neutral-300">{CadDiagram ? 'Rysunek techniczny CAD — kody na rysunku, pełne opisy w tabeli pod nim. Rysunek poglądowy — nie zastępuje FSM.' : 'Stuknij schemat, aby otworzyć go na pełnym ekranie i powiększyć dwoma palcami. Rysunek poglądowy — nie zastępuje FSM.'}</figcaption>
             </figure>
-          ))}
+            );
+          })}
           {item.fuseTable && <FuseTable />}
           {item.electrical && <ElectricalTables kind={item.electrical} />}
           {item.photos && item.photos.length > 0 && <SchematicPhotos photos={item.photos} title={item.title} />}
