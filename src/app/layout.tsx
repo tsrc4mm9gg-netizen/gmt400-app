@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   applicationName: "GMT400",
   appleWebApp: { capable: true, title: "GMT400", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
+  verification: { google: "CRZKB8K1Wy3Y3PttqCWtCLdWWyzEee7T7wqLE8z_Trc" },
   other: { "apple-mobile-web-app-capable": "yes" },
   openGraph: {
     type: "website",
