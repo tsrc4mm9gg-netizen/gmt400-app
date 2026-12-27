@@ -103,6 +103,7 @@ export default function SkrzyniaGuidePage() {
           {[
             ['/skrzynie/4l60-e', 'Karta skrzyni 4L60-E'],
             ['/skrzynie/4l80-e', 'Karta skrzyni 4L80-E'],
+            ['/poradniki/skrzynia-4l80e', 'Przewodnik: skrzynia 4L80-E'],
             ['/kody-obd/p1870', 'Kod P1870'],
             ['/kody-obd/p0740', 'Kod P0740'],
             ['/kody-obd/p0751', 'Kod P0751'],

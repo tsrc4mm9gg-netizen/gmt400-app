@@ -119,6 +119,19 @@ export default function NapedGuidePage() {
         <GuideTree nodes={NAPED_NODES} startId={NAPED_START} parts={NAPED_PARTS} tools={NAPED_TOOLS} graphics={NAPED_GRAPHICS} />
       </div>
 
+
+      <section aria-labelledby="np246-wystepowanie" className="mt-10" data-testid="np246-uzupelnienie">
+        <h2 id="np246-wystepowanie" className="text-2xl font-semibold">NP246 (AutoTrac) — występowanie, płyn i obudowa</h2>
+        <div className="mt-4 space-y-4 rounded-xl border border-white/10 bg-[#0c1b30] p-4 text-sm leading-relaxed text-neutral-300 sm:p-5">
+          <p><strong className="text-neutral-100">Gdzie występował.</strong> NVG 246 oznaczony kodem RPO <span className="tech-num">NP8</span> z trybem AUTO występuje w GMT400 od 1998 roku (materiały serwisu; manual GM 1999 tom 1, rozdział Transfer Case – NVG 246-NP8, s. 4-270–4-366). Przycisk AUTO na desce odróżnia go od NP243 (przyciski bez AUTO) i NP241 (dźwignia). Dokładnej listy nadwozi manual nie podaje — rozstrzyga kod NP8 na naklejce SPID i tabliczka reduktora.</p>
+          <p><strong className="text-neutral-100">Tryby.</strong> 2HI, Auto 4WD, 4HI i 4LO; w AUTO moduł TCCM dozuje docisk sprzęgła wielopłytkowego na podstawie różnicy prędkości wałów przedniego i tylnego (s. 4-326–4-327, 4-365).</p>
+          <p><strong className="text-neutral-100">Płyn — tylko Automatic Transfer Case Fluid GM <span className="tech-num">12378396</span>, ok. 2,3 l.</strong> Manual rozróżnia wprost: skrzynki ręczne Dexron III, automatyczna NVG 246 wyłącznie płyn 12378396 (tom 1, s. 0-44, 4-270). Dexron III nie jest zamiennikiem — sprzęgło AUTO pracuje na charakterystyce tarcia tego płynu; mechanizmu chemicznego manual nie opisuje, więc nie zgadujemy zamienników. Korki tylko aluminiowe i bez udaru: stalowy korek niszczy magnezową obudowę korozją (s. 4-354).</p>
+          <p><strong className="text-neutral-100">Obudowa magnezowa i „pump rub”.</strong> W manualu GM 1999 nie ma opisu przecierania obudowy przez pompę oleju — jedyna uwaga o magnezie dotyczy korozji od stalowych korków. Temat pump rub znamy z literatury warsztatowej późniejszych roczników, bez źródła GM dla GMT400 1998–2000 oznaczamy go jako niezweryfikowany: praktycznie kontroluj poziom płynu i tylną połówkę obudowy pod kątem wycieku przy każdym serwisie, a ubytek płynu bez widocznego wycieku traktuj jako powód do oględzin, nie do dolewania w nieskończoność.</p>
+          <p><strong className="text-neutral-100">TCCM.</strong> Moduł pod deską rozdzielczą, mocowany dwiema śrubami do wspornika na wzmocnieniu deski, moment 8 N·m; kalibracja jest powiązana z VIN — przełożenie mostu, skrzynia, opony i silnik (s. 4-363, 4-365).</p>
+          <p>Porównanie reduktorów: <Link href="/poradniki/naped-4x4-np241-np243" className="font-semibold text-amber-300 underline underline-offset-2">NP241/NP243 przed 246</Link>; generacje sterowania 4WD: <Link href="/poradniki/generacje-elektryki" className="font-semibold text-amber-300 underline underline-offset-2">generacje elektryki 1988–2000</Link>.</p>
+        </div>
+      </section>
+
       <section aria-labelledby="grafiki-naped-4x4" className="mt-10">
         <h2 id="grafiki-naped-4x4" className="text-2xl font-semibold">Napęd 4x4 na rysunkach technicznych</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">Pięć plansz blueprint: układ napędu z przednim mostem i TCCM, przekrój skrzynki ze sprzęgłem i łańcuchem, silnik z enkoderem P/A/B/C, zasada AUTO i poślizgu wałów oraz porównanie 241/243/246. To schematy poglądowe, nie zdjęcia — legenda pod każdą grafiką.</p>
