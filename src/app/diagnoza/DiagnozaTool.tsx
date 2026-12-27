@@ -304,7 +304,7 @@ export default function DiagnozaTool({ initialMeta }: { initialMeta: MetaMap | n
                     const on = answers[q.id] === o.id;
                     return (
                       <button key={o.id} type="button" aria-pressed={on} data-testid={`option-${q.id}-${o.id}`} onClick={() => answer(q.id, o.id)}
-                        className={`inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border px-4 py-2 text-left text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${on ? 'border-silver-400 bg-white text-neutral-950 shadow-[inset_0_0_0_1px_var(--accent)]' : 'border-white/20 bg-neutral-950 text-neutral-100 hover:border-silver-500'}`}>
+                        className={`inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border px-4 py-2 text-left text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500 ${on ? 'border-amber-400 bg-amber-400 text-neutral-950' : 'border-white/20 bg-neutral-950 text-neutral-100 hover:border-silver-500'}`}>
                         {on && <span aria-hidden="true" className="font-bold">✓</span>}{o.label}
                       </button>
                     );

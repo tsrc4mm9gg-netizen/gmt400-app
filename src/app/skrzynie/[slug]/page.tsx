@@ -140,8 +140,8 @@ export default async function GearboxCardPage({ params }: Props) {
             ...card.ratios.map(([gear, ratio]): [string, string] => [`Przełożenie: bieg ${gear}`, ratio]),
           ]}
         />
-        {card.ratiosNote && <p className="mt-2 text-sm text-[#33475e]">{card.ratiosNote}</p>}
-        {GEARBOX_NOTES[card.slug] && <p className="mt-2 text-sm text-[#33475e]">{GEARBOX_NOTES[card.slug]}</p>}
+        {card.ratiosNote && <p className="mt-2 text-sm text-neutral-300">{card.ratiosNote}</p>}
+        {GEARBOX_NOTES[card.slug] && <p className="mt-2 text-sm text-neutral-300">{GEARBOX_NOTES[card.slug]}</p>}
       </section>
 
       {manualTopics.length > 0 && (
@@ -253,7 +253,7 @@ export default async function GearboxCardPage({ params }: Props) {
       <section aria-labelledby="rozpoznanie-title" className="rounded-xl border border-white/10 bg-[var(--surface)] mt-8 p-4 sm:p-6">
         <SectionHeading id="rozpoznanie-title" icon="vin">Jak rozpoznać tę skrzynię</SectionHeading>
         <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-neutral-200">{card.recognition}</p>
-        <p className="mt-2 text-sm leading-relaxed text-[#33475e]">
+        <p className="mt-2 text-sm leading-relaxed text-neutral-300">
           Kod RPO znajdziesz na naklejce Service Parts Identification w schowku. Znaczenie kodów:{' '}
           <Link href="/narzedzia/rpo" className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[var(--surface-strong)] px-3 font-semibold text-neutral-100 hover:border-amber-400/50">dekoder RPO</Link>{' '}
           <Link href="/vin" className="inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[var(--surface-strong)] px-3 font-semibold text-neutral-100 hover:border-amber-400/50">dekoder VIN</Link>

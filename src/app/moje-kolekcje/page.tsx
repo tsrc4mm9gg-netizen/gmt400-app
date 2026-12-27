@@ -67,7 +67,7 @@ export default function SavedCollectionsPage() {
       {ready && collections.length === 0 && (
         <div data-testid="collections-empty" className="premium-paper min-w-0 rounded-3xl p-4 sm:p-6">
           <h2 className="text-xl font-semibold">Brak kolekcji</h2>
-          <p className="mt-1 text-[#24384f]">Nie masz jeszcze zapisanych materiałów. Utwórz kolekcję powyżej albo najpierw przeglądaj modele i bazę wiedzy.</p>
+          <p className="mt-1 text-neutral-300">Nie masz jeszcze zapisanych materiałów. Utwórz kolekcję powyżej albo najpierw przeglądaj modele i bazę wiedzy.</p>
           <p className="mt-3 flex flex-wrap gap-2">
             <Link href="/modele" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Przeglądaj modele</Link>
             <Link href="/baza" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Przeglądaj bazę wiedzy</Link>

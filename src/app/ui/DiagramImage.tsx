@@ -13,7 +13,7 @@ export default function DiagramImage({ src, alt, priority = false, maxHeightClas
       priority={priority}
       loading={priority ? undefined : 'lazy'}
       decoding="async"
-      className={`aspect-[1168/784] h-auto w-full ${maxHeightClass} cursor-pointer bg-white object-contain`}
+      className={`aspect-[1168/784] h-auto w-full ${maxHeightClass} cursor-pointer bg-[#0c1b30] object-contain`}
     />
   );
 }

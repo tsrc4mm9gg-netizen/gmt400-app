@@ -81,7 +81,7 @@ export function CardSources({ sources }: { sources: CardSource[] }) {
   );
 }
 
-/** Tabela danych technicznych w jasnej sekcji premium-paper. */
+/** Tabela danych technicznych (ciemna powierzchnia wg DESIGN.md). */
 export function SpecTable({ caption, rows }: { caption: string; rows: [string, string][] }) {
   return (
     <div className="mt-3 overflow-x-auto rounded-lg border border-white/10 bg-[var(--surface-strong)]">

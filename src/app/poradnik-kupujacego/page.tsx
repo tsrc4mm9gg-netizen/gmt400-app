@@ -29,10 +29,10 @@ export default function PoradnikKupujacegoPage() {
           Odhaczone punkty zostają tylko w tej przeglądarce.
         </p>
       </header>
-      {/* Jasna sekcja paper: jawnie ciemny tekst (kontrast AA na #f5f7fa). */}
+      {/* Sekcja premium-paper po etapie 15 jest ciemna (DESIGN.md). */}
       <section aria-label="Najpierw sprawdź" className="premium-paper mt-4 rounded-3xl p-5 text-sm sm:p-6">
-        <p className="font-semibold text-[#0b1c30]">Najpierw sprawdź:</p>
-        <ul className="mt-2 list-inside list-disc space-y-1 leading-6 text-[#33475e] marker:text-[#b96f04]">
+        <p className="font-semibold text-neutral-100">Najpierw sprawdź:</p>
+        <ul className="mt-2 list-inside list-disc space-y-1 leading-6 text-neutral-300 marker:text-[#b96f04]">
           <li>VIN i zgodność z dokumentami</li>
           <li>Rdzę na ramie i progach</li>
           <li>Pracę skrzyni 4L60-E (ślizganie)</li>

@@ -135,15 +135,15 @@ export default function ToolsPage() {
  </AccordionSection>
  </div>
 
- {/* Jasna sekcja paper: cały tekst ma jawnie ciemne kolory (kontrast na #f5f7fa), linki jako paper-link. */}
- <section className="premium-paper" style={{ margin:'18px 0 0', padding:'18px 20px', borderRadius:24 }} aria-label="Ważne informacje">
- <p style={{ margin:'0 0 12px', fontSize:14, color:'#33475e' }} data-tools-data-links>Dane z dokumentów GM:</p>
+ {/* Sekcja premium-paper po etapie 15 jest ciemna (DESIGN.md); linki jako paper-link. */}
+ <section className="premium-paper" style={{ margin:'18px 0 0', padding:'18px 20px', borderRadius:12 }} aria-label="Ważne informacje">
+ <p style={{ margin:'0 0 12px', fontSize:14, color:'#c7d5e8' }} data-tools-data-links>Dane z dokumentów GM:</p>
  <p style={{ display:'flex', flexWrap:'wrap', gap:8, margin:'0 0 16px' }}>
  <Link href="/pojemnosci" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:999, fontSize:14, fontWeight:650, textDecoration:'none' }}>Pojemności i płyny</Link>
  <Link href="/momenty-dokrecania" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:999, fontSize:14, fontWeight:650, textDecoration:'none' }}>Momenty dokręcania</Link>
  </p>
  <h2 style={{ margin:'0 0 6px', fontSize:15, fontWeight:700 }}>Informacje pomocnicze, nie instrukcja naprawy</h2>
- <p style={{ margin:0, fontSize:13, lineHeight:1.65, color:'#33475e' }}>Przed zakupem części lub serwisem potwierdź dane dla konkretnego auta, rocznika i zamontowanych podzespołów. Brak wyniku nie oznacza braku usterki ani niezgodności części.</p>
+ <p style={{ margin:0, fontSize:13, lineHeight:1.65, color:'#c7d5e8' }}>Przed zakupem części lub serwisem potwierdź dane dla konkretnego auta, rocznika i zamontowanych podzespołów. Brak wyniku nie oznacza braku usterki ani niezgodności części.</p>
  </section>
  </div>;
 }

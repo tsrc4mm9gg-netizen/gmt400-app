@@ -21,7 +21,7 @@ const seg = (on: boolean) => `${btn} ${on ? 'border-silver-400 bg-silver-400 tex
 const STATE_LABEL: Record<ItemState, string> = { zalegle: 'Zaległe', wkrotce: 'Wkrótce', ok: 'OK', brak: 'Brak danych o wykonaniu', info: 'Bez interwału' };
 const STATE_CLASS: Record<ItemState, string> = {
   zalegle: 'border-red-500/70 bg-red-950/40 text-red-200',
-  wkrotce: 'border-white bg-white text-neutral-950',
+  wkrotce: 'border-amber-400 bg-amber-400 text-neutral-950',
   ok: 'border-silver-500/50 bg-silver-950/40 text-silver-200',
   brak: 'border-white/15 bg-white/5 text-neutral-300',
   info: 'border-white/15 bg-white/5 text-neutral-300',
