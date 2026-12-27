@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHECKLIST_PDF, CHECKLIST_SECTIONS, getNewsletterSignupAction, isValidEmail, NEWSLETTER, PAID_PACK } from './monetyzacja';
+import { CHECKLIST_PDF, CHECKLIST_SECTIONS, getNewsletterSignupAction, isValidEmail, NEWSLETTER } from './monetyzacja';
 
 describe('monetyzacja nieagresywna — checklista i newsletter', () => {
   it('checklista: darmowy PDF i dwie kompletne sekcje', () => {
@@ -13,11 +13,6 @@ describe('monetyzacja nieagresywna — checklista i newsletter', () => {
     expect(text).toContain('DOT-3');
   });
 
-  it('płatny pakiet tylko przygotowany: bez linku płatności', () => {
-    expect(PAID_PACK.badge).toBe('Wkrótce');
-    expect(PAID_PACK.priceNote).toContain('nic nie płacisz');
-    expect(JSON.stringify(PAID_PACK)).not.toMatch(/https?:\/\//);
-  });
 
   it('newsletter: Buttondown, aktywacja zmienną właściciela, RODO wprost', () => {
     expect(NEWSLETTER.provider).toBe('Buttondown');

@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import Breadcrumbs from '../ui/Breadcrumbs';
-import { NEWSLETTER } from '@/lib/monetyzacja';
+import { getNewsletterSignupAction, NEWSLETTER } from '@/lib/monetyzacja';
 import NewsletterForm from './NewsletterForm';
+
+const SIGNUP_ACTIVE = getNewsletterSignupAction(process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME) !== null;
 
 export const metadata: Metadata = {
   title: 'Newsletter GMT400 po polsku — raz w miesiącu',
   description:
     'Miesięczny newsletter dla właścicieli GMT400: nowy przewodnik, pułapka techniczna, część z numerem OE. Bez spamu.',
   alternates: { canonical: 'https://www.gmt400.pl/newsletter' },
+  ...(SIGNUP_ACTIVE ? {} : { robots: { index: false, follow: true } }),
 };
 
 export default function NewsletterPage() {
@@ -24,7 +27,14 @@ export default function NewsletterPage() {
           ))}
         </ul>
       </header>
-      <NewsletterForm />
+      {SIGNUP_ACTIVE ? (
+        <NewsletterForm />
+      ) : (
+        <p role="status" data-testid="newsletter-inactive" className="premium-card mt-4 p-5 leading-7 text-neutral-300">
+          Zapisy do newslettera nie są jeszcze aktywne, dlatego nie zbieramy tu adresów e-mail.
+          Gdy zapisy ruszą, formularz pojawi się na tej stronie.
+        </p>
+      )}
     </div>
   );
 }

@@ -66,7 +66,7 @@ describe('przewodnik Tempomat — drzewko decyzyjne', () => {
       '/poradniki/drac-vssb',
       '/poradniki/historia-wersje-konwersje',
       '/poradniki/wycieraczki',
-      '/schematy/bezpieczniki',
+      '/schematy',
       '/kody-obd',
       '/diagnoza',
       '/narzedzia/rpo',

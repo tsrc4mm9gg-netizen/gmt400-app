@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../ui/Breadcrumbs';
-import { CHECKLIST_PDF, CHECKLIST_SECTIONS, PAID_PACK } from '@/lib/monetyzacja';
+import { CHECKLIST_PDF, CHECKLIST_SECTIONS } from '@/lib/monetyzacja';
 
 export const metadata: Metadata = {
   title: 'Checklista GMT400 — oględziny i pierwsze 30 dni (PDF)',
@@ -32,7 +32,7 @@ export default function ChecklistaPage() {
           href={CHECKLIST_PDF.href}
           download
           data-testid="checklist-pdf"
-          className="mt-4 inline-flex min-h-11 items-center rounded-full border border-amber-500/60 bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+          className="mt-4 inline-flex min-h-11 items-center rounded-md border border-amber-500/60 bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
         >
           {CHECKLIST_PDF.label}
         </a>
@@ -55,28 +55,6 @@ export default function ChecklistaPage() {
         </section>
       ))}
 
-      <section aria-labelledby="checklista-pakiet" className="mt-8">
-        <article className="premium-card p-5" data-testid="paid-pack">
-          <p className="inline-flex rounded-full border border-amber-500/60 px-2.5 py-1 text-xs font-semibold text-amber-300">
-            {PAID_PACK.badge}
-          </p>
-          <h2 id="checklista-pakiet" className="mt-3 text-lg font-bold">{PAID_PACK.title}</h2>
-          <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 text-neutral-300">
-            {PAID_PACK.items.map(item => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm leading-6 text-neutral-300">{PAID_PACK.priceNote}</p>
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="mt-4 inline-flex min-h-11 cursor-not-allowed items-center rounded-full border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-neutral-400"
-          >
-            Kup pakiet — wkrótce
-          </button>
-        </article>
-      </section>
     </div>
   );
 }

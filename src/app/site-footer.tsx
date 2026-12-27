@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CookieSettingsButton from './analytics/CookieSettingsButton';
+import { getNewsletterSignupAction } from '../lib/monetyzacja';
 
 /** Linki stopki pogrupowane tematycznie; kolejność, treść i href bez zmian względem płaskiej listy. */
 const linkGroups = [
@@ -44,12 +45,17 @@ const linkClassName =
   'inline-flex min-h-11 min-w-11 items-center rounded px-1 text-silver-400 underline-offset-4 transition-colors motion-reduce:transition-none hover:text-silver-300 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
 
 export default function SiteFooter({ showCookieSettings = false }: { showCookieSettings?: boolean }) {
+  const newsletterActive = getNewsletterSignupAction(process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME) !== null;
+  const groups = linkGroups.map(group => ({
+    ...group,
+    links: group.links.filter(link => newsletterActive || link.href !== '/newsletter'),
+  }));
   return (
     <footer className="site-footer mt-auto border-t border-white/10 bg-[#060f1e] text-neutral-300">
       <div className="mx-auto max-w-6xl px-4 py-8">
         <nav aria-label="Nawigacja w stopce">
           <div className="grid gap-x-8 gap-y-6 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {linkGroups.map(group => (
+            {groups.map(group => (
               <section key={group.id} aria-labelledby={group.id}>
                 <h2 id={group.id} className="footer-group-heading">
                   {group.heading}

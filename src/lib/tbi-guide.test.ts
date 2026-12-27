@@ -70,7 +70,7 @@ describe('przewodnik TBI — drzewko decyzyjne', () => {
       '/poradniki/rozruch-ladowanie',
       '/poradniki/gdzie-kupic',
       '/diagnoza',
-      '/schematy/bezpieczniki',
+      '/schematy',
     ]) {
       expect(hrefs, href).toContain(href);
     }

@@ -5,6 +5,7 @@ import { getGuideEntries, getGuideTreeEntries, getObdEntries, type KnowledgeEntr
 import { knowledgeHref } from './knowledge-slugs';
 import { findRpo } from './rpo-catalog';
 import { getGuide } from './guides';
+import { getNewsletterSignupAction } from './monetyzacja';
 
 export type SearchGroup = 'usterki' | 'diy' | 'obd' | 'modele' | 'poradniki' | 'strony';
 
@@ -53,9 +54,8 @@ export const SEARCH_PAGES: { u: string; t: string; s: string; w: string }[] = [
   { u: '/narzedzia/diagnostyka', t: 'Kody błędów — wyszukiwarka', s: 'Sprawdź znaczenie kodu ze skanera i pierwsze czynności.', w: 'diagnostyka kody bledow obd skaner p0300 p0171' },
   { u: '/porady-wlasciciela', t: 'Porady właściciela (tips & tricks)', s: 'Porady z instrukcji GM: 4×4, przyczepa, opony, łańcuchy, pilot, PassLock, bezpieczniki, ALDL, kompresja.', w: 'porady tips tricks triki wskazowki instrukcja obslugi owners manual 4x4 reduktor przyczepa holowanie lancuchy opony rotacja pilot passlock security docieranie tempomat zakopany blizniaki grzalka kompresja aldl' },
   { u: '/dla-wlasciciela', t: 'Dla właściciela w PL', s: 'Rejestracja, przegląd, LPG, światła, żółte tablice, homologacja.', w: 'wlasciciel rejestracja urzad przepisy polska' },
-  { u: '/dla-wlasciciela/przeglady', t: 'Badanie techniczne w PL', s: 'Okresowe badanie techniczne auta z USA w Polsce.', w: 'badanie techniczne stacja kontroli pojazdow skp przeglad rejestracyjny' },
+  { u: '/dla-wlasciciela/import', t: 'Import, homologacja i badanie techniczne w PL', s: 'Import auta z USA: dokumenty, badanie techniczne przed rejestracją i opłaty.', w: 'badanie techniczne stacja kontroli pojazdow skp przeglad rejestracyjny homologacja dopuszczenie tdt' },
   { u: '/dla-wlasciciela/zolte-tablice', t: 'Żółte tablice (pojazd zabytkowy)', s: 'Rejestracja GMT400 jako pojazd zabytkowy.', w: 'zolte tablice zabytek pojazd zabytkowy konserwator' },
-  { u: '/dla-wlasciciela/homologacja', t: 'Homologacja', s: 'Homologacja i dopuszczenie auta z USA w Polsce.', w: 'homologacja dopuszczenie tdt' },
   { u: '/baza', t: 'Baza wiedzy', s: 'Wszystkie materiały: usterki, DIY, kody, modele.', w: 'baza wiedzy encyklopedia materialy' },
   { u: '/modele', t: 'Modele GMT400', s: 'Tahoe, Suburban, Yukon, C/K, Sierra, Blazer — roczniki i wersje.', w: 'modele nadwozia wersje tahoe suburban yukon blazer sierra silverado ck pickup' },
   { u: '/silniki', t: 'Karty silników i skrzyń GMT400', s: 'Silniki LB4–L65 i skrzynie TH400–NV4500: dane, modele, płyny, usterki, części.', w: 'silniki skrzynie karty rpo lb4 l35 l03 l30 l05 l31 l19 l29 lh6 l49 l56 l65 th400 700r4 4l60e 4l80e sm465 hm290 nv3500 nv4500' },
@@ -120,7 +120,8 @@ export function buildSearchIndex(notion: NotionLike[] | null): SearchIndex {
   for (const b of BODY_STYLES) docs.push({ g: 'modele', k: `/modele/${b.id}`, t: b.name, u: `/modele/${b.id}`, s: `${b.from}–${b.to}${b.note ? ` · ${b.note}` : ''}`, b: body(['model nadwozie', b.note]), y: `${b.from}–${b.to}`, m: [b.name] });
   // Szkice poradników (/dla-wlasciciela/…, `draft: true`) zwracają 404 — nie pokazujemy ich w wynikach.
   const isDraftGuide = (u: string) => { const m = /^\/dla-wlasciciela\/([^/]+)$/.exec(u); return !!m && !getGuide(m[1]); };
-  for (const p of SEARCH_PAGES) if (!isDraftGuide(p.u)) docs.push({ g: 'strony', k: p.u, t: p.t, u: p.u, s: p.s, b: body([p.s, p.w]), x: 1 });
+  const newsletterActive = getNewsletterSignupAction(process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME) !== null;
+  for (const p of SEARCH_PAGES) if (!isDraftGuide(p.u) && (newsletterActive || p.u !== '/newsletter')) docs.push({ g: 'strony', k: p.u, t: p.t, u: p.u, s: p.s, b: body([p.s, p.w]), x: 1 });
   const engines: Record<string, string> = {};
   for (const code of ENGINE_CODES) { const liters = findRpo(code)?.original.match(/(\d\.\d)L/)?.[1]; if (liters) engines[code] = liters; }
   return { version: 1, partial: notion === null, docs, engines };

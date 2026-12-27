@@ -79,8 +79,8 @@ describe('przewodnik Światła 4-Hi — drzewko decyzyjne', () => {
     const hrefs = Object.values(SWIATLA_NODES).flatMap(n => (n.links ?? []).map(l => l.href));
     for (const href of [
       '/dla-wlasciciela/swiatla-eu',
-      '/dla-wlasciciela/homologacja',
-      '/dla-wlasciciela/przeglady',
+      '/dla-wlasciciela/import',
+      '/przeglady',
       '/poradniki/rozruch-ladowanie',
       '/poradniki/gdzie-kupic',
       '/poradniki/zamiennosc',

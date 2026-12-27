@@ -2,12 +2,25 @@ import type { Metadata } from 'next';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import FAQ from '../ui/FAQ';
 import AccordionSection from '../ui/AccordionSection';
+import { Card } from '../../components/ui/card';
+import { CopyButton } from '../../components/ui/copy-button';
+import { buttonVariants } from '../../components/ui/button';
+import { SITE_CONFIG } from '../../lib/site-config';
+import { cn } from '../../lib/cn';
 
 export const metadata: Metadata = {
   title: 'Kontakt',
   description: 'Skontaktuj się z GMT400.pl. Pytania, sugestie, współpraca.',
   alternates: { canonical: 'https://www.gmt400.pl/kontakt' },
 };
+
+const EMAIL = SITE_CONFIG.dataController.contactEmail;
+
+const topics = [
+  'Zgłoszenie błędu w danych GM — podaj adres strony i źródło, jeśli je masz.',
+  'Brakujący numer części albo moment dokręcania — podaj model, rocznik, silnik i RPO.',
+  'Propozycja poradnika lub uzupełnienia istniejącego przewodnika.',
+];
 
 const faqItems = [
   {
@@ -16,11 +29,11 @@ const faqItems = [
   },
   {
     question: 'Czy mogę zgłosić błąd na stronie?',
-    answer: 'Tak, użyj formularza kontaktowego. Opisz problem i podaj adres strony, na której wystąpił błąd.',
+    answer: 'Tak, napisz e-mail i podaj adres strony, na której wystąpił błąd, oraz poprawną wartość ze źródłem, jeśli je znasz.',
   },
   {
     question: 'Czy mogę zaproponować nową treść?',
-    answer: 'Tak, chętnie przyjmiemy sugestie. Użyj formularza i opisz, czego brakuje lub co można poprawić.',
+    answer: 'Tak, chętnie przyjmiemy sugestie. Napisz e-mail i opisz, czego brakuje lub co można poprawić.',
   },
 ];
 
@@ -31,72 +44,33 @@ export default function KontaktPage() {
       <header className="mt-4">
         <h1 className="text-3xl font-bold text-silver-400">Kontakt</h1>
         <p className="mt-2 text-neutral-300">
-          Masz pytanie, sugestię lub chcesz zgłosić błąd? Napisz do nas.
+          Masz pytanie, sugestię lub chcesz zgłosić błąd? Napisz bezpośrednio na adres e-mail.
         </p>
       </header>
 
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="mt-8 space-y-4">
-        <div>
-          <label htmlFor="name" className="block text-sm font-medium text-neutral-300">Imię</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            required
-            className="mt-1 w-full rounded-lg border border-white/20 bg-neutral-900 px-4 py-3 text-white placeholder-neutral-500 focus:border-silver-500 focus:outline-none"
-            placeholder="Twoje imię"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-neutral-300">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            className="mt-1 w-full rounded-lg border border-white/20 bg-neutral-900 px-4 py-3 text-white placeholder-neutral-500 focus:border-silver-500 focus:outline-none"
-            placeholder="twoj@email.pl"
-          />
-        </div>
-        <div>
-          <label htmlFor="subject" className="block text-sm font-medium text-neutral-300">Temat</label>
-          <select
-            id="subject"
-            name="subject"
-            className="mt-1 w-full rounded-lg border border-white/20 bg-neutral-900 px-4 py-3 text-white focus:border-silver-500 focus:outline-none"
-          >
-            <option value="pytanie">Pytanie</option>
-            <option value="sugestia">Sugestia</option>
-            <option value="blad">Zgłoszenie błędu</option>
-            <option value="wspolpraca">Współpraca</option>
-            <option value="inne">Inne</option>
-          </select>
-        </div>
-        <div>
-          <label htmlFor="message" className="block text-sm font-medium text-neutral-300">Wiadomość</label>
-          <textarea
-            id="message"
-            name="message"
-            required
-            rows={5}
-            className="mt-1 w-full rounded-lg border border-white/20 bg-neutral-900 px-4 py-3 text-white placeholder-neutral-500 focus:border-silver-500 focus:outline-none"
-            placeholder="Twoja wiadomość..."
-          />
-        </div>
-        <button
-          type="submit"
-          className="w-full rounded-lg bg-silver-600 px-6 py-3 font-semibold text-neutral-950 hover:bg-silver-500 focus:outline-none focus:ring-2 focus:ring-silver-500"
-        >
-          Wyślij wiadomość
-        </button>
-      </form>
-
-      <section className="mt-8 rounded-xl border border-white/10 bg-neutral-900 p-4">
-        <h2 className="font-semibold text-silver-300">Email</h2>
-        <p className="mt-2 text-sm text-neutral-300">
-          <a href="mailto:kontakt@gmt400.pl" className="text-silver-400 hover:underline">kontakt@gmt400.pl</a>
+      <Card className="mt-8 p-5" data-testid="contact-card">
+        <p className="tech-num font-mono text-[11px] font-bold tracking-[0.18em] text-[#a9bcd4]">
+          KONTAKT E-MAIL
         </p>
-      </section>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="mt-3 block break-all text-xl font-bold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+        >
+          {EMAIL}
+        </a>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href={`mailto:${EMAIL}`} className={cn(buttonVariants({ variant: 'primary', size: 'md' }))}>
+            Napisz e-mail
+          </a>
+          <CopyButton text={EMAIL} label="Kopiuj adres" className="min-h-11 px-4" />
+        </div>
+        <h2 className="mt-6 text-base font-bold text-white">W jakich sprawach pisać</h2>
+        <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 text-neutral-300">
+          {topics.map(topic => (
+            <li key={topic}>{topic}</li>
+          ))}
+        </ul>
+      </Card>
 
       <div className="mt-6">
         <AccordionSection title="Częste pytania">

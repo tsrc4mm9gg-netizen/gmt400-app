@@ -158,8 +158,8 @@ const L = {
   kody: { href: '/kody-obd', label: 'Kody błędów OBD' },
   diagnoza: { href: '/diagnoza', label: 'Diagnoza objawów' },
   rpo: { href: '/narzedzia/rpo', label: 'Dekoder RPO' },
-  homologacja: { href: '/dla-wlasciciela/homologacja', label: 'Homologacja — dla właściciela' },
-  przeglad: { href: '/dla-wlasciciela/przeglady', label: 'Przeglądy — dla właściciela' },
+  homologacja: { href: '/dla-wlasciciela/import', label: 'Import i badanie techniczne' },
+  przeglad: { href: '/przeglady', label: 'Harmonogram przeglądów' },
 };
 
 export const TUNING_START = 'E0';

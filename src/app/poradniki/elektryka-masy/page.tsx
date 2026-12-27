@@ -72,7 +72,7 @@ export default function ElektrykaGuidePage() {
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {[
             ['/poradniki/rozruch-ladowanie', 'Przewodnik: rozruch i ładowanie'],
-            ['/schematy/bezpieczniki', 'Bezpieczniki'],
+            ['/schematy', 'Bezpieczniki'],
             ['/kody-obd', 'Kody OBD'],
             ['/poradniki/swiatla-4hi', 'Przewodnik: światła 4-Hi'],
             ['/poradniki/wnetrze', 'Przewodnik: wnętrze'],
