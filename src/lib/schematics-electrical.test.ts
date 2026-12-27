@@ -34,9 +34,9 @@ describe('etap 14: schematy elektryczne i podciśnieniowe', () => {
     expect(WIRE_COLORS.map(c => c.code)).toContain('DK BLU');
     expect(WIRE_COLORS).toHaveLength(16);
   });
-  it('nowe pozycje są w indeksie schematów (19 razem)', () => {
-    expect(SCHEMATICS).toHaveLength(19);
-    for (const id of ['masy-1996-1999', 'pinouty-vcm', 'podcisnienia-vortec', 'obwod-pompy-paliwa', 'passlock-1999']) {
+  it('nowe pozycje są w indeksie schematów (21 razem)', () => {
+    expect(SCHEMATICS).toHaveLength(21);
+    for (const id of ['masy-1996-1999', 'pinouty-vcm', 'podcisnienia-vortec', 'obwod-pompy-paliwa', 'passlock-1999', 'kolejnosc-zaplonu', 'pasek-wielorowkowy']) {
       expect(SCHEMATICS.some(s => s.id === id && s.electrical)).toBe(true);
     }
   });

@@ -2,8 +2,9 @@
 import { useId, useMemo, useState } from 'react';
 import { FUEL_PUMP_1996, FUEL_PUMP_1999, GROUNDS, PASSLOCK_1999, PIN_SETS, VACUUM_SETS, WIRE_COLORS, WIRE_COLOR_NOTE, type CircuitRow } from '@/lib/schematics-electrical';
 import { cn } from '@/lib/cn';
+import { BeltDiagram, FusesRelays, IgnitionOrder } from './Pr16Tables';
 
-export type ElectricalKind = 'grounds' | 'pinouts' | 'vacuum' | 'fuel-pump' | 'passlock';
+export type ElectricalKind = 'grounds' | 'pinouts' | 'vacuum' | 'fuel-pump' | 'passlock' | 'fuses-relays' | 'ignition-order' | 'belt';
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
 const btn = (active: boolean) => cn('inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300',
@@ -187,5 +188,8 @@ export default function ElectricalTables({ kind }: { kind: ElectricalKind }) {
   if (kind === 'pinouts') return <Pinouts />;
   if (kind === 'vacuum') return <Vacuum />;
   if (kind === 'fuel-pump') return <FuelPump />;
+  if (kind === 'fuses-relays') return <FusesRelays />;
+  if (kind === 'ignition-order') return <IgnitionOrder />;
+  if (kind === 'belt') return <BeltDiagram />;
   return <Passlock />;
 }

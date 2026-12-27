@@ -15,7 +15,7 @@ export type Schematic = {
  /** Pokaż wyszukiwalną tabelę bezpieczników (src/lib/fuses.mjs). */
  fuseTable?: boolean;
  /** Filtrowalna tabela elektryczna/podciśnieniowa z manuali GM (etap 14). */
- electrical?: 'grounds' | 'pinouts' | 'vacuum' | 'fuel-pump' | 'passlock';
+ electrical?: 'grounds' | 'pinouts' | 'vacuum' | 'fuel-pump' | 'passlock' | 'fuses-relays' | 'ignition-order' | 'belt';
  related?: string[];
  /** Prawdziwe zdjęcia na wolnej licencji (Wikimedia Commons). Brak pola = brak licencjonowanego zdjęcia. */
  photos?: SchematicPhoto[];
@@ -124,7 +124,8 @@ export const SCHEMATICS: Schematic[] = [
  { label: 'Kabina 1994', value: 'Gniazda bez numerów w OM — oznaczamy je rząd·kolumna wg rysunku; amperaż podany w OM94' },
  { label: 'Kabina 1995–1999', value: 'Gniazda 1–24 + wyłączniki termiczne A i B; obsada części gniazd różni się wg rocznika' },
  { label: 'Pod maską 1996–1999', value: 'Gniazda opisane nazwą (np. ECM-1, IGN-A, ABS); przekaźniki rozrusznika, A/C, pompy paliwa, świateł stop, A.I.R., klaksonu' },
- { label: 'Amperaż 1995–1999', value: 'Instrukcje nie podają amperażu gniazd — odczytaj go z wyjętego bezpiecznika lub pokrywy' },
+ { label: 'Amperaż 1996 i 1999', value: 'Uzupełniony z manuali serwisowych GM (SM 1996 Cell 11, SM 1999 Vol. 4) w tabeli poniżej, roczniki osobno. Dla 1995 i 1997–1998 amperażu nie podajemy — brak manuala w zbiorze; odczytaj z bezpiecznika lub pokrywy' },
+ { label: 'Przekaźniki 1996 i 1999', value: 'Tabela przekaźników z lokalizacją i powiązanym bezpiecznikiem poniżej; gniazda 1996 pod maską manual nie opisuje nazwami — oznaczone NIEPEWNE' },
  { label: 'Kabina 1988–1993', value: 'Ten sam typ skrzynki (5 rzędów, wyłączniki termiczne 30 A); 1988 bez 4WD/DRL/TRANS, od 1991 gniazdo TRANS, od 1992 RR HVAC, 1993 RR WIPER i T/GREL — wg EDD GM' },
  { label: 'Żarówki 1990–1993', value: 'Numery handlowe z tabel Lamp Bulb Data EDD — w tabeli poniżej (rozwiń „Żarówki”)' },
  { label: 'Tahoe/Yukon i inne nadwozia', value: 'Brak osobnych tabel — sprawdź opis na pokrywie i w instrukcji swojego auta' }
@@ -138,7 +139,9 @@ export const SCHEMATICS: Schematic[] = [
  { src: '/schematy/bezpieczniki-kabina-1994.svg', alt: 'Układ skrzynki bezpieczników w desce 1994: 5 rzędów gniazd z amperażem, legenda kolorów i opis obwodów', models: 'C/K Pickup 1994 — kabina', width: 900, height: 3323 },
  { src: '/schematy/bezpieczniki-pod-maska-1996-1999.svg', alt: 'Układ skrzynki bezpieczników i przekaźników pod maską 1996–1999 z opisem obwodów wg rocznika', models: 'C/K Pickup 1996–1998, Suburban 1999 — pod maską', width: 900, height: 2745 }
  ],
- fuseTable: true
+ fuseTable: true,
+ electrical: 'fuses-relays',
+ related: ['masy-1996-1999', 'passlock-1999']
  },
  {
  id: 'front-suspension-c-k',
@@ -376,6 +379,40 @@ export const SCHEMATICS: Schematic[] = [
  note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
  electrical: 'passlock',
  related: ['pinouty-vcm', 'masy-1996-1999']
+ }
+ ,{
+ id: 'kolejnosc-zaplonu',
+ title: 'Kolejność zapłonu i numeracja cylindrów (4.3 / 5.0 / 5.7 / 7.4 / 6.5 TD)',
+ scope: 'Silniki potwierdzone w SM 1996 Book 1 i SM 1999 Vol. 2; 4.3 tylko SM 1996 (w SM 1999 sekcji 4.3 nie ma).',
+ description: 'Jedna karta zbiorcza: kolejność zapłonu, banki cylindrów LH/RH i montaż kopułki crab-cap. Mapy wieżyczek kopułki manuale nie podają — celowo jej nie rysujemy.',
+ rows: [
+ { label: '4.3 V6 L35', value: '1-6-5-4-3-2; LH 1·3·5, RH 2·4·6' },
+ { label: '5.0 L30 / 5.7 L31 / 7.4 L29', value: '1-8-4-3-6-5-7-2; LH 1·3·5·7, RH 2·4·6·8' },
+ { label: '6.5 TD (wtrysk)', value: '1-8-7-2-6-5-4-3; bez rozdzielacza i kopułki' },
+ { label: 'Kopułka crab-cap', value: 'Wieżyczki poziome, prostopadle do osi silnika; palec przy wskaźniku „6” (V6) / „8” (V8) przy TDC cylindra 1' }
+ ],
+ source: 'https://gm.saturn.team/Chevrolet/Chevy_C_Pickup___2WD/1996/2/1/183/31639',
+ sourceTitle: 'GM Service Manual 1996 C/K Book 1 i 1999 C/K Vol. 2 — tabele specyfikacji i zapłon',
+ note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
+ electrical: 'ignition-order',
+ related: ['ignition-hei-vortec', 'pasek-wielorowkowy']
+ },
+ {
+ id: 'pasek-wielorowkowy',
+ title: 'Pasek wielorowkowy (serpentine) — prowadzenie wg silnika',
+ scope: '4.3/5.0/5.7 i 7.4 (też K19 tylko 1996) oraz 6.5 TD, z/bez A/C — podpisane rysunki SM 1996 Fig. 40–42, topologia zgodna z SM 1999.',
+ description: 'Własny schemat topologiczny SVG zamiast dawnego ASCII: koła, napinacz i strona gładka/rowkowana paska dla każdego wariantu. Bez skali i średnic — manuale ich nie podają.',
+ rows: [
+ { label: 'Small-block / 7.4', value: 'Wał → napinacz [gł] → alternator → rolka [gł] → A/C lub rolka → wspomaganie → pompa wody [gł] → wał' },
+ { label: '6.5 TD', value: 'Dochodzi pompa podciśnienia za wałem; wariant z dwoma alternatorami osobno' },
+ { label: 'Procedura 1999', value: 'Napęd 3/8" na napinacz, obrót przeciwnie do wskazówek zegara, pasek na końcu na napinacz' },
+ { label: 'Procedura 1996', value: '1/2" breaker na śrubę osi rolki napinacza; nie pozwolić napinaczowi „strzelić”' }
+ ],
+ source: 'https://gm.saturn.team/Chevrolet/Chevy_C_Pickup___2WD/1996/2/1/183/31639',
+ sourceTitle: 'GM Service Manual 1996 C/K Book 1 sekcja 6B (Fig. 40–42) i 1999 C/K Vol. 2 — Drive Belt',
+ note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
+ electrical: 'belt',
+ related: ['kolejnosc-zaplonu', 'charging-cs130-cs144']
  }
 
 ];

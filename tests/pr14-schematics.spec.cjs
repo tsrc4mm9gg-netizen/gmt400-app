@@ -5,7 +5,7 @@ const noHScroll = page => page.evaluate(() => document.documentElement.scrollWid
 
 test('pr14: nowe tabele schematów z filtrami 1996/1999', async ({ page }) => {
   await page.goto(BASE + '/schematy');
-  await expect(page.getByText('Spis schematów (19)')).toBeVisible();
+  await expect(page.getByText('Spis schematów (21)')).toBeVisible();
 
   const grounds = page.locator('#main-content').getByTestId('grounds-table');
   await grounds.scrollIntoViewIfNeeded();

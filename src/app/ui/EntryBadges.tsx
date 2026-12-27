@@ -22,12 +22,12 @@ export default function EntryBadges({ badges, testId, label = 'Informacje o wpis
   const visible = badges.filter(badge => badge.label.trim());
   if (!visible.length) return null;
   return (
-    <ul className="flex flex-wrap gap-2" aria-label={label} data-testid={testId}>
+    <ul className="flex flex-wrap gap-1.5" aria-label={label} data-testid={testId}>
       {visible.map(badge => (
         <li
           key={badge.label}
           data-testid={badge.testId}
-          className={`inline-flex items-center rounded-md border px-3 py-1 text-xs font-medium leading-relaxed ${TONE_CLASS[badge.tone ?? 'neutral']}`}
+          className={`inline-flex max-w-full items-center rounded-sm border px-2.5 py-0.5 text-xs font-medium leading-4 ${TONE_CLASS[badge.tone ?? 'neutral']}`}
         >
           {badge.label}
         </li>
