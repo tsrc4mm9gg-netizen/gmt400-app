@@ -103,13 +103,13 @@ export default function ModelHero() {
         <div className="studio relative aspect-[16/9] w-full" style={{ ['--floor' as string]: floorPercent(body.id) }}>
           {!imageLoaded && <div aria-hidden="true" className="absolute inset-0 animate-pulse bg-neutral-800" />}
           <div className="studio-reflection studio-slide" aria-hidden="true" key={`r-${body.image}`}>
-            <Image src={bodyImage(body)} alt="" fill sizes="(max-width: 768px) 100vw, 768px" loading="lazy" className="object-cover" />
+            <Image src={bodyImage(body)} alt="" aria-hidden="true" fill sizes="(max-width: 768px) 100vw, 768px" loading="lazy" className="object-cover" />
           </div>
           <Image
             key={body.image}
             onLoad={() => setImageLoaded(true)}
             src={bodyImage(body)}
-            alt={`${body.name} (${bodyYears(body)})`}
+            alt={`${body.name} (${bodyYears(body)}), widok z boku`}
             fill
             sizes="(max-width: 768px) 100vw, 768px"
             className="studio-slide object-cover"
@@ -173,7 +173,7 @@ export default function ModelHero() {
           <button key={b.id} type="button" onClick={() => go(i)} aria-pressed={i === index} aria-label={b.name}
             className={'min-h-11 overflow-hidden rounded-xl border text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ' + (i === index ? 'border-silver-400 bg-silver-950/40' : 'border-white/10 bg-neutral-900 hover:border-silver-500/50')}>
             <span className="relative block aspect-[16/9] w-full">
-              <Image src={bodyImage(b)} alt="" fill sizes="(max-width: 768px) 33vw, 256px" className="object-cover" loading="lazy" />
+              <Image src={bodyImage(b)} alt={`${b.name} (${bodyYears(b)}), widok z boku`} fill sizes="(max-width: 768px) 33vw, 256px" className="object-cover" loading="lazy" />
             </span>
             <span className="block truncate px-2 pt-1.5 text-xs font-semibold text-neutral-100">{b.name}</span><span className="block px-2 pb-2 pt-1"><span className="inline-flex rounded-full border border-silver-600/40 bg-silver-600/10 px-2 py-0.5 text-[11px] font-medium text-silver-300">{bodyYears(b)}</span></span>
           </button>

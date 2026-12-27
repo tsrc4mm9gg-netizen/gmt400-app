@@ -169,7 +169,7 @@ export default async function ModelPage({ params }: Props) {
           {BODY_STYLES.filter(b => b.id !== body.id).map(b => (
             <li key={b.id}>
               <Link href={modelHref(b)} aria-label={`${b.name}, lata ${bodyYears(b)}`} className="block min-h-11 overflow-hidden rounded-lg border border-white/10 bg-neutral-950 hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
-                <Image src={bodyImage(b)} alt="" width={320} height={180} sizes="(max-width: 640px) 45vw, 300px" loading="lazy" className="aspect-video h-auto w-full object-cover" />
+                <Image src={bodyImage(b)} alt={`${b.name} (${bodyYears(b)}), widok z boku`} width={320} height={180} sizes="(max-width: 640px) 45vw, 300px" loading="lazy" className="aspect-video h-auto w-full object-cover" />
                 <span className="block p-2.5 text-sm font-semibold text-neutral-100">{b.name}</span>
                 <span className="block px-2.5 pb-2.5"><EntryBadges label={`Dane modelu ${b.name}`} badges={[{ label: bodyYears(b), tone: 'accent' }, ...(b.note ? [{ label: b.note }] : [])]} /></span>
               </Link>

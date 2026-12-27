@@ -50,6 +50,30 @@ export default function VinPage() {
       <p className="mb-5 mt-2 text-neutral-300">Wpisz albo wklej VIN — zobaczysz rocznik, silnik, nadwozie i fabrykę. Szczegóły każdej pozycji i źródła są niżej w rozwijanych sekcjach. Wynik możesz zapisać w <Link href="/moj-samochod" className="text-silver-400 underline">Mój samochód</Link>.</p>
       <VinDecoder withRpo prefillFromUrl />
 
+      <section aria-labelledby="vin-tech-title" className="mt-8 rounded-[var(--radius-lg)] border border-white/10 bg-[#0c1b30] px-4 py-4" data-testid="vin-tech">
+        <h2 id="vin-tech-title" className="text-lg font-bold text-white" style={{ margin: 0 }}>Dekoder VIN Chevrolet i GMC GMT400 — co rozkodowuje</h2>
+        <div className="mt-2 space-y-3 text-sm leading-relaxed text-neutral-300">
+          <p style={{ margin: 0 }}>
+            Narzędzie rozkodowuje 17-znakowy VIN aut GMT400 z lat 1988–2000. Dziesiąty znak oznacza rok modelowy,
+            ósmy — silnik (m.in. 4.3 V6, 5.0 i 5.7 V8, 7.4 V8 oraz diesle 6.2 i 6.5), a początkowe znaki i linia C/K
+            określają producenta, typ nadwozia oraz układ napędowy: C to napęd 2WD, K to 4WD. Dekoder pokazuje też
+            fabrykę montażu i numer seryjny, więc przed zakupem części potwierdzisz, czy auto to faktycznie rocznik
+            i wersja, za które jest sprzedawane.
+          </p>
+          <p style={{ margin: 0 }}>
+            Tabliczkę VIN znajdziesz na podszybiu po stronie kierowcy, widoczną przez przednią szybę, a drugi egzemplarz
+            na naklejce w drzwiach kierowcy. Naklejka SPID z kodami RPO jest zwykle w schowku pasażera — porównaj
+            z niej wyposażenie z tym, co deklaruje sprzedający.
+          </p>
+          <p style={{ margin: 0 }}>
+            VIN nie zawiera przełożenia mostu, blokady G80, skrzyni ani pakietów wyposażenia. Te dane odczytasz wyłącznie
+            z kodów RPO, dlatego po dekodowaniu VIN przejdź do{' '}
+            <Link href="/narzedzia/rpo" className="font-semibold text-silver-300 underline-offset-2 hover:underline">dekodera kodów RPO</Link>
+            {' '}i dopiero wtedy dobieraj części eksploatacyjne.
+          </p>
+        </div>
+      </section>
+
       <div className="mt-8">
         <AccordionSection title="Wskazówki dekodowania" defaultOpen>
           <div className="space-y-3">

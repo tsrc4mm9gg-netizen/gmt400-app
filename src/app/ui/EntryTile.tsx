@@ -40,7 +40,7 @@ export default function EntryTile({ item, icon, image, excerpt, headingLevel = 3
         <div className="flex items-start gap-3">
           <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-md)] border border-white/15 bg-neutral-900 shadow-[inset_0_1px_0_rgba(255,255,255,.12)]" data-testid="tile-thumb">
             {image ? (
-              <Image src={image} alt="" width={128} height={128} sizes="64px" className="h-full w-full object-cover" />
+              <Image src={image} alt={`Zdjęcie poglądowe: ${item.Nazwa}`} width={128} height={128} sizes="64px" className="h-full w-full object-cover" />
             ) : (
               <span aria-hidden="true" className="icon-tile !h-full !w-full !rounded-none !border-0">
                 <CategoryIcon name={icon} className="h-8 w-8" />

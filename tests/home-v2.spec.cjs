@@ -145,7 +145,7 @@ test('SEO: poradniki mają tytuł z modelami, kanoniczny adres, Article + FAQPag
     expect(types(html).sort()).toEqual(['Article', 'BreadcrumbList', 'FAQPage']);
   }
   const home = await (await request.get(BASE + '/')).text();
-  expect(types(home)).toEqual(['WebSite']);
+  expect(types(home)).toEqual(['WebSite', 'Organization', 'FAQPage']);
   expect(home).toMatch(/<meta name="description" content="[^"]*Tahoe[^"]*Suburban[^"]*"/);
   const szukaj = await (await request.get(BASE + '/szukaj')).text();
   expect(szukaj).toMatch(/<title>Szukaj w bazie wiedzy \| GMT400<\/title>/);
