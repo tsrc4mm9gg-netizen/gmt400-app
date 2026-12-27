@@ -294,29 +294,17 @@ test('modele: katalog, strona modelu, okruszki i nieistniejący model', async ({
   expect(missing.status()).toBe(404);
 });
 
-test('schemat: pełny ekran, powiększenie, Esc i powrót fokusu', async ({ page }) => {
+test('schemat: rysunki CAD inline, bez starego dialogu pełnego ekranu', async ({ page }) => {
   const errors = await guard(page);
   await page.goto(BASE + '/schematy');
-  const open = page.getByRole('button', { name: /^Otwórz schemat na pełnym ekranie:/ }).first();
-  await open.scrollIntoViewIfNeeded();
-  await open.click();
-  const dialog = page.getByTestId('schematic-dialog');
-  await expect(dialog).toBeVisible();
-  const img = dialog.locator('img[data-scale]');
-  await expect.poll(async () => Number(await img.getAttribute('data-scale'))).toBe(1);
-  await dialog.getByRole('button', { name: 'Powiększ' }).click();
-  await expect.poll(async () => Number(await img.getAttribute('data-scale'))).toBeGreaterThan(1);
-  await dialog.getByRole('button', { name: 'Dopasuj do ekranu' }).click();
-  await expect.poll(async () => Number(await img.getAttribute('data-scale'))).toBe(1);
-  const box = await dialog.getByRole('button', { name: 'Zamknij schemat' }).boundingBox();
-  expect(box.y).toBeGreaterThanOrEqual(0);
-  expect(box.width).toBeGreaterThanOrEqual(44);
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-  await expect(open).toBeFocused();
-  await open.click();
-  await dialog.getByRole('button', { name: 'Zamknij schemat' }).click();
-  await expect(dialog).toBeHidden();
+  // Etap 18: wszystkie 16 schematów to inline rysunki CAD — stary
+  // SchematicViewer z dialogiem pełnego ekranu nie jest już używany.
+  await expect(page.locator('figure[data-testid^="cad-"]')).toHaveCount(16);
+  await expect(page.getByRole('button', { name: /^Otwórz schemat na pełnym ekranie:/ })).toHaveCount(0);
+  const cad = page.locator('figure[data-testid^="cad-"]').first();
+  await cad.scrollIntoViewIfNeeded();
+  await expect(cad.locator('svg')).toBeVisible();
+  await noHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
 
