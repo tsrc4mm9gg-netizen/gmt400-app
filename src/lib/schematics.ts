@@ -14,6 +14,8 @@ export type Schematic = {
  extraDiagrams?: SchematicDiagram[];
  /** Pokaż wyszukiwalną tabelę bezpieczników (src/lib/fuses.mjs). */
  fuseTable?: boolean;
+ /** Filtrowalna tabela elektryczna/podciśnieniowa z manuali GM (etap 14). */
+ electrical?: 'grounds' | 'pinouts' | 'vacuum' | 'fuel-pump' | 'passlock';
  related?: string[];
  /** Prawdziwe zdjęcia na wolnej licencji (Wikimedia Commons). Brak pola = brak licencjonowanego zdjęcia. */
  photos?: SchematicPhoto[];
@@ -295,6 +297,87 @@ export const SCHEMATICS: Schematic[] = [
  photos: [{ src: '/schematy/foto/alternator-1993-silverado-1500.webp', alt: 'Alternator w komorze silnika Chevroleta Silverado 1500 z 1993 r.', width: 1280, height: 853, author: 'Angelsharum', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Alternator.jpg', models: 'Chevrolet Silverado 1500, 1993', note: 'Rocznik 1993 — inny niż schemat (1996); typ alternatora na zdjęciu niepotwierdzony.' }],
  related: ['ground-points', 'fuse-locations', 'ignition-hei-vortec']
  }
+ ,{
+ id: 'masy-1996-1999',
+ title: 'Mapa punktów masowych G100–G404 (1996 i 1999 osobno)',
+ scope: 'C/K 1996 (SM 1996 Book 2, Ground Distribution 8A-14) oraz C/K 1999 (SM 1999 Vol. 4, Cell 14, 8-377..8-395). Roczniki rozdzielone filtrem — nie łącz ich.',
+ description: 'Lokalizacja każdego punktu masy i główne obwody, które na nim wiszą. Utrata masy daje objawy pozornie niezwiązane (wskaźniki, ABS, pompa paliwa, HVAC) — zacznij od masy właściwej dla rocznika i silnika.',
+ rows: [
+ { label: '1996', value: '19 rekordów, 16 kodów (G101–G900)' },
+ { label: '1999', value: '22 rekordy, 19 kodów (G101–G404); doszły m.in. G108, G115, G202, G300' },
+ { label: 'Uwaga', value: 'G112 i G403 w 1999 mają rozbieżności w manualu — oznaczone w tabeli' }
+ ],
+ source: 'https://gm.saturn.team/Chevrolet/Chevy_C_Pickup___2WD/1996/2/1/171/37566',
+ sourceTitle: 'GM Service Manual 1996 C/K Book 2 (8A-14) i 1999 C/K Vol. 4 (Cell 14)',
+ note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
+ electrical: 'grounds',
+ related: ['ground-points', 'pinouty-vcm']
+ },
+ {
+ id: 'pinouty-vcm',
+ title: 'Pinouty VCM C1–C4 (1996 i 1999, wg silnika)',
+ scope: '1999 5.0/5.7 (SM 1999 Vol. 2, 6-916..6-919), 1999 7.4 L29 (Vol. 3, 6-2005..6-2008), 1996 benzyna (SM 1996 Book 2, 6E-487..6E-493). Każdy zestaw osobno — Passlock i NP246 doszły w 1998–1999.',
+ description: 'Wszystkie 120 pinów sterownika VCM (Black Box): złącze, kolor przewodu, numer obwodu i funkcja. Filtruj po złączu albo szukaj po kolorze, obwodzie i funkcji; legenda kolorów GM jest nad tabelą.',
+ rows: [
+ { label: 'Złącza', value: 'C1 / C2 / C3 po 32 piny, C4 24 piny = 120 pinów na zestaw' },
+ { label: 'Zestawy', value: '1999 5.0/5.7, 1999 7.4, 1996 benzyna — przełącznik nad tabelą' },
+ { label: 'Uwaga', value: '1996 C2 pin 29: brak wiersza w manualu GM — oznaczony wprost, bez zgadywania' }
+ ],
+ source: 'https://gm.saturn.team/Chevrolet/Chevy_C_Pickup___2WD/1996/2/1/183/31639',
+ sourceTitle: 'GM Service Manual 1999 C/K Vol. 2–3 i 1996 C/K Book 2 — VCM Connector End Views',
+ note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
+ electrical: 'pinouts',
+ related: ['masy-1996-1999', 'obd-ii-16-pin']
+ },
+ {
+ id: 'podcisnienia-vortec',
+ title: 'Podciśnienia Vortec — połączenia wężyków (4.3 / 5.0 / 5.7 / 7.4)',
+ scope: 'Vortec 1996 i 1999, silniki rozdzielone: 4.3, 5.0/5.7 oraz osobno 7.4 L29 (SM 1996 6E-34/6E-485, SM 1999 6-863 i Vol. 3 6-1967). TBI 1988–1995 bez źródła GM w zbiorze — celowo brak.',
+ description: 'Tabela połączeń z rysunków Emission Hose Routing GM: EVAP, PCV, MAP i (tylko 7.4) wężyk regulatora ciśnienia paliwa. Bez rysunku SVG — rysunki GM nie są w skali i nie numerują portów kolektora.',
+ rows: [
+ { label: '1996 4.3 i 5.0/5.7', value: 'purge vacuum switch szeregowo, otwarty vent canistera' },
+ { label: '1999 5.0/5.7', value: 'bez vacuum switch, doszły vent valve i service port' },
+ { label: '7.4 L29', value: 'osobny wariant: odpowietrzenie skrzyni do dolotu + wężyk regulatora paliwa' }
+ ],
+ source: 'https://gm.saturn.team/Chevrolet/Chevy_C_Pickup___2WD/1996/2/1/183/31643',
+ sourceTitle: 'GM Service Manual 1996 C/K Book 2 i 1999 C/K Vol. 2–3 — Emission Hose Routing',
+ note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
+ electrical: 'vacuum',
+ related: ['fuel-system']
+ },
+ {
+ id: 'obwod-pompy-paliwa',
+ title: 'Obwód elektryczny pompy paliwa (1996 vs 1999)',
+ scope: 'Benzyna 1996 (SM 1996 Book 2) i 1999 (SM 1999, schemat 6-866 / 6-1970), zweryfikowane osobno i rozdzielone filtrem rocznika.',
+ description: 'Bezpiecznik ECM B, przekaźnik, sterowanie z VCM C4-1, złącze testowe prime i masy. Pełna tabela z kolorami i CKT jest ściśle 1999; w 1996 dodatkowo czujnik ciśnienia oleju jako backup pompy.',
+ rows: [
+ { label: 'Wspólne', value: 'ECM B 20 A / CKT 440, VCM C4-1 DK GRN/WHT / CKT 465, prime 2 s' },
+ { label: 'Tylko 1996', value: 'backup z czujnika ciśnienia oleju ok. 28 kPa (4 psi)' },
+ { label: 'Tylko 1999 (schemat)', value: 'styki przekaźnika, CKT 120 GRY, masa pompy G404, CKT 490 RED prime' }
+ ],
+ source: 'https://gm.saturn.team/Chevrolet/Chevy_C_Pickup___2WD/1996/2/1/183/31643',
+ sourceTitle: 'GM Service Manual 1999 C/K (6-866, 6-1970) i 1996 C/K Book 2 — Fuel Pump Circuit',
+ note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
+ electrical: 'fuel-pump',
+ related: ['fuel-system', 'masy-1996-1999']
+ },
+ {
+ id: 'passlock-1999',
+ title: 'Rozruch i Passlock — obwód (1999)',
+ scope: 'Ściśle 1999 (SM 1999 Vol. 4, Theft Deterrent 8-754+, schemat Cell 133 na 8-757).',
+ description: 'Zasilania i masa modułu EVO/Passlock, czujnik w stacyjce, sygnał do VCM po Class 2 i lampka SECURITY. Blokada jest paliwowa (wtryskiwacze), nie rozrusznika.',
+ rows: [
+ { label: 'Zasilania', value: 'GAUGES 10 A / CKT 39 PNK (RUN/START) i SECURITY 10 A / CKT 1740 ORN (stałe)' },
+ { label: 'Sygnał czujnika', value: 'CKT 1836 YEL, typowo 0,86–4,28 V' },
+ { label: 'Do VCM', value: 'Class 2 CKT 1807 PPL → VCM C4 pin 11' }
+ ],
+ source: 'https://gm.saturn.team/Chevrolet/Tahoe___4WD/1999/7/4/795/50063',
+ sourceTitle: 'GM Service Manual 1999 C/K Vol. 4 — Theft Deterrent (Passlock)',
+ note: 'Sprawdź w swoim aucie / manualu — GMT400 ma wiele wariantów (rocznik, GVWR, silnik, skrzynia, RPO).',
+ electrical: 'passlock',
+ related: ['pinouty-vcm', 'masy-1996-1999']
+ }
+
 ];
 
 export function findSchematics(parameters: { id?: string; query?: string }) {
