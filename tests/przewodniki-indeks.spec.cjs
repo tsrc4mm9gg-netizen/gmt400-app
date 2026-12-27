@@ -53,8 +53,8 @@ test('/poradniki: indeks 49 przewodników w kategoriach, wyszukiwarka i filtry, 
   await expect(cards).toHaveCount(49);
 
   // Filtr kategorii.
-  await page.getByRole('button', { name: 'Skrzynia i napęd · 6' }).click();
-  await expect(cards).toHaveCount(6);
+  await page.getByRole('button', { name: 'Skrzynia i napęd · 7' }).click();
+  await expect(cards).toHaveCount(7);
   await page.getByRole('button', { name: 'Wszystkie · 49' }).click();
   await expect(cards).toHaveCount(49);
   await noHorizontalScroll(page);
