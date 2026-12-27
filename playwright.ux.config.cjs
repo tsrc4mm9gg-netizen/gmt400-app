@@ -92,4 +92,5 @@ config.testMatch.push('pr14-schematics.spec.cjs');
 config.testMatch.push('pr15-dark-workshop.spec.cjs');
 config.testMatch.push('pr16-fuses-ignition-ui.spec.cjs');
 config.testMatch.push('pr17-cad-electrical.spec.cjs');
+config.testMatch.push('pr18-cad-mechanical.spec.cjs');
 module.exports = config;

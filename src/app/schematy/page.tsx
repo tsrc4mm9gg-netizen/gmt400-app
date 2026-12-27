@@ -3,6 +3,7 @@ import { PowertrainCardLinks } from '../ui/PowertrainSections';
 import { SCHEMATICS } from '@/lib/schematics';
 import SchematicViewer from './SchematicViewer';
 import { PR17_DIAGRAMS } from './Pr17Diagrams';
+import { PR18_DIAGRAMS } from './Pr18Diagrams';
 import SchematicPhotos from './SchematicPhotos';
 import FuseTable from './FuseTable';
 import ElectricalTables from './ElectricalTables';
@@ -87,7 +88,7 @@ export default function SchematyPage() {
             ]} />
           </div>
           {[item.diagram, ...(item.extraDiagrams ?? [])].filter(d => d !== undefined).map(d => {
-            const CadDiagram = PR17_DIAGRAMS[d.src];
+            const CadDiagram = PR17_DIAGRAMS[d.src] ?? PR18_DIAGRAMS[d.src];
             return (
             <figure key={d.src} className="mt-4">
               <div className="mb-2">

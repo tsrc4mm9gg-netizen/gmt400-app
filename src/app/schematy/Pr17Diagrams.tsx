@@ -436,7 +436,7 @@ export function IgnitionDiagram() {
   ];
   return (
     <CadDiagramFrame
-      id="pr17-ignition" testId="cad-ignition" height={640}
+      id="pr17-ignition" testId="cad-ignition" height={656}
       title="ZAPŁON HEI-EST vs ENHANCED" right="1988–1995 / 1996+"
       sub="A: TBI 5.7 1995 · B: VORTEC 5.0/5.7/7.4 1996 · ŹRÓDŁO: SM GM"
       ariaLabel="Zapłon: A 1988–1995 HEI-EST, ECM steruje modułem w aparacie przez złącze A B C D i złącze Set Timing TAN BLK, cewka, kopułka i świece. B 1996 plus Enhanced: czujniki CKP i CMP, VCM, moduł cewki ICM, cewka, kopułka i świece. Rzut silnika z góry: bank lewy kierowcy 1 3 5 7, prawy pasażera 2 4 6 8, kolejność zapłonu V8 1-8-4-3-6-5-7-2."
@@ -445,7 +445,7 @@ export function IgnitionDiagram() {
         { swatch: 'steel', label: 'SYGNAŁ / WN' },
         { swatch: 'dashed', label: 'SET TIMING' },
       ]}
-      caption={<>A: ok. 400 obr/min ECM daje 5 V na B (bypass) i przejmuje sterowanie z modułu; kąt bazowy 0° (TDC), silnik 454: 4° przed GMP — przy rozłączonym złączu „Set Timing” (TAN/BLK, 1 przewód; wg instrukcji 1987–1995 pod obudową nagrzewnicy po stronie pasażera, zależy od rocznika). Przerwa/zwarcie do masy na B → kod 42; przerwa na A → słabe osiągi; brak REF → silnik nie pracuje. Po ustawieniu kąta podłącz „Set Timing” z powrotem. B: zasilanie cewki (A) i ICM (A) powyżej 10 V przy zapłonie ON; sygnał IC: VCM C3 → ICM pin B, ICM pin D → cewka pin C, na B przy kręceniu 1,0–4,0 V AC; tester iskry min. 25 000 V (J 26792), przewód cewki ok. 1000 Ω/cal; aparat w stałym położeniu — kąta nie da się regulować; kody np. P0336–P0339, P1345, P1351/P1361. Mapy wieżyczek kopułki manuale nie podają — celowo jej nie rysujemy. Źródło: opis IC 1995 C 1500 5.7 TBI; instrukcja GM „Set Timing” 1987–1995; GM Service Manual 1996 C/K.</>}
+      caption={<>A: ECM liczy wyprzedzenie z obrotów, MAP i temperatury płynu; ok. 400 obr/min daje 5 V na B (bypass) i przejmuje sterowanie z modułu. Kąt bazowy 0° (TDC), silnik 454: 4° przed GMP — przy rozłączonym złączu „Set Timing” (TAN/BLK, 1 przewód; wg instrukcji 1987–1995 pod obudową nagrzewnicy po stronie pasażera, zależy od rocznika). Test sterowania: przy 2000 obr/min rozłączenie „Set Timing” zmienia kąt. Przerwa/zwarcie do masy na B → kod 42 i zapłon na kącie bazowym (plus trochę wyprzedzenia z modułu); przerwa na A → słabe osiągi; brak REF → silnik nie pracuje. Po ustawieniu kąta podłącz „Set Timing” z powrotem. B: zasilanie cewki (A) i ICM (A) powyżej 10 V przy zapłonie ON; sygnał IC: VCM C3 → ICM pin B, ICM pin D → cewka pin C, na B przy kręceniu 1,0–4,0 V AC; tester iskry min. 25 000 V (J 26792), przewód cewki ok. 1000 Ω/cal; aparat w stałym położeniu — kąta nie da się regulować; kody np. P0336–P0339, P1345, P1351/P1361. Mapy wieżyczek kopułki manuale nie podają — celowo jej nie rysujemy. Źródło: opis IC 1995 C 1500 5.7 TBI; instrukcja GM „Set Timing” 1987–1995; GM Service Manual 1996 C/K.</>}
       table={<>
         <CadCodeTable heading="Złącze modułu zapłonu A–D (1988–1995) i różnice" rows={[
           ...modulePins.map(([code, label]) => ({ code, label })),
@@ -474,19 +474,19 @@ export function IgnitionDiagram() {
             <CadText x={133.5 + i * 27} y={159} size={11} fill={CAD_AMBER}>{code}</CadText>
           </g>
         ))}
-        <CadBlock x={16} y={142} w={92} h={26} code="SET TIMING" sub="1 przewód TAN/BLK" />
+        <CadBlock x={16} y={142} w={92} h={26} code="SET TIMING" sub="TAN/BLK · 1 przew." />
         <line x1="108" y1="155" x2="120" y2="155" stroke={CAD_STEEL} strokeDasharray="4 3" strokeWidth="1.4" />
 
         <CadText x={16} y={198} size={10} fill={CAD_AMBER} anchor="start">B. 1996+ VORTEC: ENHANCED (OBD-II)</CadText>
-        <CadBlock x={16} y={208} w={62} h={48} code="CKP" sub="4x V8 / 3x V6" />
-        <CadBlock x={16} y={264} w={62} h={40} code="CMP" sub="1x · misfire" />
-        <CadBlock x={104} y={226} w={62} h={48} code="VCM" sub="sterowanie" amber />
+        <CadBlock x={16} y={208} w={70} h={48} code="CKP" sub="4x V8 · 3x V6" />
+        <CadBlock x={16} y={264} w={70} h={40} code="CMP" sub="1x · misfire" />
+        <CadBlock x={112} y={226} w={58} h={48} code="VCM" sub="sterowanie" amber />
         <CadBlock x={192} y={226} w={62} h={48} code="ICM" sub="moduł cewki" />
         <CadBlock x={276} y={226} w={48} h={48} code="CEWKA" />
         <CadBlock x={338} y={226} w={48} h={48} code="APARAT" sub="kopułka" />
-        {arrow(78, 232, 102, 240)}
-        {arrow(78, 284, 102, 262)}
-        {arrow(166, 250, 190, 250, CAD_AMBER)}
+        {arrow(86, 232, 110, 240)}
+        {arrow(86, 284, 110, 262)}
+        {arrow(170, 250, 190, 250, CAD_AMBER)}
         {arrow(254, 250, 274, 250)}
         {arrow(324, 250, 336, 250)}
         <CadText x={362} y={290} size={8} fill={CAD_STEEL}>→ ŚWIECE</CadText>
@@ -517,12 +517,13 @@ export function IgnitionDiagram() {
           </g>
         ))}
         {/* zarys kopułki z tyłu doliny — bez mapy wieżyczek */}
-        <circle cx="200" cy="522" r="15" fill="#0a1830" stroke={CAD_STEEL} strokeWidth="1.3" />
-        <circle cx="200" cy="522" r="8" fill="none" stroke={CAD_STEEL} strokeOpacity="0.6" />
-        <CadText x={200} y={552} size={7.6} fill={CAD_STEEL}>KOPUŁKA</CadText>
+        <circle cx="200" cy="518" r="14" fill="#0a1830" stroke={CAD_STEEL} strokeWidth="1.3" />
+        <circle cx="200" cy="518" r="7.5" fill="none" stroke={CAD_STEEL} strokeOpacity="0.6" />
+        <path d="M 200 532 L 200 552" fill="none" stroke={CAD_STEEL} strokeWidth="1.2" />
+        <CadText x={200} y={568} size={7.6} fill={CAD_STEEL}>KOPUŁKA (TYŁ DOLINY)</CadText>
         {/* pas kolejności zapłonu */}
-        <rect x="16" y="566" width="368" height="30" rx="4" fill="#0c1b30" stroke={CAD_AMBER} strokeWidth="1.2" />
-        <CadText x={200} y={585} size={11} fill={CAD_AMBER}>KOLEJNOŚĆ V8: 1-8-4-3-6-5-7-2 · V6 4.3: 1-6-5-4-3-2</CadText>
+        <rect x="16" y="582" width="368" height="30" rx="4" fill="#0c1b30" stroke={CAD_AMBER} strokeWidth="1.2" />
+        <CadText x={200} y={601} size={11} fill={CAD_AMBER}>KOLEJNOŚĆ V8: 1-8-4-3-6-5-7-2 · V6 4.3: 1-6-5-4-3-2</CadText>
       </g>
     </CadDiagramFrame>
   );
@@ -633,7 +634,7 @@ export function ChargingDiagram() {
 }
 
 /** Mapa: stary plik SVG -> nowy rysunek CAD (etap 17). Pozostałe
-    schematy (PR18) nadal idą przez SchematicViewer bez zmian. */
+    8 schematów poglądowych obsługuje PR18_DIAGRAMS (etap 18). */
 export const PR17_DIAGRAMS: Record<string, ComponentType> = {
   '/schematy/aldl-12pin-obd1.svg': AldlDiagram,
   '/schematy/obd2-dlc-16pin-gmt400.svg': Obd2Diagram,
