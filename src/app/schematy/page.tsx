@@ -4,6 +4,7 @@ import { SCHEMATICS } from '@/lib/schematics';
 import SchematicViewer from './SchematicViewer';
 import SchematicPhotos from './SchematicPhotos';
 import FuseTable from './FuseTable';
+import ElectricalTables from './ElectricalTables';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import FAQ from '../ui/FAQ';
 import PartLink from '../ui/PartLink';
@@ -12,7 +13,7 @@ import EntryBadges from '../ui/EntryBadges';
 
 export const metadata = {
   title: 'Schematy',
-  description: 'Schematy GMT400: ALDL 12-pin, OBD-II 16-pin, chłodzenie, hamulce i ABS, układ paliwowy, uszczelki kolektora Vortec, punkty masy, tabela płynów, ATF 4L60-E, bezpieczniki, zawieszenie C/K, napęd 4×4.',
+  description: 'Schematy GMT400: ALDL, OBD-II, mapa mas G100–G404, pinouty VCM C1–C4, podciśnienia Vortec, obwód pompy paliwa, Passlock, bezpieczniki, chłodzenie, hamulce i ABS.',
   alternates: { canonical: 'https://www.gmt400.pl/schematy' },
 };
 
@@ -94,6 +95,7 @@ export default function SchematyPage() {
             </figure>
           ))}
           {item.fuseTable && <FuseTable />}
+          {item.electrical && <ElectricalTables kind={item.electrical} />}
           {item.photos && item.photos.length > 0 && <SchematicPhotos photos={item.photos} title={item.title} />}
           <p className="mt-3 text-neutral-200">{item.description}</p>
           <div className="mt-4 min-w-0 overflow-x-auto rounded-2xl border border-white/10">

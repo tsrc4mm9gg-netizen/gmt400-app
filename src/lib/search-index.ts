@@ -33,7 +33,7 @@ export const SEARCH_PAGES: { u: string; t: string; s: string; w: string }[] = [
   { u: '/checklista', t: 'Checklista zakupowa PDF', s: 'Darmowa checklista oględzin GMT400 i plan pierwszych 30 dni do pobrania w PDF.', w: 'checklista pdf zakup oględziny pierwsze 30 dni kupno' },
   { u: '/newsletter', t: 'Newsletter GMT400 po polsku', s: 'Raz w miesiącu: nowy przewodnik, pułapka techniczna, część z numerem OE.', w: 'newsletter zapis email wiadomosci miesieczny' },
   { u: '/poradnik-kupujacego', t: 'Poradnik kupującego', s: 'Na co patrzeć przy zakupie GMT400: rdza, rama, silnik, skrzynia, papiery.', w: 'zakup kupno kupic poradnik kupujacego ogledziny rdza rama checklista' },
-  { u: '/schematy', t: 'Schematy', s: 'Schematy i punkty masy, bezpieczniki, przekaźniki.', w: 'schemat schematy elektryka masa punkty masy bezpieczniki przekazniki instalacja elektryczna wiring' },
+  { u: '/schematy', t: 'Schematy', s: 'Schematy i punkty masy, bezpieczniki, przekaźniki.', w: 'schemat schematy elektryka masa punkty masy g103 g104 g200 bezpieczniki przekazniki instalacja elektryczna wiring pinout vcm pcm c1 c2 c3 c4 podcisnienia vacuum evap pompa paliwa passlock kolory przewodow' },
   { u: '/vin', t: 'Sprawdź VIN', s: 'Dekodowanie 17-znakowego VIN: marka, model, rocznik, silnik.', w: 'vin dekoder numer nadwozia rocznik silnik fabryka dekodowanie' },
   { u: '/narzedzia/historia-vin', t: 'Historia VIN', s: 'Akcje serwisowe i skargi w bazie NHTSA oraz linki do archiwów aukcji.', w: 'historia vin nhtsa akcje serwisowe recall skargi aukcje raport' },
   { u: '/moj-samochod', t: 'Mój samochód', s: 'Profil auta: model, rocznik, silnik, RPO — dopasowane materiały i przeglądy.', w: 'moj samochod moje auto profil auta garaz pojazd' },
