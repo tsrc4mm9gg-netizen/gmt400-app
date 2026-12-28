@@ -22,7 +22,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'LS swap w GMT400 — 4.8/5.3/6.0, skrzynia, wiązka, koszty i formalności',
   description: 'Drzewko decyzyjne LS swapu w GMT400 1988–2000: wybór dawcy 4.8/5.3/6.0 Gen III/IV, skrzynia 4L60-E/4L80-E i manual, mocowania, miska, wiązka i PCM, zegary i DRAC, paliwo 58 psi, chłodzenie i steam port, wydech, klimatyzacja, koszty orientacyjne USD i PLN oraz polskie formalności rejestracji.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/ls-swap' },
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     title: 'LS swap w GMT400 — przewodnik krok po kroku',
     description: 'Od decyzji i budżetu, przez dawcę 5.3/6.0 i skrzynię, do pierwszego startu i formalności w Polsce.',
   },
-};
+}, { path: '/poradniki/ls-swap', type: 'article' });
 
 const faqItems = [
   {

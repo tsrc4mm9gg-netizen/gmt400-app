@@ -13,11 +13,13 @@ import PartLink from '../ui/PartLink';
 import AffiliateBox from '../ui/AffiliateBox';
 import EntryBadges from '../ui/EntryBadges';
 
-export const metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
   title: 'Schematy',
   description: 'Schematy GMT400: ALDL, OBD-II, mapa mas, pinouty VCM, podciśnienia, pompa paliwa, Passlock, bezpieczniki i przekaźniki 1996/1999, kolejność zapłonu, pasek wielorowkowy, chłodzenie i ABS.',
   alternates: { canonical: 'https://www.gmt400.pl/schematy' },
-};
+}, { path: '/schematy', type: 'website' });
 
 const titleOf = (id: string) => SCHEMATICS.find(item => item.id === id)?.title ?? id;
 
@@ -137,6 +139,28 @@ export default function SchematyPage() {
           </div>
         </section>
       ))}
+
+      <section aria-labelledby="schematy-powiazane" className="premium-card mt-8 min-w-0 p-4 sm:p-6">
+        <h2 id="schematy-powiazane" className="text-xl font-semibold text-silver-300">Powiązane przewodniki i narzędzia</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {[
+            ['/poradniki/zaplon', 'Zapłon Vortec — przewodnik'],
+            ['/swiece', 'Przerwa świec zapłonowych'],
+            ['/kody-obd', 'Kody OBD'],
+            ['/poradniki/elektryka-masy', 'Elektryka i masy'],
+            ['/poradniki/generacje-elektryki', 'Generacje elektryki'],
+            ['/poradniki/pcm-0411', 'Swap PCM 0411'],
+            ['/poradniki/chlodzenie', 'Chłodzenie i przegrzewanie'],
+            ['/diagnoza/pasek-osprzetu', 'Pasek osprzętu — diagnoza'],
+            ['/poradniki/hamulce-abs', 'Hamulce i ABS'],
+            ['/poradniki/skrzynia-4l60e', 'Skrzynia 4L60-E'],
+            ['/poradniki/paliwo-csfi', 'Paliwo CSFI'],
+            ['/poradniki/naped-4x4', 'Napęd 4x4 NVG 246 / NP246'],
+          ].map(([href, label]) => (
+            <li key={href}><Link href={href} className="inline-flex min-h-11 max-w-full items-center break-words rounded-md border border-white/10 bg-[#10243e] px-3 py-2 text-sm text-silver-300 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{label}</Link></li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="schematy-czesci" className="premium-card mt-8 min-w-0 p-4 sm:p-6">
         <h2 id="schematy-czesci" className="text-xl font-semibold text-silver-300">Przydatne części</h2>

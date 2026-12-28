@@ -8,11 +8,13 @@ import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
 import EntryBadges from '../ui/EntryBadges';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Najważniejsze dla właściciela w PL — poradniki',
   description: 'LPG, sprowadzenie i rejestracja z USA/UE, światła na europejskie i żółte tablice — poradniki dla właściciela GMT400 w Polsce, każda liczba ze źródłem i datą.',
   alternates: { canonical: 'https://www.gmt400.pl/dla-wlasciciela' },
-};
+}, { path: '/dla-wlasciciela', type: 'website' });
 
 const TIPS = [
   { title: 'Przed zakupem', tip: 'Sprawdź VIN, historię serwisową, stan karoserii. Porównaj ceny w USA i Polsce. Uwzględnij koszty transportu i rejestracji.' },

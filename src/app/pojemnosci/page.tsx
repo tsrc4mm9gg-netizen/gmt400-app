@@ -9,11 +9,13 @@ import {
   CAPACITY_DOUBTS, CAPACITY_GROUPS, FLUID_SPECS, GM_DOCS, SERVICE_PARTS, WHEEL_NUT_TORQUE, type Cite,
 } from '@/lib/gm-capacities';
 
-export const metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
   title: 'Pojemności i płyny GMT400 1988–1999 — z dokumentów GM',
   description: 'Pojemności układu chłodzenia, oleju, zbiorników, skrzyń, skrzyń rozdzielczych, mostów i klimatyzacji GMT400 1988–1999 oraz specyfikacje płynów i numery filtrów — z instrukcji GM, z podaniem strony.',
   alternates: { canonical: 'https://www.gmt400.pl/pojemnosci' },
-};
+}, { path: '/pojemnosci', type: 'website' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Szyby elektryczne i zamki GMT400 — silniczki, regulatory, wiązka drzwi',
   description: 'Drzewko decyzyjne szyb elektrycznych i centralnego zamka GMT400: martwa lub wolna szyba, zamki, master switch i lockout, breakery 30 A, wiązka przelotu drzwi, pomiary napięć pod obciążeniem, regulator na nitach i siłowniki. Wartości z manuala GM 1999 tom 4, rozdział 8 Doors.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/szyby-elektryczne-zamki' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Szyby elektryczne i zamki GMT400 | GMT400',
     description: 'Od martwej lub wolnej szyby i zamków do finału: breakery, wiązka drzwi, pomiary pod obciążeniem, regulator i siłowniki.',
   },
-};
+}, { path: '/poradniki/szyby-elektryczne-zamki', type: 'article' });
 
 const faqItems = [
   {

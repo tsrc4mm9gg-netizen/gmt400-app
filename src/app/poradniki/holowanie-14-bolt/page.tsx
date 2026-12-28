@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Holowanie i tylny most 14-bolt GMT400 — masy, hak, swap SF/FF',
   description: 'Drzewko decyzyjne holowania GMT400: masy i GCWR, RPO VR4/Z82/KC4/KNP, hak i elektryka 7/13-pin, hamulec najazdowy, przygotowanie auta, 14-bolt semi-float 9,5 i full-float 10,5, swap z 10-bolt, przepisy PL ogólnie.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/holowanie-14-bolt' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Holowanie i tylny most 14-bolt GMT400 — przewodnik krok po kroku',
     description: 'Od mas i kategorii prawa jazdy, przez hak i wiązkę, do swapu 14-bolt SF: ile wolno ciągnąć Tahoe, Suburbanem i pickupem GMT400 w Polsce.',
   },
-};
+}, { path: '/poradniki/holowanie-14-bolt', type: 'article' });
 
 const faqItems = [
   { question: 'Ile wolno holować GMT400 w Polsce?', answer: 'Wiąże najniższa z liczb: O.1/O.2 w dowodzie rejestracyjnym, DMC auta i osi (nacisk na hak obciąża tył), GCWR zestawu, tabliczka haka i kategoria prawa jazdy. Amerykańska tabela z instrukcji (np. K1500 Suburban 5.7 z 3.73: 6000 lb wg kopii instrukcji 1999) nie zastępuje wpisu w dowodzie.' },

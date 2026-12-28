@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'TBI GMT400 1988–1995 — nie odpala, wysoki jałowy, kody ALDL, zapłon EST',
   description: 'Drzewko decyzyjne wtrysku TBI (LB4/L03/L05/L19): ciśnienie paliwa 9–13 psi, pompa i regulator, wtryskiwacze, nieszczelności podciśnienia, IAC/TPS/MAP/CTS, kody ALDL bez skanera i zapłon bazowy po rozłączeniu EST bypass.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/tbi' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'TBI GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do naprawy: paliwo 9–13 psi, czujniki, kody ALDL i zapłon EST bez zgadywania części.',
   },
-};
+}, { path: '/poradniki/tbi', type: 'article' });
 
 const faqItems = [
   {

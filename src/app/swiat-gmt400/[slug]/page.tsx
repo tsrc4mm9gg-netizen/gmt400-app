@@ -8,11 +8,13 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 export const dynamicParams = false;
 export function generateStaticParams() { return stories.map(story => ({ slug: story.slug })); }
+import { buildMetadata } from '@/lib/seo';
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const story = stories.find(item => item.slug === slug);
   if (!story) return { title: 'Nie znaleziono materiału', robots: { index: false, follow: false } };
-  return { title: story.title + ' — Świat GMT400', description: story.description, alternates: { canonical: 'https://www.gmt400.pl/swiat-gmt400/' + story.slug } };
+  return buildMetadata({ title: story.title + ' — Świat GMT400', description: story.description, alternates: { canonical: 'https://www.gmt400.pl/swiat-gmt400/' + story.slug } }, { path: '/swiat-gmt400/' + story.slug, type: 'article' });
 }
 const linkStyle = 'inline-flex min-h-11 items-center rounded px-2 text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500';
 export default async function StoryPage({ params }: Props) {

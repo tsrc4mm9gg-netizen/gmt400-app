@@ -10,17 +10,19 @@ export function generateStaticParams() {
   return DIAG_GUIDES.map(g => ({ slug: g.slug }));
 }
 
+import { buildMetadata } from '@/lib/seo';
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const g = getDiagGuide(slug);
   if (!g) return {};
   const url = `https://www.gmt400.pl/diagnoza/${g.slug}`;
-  return {
+  return buildMetadata({
     title: g.title,
     description: g.summary,
     alternates: { canonical: url },
     openGraph: { type: 'article', locale: 'pl_PL', siteName: 'GMT400', url, title: g.title, description: g.summary },
-  };
+  }, { path: `/diagnoza/${g.slug}`, type: 'article' });
 }
 
 export default async function DiagGuidePage({ params }: { params: Promise<{ slug: string }> }) {

@@ -4,11 +4,13 @@ import Breadcrumbs from '../../ui/Breadcrumbs';
 import AffiliateBox from '../../ui/AffiliateBox';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Procedury DIY GMT400 — wymiana termostatu, pompy wody, czujnika',
   description: 'Konkretne procedury naprawcze dla GMT400: wymiana termostatu, pompy wody, czujnika położenia wału. Krok po kroku z uwagami.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/procedury' },
-};
+}, { path: '/diy/procedury', type: 'article' });
 
 const PROCEDURES = [
   {

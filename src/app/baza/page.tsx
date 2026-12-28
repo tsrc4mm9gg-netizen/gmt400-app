@@ -5,11 +5,13 @@ import { knowledgeHref } from '../../lib/knowledge-slugs';
 import { Badge } from '../../components/ui/badge';
 import { Card, CardContent, CardHeader } from '../../components/ui/card';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Baza wiedzy',
   description: 'Wszystkie sekcje encyklopedii GMT400: modele, usterki, kody, DIY, VIN/RPO, części, serwis i więcej.',
   alternates: { canonical: 'https://www.gmt400.pl/baza' },
-};
+}, { path: '/baza', type: 'website' });
 
 // Strona statyczna (build): domyślna zakładka „Modele” jest w HTML; gdy Notion nie odpowiada w buildzie, strona pobiera dane w przeglądarce.
 export const dynamic = 'force-static';

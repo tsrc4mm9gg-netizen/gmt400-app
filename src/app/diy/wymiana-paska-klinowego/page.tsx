@@ -7,11 +7,13 @@ import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 import { BeltDiagram } from '../../schematy/Pr16Tables';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana paska wielorowkowego GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić pasek wielorowkowy (serpentine) w GMT400: schemat prowadzenia wg silnika z manuali GM, procedura 1996 i 1999, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-paska-klinowego' },
-};
+}, { path: '/diy/wymiana-paska-klinowego', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

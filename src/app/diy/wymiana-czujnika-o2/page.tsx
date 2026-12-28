@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana czujnika tlenu O2 GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić czujnik tlenu (O2) w GMT400. Procedura, lokalizacja, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-czujnika-o2' },
-};
+}, { path: '/diy/wymiana-czujnika-o2', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

@@ -45,6 +45,10 @@ export const SYNONYM_GROUPS = [
   ['wyciek', 'wycieka', 'przeciek', 'leak'],
   ['przeglad', 'badanie techniczne', 'oskp', 'skp'],
   ['usa', 'amerykan'],
+  ['przekaznik', 'przekazniki', 'przekaznika', 'relay', 'relays'],
+  ['pasek', 'paska', 'paskiem', 'belt', 'serpentine'],
+  ['zaplon', 'zaplonu', 'zaplonowy', 'ignition'],
+  ['korozja', 'korozji', 'rdza', 'rdzy'],
 ];
 
 /** Słowa, przy których wpisy bez trasy to szum („spalanie stukowe” w kodach błędów ≠ zużycie paliwa). */
@@ -55,6 +59,14 @@ for (const group of SYNONYM_GROUPS) for (const word of group) synonymIndex.set(w
 
 /** Trasy: fraza (regexp na znormalizowanym tekście) → poradnik, który ma wylądować na pierwszym miejscu. */
 export const GUIDE_ROUTES = [
+  { id: '/poradniki/naped-4x4', test: /\b(np246|nvg ?246|pump rub)\b/, boost: 1000 },
+  { id: '/schematy#pinouty-vcm', test: /\b(pinout\w*|vcm)\b/, boost: 1000 },
+  { id: '/schematy#masy-1996-1999', test: /\bg10[0-9]\b|\bg11[0-3]\b/, boost: 1000 },
+  { id: '/schematy#fuse-locations', test: /\b(przekaznik\w*|bezpiecznik\w*)\b/, boost: 900 },
+  { id: '/schematy#aldl-12-pin', test: /\baldl\b/, boost: 900 },
+  { id: '/diagnoza/pasek-osprzetu', test: /\bpasek\b/, boost: 800 },
+  { id: '/poradniki/korozja-ramy-przewodow', test: /\b(korozj\w*|rdz\w*)\b/, boost: 800 },
+  { id: '/poradniki/zaplon', test: /\bzaplon\w*\b/, boost: 800 },
   { id: '/dla-wlasciciela/lpg', test: /\b(lpg|autogaz\w*|autogas\w*|propan\w*|gazow\w*|gaz do|gaz w|gaz na|instalacj\w* gaz\w*|dual ?fuel|stag|prins|impco)\b/, boost: 1000 },
   { id: '/dla-wlasciciela/lpg', test: /\bgaz\b/, boost: 600 },
   { id: '/dla-wlasciciela/lpg', test: /\b(spalani\w*|zuzyci\w* paliw\w*|mpg|l\/100|fuel economy|fuel consumption|gas mileage)\b/, boost: 300, only: true },
@@ -125,6 +137,8 @@ export function scoreDocument(prepared, { title, body, id }) {
   }
   if (matched) {
     for (const word of prepared.soft) score += t.includes(word) ? 4 : b.includes(word) ? 2 : 0;
+    const titleWords = new Set(t.split(/[^a-z0-9]+/).filter(Boolean));
+    for (const group of prepared.hard) if (group.some(word => titleWords.has(word))) score += 25;
     if (t === prepared.normalized) score += 200;
     else if (t.startsWith(prepared.normalized)) score += 100;
   }

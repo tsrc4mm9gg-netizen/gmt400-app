@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Skrzynie i swapy GMT400 — 700R4 TV cable, 4L80-E, NV3500/NV4500',
   description: 'Drzewko decyzyjne skrzyń GMT400: linka TV 700R4 (geometria 1 3/32 cala, regulacja zapadkowa, test 2-1, manometr), swap 4L60-E na 4L80-E (belka, wał 32-spline, konwerter, ISS, kalibracja PCM) oraz konwersja na manual NV3500/NV4500 (pedały, hydraulika, sprzęgło, PCM).',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/skrzynie-swapy' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Skrzynie i swapy GMT400 — przewodnik krok po kroku',
     description: 'Linka TV to nie kickdown, 4L80-E to nie wymiana jeden do jednego, a manual swap to nie tylko skrzynia.',
   },
-};
+}, { path: '/poradniki/skrzynie-swapy', type: 'article' });
 
 const faqItems = [
   {

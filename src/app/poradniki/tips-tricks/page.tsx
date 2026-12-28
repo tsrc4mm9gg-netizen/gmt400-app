@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Tips & tricks GMT400 — ukryte funkcje, tanie naprawy, co wozić, zima w Polsce',
   description: 'Drzewko decyzyjne trików właściciela GMT400: ukryte funkcje kabiny (DOME OVERRIDE, kompas, pilot), tanie naprawy najpierw (masy, klemy side-post, kopułka, ICM, ECM-B), zestaw do wożenia, zima i sól w Polsce, zamienniki bez wtopy oraz PassLock wyłącznie jako relearn i diagnostyka.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/tips-tricks' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Tips & tricks GMT400 — przewodnik krok po kroku',
     description: 'Od brudnej klemy do zestawu awaryjnego: triki właściciela bez mitów i bez obchodzenia PassLock.',
   },
-};
+}, { path: '/poradniki/tips-tricks', type: 'article' });
 
 const faqItems = [
   {

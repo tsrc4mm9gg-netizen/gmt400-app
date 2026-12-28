@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Napęd 4x4 NP241 i NP243 GMT400 — thermal actuator, enkoder, TCCM',
   description: 'Drzewko decyzyjne napędu 4x4 przed NVG 246: ręczna NP241 (NP2) i elektryczna NP243 (NP1), siłownik termiczny przedniego mostu i upgrade na elektryczny, enkoder, TCCM i kody DTC 1–4, cięgno dźwigni, płyn Dexron III oraz porównanie reduktorów 241/243/246.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/naped-4x4-np241-np243' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Napęd 4x4 NP241 i NP243 GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: thermal actuator, enkoder i TCCM NP243, cięgno NP241, porównanie reduktorów.',
   },
-};
+}, { path: '/poradniki/naped-4x4-np241-np243', type: 'article' });
 
 const faqItems = [
   {

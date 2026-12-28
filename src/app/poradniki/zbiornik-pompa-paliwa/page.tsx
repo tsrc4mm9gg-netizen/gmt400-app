@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Zbiornik i pompa paliwa GMT400 — moduł, sender, wskazówka P0461–P0463',
   description: 'Drzewko decyzyjne zbiornika paliwa GMT400: moduł pompy i sender, wskazówka poziomu i kody P0461–P0463, wycieki przy baku, szyjka wlewu, przewody, pasy 13 N·m, opuszczanie baku i podnoszenie paki.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zbiornik-pompa-paliwa' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Zbiornik i pompa paliwa GMT400 — przewodnik krok po kroku',
     description: 'Od objawu przy baku do planu: sender i wskazówka, moduł pompy, wlew, przewody, pasy i bezpieczeństwo paliwa.',
   },
-};
+}, { path: '/poradniki/zbiornik-pompa-paliwa', type: 'article' });
 
 const faqItems = [
   { question: 'Wskazówka paliwa stoi na FULL albo EMPTY — co najpierw?', answer: 'Nie ufaj samej wskazówce: manual GM ostrzega, że licznik może domyślnie pokazywać EMPTY albo FULL. Odczytaj kody P0461–P0463 i napięcie czujnika poziomu skanerem (ok. 5 V ze sterownika), sprawdź masę i złącze przy baku, a dopiero potem sender.' },

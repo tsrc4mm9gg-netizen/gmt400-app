@@ -7,11 +7,13 @@ import AffiliateBox from '../ui/AffiliateBox';
 import AccordionSection from '../ui/AccordionSection';
 import OwnerTipsList from './OwnerTipsList';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Porady właściciela GMT400 — z instrukcji GM 1988–1999',
   description: 'Praktyczne porady dla właściciela Chevrolet/GMC C/K, Tahoe, Yukon i Suburban 1988–1999: 4×4, przyczepa, opony, łańcuchy, pilot, PassLock, bezpieczniki, kody ALDL i test kompresji — każda ze stroną instrukcji GM.',
   alternates: { canonical: 'https://www.gmt400.pl/porady-wlasciciela' },
-};
+}, { path: '/porady-wlasciciela', type: 'website' });
 
 const TIPS = [
   { title: 'Przed jazdą', tip: 'Sprawdź poziom płynów, ciśnienie w oponach, działanie świateł. Rozgrzej silnik przed jazdą (szczególnie zimą).' },

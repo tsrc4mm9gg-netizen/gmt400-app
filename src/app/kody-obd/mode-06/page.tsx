@@ -9,7 +9,9 @@ import { findObdCode } from '@/lib/obd-codes';
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Mode $06 GMT400 — progi monitorów OBD-II (1999 5.7 L31)',
   description:
     'Mode $06 i kryteria monitorów GM dla GMT400: przy jakim progu PCM uznaje test za niezaliczony (MAF, MAP, sondy O2, EGR, katalizator, EVAP, misfire), typ DTC A/B i lista kodów z dokumentu 1999 5.7 L31.',
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
     title: 'Mode $06 GMT400 — progi monitorów OBD-II',
     description: 'Kryteria monitorów GM 1999 5.7 L31: progi, typ DTC A/B, lista kodów.',
   },
-};
+}, { path: '/kody-obd/mode-06', type: 'website' });
 
 const faqItems = [
   {

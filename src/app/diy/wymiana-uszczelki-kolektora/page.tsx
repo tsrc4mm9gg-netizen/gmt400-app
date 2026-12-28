@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana uszczelki kolektora dolotowego GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić uszczelkę kolektora dolotowego w GMT400 Vortec. Procedura, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-uszczelki-kolektora' },
-};
+}, { path: '/diy/wymiana-uszczelki-kolektora', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana pompy paliwa GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić pompę paliwa w GMT400 (Tahoe, Suburban, Silverado). Procedura z opuszczeniem zbiornika, lista narzędzi i części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-pompy-paliwa' },
-};
+}, { path: '/diy/wymiana-pompy-paliwa', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

@@ -6,7 +6,9 @@ import AccordionSection from '../ui/AccordionSection';
 import KatalogCzesciClient from './KatalogCzesciClient';
 import { CATALOG_CATEGORIES, CATALOG_PRODUCT_COUNT } from '../../lib/katalog-czesci';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Katalog części GMT400 — filtry, płyny, hamulce, narzędzia i diagnostyka',
   description: 'Jeden katalog części GMT400 (dawniej Eksploatacja i Polecane): filtry, płyny, zapłon, chłodzenie, hamulce, zawieszenie, oświetlenie, diagnostyka i narzędzia. Linki do produktów lub wyszukiwania po numerze części.',
   alternates: { canonical: 'https://www.gmt400.pl/katalog-czesci' },
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
     title: 'Katalog części GMT400',
     description: 'Części eksploatacyjne i polecane produkty w jednym miejscu — z numerami i pasowaniem.',
   },
-};
+}, { path: '/katalog-czesci', type: 'website' });
 
 // Wskazówki zakupu i FAQ przeniesione bez zmian z dawnej strony /eksploatacja.
 const TIPS = [

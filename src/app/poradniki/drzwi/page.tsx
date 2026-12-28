@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Opadające drzwi GMT400 — sworznie, tuleje, rolka, zamek, zawiasy',
   description: 'Drzewko decyzyjne opadających drzwi GMT400: test luzu, wymiana sworzni i tulei (Dorman 38416, LMC 31-2701, GM 16632192, Cunningham), rolka i sprężyna ogranicznika, zamek i striker, klamki, uszczelki oraz zawiasy spawane i przykręcane. Szczeliny i momenty z manuala GM 1999 tom 4.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/drzwi' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Opadające drzwi GMT400 — sworznie, tuleje, rolka, zamek, zawiasy | GMT400',
     description: 'Od testu luzu za tylną krawędź, przez sworznie i tuleje, do strikera, zamka i zawiasów przykręcanych ze szczelinami z manuala.',
   },
-};
+}, { path: '/poradniki/drzwi', type: 'article' });
 
 const faqItems = [
   {

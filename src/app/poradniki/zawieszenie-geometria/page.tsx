@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Zawieszenie i geometria GMT400 — torsion crank, lift IFS, lowering, SAS',
   description: 'Drzewko decyzyjne zawieszenia GMT400: torsion crank i wysokość Z, lift IFS 4–6 cali z diff drop, body lift, lowering 2WD i 4x4 (zwrotnice, flip, C-notch, klucze), SAS na sztywnym moście, rebuild IFS oraz geometria caster/camber/toe z manuala GM i formalności w Polsce.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zawieszenie-geometria' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Zawieszenie i geometria GMT400 — przewodnik krok po kroku',
     description: 'Od cranku drążków po SAS: wysokość, kąty półosi i geometria bez mitów.',
   },
-};
+}, { path: '/poradniki/zawieszenie-geometria', type: 'article' });
 
 const faqItems = [
   { question: 'Ile mogę dokręcić drążki skrętne (torsion crank)?', answer: 'Wyrównanie przodu o ok. 1–2 cale to zakres, który właściciele uznają za rozsądny. Powyżej znika skok odbicia (droop), rosną kąty półosi i sworzni, a geometria ucieka. Klucze leveling nie zmieniają tych granic — zmieniają tylko punkt startu regulacji.' },

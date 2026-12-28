@@ -45,9 +45,11 @@ export const metadata: Metadata = {
     title: "GMT400 Encyklopedia",
     description: "Baza wiedzy dla właścicieli Chevrolet C/K, Tahoe, Suburban i GMC (1988–2000)",
     url: "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GMT400 Encyklopedia" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GMT400 Encyklopedia" }],
     title: "GMT400 Encyklopedia",
     description: "Baza wiedzy dla właścicieli Chevrolet C/K, Tahoe, Suburban i GMC (1988–2000)",
   },

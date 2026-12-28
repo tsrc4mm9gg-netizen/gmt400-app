@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'P1345 GMT400 — CMP retard, rozdzielacz, korelacja CKP/CMP',
   description: 'Drzewko decyzyjne kodu P1345 w Vortec 5.0/5.7 1996–2000: pomiar i regulacja Camshaft Retard Offset (0° ± 2° przy 1000 obr/min), montaż rozdzielacza procedurą znaków i TDC cylindra 1, koło zębate o 180°, czujniki CMP/CKP, luzy łańcucha i weryfikacja po naprawie.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/p1345-cmp-retard' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'P1345 / CMP retard GMT400 — przewodnik krok po kroku',
     description: 'Rozdzielacz nie ustawia zapłonu w Vortec. Ustawia fazę palca i sygnał CMP — mierz skanerem, cel 0°.',
   },
-};
+}, { path: '/poradniki/p1345-cmp-retard', type: 'article' });
 
 const faqItems = [
   {

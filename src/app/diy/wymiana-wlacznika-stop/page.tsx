@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana włącznika świateł stop GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić włącznik świateł stop w GMT400. Procedura, lokalizacja, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-wlacznika-stop' },
-};
+}, { path: '/diy/wymiana-wlacznika-stop', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

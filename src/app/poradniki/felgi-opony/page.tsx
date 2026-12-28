@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Felgi i opony GMT400 — rozmiar fabryczny, ET, 285 bez lifta, momenty',
   description: 'Drzewko decyzyjne felg i opon GMT400: rozmiar fabryczny ze SPID i naklejki drzwi, rozstaw 6×139,7, M14×1,5, ET i backspacing, dobór opony AT/MT/zimowej, największa opona bez lifta, klucze skrętne, skutki większych kół, moment nakrętek 170 N·m, ciśnienia, rotacja i zapas. Wartości z manuala GM 1999 tom 1.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/felgi-opony' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Felgi i opony GMT400 — przewodnik krok po kroku',
     description: 'Od fabrycznego rozmiaru do finału: ET/backspacing, 285/75R16 bez lifta, momenty, ciśnienia i rotacja.',
   },
-};
+}, { path: '/poradniki/felgi-opony', type: 'article' });
 
 const faqItems = [
   {

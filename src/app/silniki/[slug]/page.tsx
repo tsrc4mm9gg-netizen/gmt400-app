@@ -29,17 +29,19 @@ export function generateStaticParams() {
   return ENGINE_CARDS.map(card => ({ slug: card.slug }));
 }
 
+import { buildMetadata } from '@/lib/seo';
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const card = findEngineCard((await params).slug);
   if (!card) return { title: 'Nie znaleziono silnika', robots: { index: false, follow: false } };
   const title = `Silnik ${card.spec.name} (RPO ${card.spec.rpo}) GMT400 ${card.spec.years} — moc, modele, usterki, części`;
   const description = `${card.verdict} Moc: ${card.spec.output}. Zasilanie: ${card.feed}. Modele, typowe usterki, płyny, zweryfikowane części i rozpoznanie po RPO/VIN.`;
-  return {
+  return buildMetadata({
     title,
     description,
     alternates: { canonical: `https://www.gmt400.pl${engineCardHref(card)}` },
     openGraph: { type: 'article', locale: 'pl_PL', url: engineCardHref(card), title, description },
-  };
+  }, { path: engineCardHref(card), type: 'website' });
 }
 
 export default async function EngineCardPage({ params }: Props) {

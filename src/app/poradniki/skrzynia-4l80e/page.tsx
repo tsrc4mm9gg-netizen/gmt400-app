@@ -13,12 +13,14 @@ import { SKRZYNIA_4L80E_GRAPHICS, SKRZYNIA_4L80E_NODES, SKRZYNIA_4L80E_PARTS, SK
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Skrzynia 4L80-E GMT400 — identyfikacja, płyn, objawy i kody',
   description: 'Drzewko decyzyjne skrzyni 4L80-E (RPO MT1) GMT400: porównanie z 4L60-E, DEXRON-III 7,3 l z miski, tylko 2. bieg w trybie awaryjnym, solenoidy, TCC, kody P07xx/P18xx. Wartości z manuala GM 1999 tom 3 i Technician Guide 1998.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/skrzynia-4l80e' },
   openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/skrzynia-4l80e', title: 'Skrzynia 4L80-E GMT400 — identyfikacja, płyn, objawy i kody', description: 'Drzewko decyzyjne skrzyni 4L80-E (RPO MT1) GMT400: porównanie z 4L60-E, DEXRON-III 7,3 l z miski, tylko 2. bieg w trybie awaryjnym, solenoidy, TCC, kody P07xx/P18xx. Wartości z manuala GM 1999 tom 3 i Technician Guide 1998.' },
-};
+}, { path: '/poradniki/skrzynia-4l80e', type: 'article' });
 
 const faqItems = [
   { question: 'Po czym poznać 4L80-E?', answer: 'Kod RPO MT1 na naklejce SPID i miska na 17 śrub; 4L60-E ma RPO M30 i 16 śrub miski wg karty serwisu.' },

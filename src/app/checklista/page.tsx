@@ -3,12 +3,14 @@ import Link from 'next/link';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import { CHECKLIST_PDF, CHECKLIST_SECTIONS } from '@/lib/monetyzacja';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Checklista GMT400 — oględziny i pierwsze 30 dni (PDF)',
   description:
     'Darmowa checklista zakupowa GMT400 do pobrania w PDF: oględziny Tahoe, Suburban i Silverado oraz plan pierwszych 30 dni po zakupie.',
   alternates: { canonical: 'https://www.gmt400.pl/checklista' },
-};
+}, { path: '/checklista', type: 'website' });
 
 export default function ChecklistaPage() {
   return (

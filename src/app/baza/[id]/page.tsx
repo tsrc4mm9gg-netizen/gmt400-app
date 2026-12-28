@@ -140,13 +140,15 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
   return [...params].map(id => ({ id }));
 }
 
+import { buildMetadata } from '@/lib/seo';
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { entry, slug } = await resolveEntry((await params).id);
   if (!entry) return { title: 'Nie znaleziono materiału', robots: { index: false, follow: false } };
   if (entry.unavailable) return { title: 'Baza wiedzy chwilowo niedostępna', robots: { index: false, follow: false } };
   const description = (entry.Opis || entry.Objawy || entry.Rozwiązanie || entry.Nazwa).slice(0, 160);
   const url = `/baza/${encodeURIComponent(slug || entry.id)}`;
-  return {
+  return buildMetadata({
     title: entry.Nazwa,
     description,
     alternates: { canonical: url },
@@ -162,7 +164,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${entry.Nazwa} — GMT400`,
       description,
     },
-  };
+  }, { path: url, type: 'article' });
 }
 export default async function KnowledgeEntry({ params }: Props) {
   const { entry, slug } = await resolveEntry((await params).id);

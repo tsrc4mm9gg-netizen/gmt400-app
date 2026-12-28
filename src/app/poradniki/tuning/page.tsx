@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Tuning GMT400 — Vortec i TBI: PCM tune, wałek, wydech, doładowanie',
   description: 'Drzewko decyzyjne tuningu GMT400: co działa na Vortec L31/L29 i TBI L05/L19, PCM tune Black Box vs 0411, wałki i limit wzniosu głowic Vortec, headers, dolot i stożki, głowice, kompresor/turbo, realne przyrosty, chip-boxy i „+30 KM”, koszty składnikowo i polskie przepisy ogólnie.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/tuning' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Tuning GMT400 — przewodnik krok po kroku',
     description: 'Od zdrowej bazy przez wydech i kalibrację do wałka albo doładowania. Bez chip-boxów i obietnic z pudełka.',
   },
-};
+}, { path: '/poradniki/tuning', type: 'article' });
 
 const faqItems = [
   {

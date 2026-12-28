@@ -8,11 +8,13 @@ import AccordionSection from '../ui/AccordionSection';
 import TorqueBrowser from './TorqueBrowser';
 import { TORQUE_ROWS } from '@/lib/torque-gm';
 
-export const metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
   title: 'Momenty dokręcania GMT400 (C/K, Suburban, Tahoe, Yukon) — z instrukcji GM',
   description: 'Momenty dokręcania śrub i nakrętek GMT400 1988–2000 według układów: silnik, paliwo, skrzynia, mosty, układ kierowniczy, hamulce, elektryka, klimatyzacja i nadwozie — w Nm i lb-ft, z silnikiem, rocznikiem i stroną instrukcji GM.',
   alternates: { canonical: 'https://www.gmt400.pl/momenty-dokrecania' },
-};
+}, { path: '/momenty-dokrecania', type: 'website' });
 
 const COMMON_TORQUES = [
   { name: 'Śruba koła (nakrętka)', torque: '140 Nm (100 lb-ft)', note: 'Wszystkie modele' },

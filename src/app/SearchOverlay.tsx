@@ -175,7 +175,7 @@ export default function SearchOverlay({ onClose, initialQuery = '' }: { onClose:
     return GROUPS.map(group => {
       const list = rows.filter(r => r.doc.g === group.id).sort((a, b) => (scope === 'mine' ? FIT_RANK[a.fit] - FIT_RANK[b.fit] : 0) || b.score - a.score);
       return { ...group, rows: list.slice(0, PER_GROUP), total: list.length };
-    }).filter(g => g.total > 0);
+    }).filter(g => g.total > 0).sort((a, b) => Math.max(...b.rows.map(r => r.score), 0) - Math.max(...a.rows.map(r => r.score), 0));
   }, [state.index, prepared, profile, scope, trimmed]);
 
   /* Płaska lista widocznych wyników (w kolejności grup) do nawigacji strzałkami. */

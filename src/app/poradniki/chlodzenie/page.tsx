@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Chłodzenie i przegrzewanie GMT400 — termostat, pompa, sprzęgło, DEX-COOL',
   description:
     'Drzewko decyzyjne chłodzenia GMT400 Vortec 5.0 L30 / 5.7 L31 / 7.4 L29 (1996–2000): przegrzewanie w korku i na autostradzie, brak ogrzewania, termostat 87–97 °C, pompa wody, sprzęgło wentylatora, chłodnica, korek 103 kPa, odpowietrzanie i DEX-COOL. Wartości z manuala GM 1999 tom 2.',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Chłodzenie GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: test ciśnieniowy, termostat, sprzęgło wentylatora, pompa, chłodnica, korek i odpowietrzanie.',
   },
-};
+}, { path: '/poradniki/chlodzenie', type: 'article' });
 
 const faqItems = [
   {

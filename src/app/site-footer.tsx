@@ -10,6 +10,7 @@ const linkGroups = [
     links: [
       { href: '/', label: 'Strona główna' },
       { href: '/modele', label: 'Modele' },
+      { href: '/historia', label: 'Historia GMT400' },
       { href: '/silniki', label: 'Silniki i skrzynie' },
       { href: '/diy', label: 'DIY' },
       { href: '/usterki', label: 'Usterki' },

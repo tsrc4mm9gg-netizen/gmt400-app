@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400',
   description: 'Drzewko decyzyjne luzu kierownicy GMT400 1988–2000: test dry park, pitman i idler (limit 2 mm), końcówki drążków, sworznie wahaczy (limit 3,18 mm, trzy warianty dolnego), rag joint i wałek Jeep XJ, przekładnia, tuleje, geometria kół i momenty dokręcania z manuala GM 1999.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/kierownica-zawieszenie' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Luz w kierownicy i zawieszeniu GMT400 — przewodnik krok po kroku',
     description: 'Auto pływa po drodze? Test dry park, pitman/idler, drążki, sworznie, rag joint, przekładnia i geometria — od objawu do naprawy.',
   },
-};
+}, { path: '/poradniki/kierownica-zawieszenie', type: 'article' });
 
 const faqItems = [
   {

@@ -37,17 +37,19 @@ export function generateStaticParams() {
   return BODY_STYLES.map(body => ({ id: body.id }));
 }
 
+import { buildMetadata } from '@/lib/seo';
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const body = findBody((await params).id);
   if (!body) return { title: 'Nie znaleziono modelu', robots: { index: false, follow: false } };
   const title = `${body.name} GMT400 (${bodyYears(body)}) — usterki, silniki, DIY`;
   const description = DESCRIPTIONS[body.id] || `${body.name} GMT400: lata, silniki, typowe usterki, DIY i kody OBD.`;
-  return {
+  return buildMetadata({
     title,
     description,
     alternates: { canonical: `https://www.gmt400.pl${modelHref(body)}` },
     openGraph: { type: 'article', locale: 'pl_PL', url: modelHref(body), title, description, images: [{ url: bodyImage(body) }] },
-  };
+  }, { path: modelHref(body), type: 'website' });
 }
 
 export default async function ModelPage({ params }: Props) {

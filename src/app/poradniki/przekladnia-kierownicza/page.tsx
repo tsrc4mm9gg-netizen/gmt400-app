@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Przekładnia kierownicza i wspomaganie GMT400 — pompa, EVO, hydroboost, płyn 9985010',
   description: 'Drzewko decyzyjne wspomagania GMT400: ciężki skręt, wycie pompy, wyciek i piana, test ciśnienia 1350–1450 psi, odpowietrzanie próżnią 68 kPa, EVO, hydroboost, regulacja przekładni Saginaw na stole i płyn GM 9985010 / Ravenol PSF-Y.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/przekladnia-kierownicza' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Przekładnia kierownicza i wspomaganie GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do naprawy: poziom płynu, pasek, wyciek, test ciśnienia pompa kontra przekładnia, EVO i hydroboost, regulacja preloadów.',
   },
-};
+}, { path: '/poradniki/przekladnia-kierownicza', type: 'article' });
 
 const faqItems = [
   { question: 'Jaki płyn do wspomagania GMT400?', answer: 'Manual GM 1999 podaje płyn GM 1052884/1050017 lub odpowiednik; specyfikacja to GM 9985010. RAVENOL PSF-Y deklaruje na karcie producenta m.in. GM 9985010, 1050017 i 89020661 — to deklaracja producenta płynu, więc kupuj płyn z wprost wymienioną specyfikacją 9985010, a nie ATF „bo podobny”. Zły płyn wg manuala niszczy węże i uszczelki.' },

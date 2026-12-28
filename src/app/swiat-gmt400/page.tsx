@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { stories, storyCategories } from '../../lib/gmt400-stories';
-export const metadata: Metadata = { title: 'Świat GMT400 — historie i ciekawostki', description: 'Polskie opracowania: historia, design i historie właścicieli GMT400. Każdy tekst ze źródłem.', alternates: { canonical: 'https://www.gmt400.pl/swiat-gmt400' } };
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({ title: 'Świat GMT400 — historie i ciekawostki', description: 'Polskie opracowania: historia, design i historie właścicieli GMT400. Każdy tekst ze źródłem.', alternates: { canonical: 'https://www.gmt400.pl/swiat-gmt400' } }, { path: '/swiat-gmt400', type: 'website' });
 const linkStyle = 'inline-flex min-h-11 items-center rounded px-2 text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver-500';
 export default function StoriesPage() {
   return <div className="min-h-screen bg-neutral-950 px-5 py-8 pb-28 text-white"><div className="mx-auto max-w-5xl">

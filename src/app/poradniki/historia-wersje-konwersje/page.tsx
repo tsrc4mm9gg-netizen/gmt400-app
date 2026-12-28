@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Historia, wersje i konwersje GMT400 — grille, deska, Escalade, Denali, tempomat, 14-bolt',
   description: 'Drzewko decyzyjne: oś czasu GMT400 1988–2000, swap grille 1994+, deska 1995+, front clip Escalade/Denali, tempomat, holowanie i most 14-bolt SF.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/historia-wersje-konwersje' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Historia, wersje i konwersje GMT400 — przewodnik krok po kroku',
     description: 'Od rozpoznania rocznika po plan konwersji: grille, deska, Escalade/Denali, tempomat, holowanie i 14-bolt.',
   },
-};
+}, { path: '/poradniki/historia-wersje-konwersje', type: 'article' });
 
 const faqItems = [
   { question: 'Czym różni się GMT400 1988–1993 od 1994–1998 z przodu?', answer: 'W 1994 r. wszedł nowy grille z szerszym pasem środkowym, kierunki zeszły do zderzaka, a pod grille pojawił się inny filler panel. Reflektor composite jest ten sam od 1990 r., ale sidemarkery i lampy narożne nie wymieniają się między generacjami ani między Chevy i GMC.' },

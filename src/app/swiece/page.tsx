@@ -6,11 +6,13 @@ import PartLink from '../ui/PartLink';
 import AffiliateBox from '../ui/AffiliateBox';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Przerwa świec GMT400 — 4.3, 5.7, 7.4',
   description: 'Typowa przerwa elektrod świec w GMT400. Wartości fabryczne mogą się różnić między silnikami i źródłami.',
   alternates: { canonical: 'https://www.gmt400.pl/swiece' },
-};
+}, { path: '/swiece', type: 'website' });
 
 const SYMPTOMS = [
   { symptom: 'Trudny rozruch', cause: 'Zużyte świece, zbyt duża przerwa, słaba cewka' },

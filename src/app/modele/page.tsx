@@ -7,7 +7,9 @@ import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
 import { getListEntries, itemListJsonLd } from '../../lib/notion-entries';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Modele GMT400 — Tahoe, Suburban, Silverado, Sierra, Yukon, Blazer (1988–2000)',
   description: 'Katalog modeli Chevrolet i GMC GMT400: Tahoe, Suburban, Silverado, Sierra, Yukon, Blazer, C/K. Rodziny, odmiany, roczniki i typowe konfiguracje.',
   alternates: { canonical: 'https://www.gmt400.pl/modele' },
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Modele GMT400',
     description: 'Tahoe, Suburban, Silverado i inne modele GMT400 1988–2000.',
   },
-};
+}, { path: '/modele', type: 'website' });
 
 export const dynamic = 'force-static';
 export const revalidate = false;
@@ -66,6 +68,7 @@ export default async function Page() {
           </svg>
           Porównaj modele — Tahoe vs Suburban vs Silverado
         </Link>
+        <Link href="/historia" className="ml-2 inline-flex min-h-11 items-center rounded-md border border-white/15 bg-[var(--surface-strong)] px-4 py-3 font-medium text-neutral-100 hover:border-amber-400/50">Historia GMT400 rok po roku</Link>
       </div>
 
       <AccordionSection title="Wskazówki wyboru modelu" defaultOpen>

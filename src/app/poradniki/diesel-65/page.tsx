@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Diesel 6.5 GMT400 — PMD/FSD, lift pump, świece, DB2 vs DS4',
   description: 'Drzewko decyzyjne diesla 6.5: PMD/FSD i relokacja, lift pump i OPS, świece żarowe i sterownik, mechaniczna DB2 (1992–1993) vs elektroniczna DS4 (1994+), chłodzenie 1997+ i wastegate.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/diesel-65' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Diesel 6.5 GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do pomiaru: gaśnięcie na ciepło, zimny start, szarpanie pod obciążeniem i przegrzewanie bez kupowania pompy na ślepo.',
   },
-};
+}, { path: '/poradniki/diesel-65', type: 'article' });
 
 const faqItems = [
   { question: 'Dlaczego 6.5 gaśnie na ciepło i odpala po ostygnięciu?', answer: 'To klasyczny objaw PMD/FSD w DS4: moduł na pompie w dolinie silnika przegrzewa się, zwłaszcza po zgaszeniu gorącego silnika, gdy ustaje chłodzenie przepływem paliwa. Naprawa to nowy PMD na radiatorze w chłodnym miejscu (relokacja), z właściwym kolorem modułu i rezystorem kalibracyjnym. Szarpanie pod obciążeniem najpierw kieruj na lift pump i OPS.' },

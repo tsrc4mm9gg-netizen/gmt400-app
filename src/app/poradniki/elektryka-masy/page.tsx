@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Elektryka i masy GMT400 — szalone wskazówki, spadki napięcia, licznik',
   description: 'Drzewko decyzyjne elektryki GMT400: punkty masy silnik–rama–kabina, test spadku napięcia pod obciążeniem, szalone wskazówki i licznik, pobór spoczynkowy, fusible links i wiązki. Ładowanie i rozrusznik: przewodnik rozruchu.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/elektryka-masy' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Elektryka i masy GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do pomiaru: masy, kable, spadki napięcia, licznik i pobór spoczynkowy bez zgadywania części.',
   },
-};
+}, { path: '/poradniki/elektryka-masy', type: 'article' });
 
 const faqItems = [
   { question: 'Dlaczego wskazówki w GMT400 szaleją naraz?', answer: 'Kilka wskazówek skaczących razem zwykle oznacza wspólne zasilanie, masę deski, wtyczkę albo zimne luty licznika — nie kilka czujników naraz. Najpierw potwierdź akumulator i ładowanie, potem masy główne i masę licznika pomiarem spadku napięcia pod obciążeniem.' },

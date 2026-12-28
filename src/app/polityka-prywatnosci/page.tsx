@@ -5,12 +5,14 @@ import CookieSettingsButton from '../analytics/CookieSettingsButton';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { getGaCookieNames, getGaMeasurementId, shouldEnableGaConsent } from '@/lib/ga-consent.mjs';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Polityka prywatności',
   description:
     'Informacje o przetwarzaniu danych osobowych i plikach cookies Google Analytics 4 w serwisie GMT400.pl (art. 13 RODO i art. 399 PKE).',
   alternates: { canonical: `${SITE_CONFIG.siteUrl}/polityka-prywatnosci` },
-};
+}, { path: '/polityka-prywatnosci', type: 'website' });
 
 export default function PolitykaPrywatnosciPage() {
   const gaMeasurementId = getGaMeasurementId();

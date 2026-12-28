@@ -39,12 +39,14 @@ export function generateStaticParams() {
   return [...codes].map(code => ({ code }));
 }
 
+import { buildMetadata } from '@/lib/seo';
+
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
   const { code } = await params;
   const item = findObdCode(code);
   if (!item) return { title: VALID_CODE.test(code) ? `${code.toUpperCase()} — brak karty kodu` : 'Nie znaleziono kodu OBD', robots: { index: false } };
   const url = `/kody-obd/${item.code.toLowerCase()}`;
-  return {
+  return buildMetadata({
     title: `${item.code} — ${item.title}`,
     description: item.description,
     alternates: { canonical: url },
@@ -60,7 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
       title: `${item.code} — ${item.title} | GMT400`,
       description: item.description,
     },
-  };
+  }, { path: url, type: 'article' });
 }
 
 const VALID_CODE = /^[pbcu][0-3][0-9a-f]{3}$/i;

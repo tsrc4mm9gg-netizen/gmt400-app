@@ -4,11 +4,13 @@ import FAQ from '../ui/FAQ';
 import AccordionSection from '../ui/AccordionSection';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Historia GMT400 rok po roku — Z71, zmiany, silniki, kolory',
   description: 'Krótka historia generacji GMT400 (1988–2000): najważniejsze zmiany, Z71, silniki Vortec, OBD-II i kolory lakierów.',
   alternates: { canonical: 'https://www.gmt400.pl/historia' },
-};
+}, { path: '/historia', type: 'website' });
 
 const YEARS = [
   { year: '1988', note: 'Start generacji GMT400. C/K z silnikami TBI. Nowy design, prostokątne reflektory.' },

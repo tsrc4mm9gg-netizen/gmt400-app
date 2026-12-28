@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana amortyzatorów GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić amortyzatory w GMT400. Procedura, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-amortyzatorow' },
-};
+}, { path: '/diy/wymiana-amortyzatorow', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

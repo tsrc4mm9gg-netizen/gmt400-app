@@ -10,13 +10,15 @@ const title = 'Narzędzia GMT400';
 const description = 'Dekoder kodów RPO, wyszukiwarka kodów błędów OBD, kalkulator opon, historia VIN i informacje o częściach do GMT400.';
 const url = 'https://www.gmt400.pl/narzedzia';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title,
   description,
   alternates: { canonical: url },
   openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title, description, url },
   twitter: { card: 'summary', title, description },
-};
+}, { path: '/narzedzia', type: 'website' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

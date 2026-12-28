@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Tempomat GMT400 — nie włącza się, wypada, manetka i włącznik stopu',
   description: 'Drzewko decyzyjne tempomatu GMT400 (K34): moduł stepper i linka w benzynie, PCM w dieslu 6.5, manetka i łamiące się przewody, włącznik stopu o dwóch kontaktach, VSS 4000 PPM, kody P0567/P0568/P0571 i test drogowy GM.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/tempomat' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Tempomat GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do pomiaru: hamulec i manetka najpierw, moduł na końcu. Benzyna stepper + linka, diesel 6.5 przez PCM.',
   },
-};
+}, { path: '/poradniki/tempomat', type: 'article' });
 
 const faqItems = [
   { question: 'Dlaczego tempomat GMT400 się nie włącza?', answer: 'Najpierw warunki: powyżej 40 km/h, hamulec naciśnięty raz po zapłonie, suwak ON i SET przytrzymany ok. 2 s. Potem bezpieczniki CRUISE/BRAKE/STOP-HAZ, włącznik stopu (kontakt tempomatu może być martwy mimo działających świateł stop), przewody manetki (do ok. 1994 najczęstsza przyczyna) i sygnał VSS. Moduł stepper wymienia się na końcu, po udowodnieniu wejść.' },

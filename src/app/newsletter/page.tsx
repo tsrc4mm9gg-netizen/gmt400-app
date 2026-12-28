@@ -5,13 +5,15 @@ import NewsletterForm from './NewsletterForm';
 
 const SIGNUP_ACTIVE = getNewsletterSignupAction(process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME) !== null;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Newsletter GMT400 po polsku — raz w miesiącu',
   description:
     'Miesięczny newsletter dla właścicieli GMT400: nowy przewodnik, pułapka techniczna, część z numerem OE. Bez spamu.',
   alternates: { canonical: 'https://www.gmt400.pl/newsletter' },
   ...(SIGNUP_ACTIVE ? {} : { robots: { index: false, follow: true } }),
-};
+}, { path: '/newsletter', type: 'website' });
 
 export default function NewsletterPage() {
   return (

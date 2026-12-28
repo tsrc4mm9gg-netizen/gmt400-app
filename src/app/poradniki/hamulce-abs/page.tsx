@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Hamulce i ABS GMT400 — miękki pedał, odpowietrzanie, kody C0xxx',
   description: 'Drzewko decyzyjne hamulców i ABS GMT400: miękki pedał, opadanie pedału, kontrolki BRAKE i ABS, odpowietrzanie z ABS bleed, kody C0221–C0288, modulator BPMV, przewody, bębny i hamulec postojowy. Wartości z manuala GM 1999 tom 1.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/hamulce-abs' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Hamulce i ABS GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: skok pedału 80/110 mm, odpowietrzanie prawy tył–lewy przód, ABS bleed, kody C0xxx, DOT 3.',
   },
-};
+}, { path: '/poradniki/hamulce-abs', type: 'article' });
 
 const faqItems = [
   {

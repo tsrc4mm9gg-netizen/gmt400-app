@@ -6,6 +6,7 @@ import { knowledgeHref } from './knowledge-slugs';
 import { findRpo } from './rpo-catalog';
 import { getGuide } from './guides';
 import { getNewsletterSignupAction } from './monetyzacja';
+import { EXTRA_SEARCH_PAGES } from './search-corpus';
 
 export type SearchGroup = 'usterki' | 'diy' | 'obd' | 'modele' | 'poradniki' | 'strony';
 
@@ -122,7 +123,14 @@ export function buildSearchIndex(notion: NotionLike[] | null): SearchIndex {
   const isDraftGuide = (u: string) => { const m = /^\/dla-wlasciciela\/([^/]+)$/.exec(u); return !!m && !getGuide(m[1]); };
   const newsletterActive = getNewsletterSignupAction(process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME) !== null;
   for (const p of SEARCH_PAGES) if (!isDraftGuide(p.u) && (newsletterActive || p.u !== '/newsletter')) docs.push({ g: 'strony', k: p.u, t: p.t, u: p.u, s: p.s, b: body([p.s, p.w]), x: 1 });
+  for (const p of EXTRA_SEARCH_PAGES) docs.push({ g: p.g, k: p.u, t: p.t, u: p.u, s: p.s, b: body([p.s, p.w]), x: 1 });
   const engines: Record<string, string> = {};
   for (const code of ENGINE_CODES) { const liters = findRpo(code)?.original.match(/(\d\.\d)L/)?.[1]; if (liters) engines[code] = liters; }
-  return { version: 1, partial: notion === null, docs, engines };
+  const seenUrls = new Set<string>();
+  const uniqueDocs = docs.filter(doc => {
+    if (seenUrls.has(doc.u)) return false;
+    seenUrls.add(doc.u);
+    return true;
+  });
+  return { version: 1, partial: notion === null, docs: uniqueDocs, engines };
 }
