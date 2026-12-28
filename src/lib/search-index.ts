@@ -122,8 +122,8 @@ export function buildSearchIndex(notion: NotionLike[] | null): SearchIndex {
   // Szkice poradników (/dla-wlasciciela/…, `draft: true`) zwracają 404 — nie pokazujemy ich w wynikach.
   const isDraftGuide = (u: string) => { const m = /^\/dla-wlasciciela\/([^/]+)$/.exec(u); return !!m && !getGuide(m[1]); };
   const newsletterActive = getNewsletterSignupAction(process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME) !== null;
-  for (const p of SEARCH_PAGES) if (!isDraftGuide(p.u) && (newsletterActive || p.u !== '/newsletter')) docs.push({ g: 'strony', k: p.u, t: p.t, u: p.u, s: p.s, b: body([p.s, p.w]), x: 1 });
-  for (const p of EXTRA_SEARCH_PAGES) docs.push({ g: p.g, k: p.u, t: p.t, u: p.u, s: p.s, b: body([p.s, p.w]), x: 1 });
+  for (const p of SEARCH_PAGES) if (!isDraftGuide(p.u) && (newsletterActive || p.u !== '/newsletter')) docs.push({ g: 'strony', k: p.u, t: p.t, u: p.u, s: snippet(p.s), b: body([p.s, p.w]), x: 1 });
+  for (const p of EXTRA_SEARCH_PAGES) docs.push({ g: p.g, k: p.u, t: p.t, u: p.u, s: snippet(p.s), b: body([p.s, p.w]), x: 1 });
   const engines: Record<string, string> = {};
   for (const code of ENGINE_CODES) { const liters = findRpo(code)?.original.match(/(\d\.\d)L/)?.[1]; if (liters) engines[code] = liters; }
   const seenUrls = new Set<string>();
