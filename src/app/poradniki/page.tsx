@@ -8,7 +8,9 @@ import { DECISION_GUIDES, GUIDE_CATEGORIES, guideHref } from '../../lib/guide-in
 import { getListEntries, itemListJsonLd } from '../../lib/notion-entries';
 import { OBD_CODES } from '../../lib/obd-codes';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: `Przewodniki GMT400 — ${DECISION_GUIDES.length} drzewek decyzyjnych: skrzynia, zapłon, hamulce, chłodzenie | Tahoe, Suburban`,
   description: 'Wszystkie przewodniki decyzyjne GMT400 w jednym miejscu: od objawu, przez pomiary z manuali GM, do rozwiązania. Skrzynia 4L60-E, zapłon Vortec, paliwo CSFI, hamulce i ABS, napęd 4x4, LS swap i więcej — plus wpisy z bazy wiedzy.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki' },
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
     images: ['/opengraph-image'],
   },
   twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
-};
+}, { path: '/poradniki', type: 'website' });
 
 // Strona statyczna (build): indeks przewodników i lista wpisów Notion są w HTML
 // (dla wyszukiwarek). Bez ISR — jak dotychczasowa strona kategorii /poradniki.

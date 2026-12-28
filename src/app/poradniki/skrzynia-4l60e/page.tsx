@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Skrzynia 4L60-E GMT400 — ślizganie, P1870, solenoidy, płyn i filtr',
   description:
     'Drzewko decyzyjne skrzyni 4L60-E (RPO M30) GMT400: ślizganie, kod P1870 i poślizg TCC, solenoidy A/B/PC/TCC, płyn DEXRON-III i filtr, brak biegów i tryb awaryjny, test ciśnienia liniowego i elektryki, różnice 4L80-E. Wartości z manuala GM 1999 tom 3.',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Skrzynia 4L60-E GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: poziom ATF, kody, jazda próbna ze skanerem, ciśnienie liniowe, solenoidy, P1870 i miska.',
   },
-};
+}, { path: '/poradniki/skrzynia-4l60e', type: 'article' });
 
 const faqItems = [
   {

@@ -27,17 +27,19 @@ export function generateStaticParams() {
   return GEARBOX_CARDS.map(card => ({ slug: card.slug }));
 }
 
+import { buildMetadata } from '@/lib/seo';
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const card = findGearboxCard((await params).slug);
   if (!card) return { title: 'Nie znaleziono skrzyni', robots: { index: false, follow: false } };
   const title = `Skrzynia ${card.name} (RPO ${card.rpo}) GMT400 ${card.years} — przełożenia, płyn, diagnoza`;
   const description = `${card.verdict} Przełożenia, płyn (${card.fluid}), rozpoznanie po RPO i misce, zweryfikowane części i diagnoza.`;
-  return {
+  return buildMetadata({
     title,
     description,
     alternates: { canonical: `https://www.gmt400.pl${gearboxCardHref(card)}` },
     openGraph: { type: 'article', locale: 'pl_PL', url: gearboxCardHref(card), title, description },
-  };
+  }, { path: gearboxCardHref(card), type: 'website' });
 }
 
 export default async function GearboxCardPage({ params }: Props) {

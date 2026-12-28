@@ -4,7 +4,9 @@ import { ADMIN_COOKIE, adminConfigured, isAdmin } from '@/lib/vin-request-servic
 import AdminPanel from './AdminPanel';
 import AdminLogin from './AdminLogin';
 
-export const metadata: Metadata = { title: 'Panel — prośby o historię VIN', robots: { index: false, follow: false, nocache: true } };
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({ title: 'Panel — prośby o historię VIN', robots: { index: false, follow: false, nocache: true } }, { path: '/admin/historia-vin', type: 'website' });
 export const dynamic = 'force-dynamic';
 
 export default async function AdminVinPage() {

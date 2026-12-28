@@ -13,12 +13,14 @@ import { GENERACJE_GRAPHICS, GENERACJE_NODES, GENERACJE_PARTS, GENERACJE_START, 
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Generacje elektryki GMT400 — 1988–1994, 1995 i 1996–2000',
   description: 'Porównanie trzech epok GMT400: ALDL 12-pin, przejściowy 1995 z gniazdem 16-pin i danymi na pinie 9, OBD-II J1850 VPW od 1996, deska 1995, TBI kontra Vortec, poduszki, Passlock i pułapki zamienności części.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/generacje-elektryki' },
   openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/generacje-elektryki', title: 'Generacje elektryki GMT400 — 1988–1994, 1995 i 1996–2000', description: 'Porównanie trzech epok GMT400: ALDL 12-pin, przejściowy 1995 z gniazdem 16-pin i danymi na pinie 9, OBD-II J1850 VPW od 1996, deska 1995, TBI kontra Vortec, poduszki, Passlock i pułapki zamienności części.' },
-};
+}, { path: '/poradniki/generacje-elektryki', type: 'article' });
 
 const faqItems = [
   { question: 'Czy skaner OBD-II zadziała w roczniku 1995?', answer: 'Zwykle nie: gniazdo jest 16-pinowe, ale dane ALDL 8192 baud idą pinem 9. Potrzebny sprzęt ALDL, nie zwykły OBD-II.' },

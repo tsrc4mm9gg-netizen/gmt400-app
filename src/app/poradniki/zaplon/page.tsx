@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Zapłon Vortec 5.7 L31 — przewodnik krok po kroku',
   description:
     'Drzewko decyzyjne zapłonu Vortec 5.7 L31 (1996–2000): nie odpala, wypadanie zapłonów P0300–P0308, gaśnięcie po nagrzaniu, P1345 i cam retard. Testy iskry, kopułka, palec, cewka, ICM, CKP/CMP, wartości z manuali GM i numery części.',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Zapłon Vortec 5.7 L31 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: testy iskry, kody P0300–P0308 i P1345, kopułka, cewka, ICM, czujniki CKP/CMP.',
   },
-};
+}, { path: '/poradniki/zaplon', type: 'article' });
 
 const faqItems = [
   {

@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: "Skaner diagnostyczny do GMT400 — ALDL, OBD-II J1850 VPW, ABS, Tech 2",
   description: "Drzewko decyzyjne wyboru skanera do GMT400: ALDL 12-pin do 1994, przejściowy 1995, OBD-II J1850 VPW/Class 2 od 1996, dane na żywo, enhanced ABS/SRS/skrzynia, funkcje dwukierunkowe, cam retard, CASE relearn, dongle, skaner ręczny i Tech 2.",
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/skaner-diagnostyczny' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: "Skaner diagnostyczny do GMT400 — przewodnik zakupowy",
     description: "Rocznik i protokół najpierw: ALDL, 1995, J1850 VPW. Potem poziom funkcji i forma sprzętu.",
   },
-};
+}, { path: '/poradniki/skaner-diagnostyczny', type: 'article' });
 
 const faqItems = [
   {

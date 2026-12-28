@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: "Zakup GMT400 w Polsce — budżet, oględziny, PCC, rejestracja, akcyza",
   description: "Drzewko decyzyjne zakupu GMT400 w Polsce: auto zarejestrowane w kraju, sprowadzenie z UE i import z USA, budżet całkowity, Historia Pojazdu, oględziny korozji i mechaniki, umowa oraz formalności ogólnie — PCC-3 w 14 dni, rejestracja w 30 dni, OC i akcyza 18,6%.",
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zakup-w-polsce' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: "Zakup GMT400 w Polsce — przewodnik krok po kroku",
     description: "Od ścieżki zakupu i budżetu całkowitego po PCC, rejestrację i akcyzę. Formalności ogólnie, ze źródłami.",
   },
-};
+}, { path: '/poradniki/zakup-w-polsce', type: 'article' });
 
 const faqItems = [
   {

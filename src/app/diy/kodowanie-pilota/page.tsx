@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Kodowanie pilota centralnego zamka GMT400 — instrukcja krok po kroku',
   description: 'Jak zaprogramować pilot do centralnego zamka w GMT400 (Tahoe, Suburban, Silverado). Procedura z gniazdem OBD2, kody RPO AU0, rozwiązywanie problemów.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/kodowanie-pilota' },
-};
+}, { path: '/diy/kodowanie-pilota', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

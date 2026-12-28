@@ -22,7 +22,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Gdzie kupić części do GMT400 — Polska, Europa, USA, RockAuto',
   description: 'Drzewko decyzyjne zakupu części GMT400: numer OE, VIN i RPO, OE vs zamiennik vs używana, sklepy PL (PartUSA, USAuta, Amerpol), EU i USA (Summit, LMC), status RockAuto po 12.08.2026, cło/VAT ogólnie, zwroty i czerwone flagi. Sklepy sprawdzone 19.12.2026.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/gdzie-kupic' },
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Gdzie kupić części do GMT400 — przewodnik krok po kroku',
     description: 'Od numeru OE do bezpiecznej płatności: PL → EU → USA, RockAuto, zwroty i czerwone flagi.',
   },
-};
+}, { path: '/poradniki/gdzie-kupic', type: 'article' });
 
 const faqItems = [
   {

@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Breadcrumbs from '../../ui/Breadcrumbs';
 import VinHistoryTool from './VinHistoryTool';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Historia VIN — akcje serwisowe, skargi NHTSA i archiwa aukcji',
   description: 'Wpisz VIN Chevroleta lub GMC GMT400 1988–2000: liczba akcji serwisowych i skarg w oficjalnej bazie NHTSA oraz linki do archiwów aukcji i raportów historii. Bez kopiowania cudzych zdjęć.',
   alternates: { canonical: 'https://www.gmt400.pl/narzedzia/historia-vin' },
-};
+}, { path: '/narzedzia/historia-vin', type: 'website' });
 
 export default function VinHistoryPage() {
   return (

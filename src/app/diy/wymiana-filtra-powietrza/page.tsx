@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana filtra powietrza GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić filtr powietrza w GMT400. Procedura, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-filtra-powietrza' },
-};
+}, { path: '/diy/wymiana-filtra-powietrza', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

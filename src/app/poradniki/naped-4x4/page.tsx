@@ -21,7 +21,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Napęd 4x4 NVG 246 GMT400 — brak napędu, enkoder, AutoTrak II',
   description: 'Drzewko decyzyjne napędu 4x4 NVG 246 (NP8) GMT400: brak napędu na przód, nie przełącza trybów, SERVICE 4WD, AUTO nie koryguje poślizgu, kody C0300–C0387, silnik i enkoder, płyn AutoTrak II 12378396, różnice NVG 241/243. Wartości z manuala GM 1999 tom 1.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/naped-4x4' },
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Napęd 4x4 NVG 246 GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: test systemowy ATC, kody C03xx, enkoder P/A/B/C, siłownik mostu, płyn 12378396.',
   },
-};
+}, { path: '/poradniki/naped-4x4', type: 'article' });
 
 const faqItems = [
   {

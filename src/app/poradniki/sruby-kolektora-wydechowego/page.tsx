@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Urwane śruby kolektora wydechowego GMT400 — Vortec, TBI, 7.4',
   description: 'Drzewko decyzyjne urwanych śrub kolektora: tykanie na zimno, demontaż bez urywania, spawanie nakrętki, lewe wiertła, gwint 3/8-16, uszczelki i momenty z manuali GM.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/sruby-kolektora-wydechowego' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Urwane śruby kolektora wydechowego GMT400 — przewodnik krok po kroku',
     description: 'Od tykania na zimno do ekstrakcji kikuta i montażu momentem z manuala: Vortec 5.0/5.7, TBI i big block 7.4.',
   },
-};
+}, { path: '/poradniki/sruby-kolektora-wydechowego', type: 'article' });
 
 const faqItems = [
   { question: 'Tykanie na zimno, które cichnie po rozgrzaniu — co to?', answer: 'Najczęściej urwana skrajna śruba kolektora wydechowego, w 5.7 Vortec zwykle tylna po stronie kierowcy. Na zimno szczelina przy kołnierzu tyka, po rozgrzaniu metal domyka wyciek. Tykanie rosnące na ciepło kieruj na popychacze, nie na kolektor.' },

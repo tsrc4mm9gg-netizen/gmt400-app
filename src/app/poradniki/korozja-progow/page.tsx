@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Korozja progów i narożników kabiny GMT400 — ocena, naprawa, zabezpieczenie',
   description: 'Drzewko decyzyjne korozji GMT400: bąble pod lakierem, dziura w progu, miękki narożnik kabiny, woda w kabinie, ocena przed zakupem i zabezpieczenie na polską zimę. Panele Sherman i OER, spawanie punktowe, wosk do profili, drożne dreny. Zabezpieczenie antykorozyjne z manuala GM 1999 tom 4, s. 8-1420–8-1422.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/korozja-progow' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Korozja progów i narożników kabiny GMT400 | GMT400',
     description: 'Od bąbla pod lakierem do finału: inspekcja kamerą, wstawka czy cały panel, spawanie, lakier i wosk do profili.',
   },
-};
+}, { path: '/poradniki/korozja-progow', type: 'article' });
 
 const faqItems = [
   {

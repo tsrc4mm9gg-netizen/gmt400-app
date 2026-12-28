@@ -21,7 +21,9 @@ import DracCalculator from './DracCalculator';
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Kalibracja prędkościomierza DRAC/VSSB GMT400 + kalkulator DIP',
   description: 'Prędkościomierz kłamie po zmianie opon lub mostu? Kalkulator DIP dla modułu DRAC/VSSB 1992–1995 (rozmiar opony, przełożenie, impulsy VSS, korekta GPS), licznik 1988–1991 z bezpiecznikami, kalibracja PCM 1996+ i drzewko decyzyjne od objawu do finału. Wzór zweryfikowany na przykładach forum i Gears Magazine, wartości z manuali GM 1996 i 1999.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/drac-vssb' },
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Kalibracja prędkościomierza DRAC/VSSB + kalkulator DIP | GMT400',
     description: 'Opona + przełożenie mostu → ustawienie DIP i procent błędu. Licznik 88–91, moduł 92–95, PCM 96+.',
   },
-};
+}, { path: '/poradniki/drac-vssb', type: 'article' });
 
 const faqItems = [
   {

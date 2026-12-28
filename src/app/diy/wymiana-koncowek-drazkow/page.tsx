@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wymiana końcówek drążków kierowniczych GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić końcówki drążków kierowniczych w GMT400. Procedura, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-koncowek-drazkow' },
-};
+}, { path: '/diy/wymiana-koncowek-drazkow', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

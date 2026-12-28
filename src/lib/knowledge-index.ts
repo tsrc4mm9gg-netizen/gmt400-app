@@ -3,6 +3,8 @@ import { GUIDE_ENTRIES } from './guide-entries.mjs';
 import { prepareQuery, scoreDocument } from './search-aliases.mjs';
 import { fuzzyFallback } from './search-fuzzy.mjs';
 import type { Applicability } from './vehicle-compatibility';
+import { DECISION_GUIDES } from './guide-index';
+import { EXTRA_SEARCH_PAGES } from './search-corpus';
 
 export type KnowledgeEntry = {
   id?: string;
@@ -102,7 +104,7 @@ export function getGuideEntries(): KnowledgeEntry[] {
 
 /** Przewodniki-drzewka decyzyjne budowane w kodzie (wzorzec: Zapłon). */
 export function getGuideTreeEntries(): KnowledgeEntry[] {
-  return [
+  const entries: KnowledgeEntry[] = [
     {
       id: 'przewodnik:skrzynia-4l60e',
       Nazwa: 'Skrzynia 4L60-E GMT400 — przewodnik krok po kroku',
@@ -266,7 +268,7 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Objawy: 'brak napędu 4x4, nie przełącza 4HI 4LO, przyciski migają, SERVICE 4WD, AUTO nie działa, szarpanie napędu',
       Rozwiązanie: 'płyn 12378396 AutoTrak II, silnik i enkoder NP8, siłownik przedniego mostu, czujnik wału, przełącznik trybów, TCCM',
       Lata: '1998–2000',
-      Slowa: 'napęd 4x4 NVG 246 NP8 AutoTrac AUTO enkoder TCCM C0327 C0374 AutoTrak II 12378396 skrzynka rozdzielcza',
+      Slowa: 'napęd 4x4 NVG 246 NP246 NP8 AutoTrac AUTO enkoder TCCM C0327 C0374 AutoTrak II 12378396 skrzynka rozdzielcza pump rub przetarcie obudowy pompa oleju reduktora',
       href: '/poradniki/naped-4x4',
     },
     {
@@ -505,7 +507,7 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       Objawy: 'szalone wskazówki, licznik wariuje, migają światła, rozładowuje akumulator na postoju, brak masy, słaba masa, przerywa elektryka',
       Rozwiązanie: 'czyszczenie i wymiana taśm masowych, pomiar spadku napięcia ≤0,2 V, test poboru spoczynkowego ≤50 mA, kontrola fusible linków i klem side-post',
       Lata: '1988–2000',
-      Slowa: 'masa masy ground strap spadek napiecia wskazowki licznik cluster pobor spoczynkowy parasitic fusible link side post big 3 elektryka',
+      Slowa: 'masa masy g100 g101 g102 g103 g104 g105 g112 g113 ground strap spadek napiecia wskazowki licznik cluster pobor spoczynkowy parasitic fusible link side post big 3 elektryka',
       href: '/poradniki/elektryka-masy',
     },
     {
@@ -665,8 +667,27 @@ export function getGuideTreeEntries(): KnowledgeEntry[] {
       href: '/poradniki/przekladnia-kierownicza',
     },
   ];
+  const known = new Set(entries.map(entry => entry.href));
+  for (const guide of DECISION_GUIDES) {
+    const href = `/poradniki/${guide.slug}`;
+    if (known.has(href)) continue;
+    entries.push({
+      id: `przewodnik:${guide.slug}`,
+      Nazwa: guide.treeTitle,
+      Typ: 'Przewodnik',
+      Model: guide.scope,
+      Opis: guide.description,
+      Slowa: `${guide.title} ${guide.keywords}`,
+      href,
+    });
+  }
+  return entries;
 }
 
 export function getKnowledgeEntries(items: readonly KnowledgeEntry[] = []): KnowledgeEntry[] {
-  return [...getGuideTreeEntries(), ...getGuideEntries(), ...getObdEntries(), ...items];
+  const extraPages: KnowledgeEntry[] = EXTRA_SEARCH_PAGES.map(page => ({
+    id: `strona:${page.u}`, Nazwa: page.t, Typ: page.g === 'diy' ? 'Porada' : 'Strona',
+    Opis: page.s, Slowa: page.w, href: page.u,
+  }));
+  return [...getGuideTreeEntries(), ...getGuideEntries(), ...getObdEntries(), ...extraPages, ...items];
 }

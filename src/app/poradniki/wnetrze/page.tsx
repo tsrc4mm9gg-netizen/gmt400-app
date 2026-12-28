@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wnętrze GMT400 — pęknięta deska, kolor RPO, fotele, tapicerka',
   description: 'Drzewko decyzyjne wnętrza GMT400: pęknięta deska (nakładka DashSkin/Coverlay, naprawa, nowa LMC 39-2442/39-2443, używana), generacje 88–94/95–96/97–99 i poduszka pasażera, kolor ze SPID/RPO (52I niepewne), fotele, panele drzwi, podsufitka, dywan, wilgoć, skrzypienia i czyszczenie. Procedury i momenty z manuala GM 1999 tom 4.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/wnetrze' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Wnętrze GMT400 — pęknięta deska, kolor RPO, fotele, tapicerka | GMT400',
     description: 'Od generacji deski i kodu trim ze SPID do finału: nakładka, wymiana deski z SIR, fotele, panele, podsufitka i dywan.',
   },
-};
+}, { path: '/poradniki/wnetrze', type: 'article' });
 
 const faqItems = [
   {

@@ -13,7 +13,9 @@ import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { StatusNotice } from '../../components/ui/status-notice';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Kody błędów GMT400 — silnik, skrzynia, ABS, poduszki | Tahoe, Suburban, Silverado',
   description: 'Baza kodów OBD-II dla Chevrolet Tahoe, Suburban, Silverado i GMC GMT400 (1996+). Znaczenie kodu, typowe przyczyny i co sprawdzić najpierw.',
   alternates: { canonical: 'https://www.gmt400.pl/kody-obd' },
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
     title: 'Kody OBD GMT400',
     description: 'Objaśnienia kodów diagnostycznych dla Tahoe, Suburban i Silverado.',
   },
-};
+}, { path: '/kody-obd', type: 'website' });
 
 const systemFilters = ['Silnik benzynowy 5.0/5.7', 'Silnik benzynowy 7.4', 'Diesel 6.5', 'Skrzynia 4L60-E', 'Skrzynia 4L80-E', 'ABS', 'Poduszki powietrzne SIR', 'Skrzynia rozdzielcza NVG 246', 'Immobilizer Passlock', 'Wspomaganie EVO', 'Komunikacja Class 2'];
 

@@ -10,12 +10,14 @@ import { WorkshopNotice } from '../../../components/ui/workshop-notice';
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Korozja GMT400 — rama, kabina i przewody: gdzie sprawdzać',
   description: 'Praktyka warsztatowa: newralgiczne miejsca korozji GMT400 — tylny odcinek ramy, wieszaki resorów, mocowania kabiny, gniazda drążków skrętnych, progi, narożniki kabiny, core support oraz sztywne przewody hamulcowe i paliwowe wzdłuż lewej podłużnicy. Tabela oględzin przed zakupem i przed konserwacją.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/korozja-ramy-przewodow' },
   openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/korozja-ramy-przewodow', title: 'Korozja GMT400 — rama, kabina i przewody', description: 'Gdzie GMT400 gnije naprawdę: rama, mocowania kabiny, progi, narożniki i przewody pod podwoziem. Oględziny krok po kroku i zasady konserwacji.' },
-};
+}, { path: '/poradniki/korozja-ramy-przewodow', type: 'article' });
 
 const ROWS: [string, string, string, string][] = [
   ['Rama — tylny odcinek nad mostem', 'Kanał lub podnośnik, latarka i młotek: opukuj podłużnice nad osią i za nią, szukaj łuszczenia warstwami i miękkich miejsc pod grubą powłoką.', 'Wysokie — nośny element, naprawa spawalnicza', 'Oczyść do zdrowego metalu, oceń ubytek przekroju; dopiero potem powłoka. Perforacja = wycena spawania przed zakupem.'],

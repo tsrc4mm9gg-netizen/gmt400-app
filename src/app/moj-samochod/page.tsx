@@ -2,13 +2,15 @@ import Breadcrumbs from '../ui/Breadcrumbs';
 import MyCar from './MyCar';
 import MaintenanceReminders from './MaintenanceReminders';
 
-export const metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
   title: 'Mój samochód',
   description: 'Zapisz swoje GMT400 (VIN albo model i rocznik) w przeglądarce i zobacz bezpieczniki, usterki, DIY, porady, części i kody RPO dopasowane do auta.',
   alternates: { canonical: 'https://www.gmt400.pl/moj-samochod' },
   // Strona osobista (dane w przeglądarce): działa normalnie, ale poza indeksem Google.
   robots: { index: false, follow: true },
-};
+}, { path: '/moj-samochod', type: 'website' });
 
 export default function MojSamochodPage() {
   return (

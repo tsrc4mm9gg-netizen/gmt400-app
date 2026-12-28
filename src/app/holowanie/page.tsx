@@ -5,11 +5,13 @@ import FAQ from '../ui/FAQ';
 import PartLink from '../ui/PartLink';
 import AffiliateBox from '../ui/AffiliateBox';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Holowanie i ładowność GMT400 — według rocznika i wersji',
   description: 'Przybliżone ładowności i możliwości holowania GMT400 (Tahoe, Suburban, C/K). Wartości zależą od silnika, przełożenia mostu i wyposażenia.',
   alternates: { canonical: 'https://www.gmt400.pl/holowanie' },
-};
+}, { path: '/holowanie', type: 'website' });
 
 const DATA = [
   { model: 'Suburban 1500', years: '1992–1999', tow: 'ok. 5000–6500 lb', note: '5.7 TBI/Vortec, zależnie od przełożenia' },

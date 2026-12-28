@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Paliwo CSFI Vortec — przewodnik krok po kroku',
   description:
     'Drzewko decyzyjne układu paliwowego CSFI Vortec 4.3/5.0/5.7 (1996–2000): trudny rozruch, misfire, gaśnięcie, kody P0171/P0174 i P0300. Ciśnienie paliwa 60–66 psi, pompa, regulator, filtr, przekaźnik, zawór zwrotny, wtryski poppet i konwersja CSFI→MFI wg TSB 00-06-04-003B.',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Paliwo CSFI Vortec — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: ciśnienie 60–66 psi, pompa, regulator, filtr, przekaźnik, poppety i konwersja MFI.',
   },
-};
+}, { path: '/poradniki/paliwo-csfi', type: 'article' });
 
 const faqItems = [
   {

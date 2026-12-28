@@ -11,7 +11,9 @@ import { getListEntries, itemListJsonLd } from '../../lib/notion-entries';
 import { DECISION_GUIDES, guideHref } from '../../lib/guide-index';
 import { diyShortcutBySlug } from '../../lib/diy-shortcuts';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'DIY GMT400 — naprawy Tahoe, Suburban, Silverado krok po kroku',
   description: 'Poradniki DIY dla Chevrolet Tahoe, Suburban, Silverado i GMC GMT400 (1988–2000). Wymiany, obsługa i naprawy z listą narzędzi i części. Sprawdź w swoim aucie.',
   alternates: { canonical: 'https://www.gmt400.pl/diy' },
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
     title: 'DIY GMT400 — naprawy krok po kroku',
     description: 'Instrukcje napraw i wymian dla Tahoe, Suburban, Silverado i innych GMT400.',
   },
-};
+}, { path: '/diy', type: 'website' });
 
 export const dynamic = 'force-static';
 export const revalidate = false;

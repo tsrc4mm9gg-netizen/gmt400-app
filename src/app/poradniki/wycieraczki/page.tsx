@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Wycieraczki GMT400 — pulse board, zimne luty, parkowanie, spryskiwacz',
   description: 'Drzewko decyzyjne wycieraczek GMT400: parkowanie gdzie popadnie, brak wyłączania, brak trybu przerywanego i spryskiwacza to zwykle zimne luty płytki pulse board. Przelutowanie zamiast wymiany, pomiary pinów A–E, warianty 1988–1990 i 1991+, mechanika ramion i tylna wycieraczka SUV. Wartości z manuala GM 1999 tom 4, rozdział 8.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/wycieraczki' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Wycieraczki GMT400 — pulse board i zimne luty | GMT400',
     description: 'Od parkowania gdzie popadnie do finału: przelutowanie płytki, pomiary złącza, spryskiwacz, manetka i mechanika.',
   },
-};
+}, { path: '/poradniki/wycieraczki', type: 'article' });
 
 const faqItems = [
   {

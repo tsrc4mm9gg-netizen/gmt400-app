@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Rozruch i ładowanie GMT400 — akumulator, rozrusznik, alternator, masy',
   description:
     'Drzewko decyzyjne rozruchu i ładowania GMT400: nie kręci, klika i kręci wolno, akumulator pada na postoju, kontrolka ładowania, spadki napięcia 0,5 V, pobór prądu RC/4, alternator CS130D/CS144 i rozrusznik PG260. Wartości z manuala GM 1999 tom 2.',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Rozruch i ładowanie GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: test akumulatora, spadki napięcia, ładowanie 13–16 V, pobór na postoju, masy i kable.',
   },
-};
+}, { path: '/poradniki/rozruch-ladowanie', type: 'article' });
 
 const faqItems = [
   {

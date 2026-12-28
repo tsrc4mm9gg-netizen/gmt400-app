@@ -9,7 +9,9 @@ import {
   PROJECT_TILES,
 } from '@/lib/o-projekcie';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'O projekcie GMT400.pl — wsparcie, afiliacja i checklista',
   description:
     'Czym jest GMT400.pl, jak powstaje polska baza wiedzy o Tahoe, Suburban i Silverado 1988–2000, jak możesz wesprzeć projekt, jawne zasady linków afiliacyjnych Amazon oraz skrót do checklisty kupującego.',
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
     description:
       'Polska baza wiedzy o GMT400: jak powstaje, jak ją wesprzeć i jak działają linki afiliacyjne.',
   },
-};
+}, { path: '/o-projekcie', type: 'website' });
 
 const tileLinkClass =
   'block min-h-11 rounded-2xl border border-white/10 bg-neutral-950/40 p-4 transition-colors motion-reduce:transition-none hover:border-amber-500/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';

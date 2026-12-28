@@ -8,11 +8,13 @@ import { buttonVariants } from '../../components/ui/button';
 import { SITE_CONFIG } from '../../lib/site-config';
 import { cn } from '../../lib/cn';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Kontakt',
   description: 'Skontaktuj się z GMT400.pl. Pytania, sugestie, współpraca.',
   alternates: { canonical: 'https://www.gmt400.pl/kontakt' },
-};
+}, { path: '/kontakt', type: 'website' });
 
 const EMAIL = SITE_CONFIG.dataController.contactEmail;
 

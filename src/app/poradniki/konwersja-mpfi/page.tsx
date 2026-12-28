@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Konwersja CSFI→MPFI Vortec — przewodnik krok po kroku',
   description:
     'Drzewko decyzyjne konwersji CSFI→MPFI Vortec 4.3/5.0/5.7 (1996–2000): objawy poppetów, kody P0300/P0171/P0174, test ciśnienia 60–66 psi i bilansu, TSB 00-06-04-003B, zestawy ACDelco 217-3029/217-3028, demontaż górnego kolektora, momenty 5→10 N·m, pierwszy rozruch i problemy po montażu.',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Konwersja CSFI→MPFI Vortec — przewodnik krok po kroku',
     description: 'Czy konwersja jest potrzebna, który zestaw wybrać i jak go zamontować: pomiary, TSB, momenty 5→10 N·m, rozruch i skan po montażu.',
   },
-};
+}, { path: '/poradniki/konwersja-mpfi', type: 'article' });
 
 const faqItems = [
   {

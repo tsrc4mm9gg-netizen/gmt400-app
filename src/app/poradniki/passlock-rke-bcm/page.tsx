@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Passlock + RKE/BCM GMT400 — SECURITY, relearn 3×10, P1626, pilot AU0',
   description: 'Drzewko decyzyjne Passlock i pilota RKE w GMT400: kontrolka SECURITY, start-and-stall, relearn 3 cykle po 10 minut, kod P1626 i kody B3031/B29xx, cylinder stacyjki i czujnik w kolumnie, moduł EVO/Passlock zamiast BCM z GMT800 oraz programowanie pilotów AU0. Bez obchodzenia zabezpieczenia.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/passlock-rke-bcm' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Passlock + RKE/BCM GMT400 — przewodnik krok po kroku',
     description: 'SECURITY, relearn 3 × 10, P1626, cylinder stacyjki i pilot AU0 — legalna diagnostyka bez obchodzenia zabezpieczenia.',
   },
-};
+}, { path: '/poradniki/passlock-rke-bcm', type: 'article' });
 
 const faqItems = [
   {

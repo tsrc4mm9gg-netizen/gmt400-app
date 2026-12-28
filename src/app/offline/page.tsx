@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SavedOfflineList from './SavedOfflineList';
 
-export const metadata: Metadata = { title: 'Brak połączenia', robots: { index: false, follow: false } };
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({ title: 'Brak połączenia', robots: { index: false, follow: false } }, { path: '/offline', type: 'website' });
 
 /** Strona zastępcza service workera, gdy nie ma sieci, a strony nie ma w pamięci. */
 export default function OfflinePage() {

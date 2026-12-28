@@ -10,7 +10,9 @@ import AffiliateBox from '../ui/AffiliateBox';
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Silniki i skrzynie GMT400 — karty silników i skrzyń biegów',
   description: 'Karty wszystkich silników GMT400 (4.3 V6, 5.0/5.7/7.4 V8, 6.2 i 6.5 diesel) i skrzyń biegów (TH400, 700R4, 4L60-E, 4L80-E, SM465, NV3500, NV4500): RPO, lata, moc, przełożenia, płyny, części i diagnoza.',
   alternates: { canonical: 'https://www.gmt400.pl/silniki' },
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Silniki i skrzynie GMT400 — karty silników i skrzyń biegów',
     description: 'RPO, lata, moc, przełożenia, płyny, zweryfikowane części i linki do diagnozy dla każdego silnika i skrzyni GMT400.',
   },
-};
+}, { path: '/silniki', type: 'website' });
 
 export default function SilnikiPage() {
   const tiles = ENGINE_CARDS.map(card => ({

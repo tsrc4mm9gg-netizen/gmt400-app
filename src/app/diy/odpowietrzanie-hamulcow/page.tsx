@@ -6,11 +6,13 @@ import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Odpowietrzanie hamulców GMT400 — instrukcja krok po kroku',
   description: 'Jak odpowietrzyć układ hamulcowy w GMT400. Procedura, kolejność kół, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/odpowietrzanie-hamulcow' },
-};
+}, { path: '/diy/odpowietrzanie-hamulcow', type: 'article' });
 
 const AFFILIATE_TAG = 'gmt400pl-20';
 

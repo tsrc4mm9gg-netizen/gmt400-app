@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Klimatyzacja GMT400 retrofit R12→R134a — olej, akumulator, orifice, masa czynnika',
   description: 'Drzewko decyzyjne konwersji klimatyzacji GMT400 z R12 na R134a: rozpoznanie po roczniku, etykiecie i portach, odzysk tylko przez uprawniony serwis, olej ester/PAG, oringi HNBR, akumulator i rurka rozprężna, próżnia, napełnienie wagą 80–90% masy R12 i diagnostyka słabego chłodzenia.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/klimatyzacja-r12-r134a' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Klimatyzacja GMT400: retrofit R12→R134a krok po kroku',
     description: 'Nie same adaptery: odzysk, olej, akumulator, orifice, oringi HNBR, próżnia i napełnienie wagą. Klapy i dmuchawa w przewodniku HVAC.',
   },
-};
+}, { path: '/poradniki/klimatyzacja-r12-r134a', type: 'article' });
 
 const faqItems = [
   { question: 'Czy mogę po prostu założyć adaptery i dobić R134a do układu R12?', answer: 'Nie. Mieszanie R12 z R134a grozi wysokimi ciśnieniami i awarią sprężarki, a olej mineralny nie krąży z R134a, więc sprężarka zostałaby bez smarowania. Porządny retrofit to odzysk R12 przez uprawniony serwis, wymiana akumulatora i rurki rozprężnej, oringi HNBR, olej ester albo PAG, porty na stałe, próżnia i napełnienie wagą.' },

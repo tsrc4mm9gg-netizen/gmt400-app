@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'EGR Vortec — P0401, P0404, czyszczenie, wymiana i delete',
   description:
     'Drzewko decyzyjne EGR Vortec 5.0 L30 / 5.7 L31 / 7.4 L29 (1996–2000): kody P0401, P0404, P0405, P1404, test zaworu liniowego skanerem, czyszczenie kanałów, wymiana 10→25 N·m, opinia o delete i konsekwencje prawne w PL/UE. Wartości z manuala GM 1999.',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: 'EGR Vortec — przewodnik krok po kroku',
     description: 'Od kodu P0401 do rozwiązania: test przepływu, czyszczenie kanałów, wymiana zaworu, delete bez ściemy.',
   },
-};
+}, { path: '/poradniki/egr', type: 'article' });
 
 const faqItems = [
   {

@@ -5,11 +5,13 @@ import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
 import MaintenancePlanner from './MaintenancePlanner';
 
-export const metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
   title: 'Harmonogram przeglądów',
   description: 'Interwały serwisowe GMT400 z dokumentów GM 1988–1999: olej, ATF, płyn chłodniczy, świece, filtry, mosty. Harmonogram normalny i ciężkie warunki, przypomnienia w kalendarzu.',
   alternates: { canonical: 'https://www.gmt400.pl/przeglady' },
-};
+}, { path: '/przeglady', type: 'website' });
 
 const TIPS = [
   { title: 'Przed przeglądem', tip: 'Sprawdź, co masz w garażu. Przygotuj filtry, olej, narzędzia. Rozgrzej silnik przed wymianą oleju.' },

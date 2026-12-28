@@ -132,3 +132,12 @@ export function siteOgImage() {
     footer: '1988–2000',
   });
 }
+
+export function sectionOgImage(section: 'schematy' | 'modele' | 'diy') {
+  const data = {
+    schematy: { eyebrow: 'GMT400.PL — SCHEMATY', title: 'Schematy i pinouty GMT400', description: 'ALDL, OBD-II, masy, VCM, bezpieczniki, przekaźniki, zapłon i pasek wielorowkowy.', footer: '21 schematów' },
+    modele: { eyebrow: 'GMT400.PL — MODELE', title: 'Modele GMT400 1988–2000', description: 'Tahoe, Suburban, Silverado, Sierra, Yukon i Blazer: roczniki, silniki i typowe usterki.', footer: '1988–2000' },
+    diy: { eyebrow: 'GMT400.PL — DIY', title: 'DIY GMT400 krok po kroku', description: 'Wymiany i procedury naprawcze: od świec i paska po pompę paliwa i hamulce.', footer: 'Procedury DIY' },
+  }[section];
+  return ogCard(data);
+}

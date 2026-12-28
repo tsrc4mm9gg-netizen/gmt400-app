@@ -3,11 +3,13 @@ import Link from 'next/link';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import AccordionSection from '../ui/AccordionSection';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Porównanie modeli GMT400 — Tahoe vs Suburban vs Silverado',
   description: 'Porównaj modele GMT400: Tahoe, Suburban, Silverado, Sierra, Yukon. Różnice w pojemności, silnikach, ładowności i przeznaczeniu.',
   alternates: { canonical: 'https://www.gmt400.pl/porownanie' },
-};
+}, { path: '/porownanie', type: 'website' });
 
 const MODELS = [
   {

@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'HVAC GMT400 — siłowniki klap, nagrzewnica, parownik, dmuchawa',
   description: 'Drzewko decyzyjne HVAC GMT400: klikanie pod deską i trzy siłowniki klap (tryb, temperatura, recyrkulacja), powietrze tylko na szybę, brak ogrzewania, słaba klimatyzacja, dmuchawa i rezystor, nagrzewnica, parownik, zapach i tylny układ C69. Wartości i procedury z manuala GM 1999 tom 1, rozdział 1.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/hvac' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'HVAC GMT400 — siłowniki klap, nagrzewnica, parownik | GMT400',
     description: 'Od klikania pod deską do finału: który siłownik, test ogrzewania i klimy, dmuchawa, nagrzewnica i parownik.',
   },
-};
+}, { path: '/poradniki/hvac', type: 'article' });
 
 const faqItems = [
   {

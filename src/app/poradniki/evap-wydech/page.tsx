@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'EVAP, wydech, katalizator i sondy GMT400 — P0440–P0446, P0420',
   description: 'Drzewko decyzyjne EVAP i wydechu: P0440, P0442, P0446 i P1441, P0420 i katalizator, sondy O2 Bank/Sensor, urwane śruby kolektora 5.7 Vortec.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/evap-wydech' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'EVAP, wydech i katalizator GMT400 — przewodnik krok po kroku',
     description: 'Od kodu do przyczyny: test szczelności EVAP, przebiegi sond, nieszczelność kolektora i katalizator bez wymiany na ślepo.',
   },
-};
+}, { path: '/poradniki/evap-wydech', type: 'article' });
 
 const faqItems = [
   { question: 'P0440, P0442 czy P0446 — czym się różnią?', answer: 'P0440 to duża nieszczelność EVAP (układ nie osiąga podciśnienia), P0442 mała nieszczelność (podciśnienie zanika za szybko), a P0446 ograniczenie po stronie vent (vent zamknięty, zatkany wąż lub kanister). P1441 oznacza przepływ purge bez komendy, czyli nieszczelny zawór purge.' },

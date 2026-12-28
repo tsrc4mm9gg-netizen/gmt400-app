@@ -14,7 +14,9 @@ import { getListEntries } from '../../lib/notion-entries';
 import { buildMeta } from '../../lib/diagnosis-meta';
 import { SYMPTOMS } from '../../lib/diagnosis';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Diagnoza objawów GMT400 — nie odpala, szarpie, Check Engine | Tahoe, Suburban',
   description: 'Wybierz objaw (nie odpala, szarpie, wycieki, skrzynia 4L60-E, hamulce, klima, przegrzewanie). Odpowiedz na 1–2 pytania i zobacz możliwe przyczyny z linkami do usterek i DIY dla GMT400.',
   alternates: { canonical: 'https://www.gmt400.pl/diagnoza' },
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     title: 'Diagnoza objawów GMT400',
     description: 'Szybka diagnoza problemów Tahoe, Suburban, Silverado i innych GMT400.',
   },
-};
+}, { path: '/diagnoza', type: 'website' });
 
 export const dynamic = 'force-static';
 export const revalidate = false;

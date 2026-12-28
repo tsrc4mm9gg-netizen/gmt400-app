@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Przewody chłodnicy oleju GMT400 — wycieki, AN/PTFE, delete',
   description: 'Drzewko decyzyjne przewodów chłodnicy oleju GMT400: plama pod przodem, wycieki na zagniotach guma–metal, plastikowe klipsy szybkozłączy, nagła utrata ciśnienia oleju, wymiana na przewody fabryczne, przebudowa AN/PTFE i konsekwencje delete przy holowaniu. Momenty i procedury z manuala GM 1999 tom 2, s. 6-693–6-699.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/przewody-chlodnicy-oleju' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Przewody chłodnicy oleju GMT400 — wycieki, AN/PTFE, delete | GMT400',
     description: 'Od plamy oleju i zerowego ciśnienia do finału: zagnioty, klipsy, przewody fabryczne, AN/PTFE albo świadomy delete z monitoringiem.',
   },
-};
+}, { path: '/poradniki/przewody-chlodnicy-oleju', type: 'article' });
 
 const faqItems = [
   {

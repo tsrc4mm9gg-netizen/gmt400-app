@@ -7,11 +7,13 @@ import PartLink from '../ui/PartLink';
 import AccordionSection from '../ui/AccordionSection';
 import VinDecoder from '../VinDecoder';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Sprawdź swój VIN — dekoder GMT400 1988–2000',
   description: 'Wpisz 17-znakowy VIN Chevroleta lub GMC C/K, Suburbana, Tahoe albo Yukona 1988–2000: rocznik, silnik, nadwozie i fabryka ze źródłami GM, a do tego kody RPO z naklejki.',
   alternates: { canonical: 'https://www.gmt400.pl/vin' },
-};
+}, { path: '/vin', type: 'website' });
 
 const TIPS = [
   { title: 'Gdzie znaleźć VIN', tip: 'VIN jest na tabliczce w lewym dolnym rogu przedniej szyby, na słupku drzwi kierowcy, na ramie (pod siedzeniem pasażera) oraz w dokumentach.' },

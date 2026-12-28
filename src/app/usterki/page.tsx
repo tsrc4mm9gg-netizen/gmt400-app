@@ -9,7 +9,9 @@ import AccordionSection from '../ui/AccordionSection';
 import Link from 'next/link';
 import { getListEntries, itemListJsonLd } from '../../lib/notion-entries';
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Usterki GMT400 — Tahoe, Suburban, Silverado 1988–2000 | objawy i naprawa',
   description: 'Typowe usterki Chevrolet Tahoe, Suburban, Silverado i GMC Sierra/Yukon (GMT400 1988–2000). Objawy, przyczyny, co sprawdzić najpierw i rozwiązania krok po kroku.',
   alternates: { canonical: 'https://www.gmt400.pl/usterki' },
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
     title: 'Usterki GMT400 — Tahoe, Suburban, Silverado',
     description: 'Objawy, przyczyny i naprawa typowych usterek GMT400. Sprawdź, co warto zbadać jako pierwsze.',
   },
-};
+}, { path: '/usterki', type: 'website' });
 
 export const dynamic = 'force-static';
 export const revalidate = false;

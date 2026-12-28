@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Konwersje grille i deski GMT400 — zamienność, montaż, Escalade/Denali',
   description: 'Drzewko decyzyjne konwersji GMT400: grille sealed beam kontra composite, 1994–1998, GMC kontra Chevy, core support i filler, deska 1988–1994 kontra 1995–1998, zegary, wiązka kabiny, HVAC, poduszka, VIN plate, front clip Escalade/Denali.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/konwersje-grille-deska' },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Konwersje grille i deski GMT400 — przewodnik krok po kroku',
     description: 'Co pasuje plug-and-play, co wymaga fillera, wsporników i wiązki, a gdzie kończy się sensowna konwersja: grille, deska i front clip Escalade/Denali.',
   },
-};
+}, { path: '/poradniki/konwersje-grille-deska', type: 'article' });
 
 const faqItems = [
   { question: 'Czy grille 1994–1998 pasuje na auto 1988–1993?', answer: 'Skorupa pasuje, ale komplet to filler środkowy i narożne, wsporniki wewnętrzne zderzaka, lampy narożne i kierunki 1994+ w zderzaku. Reflektory composite są te same 1990–1998, a quad sealed beam też może zostać. Core support zwykle zostaje; otwory w pasach 1988–1989 porównaj przed zakupem.' },

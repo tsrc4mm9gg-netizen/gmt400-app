@@ -20,7 +20,9 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-export const metadata: Metadata = {
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Tylny most i G80 Gov-Loc GMT400 — 10-bolt, 14-bolt, przełożenia, olej',
   description: 'Drzewko decyzyjne tylnego mostu GMT400: rozpoznanie 10-bolt 8,5 cala, 14-bolt SF 9,5 i FF 10,5, Dana 80, przełożenia z RPO i kodu na rurze, działanie blokady G80 Gov-Loc, olej 80W-90 bez friction modifier, swap na 14-bolt SF, hałasy i wycieki. Wartości z manuala GM 1999 tom 1.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/tylny-most' },
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Tylny most i G80 Gov-Loc GMT400 — przewodnik krok po kroku',
     description: 'Od objawu do rozwiązania: jedno koło się kręci, wycie z tyłu, wyciek, rozpoznanie mostu i przełożenia, swap 14-bolt SF.',
   },
-};
+}, { path: '/poradniki/tylny-most', type: 'article' });
 
 const faqItems = [
   {
