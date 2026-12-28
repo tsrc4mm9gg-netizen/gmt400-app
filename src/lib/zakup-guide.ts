@@ -7,7 +7,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * (PCC, rejestracja, OC, akcyza, badanie) ze źródłami otwartymi w sesji
  * budowy 25.12.2026. Informacja ogólna, nie porada prawna ani podatkowa.
  * Bez wymyślonych ASIN i cen produktów: linki afiliacyjne do wyszukiwania
- * Amazon po nazwie produktu (tag gmt400pl-20). Kwoty w tabeli wartości to
+ * Amazon po nazwie produktu (centralny helper affiliate). Kwoty w tabeli wartości to
  * stawki, kary i opłaty urzędowe ze źródeł, nie ceny produktów.
  */
 

@@ -13,8 +13,8 @@ test('przewodnik /poradniki/skrzynia-4l60e: hero, drzewko, grafiki, części', a
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('skrzynia-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
-  await expect(page.getByTestId('skrzynia-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('skrzynia-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
+  await expect(page.getByTestId('skrzynia-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText(/130–800 obr\.\/min/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -27,7 +27,7 @@ test('drzewko: P1870 → pomiar poślizgu → naprawa etapami', async ({ page })
   await answer(page, 'R3', 'P1870 / poślizg TCC');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-solenoidy-tcc');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page, 'Test drogowy ze skanerem');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

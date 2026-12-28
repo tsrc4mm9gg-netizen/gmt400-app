@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   LS_CHECKED,
@@ -26,7 +27,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'LS swap w GMT400 — 4.8/5.3/6.0, skrzynia, wiązka, koszty i formalności',
-  description: 'Drzewko decyzyjne LS swapu w GMT400 1988–2000: wybór dawcy 4.8/5.3/6.0 Gen III/IV, skrzynia 4L60-E/4L80-E i manual, mocowania, miska, wiązka i PCM, zegary i DRAC, paliwo 58 psi, chłodzenie i steam port, wydech, klimatyzacja, koszty orientacyjne USD i PLN oraz polskie formalności rejestracji.',
+  description: 'LS swap w GMT400 1988–2000: dawca 4.8/5.3/6.0, skrzynia 4L60-E/4L80-E/manual, mocowania, miska, wiązka/PCM, zegary, paliwo 58 psi, formalności PL.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/ls-swap' },
   openGraph: {
     type: 'website',
@@ -159,7 +160,7 @@ export default function LsSwapGuidePage() {
 
       <section aria-labelledby="czesci-ls-swap" className="mt-10">
         <h2 id="czesci-ls-swap" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Konkretnych produktów (ASIN) i cen nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery pochodzą z wątku forum i zestawienia GAINS, więc przed zakupem potwierdź dopasowanie do rocznika, napędu i osprzętu.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Konkretnych produktów (ASIN) i cen nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery pochodzą z wątku forum i zestawienia GAINS, więc przed zakupem potwierdź dopasowanie do rocznika, napędu i osprzętu.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="ls-swap-parts-all">
             {LS_PARTS.map(part => (
@@ -167,10 +168,10 @@ export default function LsSwapGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -188,11 +189,11 @@ export default function LsSwapGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

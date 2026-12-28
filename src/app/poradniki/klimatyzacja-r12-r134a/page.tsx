@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   KLIMA_R12_GRAPHICS,
@@ -24,7 +25,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Klimatyzacja GMT400 retrofit R12→R134a — olej, akumulator, orifice, masa czynnika',
-  description: 'Drzewko decyzyjne konwersji klimatyzacji GMT400 z R12 na R134a: rozpoznanie po roczniku, etykiecie i portach, odzysk tylko przez uprawniony serwis, olej ester/PAG, oringi HNBR, akumulator i rurka rozprężna, próżnia, napełnienie wagą 80–90% masy R12 i diagnostyka słabego chłodzenia.',
+  description: 'Konwersja klimatyzacji GMT400 z R12 na R134a: rozpoznanie po roczniku/portach, odzysk w serwisie, olej ester/PAG, oringi HNBR, próżnia, napełnienie 80–90%.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/klimatyzacja-r12-r134a' },
   openGraph: {
     type: 'website', locale: 'pl_PL', siteName: 'GMT400',
@@ -128,12 +129,12 @@ export default function KlimatyzacjaR12GuidePage() {
 
       <section aria-labelledby="czesci-klima-r12" className="mt-10">
         <h2 id="czesci-klima-r12" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Konkretnych produktów (ASIN) i cen nie pokazujemy, bo nie zweryfikowaliśmy ich w tej sesji; numery GM pochodzą z katalogu 1992–1993, dobór potwierdź po roczniku, nadwoziu i RPO C60/C69.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Konkretnych produktów (ASIN) i cen nie pokazujemy, bo nie zweryfikowaliśmy ich w tej sesji; numery GM pochodzą z katalogu 1992–1993, dobór potwierdź po roczniku, nadwoziu i RPO C60/C69.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="klima-r12-parts-all">
             {KLIMA_R12_PARTS.map(part => (
               <li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300">
-                <a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">{part.number} <span aria-hidden="true" className="opacity-60">↗</span></a>
+                <a href={partHref(part)} target="_blank" rel={amazonRel('de')} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">{part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span></a>
                 <span>{part.name} — {part.fitment}{part.note ? <span className="block text-xs text-neutral-400">{part.note}</span> : null}</span>
               </li>
             ))}
@@ -144,7 +145,7 @@ export default function KlimatyzacjaR12GuidePage() {
           <ul className="mt-2 flex flex-wrap gap-2" data-testid="klima-r12-tools-all">
             {KLIMA_R12_TOOLS.map(tool => (
               <li key={tool.name}>
-                <a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">{tool.name} <span aria-hidden="true" className="opacity-60">↗</span></a>
+                <a href={toolHref(tool)} target="_blank" rel={amazonRel('de')} title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">{tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span></a>
               </li>
             ))}
           </ul>

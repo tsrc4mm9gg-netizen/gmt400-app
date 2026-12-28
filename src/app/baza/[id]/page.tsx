@@ -141,12 +141,13 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
 }
 
 import { buildMetadata } from '@/lib/seo';
+import { truncateMetaDescription } from '../../../lib/meta-description';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { entry, slug } = await resolveEntry((await params).id);
   if (!entry) return { title: 'Nie znaleziono materiału', robots: { index: false, follow: false } };
   if (entry.unavailable) return { title: 'Baza wiedzy chwilowo niedostępna', robots: { index: false, follow: false } };
-  const description = (entry.Opis || entry.Objawy || entry.Rozwiązanie || entry.Nazwa).slice(0, 160);
+  const description = truncateMetaDescription(entry.Opis || entry.Objawy || entry.Rozwiązanie || entry.Nazwa);
   const url = `/baza/${encodeURIComponent(slug || entry.id)}`;
   return buildMetadata({
     title: entry.Nazwa,
@@ -192,7 +193,7 @@ export default async function KnowledgeEntry({ params }: Props) {
   const body = entry.Typ === 'Kod błędu' ? null : bodyForEntry(entry);
   return <div className="mx-auto min-h-screen max-w-4xl bg-transparent px-5 py-10 pb-28 text-white">
     <StructuredData title={entry.Nazwa} description={materialLead || entry.Nazwa} url={canonicalUrl} edited={entry.edited} breadcrumbs={breadcrumbs} />
-    <Breadcrumbs items={breadcrumbs} />
+    <Breadcrumbs items={breadcrumbs} jsonLd={false} />
     <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm">
       <BackLink fallback="/szukaj" label="← Wróć" className="inline-flex min-h-11 items-center text-silver-400 underline" />
       {(entry.Typ === 'Porada' || entry.Typ === 'Usterka') && <span className="ml-auto flex items-center gap-2"><SavedMaterialButton id={entry.id} title={entry.Nazwa} href={canonicalUrl} type={recentTypeLabel(entry.Typ)} /><SaveOfflineButton title={entry.Nazwa} /></span>}

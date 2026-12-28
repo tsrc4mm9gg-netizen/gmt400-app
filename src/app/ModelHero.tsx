@@ -125,9 +125,9 @@ export default function ModelHero() {
             <div className="min-h-[5.5rem] min-w-0 text-center">
               <h3 className="truncate text-xl font-bold sm:text-2xl" style={{ margin: 0 }}>{body.name}</h3>
               <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-neutral-300" style={{ margin: '0.25rem 0 0', maxWidth: 'none' }}>
-                <span data-testid="year-badge" aria-live="polite" className="rounded-full border border-silver-600/50 bg-silver-600/15 px-2.5 py-0.5 font-semibold text-silver-200">{badge}</span>
-                {filters.engine && <span className="rounded-full border border-white/25 bg-white/5 px-2.5 py-0.5 text-white">{ENGINES.find(e => e.value === filters.engine)?.label ?? filters.engine}</span>}
-                {filters.drivetrain && <span className="rounded-full border border-white/25 bg-white/5 px-2.5 py-0.5 text-white">{filters.drivetrain.toUpperCase()}</span>}
+                <span data-testid="year-badge" aria-live="polite" className="rounded-lg border border-silver-600/50 bg-silver-600/15 px-2.5 py-0.5 font-semibold text-silver-200">{badge}</span>
+                {filters.engine && <span className="rounded-lg border border-white/25 bg-white/5 px-2.5 py-0.5 text-white">{ENGINES.find(e => e.value === filters.engine)?.label ?? filters.engine}</span>}
+                {filters.drivetrain && <span className="rounded-lg border border-white/25 bg-white/5 px-2.5 py-0.5 text-white">{filters.drivetrain.toUpperCase()}</span>}
               </p>
               {body.note && <p className="text-xs text-neutral-400" style={{ margin: '0.25rem 0 0', maxWidth: 'none' }}>{body.note}</p>}
             </div>
@@ -175,14 +175,14 @@ export default function ModelHero() {
             <span className="relative block aspect-[16/9] w-full">
               <Image src={bodyImage(b)} alt={`${b.name} (${bodyYears(b)}), widok z boku`} fill sizes="(max-width: 768px) 33vw, 256px" className="object-cover" loading="lazy" />
             </span>
-            <span className="block truncate px-2 pt-1.5 text-xs font-semibold text-neutral-100">{b.name}</span><span className="block px-2 pb-2 pt-1"><span className="inline-flex rounded-full border border-silver-600/40 bg-silver-600/10 px-2 py-0.5 text-[11px] font-medium text-silver-300">{bodyYears(b)}</span></span>
+            <span className="block truncate px-2 pt-1.5 text-xs font-semibold text-neutral-100">{b.name}</span><span className="block px-2 pb-2 pt-1"><span className="inline-flex rounded-lg border border-silver-600/40 bg-silver-600/10 px-2 py-0.5 text-[11px] font-medium text-silver-300">{bodyYears(b)}</span></span>
           </button>
         ))}
       </div>
 
       <Link
         href={`/modele/${body.id}`}
-        className="mt-1 flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-center border border-silver-600/50 bg-silver-600/10 text-sm font-semibold text-white hover:bg-silver-600/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+        className="mt-1 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-center border border-silver-600/50 bg-silver-600/10 text-sm font-semibold text-white hover:bg-silver-600/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
       >
         Strona modelu: {body.name} — lata, silniki, usterki, DIY <span aria-hidden="true" className="text-silver-300">→</span>
       </Link>
@@ -191,7 +191,7 @@ export default function ModelHero() {
         type="button"
         onClick={() => setShowFilters(!showFilters)}
         aria-expanded={showFilters}
-        className="mt-3 min-h-12 w-full rounded-full border border-white/15 bg-neutral-900 text-sm font-medium text-white hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+        className="mt-3 min-h-12 w-full rounded-lg border border-white/15 bg-neutral-900 text-sm font-medium text-white hover:border-silver-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
       >
         {showFilters ? 'Ukryj doprecyzowanie' : 'Doprecyzuj: rocznik, silnik, napęd'}
       </button>
@@ -221,7 +221,7 @@ export default function ModelHero() {
             <button
               type="button"
               onClick={() => setSelection({ bodyId: body.id, filters: {} })}
-              className="min-h-11 w-full rounded-full border border-silver-600/40 bg-silver-950/40 text-sm text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+              className="min-h-11 w-full rounded-lg border border-silver-600/40 bg-silver-950/40 text-sm text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
             >
               Wyczyść doprecyzowanie
             </button>

@@ -34,7 +34,7 @@ export default function RecentlyViewed() {
               data-testid="recently-viewed-item"
               className="flex min-h-12 items-center gap-3 rounded-lg border border-white/20 bg-neutral-900/80 px-4 py-2 text-sm text-neutral-100 hover:border-silver-500 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500"
             >
-              <span className="shrink-0 rounded-full border border-silver-600/50 px-2 py-0.5 text-xs uppercase tracking-wider text-silver-300">{item.type}</span>
+              <span className="shrink-0 rounded-lg border border-silver-600/50 px-2 py-0.5 text-xs uppercase tracking-wider text-silver-300">{item.type}</span>
               <span className="min-w-0 flex-1 truncate">{item.title}</span>
             </Link>
           </li>

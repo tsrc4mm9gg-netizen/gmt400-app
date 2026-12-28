@@ -17,7 +17,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * forum gmt400.com otwarte w sesji budowy (opinie właścicieli oznaczone
  * jako opinie, niepewności wprost jako NIEPEWNOŚĆ). Bez wymyślonych
  * ASIN i cen: linki afiliacyjne do wyszukiwania Amazon po numerze lub
- * nazwie części (tag gmt400pl-20).
+ * nazwie części (centralny helper affiliate).
  */
 
 export const PASSLOCK_GRAPHICS: Record<string, GuideGraphic> = {

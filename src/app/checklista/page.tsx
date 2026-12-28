@@ -38,7 +38,7 @@ export default function ChecklistaPage() {
           href={CHECKLIST_PDF.href}
           download
           data-testid="checklist-pdf"
-          className="mt-4 inline-flex min-h-11 items-center rounded-md border border-amber-500/60 bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+          className="mt-4 inline-flex min-h-11 items-center rounded-md border border-amber-500/60 bg-amber-600 px-4 py-2 text-sm font-semibold text-[#0B1120] hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
         >
           {CHECKLIST_PDF.label}
         </a>

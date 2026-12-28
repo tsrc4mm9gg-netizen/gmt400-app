@@ -14,7 +14,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * naprawa gwintu s. 6-181, 7.4 s. 6-438; tom 3: flansza rury s. 6-2571),
  * forum gmt400.com streszczone własnymi słowami, wtórne zestawienie
  * momentów TBI oznaczone jako wtórne. Części: wyłącznie wyszukiwanie
- * Amazon z tagiem gmt400pl-20, bez ASIN i bez cen.
+ * Amazon przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono), bez ASIN i bez cen.
  */
 
 export const SRUBY_GRAPHICS: Record<string, GuideGraphic> = {

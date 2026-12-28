@@ -12,8 +12,8 @@ test('przewodnik /poradniki/rozruch-ladowanie: hero, drzewko, grafiki, części'
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('rozruch-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
-  await expect(page.getByTestId('rozruch-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('rozruch-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
+  await expect(page.getByTestId('rozruch-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText(/13–16 V/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: klika i kręci wolno → spadki napięcia → kable i masy', asyn
   await answer(page, 'R2', 'Klemy, kable i masy');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-kable-akumulatora');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page, 'Spadki napięcia przy kręceniu');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

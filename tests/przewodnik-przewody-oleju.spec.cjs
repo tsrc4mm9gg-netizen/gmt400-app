@@ -13,8 +13,8 @@ test('przewodnik /poradniki/przewody-chlodnicy-oleju: hero, drzewko, grafiki, cz
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('olej-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('olej-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('olej-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('olej-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości i momenty z manuala GM 1999' })).toBeVisible();
   await expect(page.getByText(/5801010/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -27,7 +27,7 @@ test('drzewko: zagniot → wymiana fabryczna → finał', async ({ page }) => {
   await answer(page, 'R1', 'przewody fabryczne wymienione');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-przewod-dolny');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

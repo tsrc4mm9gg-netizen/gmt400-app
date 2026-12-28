@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   ROZRUCH_GRAPHICS,
@@ -25,7 +26,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Rozruch i ładowanie GMT400 — akumulator, rozrusznik, alternator, masy',
   description:
-    'Drzewko decyzyjne rozruchu i ładowania GMT400: nie kręci, klika i kręci wolno, akumulator pada na postoju, kontrolka ładowania, spadki napięcia 0,5 V, pobór prądu RC/4, alternator CS130D/CS144 i rozrusznik PG260. Wartości z manuala GM 1999 tom 2.',
+    'Rozruch i ładowanie GMT400: nie kręci, klika, kręci wolno, akumulator pada, kontrolka ładowania, spadki 0,5 V, alternator CS130D/CS144, rozrusznik PG260.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/rozruch-ladowanie' },
   openGraph: {
     type: 'website',
@@ -179,8 +180,7 @@ export default function RozruchGuidePage() {
       <section aria-labelledby="czesci-rozruch" className="mt-10">
         <h2 id="czesci-rozruch" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">
-          Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki afiliacyjne
-          (tag gmt400pl-20) — nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy.
+          Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy.
           Konkretny produkt (ASIN) tylko dla boltów klem Dorman 60307; parametry akumulatora
           i alternatorów pochodzą z tabel manuala, pozostałe części dobieraj po silniku, RPO i VIN.
         </p>
@@ -191,10 +191,10 @@ export default function RozruchGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -212,11 +212,11 @@ export default function RozruchGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

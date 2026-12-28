@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import { SKRZYNIA_4L80E_GRAPHICS, SKRZYNIA_4L80E_NODES, SKRZYNIA_4L80E_PARTS, SKRZYNIA_4L80E_START, SKRZYNIA_4L80E_TOOLS, SKRZYNIA_4L80E_VALUES } from '../../../lib/skrzynia-4l80e-guide';
 
@@ -17,9 +18,9 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Skrzynia 4L80-E GMT400 — identyfikacja, płyn, objawy i kody',
-  description: 'Drzewko decyzyjne skrzyni 4L80-E (RPO MT1) GMT400: porównanie z 4L60-E, DEXRON-III 7,3 l z miski, tylko 2. bieg w trybie awaryjnym, solenoidy, TCC, kody P07xx/P18xx. Wartości z manuala GM 1999 tom 3 i Technician Guide 1998.',
+  description: 'Skrzynia 4L80-E (RPO MT1) GMT400: kontra 4L60-E, DEXRON-III 7,3 l z miski, tylko 2. bieg w trybie awaryjnym, solenoidy, TCC, kody P07xx/P18xx.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/skrzynia-4l80e' },
-  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/skrzynia-4l80e', title: 'Skrzynia 4L80-E GMT400 — identyfikacja, płyn, objawy i kody', description: 'Drzewko decyzyjne skrzyni 4L80-E (RPO MT1) GMT400: porównanie z 4L60-E, DEXRON-III 7,3 l z miski, tylko 2. bieg w trybie awaryjnym, solenoidy, TCC, kody P07xx/P18xx. Wartości z manuala GM 1999 tom 3 i Technician Guide 1998.' },
+  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/skrzynia-4l80e', title: 'Skrzynia 4L80-E GMT400 — identyfikacja, płyn, objawy i kody', description: 'Skrzynia 4L80-E (RPO MT1) GMT400: kontra 4L60-E, DEXRON-III 7,3 l z miski, tylko 2. bieg w trybie awaryjnym, solenoidy, TCC, kody P07xx/P18xx.' },
 }, { path: '/poradniki/skrzynia-4l80e', type: 'article' });
 
 const faqItems = [
@@ -61,12 +62,12 @@ export default function Page() {
       </section>
       <section aria-labelledby="czesci-skrzynia-4l80e" className="mt-10">
         <h2 id="czesci-skrzynia-4l80e" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki afiliacyjne (tag gmt400pl-20) do wyszukiwania na Amazonie; konkretnych produktów i cen nie pokazujemy bez weryfikacji. Dobór potwierdź po VIN i roczniku.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) do wyszukiwania na Amazonie; konkretnych produktów i cen nie pokazujemy bez weryfikacji. Dobór potwierdź po VIN i roczniku.</p>
         <ul className="mt-4 space-y-2.5" data-testid="skrzynia-4l80e-parts-all">
-          {SKRZYNIA_4L80E_PARTS.map(part => (<li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300"><a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{part.number} <span aria-hidden="true" className="opacity-60">↗</span></a><span>{part.name} — {part.fitment}{part.note ? <span className="block text-xs text-neutral-400">{part.note}</span> : null}</span></li>))}
+          {SKRZYNIA_4L80E_PARTS.map(part => (<li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300"><a href={partHref(part)} target="_blank" rel={amazonRel('de')} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span></a><span>{part.name} — {part.fitment}{part.note ? <span className="block text-xs text-neutral-400">{part.note}</span> : null}</span></li>))}
         </ul>
         <ul className="mt-4 flex flex-wrap gap-2" data-testid="skrzynia-4l80e-tools-all">
-          {SKRZYNIA_4L80E_TOOLS.map(tool => (<li key={tool.name}><a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{tool.name} <span aria-hidden="true" className="opacity-60">↗</span></a></li>))}
+          {SKRZYNIA_4L80E_TOOLS.map(tool => (<li key={tool.name}><a href={toolHref(tool)} target="_blank" rel={amazonRel('de')} title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span></a></li>))}
         </ul>
       </section>
       <section aria-labelledby="mapa-skrzynia-4l80e" className="mt-10">

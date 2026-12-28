@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import JsonLd from '../../ui/JsonLd';
+import { faqPageJsonLd, howToJsonLdFromMetadata } from '../../../lib/structured-data';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonRel } from '../../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Wymiana czujnika tlenu O2 GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić czujnik tlenu (O2) w GMT400. Procedura, lokalizacja, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-czujnika-o2' },
 }, { path: '/diy/wymiana-czujnika-o2', type: 'article' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
 
 const STEPS = [
   { step: 1, title: 'Przygotowanie', desc: 'Poczekaj aż silnik ostygnie. Odłącz minus akumulatora. Podnieś auto na podpory.' },
@@ -39,7 +40,10 @@ const faqItems = [
 export default function WymianaCzujnikaO2Page() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 pb-28 text-white">
-      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { label: 'Wymiana czujnika O2' }]} />
+      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { href: '/diy/wymiana-czujnika-o2', label: 'Wymiana czujnika O2' }]} />
+      {/* JSON-LD 1:1 z istniejących kroków (STEPS) i pytań (faqItems) tej procedury. */}
+      <JsonLd data={howToJsonLdFromMetadata(metadata, '/diy/wymiana-czujnika-o2', STEPS)} />
+      <JsonLd data={faqPageJsonLd(faqItems)} />
       <header className="mt-4">
         <p className="text-sm uppercase tracking-wide text-silver-400">DIY</p>
         <h1 className="mt-1 text-3xl font-bold">Wymiana czujnika tlenu (O2)</h1>
@@ -106,9 +110,9 @@ Czujniki O2 są przed i za katalizatorem.
               <li>Pasta antyzapieczająca</li>
             </ul>
             <a
-              href={`https://www.amazon.de/s?k=GMT400+O2+sensor&tag=${AFFILIATE_TAG}`}
+              href={amazonSearchHref('GMT400 O2 sensor')}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel={amazonRel('de')}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500"
             >
               Szukaj czujnika O2 na Amazon.de ↗

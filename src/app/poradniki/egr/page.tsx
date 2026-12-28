@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   EGR_GRAPHICS,
@@ -25,7 +26,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'EGR Vortec — P0401, P0404, czyszczenie, wymiana i delete',
   description:
-    'Drzewko decyzyjne EGR Vortec 5.0 L30 / 5.7 L31 / 7.4 L29 (1996–2000): kody P0401, P0404, P0405, P1404, test zaworu liniowego skanerem, czyszczenie kanałów, wymiana 10→25 N·m, opinia o delete i konsekwencje prawne w PL/UE. Wartości z manuala GM 1999.',
+    'EGR Vortec 5.0 L30 / 5.7 L31 / 7.4 L29 (1996–2000): kody P0401, P0404, P0405, P1404, test skanerem, czyszczenie, wymiana 10→25 N·m, delete i prawo PL/UE.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/egr' },
   openGraph: {
     type: 'website',
@@ -173,7 +174,7 @@ export default function EgrGuidePage() {
       <section aria-labelledby="czesci-egr" className="mt-10">
         <h2 id="czesci-egr" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">
-          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) —
+          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) —
           nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich
           zweryfikować w tej sesji; numery zaworów pochodzą z katalogów zamienników i wymagają weryfikacji po VIN.
         </p>
@@ -184,10 +185,10 @@ export default function EgrGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -205,11 +206,11 @@ export default function EgrGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

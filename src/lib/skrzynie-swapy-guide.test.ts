@@ -25,12 +25,12 @@ describe('przewodnik Skrzynie i swapy — drzewko decyzyjne', () => {
 
   it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez niezweryfikowanych ASIN i cen', () => {
     for (const part of SKRZYNIE_PARTS) {
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(partHref(part)).toContain('amazon.de/s?k=');
     }
     for (const tool of SKRZYNIE_TOOLS) {
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     const text = JSON.stringify(SKRZYNIE_NODES) + JSON.stringify(SKRZYNIE_PARTS);
     expect(text).not.toMatch(/\d+\s*zł/);

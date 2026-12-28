@@ -14,7 +14,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'LPG w GMT400: TBI (1988–1995) vs Vortec (1996–2000)',
-  description: 'Praktyka warsztatowa: instalacja LPG w GMT400 zależnie od architektury silnika — TBI 4.3/5.0/5.7/7.4 z ciśnieniem paliwa 9–13 psi i diagnostyką ALDL kontra Vortec CSFI/MPFI L35/L30/L31/L29 z ciśnieniem 60–66 psi i OBD-II. Zapłon, korekty STFT/LTFT, pompa paliwa i zasada diagnozowania najpierw na benzynie.',
+  description: 'Praktyka warsztatowa: LPG GMT400 — TBI 4.3/5.0/5.7/7.4 (9–13 psi, ALDL) kontra Vortec L35/L30/L31/L29 (60–66 psi, OBD-II), diagnoza na benzynie.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/lpg-tbi-vortec' },
   openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/lpg-tbi-vortec', title: 'LPG w GMT400: TBI vs Vortec', description: 'Dlaczego rocznik i architektura wtrysku decydują o instalacji LPG, pułapki zapłonu, korekt paliwowych i pompy paliwa.' },
 }, { path: '/poradniki/lpg-tbi-vortec', type: 'article' });

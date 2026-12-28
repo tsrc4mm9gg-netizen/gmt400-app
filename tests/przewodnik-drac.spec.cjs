@@ -34,8 +34,8 @@ test('przewodnik /poradniki/drac-vssb: hero, kalkulator, drzewko, grafiki, czę�
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('drac-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
-  await expect(page.getByTestId('drac-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('drac-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
+  await expect(page.getByTestId('drac-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości i przykłady ze źródeł' })).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   DRZWI_GRAPHICS,
@@ -24,7 +25,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Opadające drzwi GMT400 — sworznie, tuleje, rolka, zamek, zawiasy',
-  description: 'Drzewko decyzyjne opadających drzwi GMT400: test luzu, wymiana sworzni i tulei (Dorman 38416, LMC 31-2701, GM 16632192, Cunningham), rolka i sprężyna ogranicznika, zamek i striker, klamki, uszczelki oraz zawiasy spawane i przykręcane. Szczeliny i momenty z manuala GM 1999 tom 4.',
+  description: 'Opadające drzwi GMT400: test luzu, sworznie i tuleje (Dorman 38416), rolka i sprężyna ogranicznika, zamek, striker, uszczelki, zawiasy. Momenty GM 1999.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/drzwi' },
   openGraph: {
     type: 'website',
@@ -151,7 +152,7 @@ export default function DrzwiGuidePage() {
 
       <section aria-labelledby="czesci-drzwi" className="mt-10">
         <h2 id="czesci-drzwi" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy. Konkretny produkt (ASIN) tylko dla zestawu Dorman 38416; numery LMC pochodzą z katalogu 1988–98 i dla 1999–2000 wymagają potwierdzenia.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy. Konkretny produkt (ASIN) tylko dla zestawu Dorman 38416; numery LMC pochodzą z katalogu 1988–98 i dla 1999–2000 wymagają potwierdzenia.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="drzwi-parts-all">
             {DRZWI_PARTS.map(part => (
@@ -159,10 +160,10 @@ export default function DrzwiGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -180,11 +181,11 @@ export default function DrzwiGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

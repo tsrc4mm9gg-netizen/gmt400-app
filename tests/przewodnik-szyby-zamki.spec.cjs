@@ -13,8 +13,8 @@ test('przewodnik /poradniki/szyby-elektryczne-zamki: hero, drzewko, grafiki, cz�
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('szyby-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('szyby-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('szyby-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('szyby-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości i momenty z manuala GM 1999 tom 4' })).toBeVisible();
   await expect(page.getByText(/741-655/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -38,7 +38,7 @@ test('drzewko: zamki martwe → pomiary → siłownik finał z częścią afilia
   await answer(page, 'R6', 'siłownik zamka wymieniony');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-silownik-zamka-746-014');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

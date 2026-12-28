@@ -14,7 +14,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Korozja GMT400 — rama, kabina i przewody: gdzie sprawdzać',
-  description: 'Praktyka warsztatowa: newralgiczne miejsca korozji GMT400 — tylny odcinek ramy, wieszaki resorów, mocowania kabiny, gniazda drążków skrętnych, progi, narożniki kabiny, core support oraz sztywne przewody hamulcowe i paliwowe wzdłuż lewej podłużnicy. Tabela oględzin przed zakupem i przed konserwacją.',
+  description: 'Praktyka warsztatowa: korozja GMT400 — tylna rama, wieszaki resorów, mocowania kabiny, drążki skrętne, progi, core support, przewody.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/korozja-ramy-przewodow' },
   openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/korozja-ramy-przewodow', title: 'Korozja GMT400 — rama, kabina i przewody', description: 'Gdzie GMT400 gnije naprawdę: rama, mocowania kabiny, progi, narożniki i przewody pod podwoziem. Oględziny krok po kroku i zasady konserwacji.' },
 }, { path: '/poradniki/korozja-ramy-przewodow', type: 'article' });

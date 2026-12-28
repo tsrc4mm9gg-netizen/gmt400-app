@@ -13,8 +13,8 @@ test('przewodnik /poradniki/egr: hero, drzewko, grafiki, części', async ({ pag
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('egr-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(9);
-  await expect(page.getByTestId('egr-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('egr-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(9);
+  await expect(page.getByTestId('egr-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText('10 N·m → 25 N·m (18 lb-ft)').first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -33,7 +33,7 @@ test('drzewko: P0401 → odczyt kodów → test przepływu → kanały → czysz
   await expect(page.getByTestId('guide-node-title')).toContainText('Czyszczenie kanałów');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-uszczelka-kolnierza');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('Inspekcja kanałów');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);

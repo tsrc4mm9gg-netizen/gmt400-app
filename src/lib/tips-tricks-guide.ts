@@ -13,7 +13,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * Przewodnik celowo NIE dubluje 26 przewodników tematycznych ani Porad
  * właściciela: odsyła do nich linkami i dokłada kolejność decyzji.
  * Bez wymyślonych ASIN i cen: linki afiliacyjne do wyszukiwania Amazon
- * po numerze części (tag gmt400pl-20).
+ * po numerze części (centralny helper affiliate).
  */
 
 export const TIPS_GRAPHICS: Record<string, GuideGraphic> = {

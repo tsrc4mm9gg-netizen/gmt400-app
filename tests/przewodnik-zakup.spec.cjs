@@ -10,8 +10,8 @@ test('przewodnik /poradniki/zakup-w-polsce: hero, drzewko, grafiki, sprzęt', as
   await expect(page.getByRole('heading', { level: 1, name: /Zakup GMT400 w Polsce/ })).toBeVisible();
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
-  await expect(page.getByTestId('zakup-w-polsce-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
-  await expect(page.getByTestId('zakup-w-polsce-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(5);
+  await expect(page.getByTestId('zakup-w-polsce-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
+  await expect(page.getByTestId('zakup-w-polsce-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(5);
   await expect(page.getByText(/PCC-3/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

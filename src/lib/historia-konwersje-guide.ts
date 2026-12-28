@@ -297,7 +297,7 @@ export const HISTORIA_KONWERSJE_NODES: Record<string, GuideNode> = {
         "bullets": [
           "Najpierw ustal, co masz: rocznik, nadwozie, grille, deskę i wyposażenie z RPO. Konwersja bez tego to loteria.",
           "GMT400 to nie jeden model: pickupy 1988–1998, SUV-y do 1999/2000, ciężkie 2500/3500 dłużej. Części „z GMT400” nie zawsze pasują.",
-          "Każdy plan kończy się listą części i weryfikacją. Ceny i ASIN celowo pomijamy — linki to wyszukiwanie afiliacyjne."
+          "Każdy plan kończy się listą części i weryfikacją. Ceny i ASIN celowo pomijamy — linki to wyszukiwanie na Amazon.de (tag tylko po ustawieniu go dla rynku DE)."
         ]
       },
       {

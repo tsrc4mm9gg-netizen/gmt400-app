@@ -20,7 +20,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  *
  * Ceny części świadomie nie są pokazywane przy afiliacjach; ASIN tylko
  * zweryfikowane (tu: brak weryfikacji w sesji, więc wyłącznie
- * wyszukiwanie Amazon po numerze/frazie, tag gmt400pl-20). Koszty
+ * wyszukiwanie Amazon po numerze/frazie, centralny helper affiliate). Koszty
  * całkowite to przedziały orientacyjne ze źródła, przeliczone kursem
  * NBP, bez transportu, cła i VAT w Polsce — oznaczone wprost.
  */

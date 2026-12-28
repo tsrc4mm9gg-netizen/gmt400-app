@@ -12,8 +12,8 @@ test('przewodnik /poradniki/korozja-progow: hero, drzewko, grafiki, części', a
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('korozja-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('korozja-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('korozja-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('korozja-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Zasady i wartości z manuala GM 1999 tom 4' })).toBeVisible();
   await expect(page.getByText(/900-03L/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: bąble → inspekcja → rdza powierzchniowa finał', async ({ pa
   await answer(page, 'R1', 'rdza powierzchniowa');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-konwerter-rdzy');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

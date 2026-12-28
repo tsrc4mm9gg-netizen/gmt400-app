@@ -31,13 +31,13 @@ describe('przewodnik Zapłon — drzewko decyzyjne', () => {
   it('linki afiliacyjne: ASIN = konkretny produkt, reszta wyszukiwanie, zawsze tag', () => {
     for (const part of ZAPLON_PARTS) {
       const href = partHref(part);
-      expect(href).toContain('tag=gmt400pl-20');
-      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}?tag=gmt400pl-20`);
+      expect(href).not.toContain('tag=');
+      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}`);
       else expect(href).toContain('amazon.de/s?k=');
     }
     for (const tool of ZAPLON_TOOLS) {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     expect(ZAPLON_PARTS.filter(p => p.asin).length).toBeGreaterThanOrEqual(5);
   });

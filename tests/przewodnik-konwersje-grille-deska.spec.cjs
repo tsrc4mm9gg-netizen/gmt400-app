@@ -12,8 +12,8 @@ test('przewodnik /poradniki/konwersje-grille-deska: hero, drzewko, grafiki, czę
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText(/Schemat poglądowy \(ilustracja techniczna, nie zdjęcie/).first()).toBeVisible();
-  await expect(page.getByTestId('konwersje-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('konwersje-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('konwersje-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('konwersje-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Zamienność i wartości ze źródłami' })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Core support' })).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: grille generacje → core support → plan 1994+', async ({ page 
   await answer(page, 'R1', 'Plan: grille 1994–1998 na aucie 1988–1993');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-filler-94');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

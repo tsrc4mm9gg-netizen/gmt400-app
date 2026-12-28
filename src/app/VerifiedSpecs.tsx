@@ -3,6 +3,7 @@ import { CHECK_NOTE, ENGINES, FLUIDS, SOURCES, TRANSFER_CASES } from '../lib/ver
 import { PARTS, PART_SOURCES, STATUS_LABEL, type Part } from '../lib/parts-catalog';
 import { TORQUE_SPECS } from '../lib/torque-specs';
 import PartLink from './ui/PartLink';
+import { amazonRel } from '../lib/affiliate';
 
 function Src({ id }: { id: string }) {
   const s = SOURCES[id];
@@ -102,7 +103,7 @@ export function PartSourceNote({ part }: { part: Part }) {
         <p className="mt-1 flex flex-wrap gap-x-3 text-neutral-500">
           <span>Źródło:</span>
           {part.src.map(id => (
-            <a key={id} href={PART_SOURCES[id].url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center text-silver-300 underline underline-offset-2 hover:text-silver-200">{PART_SOURCES[id].label}</a>
+            <a key={id} href={PART_SOURCES[id].url} target="_blank" rel={amazonRel(PART_SOURCES[id].url)} className="inline-flex min-h-8 items-center text-silver-300 underline underline-offset-2 hover:text-silver-200">{PART_SOURCES[id].label}</a>
           ))}
         </p>
       )}
@@ -124,7 +125,7 @@ export function OemQuickList({ filtersOnly = false }: { filtersOnly?: boolean })
             <PartLink partNumber={p.oem.replace('AC Delco ', '')} className="shrink-0 text-right" />
           </div>
           <p className="text-xs text-neutral-500">{p.model}</p>
-          {p.src && <p className="text-xs text-neutral-500">Źródło: {p.src.map((id, i) => <span key={id}>{i > 0 && ', '}<a href={PART_SOURCES[id].url} target="_blank" rel="noopener noreferrer" className="text-silver-300 underline underline-offset-2">{PART_SOURCES[id].label}</a></span>)}</p>}
+          {p.src && <p className="text-xs text-neutral-500">Źródło: {p.src.map((id, i) => <span key={id}>{i > 0 && ', '}<a href={PART_SOURCES[id].url} target="_blank" rel={amazonRel(PART_SOURCES[id].url)} className="text-silver-300 underline underline-offset-2">{PART_SOURCES[id].label}</a></span>)}</p>}
         </div>
       ))}
       <CheckNote />

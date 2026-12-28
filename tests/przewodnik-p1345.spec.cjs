@@ -13,8 +13,8 @@ test('przewodnik /poradniki/p1345-cmp-retard: hero, drzewko, grafiki, części',
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('p1345-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(9);
-  await expect(page.getByTestId('p1345-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('p1345-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(9);
+  await expect(page.getByTestId('p1345-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/1000 obr\/min/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -37,7 +37,7 @@ test('drzewko: nie da się ustawić zera → o ząb źle → montaż TDC', async
   await answer(page, 'T5', 'Nie da się uzyskać 0°');
   await answer(page, 'R2', 'Plan: wyjmij rozdzielacz');
   const part = page.getByTestId('guide-part-uszczelka-rozdzielacza');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

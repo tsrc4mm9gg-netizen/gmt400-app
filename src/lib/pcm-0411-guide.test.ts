@@ -42,9 +42,9 @@ describe('przewodnik Swap PCM 0411 — drzewko decyzyjne', () => {
     expect(PCM_PARTS).toHaveLength(6);
     for (const part of PCM_PARTS) {
       expect(partHref(part)).toContain('amazon.de/s?k=');
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
     }
-    for (const tool of PCM_TOOLS) expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+    for (const tool of PCM_TOOLS) expect(toolHref(tool)).not.toContain('tag=');
   });
 
   it('linki wewnętrzne: przewodniki, silniki, skrzynie, kody, RPO/VIN', () => {

@@ -40,7 +40,7 @@ button { min-height:var(--control-height); }
 .border-neutral-700, .border-neutral-600 { border-color:rgba(255,255,255,.18); }
 .bg-neutral-950.min-h-screen { background-color:var(--background); }
 /* Główne przyciski (dawne czerwone) — jasne, srebrno-białe, ciemny tekst. */
-.bg-silver-600:not([class*='bg-silver-600/']), .bg-silver-500:not([class*='bg-silver-500/']) { background-image:linear-gradient(180deg,#ffc24d 0%,#f59e0b 100%); color:var(--accent-ink); border-radius:999px; }
+.bg-silver-600:not([class*='bg-silver-600/']), .bg-silver-500:not([class*='bg-silver-500/']) { background-image:linear-gradient(180deg,#ffc24d 0%,#f59e0b 100%); color:var(--accent-ink); border-radius:8px; }
 .bg-silver-600:not([class*='bg-silver-600/']):hover, .bg-silver-500:not([class*='bg-silver-500/']):hover { background-image:linear-gradient(180deg,#ffd98a 0%,#ffb340 100%); }
 .shadow-silver-600\/30, .shadow-silver-600\/40 { --tw-shadow-color:rgba(255,255,255,.12); }
 /* Błędy i ostrzeżenia zostają czerwone (semantyka): klasy danger-*. */
@@ -113,7 +113,7 @@ input,select,textarea { border-radius:var(--radius-md); }
 /* Widoczny bursztynowy focus dla elementów interaktywnych. */
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
 /* Skip-link z layoutu („Przejdź do treści” -> #main-content): po fokusie klawiatury zawsze widoczny, nad nagłówkiem i dolnym paskiem, cel min. 44px. */
-a[href="#main-content"]:focus { position:fixed; top:calc(1rem + env(safe-area-inset-top,0px)); left:calc(1rem + env(safe-area-inset-left,0px)); z-index:120; display:inline-flex; align-items:center; min-height:44px; width:auto; height:auto; margin:0; padding:.625rem 1.25rem; overflow:visible; clip:auto; clip-path:none; white-space:normal; border-radius:999px; background:var(--amber); color:var(--accent-ink); font-weight:700; text-decoration:none; outline:2px solid #fff; outline-offset:2px; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+a[href="#main-content"]:focus { position:fixed; top:calc(1rem + env(safe-area-inset-top,0px)); left:calc(1rem + env(safe-area-inset-left,0px)); z-index:120; display:inline-flex; align-items:center; min-height:44px; width:auto; height:auto; margin:0; padding:.625rem 1.25rem; overflow:visible; clip:auto; clip-path:none; white-space:normal; border-radius:8px; background:var(--amber); color:var(--accent-ink); font-weight:700; text-decoration:none; outline:2px solid #fff; outline-offset:2px; box-shadow:0 8px 24px rgba(0,0,0,.45); }
 /* Nagłówki grup linków w stopce: małe, bursztynowe, bez globalnych marginesów h2. */
 .site-footer .footer-group-heading { margin:0 0 .5rem; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-soft); }
 /* Cele dotykowe w stopce min. 44x44px (także przycisk ustawień cookies renderowany przez inny komponent). */

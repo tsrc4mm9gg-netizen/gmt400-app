@@ -12,8 +12,8 @@ test('przewodnik /poradniki/tips-tricks: hero, drzewko, grafiki, części', asyn
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('tips-tricks-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
-  await expect(page.getByTestId('tips-tricks-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(7);
+  await expect(page.getByTestId('tips-tricks-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
+  await expect(page.getByTestId('tips-tricks-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(7);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/B3031/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -33,7 +33,7 @@ test('drzewko: co wozić → zestaw do wożenia', async ({ page }) => {
   await answer(page, 'R1', 'Plan: zestaw do wożenia w GMT400');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-modul-icm');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

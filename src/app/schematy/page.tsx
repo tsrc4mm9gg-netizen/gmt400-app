@@ -17,7 +17,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: 'Schematy',
-  description: 'Schematy GMT400: ALDL, OBD-II, mapa mas, pinouty VCM, podciśnienia, pompa paliwa, Passlock, bezpieczniki i przekaźniki 1996/1999, kolejność zapłonu, pasek wielorowkowy, chłodzenie i ABS.',
+  description: 'Schematy GMT400: ALDL, OBD-II, mapa mas, pinouty VCM, podciśnienia, pompa paliwa, Passlock, bezpieczniki/przekaźniki 1996/1999, zapłon, pasek, ABS.',
   alternates: { canonical: 'https://www.gmt400.pl/schematy' },
 }, { path: '/schematy', type: 'website' });
 

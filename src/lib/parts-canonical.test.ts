@@ -29,15 +29,15 @@ describe('rejestr kanoniczny części (jedno źródło prawdy)', () => {
     expect(p?.number).toBe('ACDelco 131-113');
     expect(p?.asin).toBeUndefined();
     expect(affiliateHref(p!)).toContain('amazon.de/s?k=');
-    expect(affiliateHref(p!)).toContain('tag=gmt400pl-20');
+    expect(affiliateHref(p!)).not.toContain('tag=');
   });
 
   it('każdy ASIN w rejestrze ma źródło i link dp z tagiem, bez cen', () => {
     for (const part of Object.values(CANONICAL_PARTS)) {
       expect(part.source.length, part.id).toBeGreaterThan(20);
       const href = affiliateHref(part);
-      expect(href).toContain('tag=gmt400pl-20');
-      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}?tag=gmt400pl-20`);
+      expect(href).not.toContain('tag=');
+      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}`);
       else expect(href).toContain('amazon.de/s?k=');
     }
   });

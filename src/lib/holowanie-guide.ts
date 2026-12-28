@@ -17,7 +17,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * w sesji (limity wg silnika i przełożenia, nacisk na hak — kopia osoby
  * trzeciej, potwierdź we własnej instrukcji), forum gmt400.com streszczone
  * własnymi słowami, źródła o przepisach PL i gniazdach 7/13-pin otwarte
- * w sesji. Części: wyłącznie wyszukiwanie Amazon z tagiem gmt400pl-20,
+ * w sesji. Części: wyłącznie wyszukiwanie Amazon przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono),
  * bez ASIN i bez cen.
  */
 

@@ -9,7 +9,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: 'Harmonogram przeglądów',
-  description: 'Interwały serwisowe GMT400 z dokumentów GM 1988–1999: olej, ATF, płyn chłodniczy, świece, filtry, mosty. Harmonogram normalny i ciężkie warunki, przypomnienia w kalendarzu.',
+  description: 'Interwały serwisowe GMT400 (GM 1988–1999): olej, ATF, płyn chłodniczy, świece, filtry, mosty. Harmonogram normalny i ciężkie warunki, kalendarz.',
   alternates: { canonical: 'https://www.gmt400.pl/przeglady' },
 }, { path: '/przeglady', type: 'website' });
 

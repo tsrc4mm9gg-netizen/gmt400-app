@@ -9,6 +9,7 @@ import SymptomSearch from '../SymptomSearch';
 import ModelThumb from '../ModelThumb';
 import EntryBadges, { type EntryBadge } from '../ui/EntryBadges';
 import { bodyForEntry } from '../../lib/model-images';
+import { searchResultsLabel } from '../../lib/search-results-label';
 
 type Entry = KnowledgeEntry;
 const PAGE_SIZE = 50;
@@ -20,7 +21,7 @@ const emptyStateExamples = ['P0300', 'nie odpala', 'pompa paliwa', 'VIN'];
 /*
  * Grupowanie wyników wg typu wpisu — te same grupy i etykiety co nakładka
  * (SearchOverlay grupuje po polu doc.g; ta strona dostaje wpisy z polem Typ).
- * Nieznany lub brakujący Typ trafia do „Pozostałe”, żeby żaden wynik nie zniknął.
+ * Nieznany lub brakujący Typ trafia do „Przewodniki i strony”, żeby żaden wynik nie zniknął.
  */
 type ResultGroupId = 'usterki' | 'diy' | 'obd' | 'modele' | 'poradniki' | 'pozostale';
 const RESULT_GROUP_LABELS: Record<ResultGroupId, string> = {
@@ -29,7 +30,7 @@ const RESULT_GROUP_LABELS: Record<ResultGroupId, string> = {
   obd: 'Kody OBD',
   modele: 'Modele',
   poradniki: 'Przewodniki',
-  pozostale: 'Pozostałe',
+  pozostale: 'Przewodniki i strony',
 };
 
 function resultGroupId(result: Entry): ResultGroupId {
@@ -170,8 +171,8 @@ export default function SearchPage({ query }: { query: string }) {
 
       {normalizedQuery && (
         <p role="status" aria-live="polite" data-testid="search-status" className="mb-4">
-          Wyświetlanie {results.length} wyników dla: <strong className="text-neutral-200">{normalizedQuery}</strong>.{' '}
-          {status === 'loading' ? 'Trwa pobieranie dodatkowych materiałów Notion.' : status === 'error' ? 'Nie udało się pobrać materiałów Notion w wymaganym czasie lub wystąpił błąd. Wyniki obejmują tylko bazę OBD.' : 'Materiały Notion załadowane.'}
+          Wyświetlanie {results.length} {searchResultsLabel(results.length)} dla: <strong className="text-neutral-200">{normalizedQuery}</strong>.{' '}
+          {status === 'loading' ? 'Trwa pobieranie dodatkowych materiałów Notion.' : status === 'error' ? 'Nie udało się pobrać materiałów Notion w wymaganym czasie lub wystąpił błąd. Wyniki obejmują lokalną bazę strony i OBD.' : 'Materiały Notion załadowane.'}
           {results.length > PAGE_SIZE && (hasMore ? ` Pokazujemy ${visibleResults.length} z ${results.length}.` : ` Pokazujemy wszystkie ${results.length}.`)}
         </p>
       )}

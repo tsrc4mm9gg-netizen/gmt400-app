@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   DRAC_GRAPHICS,
@@ -25,7 +26,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Kalibracja prędkościomierza DRAC/VSSB GMT400 + kalkulator DIP',
-  description: 'Prędkościomierz kłamie po zmianie opon lub mostu? Kalkulator DIP dla modułu DRAC/VSSB 1992–1995 (rozmiar opony, przełożenie, impulsy VSS, korekta GPS), licznik 1988–1991 z bezpiecznikami, kalibracja PCM 1996+ i drzewko decyzyjne od objawu do finału. Wzór zweryfikowany na przykładach forum i Gears Magazine, wartości z manuali GM 1996 i 1999.',
+  description: 'Prędkościomierz kłamie po zmianie opon lub mostu? Kalkulator DIP DRAC/VSSB 1992–1995, licznik 1988–1991, kalibracja PCM 1996+ i drzewko. Wartości z manuali GM.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/drac-vssb' },
   openGraph: {
     type: 'website',
@@ -161,7 +162,7 @@ export default function DracGuidePage() {
 
       <section aria-labelledby="czesci-drac" className="mt-10">
         <h2 id="czesci-drac" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery modułów to przykłady z forum i wymagają potwierdzenia pinów oraz złączy.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery modułów to przykłady z forum i wymagają potwierdzenia pinów oraz złączy.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="drac-parts-all">
             {DRAC_PARTS.map(part => (
@@ -169,10 +170,10 @@ export default function DracGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -190,11 +191,11 @@ export default function DracGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

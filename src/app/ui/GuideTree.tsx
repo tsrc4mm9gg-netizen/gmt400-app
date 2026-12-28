@@ -11,6 +11,7 @@ import {
   type GuidePart,
   type GuideTool,
 } from '@/lib/guide-tree';
+import { AFFILIATE_DISCLOSURE, amazonLinkLabel, amazonRel } from '@/lib/affiliate';
 
 type Props = {
   nodes: Record<string, GuideNode>;
@@ -192,8 +193,8 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
           <ul className="mt-2.5 space-y-2">
             {nodeParts.map(part => (
               <li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300">
-                <a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className={partChip} data-testid={`guide-part-${part.id}`}>
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                <a href={partHref(part)} target="_blank" rel={amazonRel('de')} className={partChip} data-testid={`guide-part-${part.id}`}>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -203,7 +204,7 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
             ))}
           </ul>
           <p className="mt-2 text-[11px] leading-4 text-neutral-400">
-            Linki afiliacyjne Amazon (tag gmt400pl-20) — nie płacisz więcej, prowizja wspiera gmt400.pl. Cen nie pokazujemy; konkretny produkt tylko przy zweryfikowanym ASIN z rejestru części, inaczej wyszukiwanie po numerze.
+            {AFFILIATE_DISCLOSURE}
           </p>
         </div>
       )}
@@ -214,8 +215,8 @@ export default function GuideTree({ nodes, startId, parts, tools, graphics }: Pr
           <ul className="mt-2 flex flex-wrap gap-2">
             {nodeTools.map(tool => (
               <li key={tool.name}>
-                <a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" className={partChip} title={tool.note}>
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                <a href={toolHref(tool)} target="_blank" rel={amazonRel('de')} className={partChip} title={tool.note}>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

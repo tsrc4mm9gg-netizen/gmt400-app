@@ -1,10 +1,21 @@
 import Link from 'next/link';
+import JsonLd from './JsonLd';
+import { breadcrumbListJsonLd } from '../../lib/structured-data';
 
 export type Crumb = { href?: string; label: string };
 
-export default function Breadcrumbs({ items, className = '' }: { items: Crumb[]; className?: string }) {
+/**
+ * Okruszki + BreadcrumbList JSON-LD z tych samych pozycji (SEO).
+ * `jsonLd={false}` tylko tam, gdzie strona dokłada własny BreadcrumbList
+ * (baza/[id], dla-wlasciciela/GuideView) — bez dublowania danych.
+ * Ostatnia pozycja może mieć href: wizualnie nadal nie jest linkiem,
+ * a w JSON-LD daje adres bieżącej strony.
+ */
+export default function Breadcrumbs({ items, className = '', jsonLd = true }: { items: Crumb[]; className?: string; jsonLd?: boolean }) {
   const all: Crumb[] = [{ href: '/', label: 'Strona główna' }, ...items];
   return (
+    <>
+    {jsonLd && <JsonLd data={breadcrumbListJsonLd(items)} />}
     <nav aria-label="Okruszki" className={`text-sm text-neutral-400 ${className}`}>
       <ol className="flex flex-wrap items-center gap-x-1">
         {all.map((item, index) => {
@@ -22,5 +33,6 @@ export default function Breadcrumbs({ items, className = '' }: { items: Crumb[];
         })}
       </ol>
     </nav>
+    </>
   );
 }

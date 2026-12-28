@@ -33,13 +33,13 @@ describe('przewodnik Kierownica i zawieszenie — drzewko decyzyjne', () => {
   it('linki afiliacyjne: tylko ASIN z rejestru kanonicznego, reszta wyszukiwanie z tagiem', () => {
     for (const part of KIEROWNICA_PARTS) {
       const href = partHref(part);
-      expect(href).toContain('tag=gmt400pl-20');
+      expect(href).not.toContain('tag=');
       if (part.asin) expect(part.asin, part.id).toBe('B0BKLRWNKG');
       else expect(href).toContain('amazon.de/s?k=');
     }
     for (const tool of KIEROWNICA_TOOLS) {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
   });
 

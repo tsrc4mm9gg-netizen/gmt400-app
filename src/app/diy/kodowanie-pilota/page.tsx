@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import JsonLd from '../../ui/JsonLd';
+import { faqPageJsonLd, howToJsonLdFromMetadata } from '../../../lib/structured-data';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonProductHref, amazonRel } from '../../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Kodowanie pilota centralnego zamka GMT400 — instrukcja krok po kroku',
   description: 'Jak zaprogramować pilot do centralnego zamka w GMT400 (Tahoe, Suburban, Silverado). Procedura z gniazdem OBD2, kody RPO AU0, rozwiązywanie problemów.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/kodowanie-pilota' },
 }, { path: '/diy/kodowanie-pilota', type: 'article' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
 
 const STEPS = [
   { step: 1, title: 'Sprawdź kod RPO', desc: 'Na naklejce w schowku lub na słupku drzwi znajdź kod AU0. To oznacza fabryczny centralny zamek z pilotem. Bez tego kodu auto nie ma systemu keyless entry.' },
@@ -76,7 +77,10 @@ const faqItems = [
 export default function KodowaniePilotaPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 pb-28 text-white">
-      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { label: 'Kodowanie pilota' }]} />
+      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { href: '/diy/kodowanie-pilota', label: 'Kodowanie pilota' }]} />
+      {/* JSON-LD 1:1 z istniejących kroków (STEPS) i pytań (faqItems) tej procedury. */}
+      <JsonLd data={howToJsonLdFromMetadata(metadata, '/diy/kodowanie-pilota', STEPS)} />
+      <JsonLd data={faqPageJsonLd(faqItems)} />
       <header className="mt-4">
         <p className="text-sm uppercase tracking-wide text-silver-400">DIY</p>
         <h1 className="mt-1 text-3xl font-bold">Kodowanie pilota centralnego zamka</h1>
@@ -224,12 +228,12 @@ export default function KodowaniePilotaPage() {
               <li>Bateria: w zestawie</li>
             </ul>
             <a
-              href={`https://www.amazon.de/dp/B00SC0ZGAY?tag=${AFFILIATE_TAG}`}
+              href={amazonProductHref('B00SC0ZGAY')}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel={amazonRel('de')}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500"
             >
-              Kup pilota KeylessOption na Amazon.de ↗
+              Sprawdź na Amazon — pilot KeylessOption ↗
             </a>
             <p className="mt-3 text-xs text-neutral-400">
               Jeśli niedostępny, szukaj innego z FCC ID AB01502T. Użytkownicy forów GMT400.com potwierdzają, że KeylessOption działa.

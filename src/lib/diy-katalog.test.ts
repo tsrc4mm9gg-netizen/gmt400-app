@@ -88,7 +88,7 @@ describe('Katalog części = Eksploatacja + Polecane (audyt pkt 4)', () => {
   it('produkty bez ASIN linkują do wyszukiwania po numerze, z tagiem afiliacyjnym', () => {
     for (const item of items) {
       const link = catalogProductLink(item);
-      expect(link, item.id).toContain('tag=gmt400pl-20');
+      expect(link, item.id).not.toContain('tag=');
       if (item.asin) expect(link).toContain(`/dp/${item.asin}`);
       else {
         expect(item.search, item.id).toBeTruthy();

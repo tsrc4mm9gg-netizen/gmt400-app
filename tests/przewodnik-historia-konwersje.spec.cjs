@@ -10,8 +10,8 @@ test('przewodnik /poradniki/historia-wersje-konwersje: hero, drzewko, grafiki, c
   await expect(page.getByRole('heading', { level: 1, name: /Historia, wersje i konwersje GMT400/ })).toBeVisible();
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
-  await expect(page.getByTestId('historia-konwersje-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(16);
-  await expect(page.getByTestId('historia-konwersje-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
+  await expect(page.getByTestId('historia-konwersje-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(16);
+  await expect(page.getByTestId('historia-konwersje-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
   await expect(page.getByText(/Escalade/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
@@ -22,7 +22,7 @@ test('drzewko: grille → swap → plan', async ({ page }) => {
   await answer(page, 'B1', 'Swap grille');
   await answer(page, 'R1', 'Plan: grille i światła');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
-  await expect(page.getByTestId('guide-part-grille-94')).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(page.getByTestId('guide-part-grille-94')).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

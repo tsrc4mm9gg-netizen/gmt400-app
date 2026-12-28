@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import JsonLd from '../../ui/JsonLd';
+import { faqPageJsonLd, howToJsonLdFromMetadata } from '../../../lib/structured-data';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonRel } from '../../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Wymiana pompy wody GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić pompę wody w GMT400 (Tahoe, Suburban, Silverado). Procedura, lista narzędzi i części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-pompy-wody' },
 }, { path: '/diy/wymiana-pompy-wody', type: 'article' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
 
 const STEPS = [
   { step: 1, title: 'Przygotowanie', desc: 'Poczekaj aż silnik ostygnie. Odłącz minus akumulatora. Spuść płyn chłodniczy.' },
@@ -39,7 +40,10 @@ const faqItems = [
 export default function WymianaPompyWodyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 pb-28 text-white">
-      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { label: 'Wymiana pompy wody' }]} />
+      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { href: '/diy/wymiana-pompy-wody', label: 'Wymiana pompy wody' }]} />
+      {/* JSON-LD 1:1 z istniejących kroków (STEPS) i pytań (faqItems) tej procedury. */}
+      <JsonLd data={howToJsonLdFromMetadata(metadata, '/diy/wymiana-pompy-wody', STEPS)} />
+      <JsonLd data={faqPageJsonLd(faqItems)} />
       <header className="mt-4">
         <p className="text-sm uppercase tracking-wide text-silver-400">DIY</p>
         <h1 className="mt-1 text-3xl font-bold">Wymiana pompy wody</h1>
@@ -104,9 +108,9 @@ Pompa jest za wentylatorem, napędzana paskiem.
               <li>Pasek klinowy (opcjonalnie)</li>
             </ul>
             <a
-              href={`https://www.amazon.de/s?k=GMT400+water+pump&tag=${AFFILIATE_TAG}`}
+              href={amazonSearchHref('GMT400 water pump')}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel={amazonRel('de')}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500"
             >
               Szukaj pompy wody na Amazon.de ↗

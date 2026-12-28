@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   PCM_CHECKED,
@@ -26,7 +27,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Swap PCM 0411 (12200411) zamiast Black Box — GMT400 1996–2000',
-  description: 'Drzewko decyzyjne swapu PCM 12200411 w GMT400 1996–2000: czy warto, roczniki 1996/1997 vs 1998–2000, złącza Black Box C1–C4 z manuala GM 1999, własna tabela pinów z manuali, kalibracja, Passlock, CKP learn P1336, ryzyka emisji. Pinout 0411 tylko z manuala dawcy.',
+  description: 'Swap PCM 12200411 w GMT400 1996–2000: 1996/1997 kontra 1998–2000, złącza Black Box C1–C4 (manual GM 1999), piny, kalibracja, Passlock, CKP learn P1336.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/pcm-0411' },
   openGraph: {
     type: 'website',
@@ -125,13 +126,13 @@ export default function Pcm0411GuidePage() {
 
       <section aria-labelledby="czesci-pcm-0411" className="mt-10">
         <h2 id="czesci-pcm-0411" className="text-2xl font-semibold">Części do swapu — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Bez zweryfikowanego ASIN, więc wyłącznie wyszukiwanie po numerze/frazie; cen nie pokazujemy. Dopasowanie potwierdź po VIN/RPO i numerze na obudowie sterownika.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Bez zweryfikowanego ASIN, więc wyłącznie wyszukiwanie po numerze/frazie; cen nie pokazujemy. Dopasowanie potwierdź po VIN/RPO i numerze na obudowie sterownika.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="pcm-0411-parts-all">
             {PCM_PARTS.map(part => (
               <li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300">
-                <a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                <a href={partHref(part)} target="_blank" rel={amazonRel('de')} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -146,8 +147,8 @@ export default function Pcm0411GuidePage() {
           <ul className="mt-2 flex flex-wrap gap-2" data-testid="pcm-0411-tools-all">
             {PCM_TOOLS.map(tool => (
               <li key={tool.name}>
-                <a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                <a href={toolHref(tool)} target="_blank" rel={amazonRel('de')} title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

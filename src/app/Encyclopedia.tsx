@@ -1287,15 +1287,15 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
             <div className="bg-neutral-950 border border-white/10 p-4 mb-4 space-y-4">
               <div>
                 <label className="text-sm text-neutral-400 block mb-1">Przejechane km:</label>
-                <input aria-label="Przejechany dystans (km)" type="number" value={fuelKm} onChange={e => setFuelKm(Number(e.target.value))} className="w-full bg-neutral-900 border border-white/10 p-2 text-sm" />
+                <input aria-label="Przejechany dystans (km)" type="number" inputMode="decimal" value={fuelKm} onChange={e => setFuelKm(Number(e.target.value))} className="w-full bg-neutral-900 border border-white/10 p-2 text-sm" />
               </div>
               <div>
                 <label className="text-sm text-neutral-400 block mb-1">Zatankowane litry:</label>
-                <input aria-label="Zużyte paliwo (litry)" type="number" value={fuelLiters} onChange={e => setFuelLiters(Number(e.target.value))} className="w-full bg-neutral-900 border border-white/10 p-2 text-sm" />
+                <input aria-label="Zużyte paliwo (litry)" type="number" inputMode="decimal" value={fuelLiters} onChange={e => setFuelLiters(Number(e.target.value))} className="w-full bg-neutral-900 border border-white/10 p-2 text-sm" />
               </div>
               <div>
                 <label className="text-sm text-neutral-400 block mb-1">Cena za litr (PLN):</label>
-                <input aria-label="Cena paliwa (PLN za litr)" type="number" step="0.1" value={fuelPrice} onChange={e => setFuelPrice(Number(e.target.value))} className="w-full bg-neutral-900 border border-white/10 p-2 text-sm" />
+                <input aria-label="Cena paliwa (PLN za litr)" type="number" inputMode="decimal" step="0.1" value={fuelPrice} onChange={e => setFuelPrice(Number(e.target.value))} className="w-full bg-neutral-900 border border-white/10 p-2 text-sm" />
               </div>
             </div>
             <div className="bg-neutral-950 border border-silver-600/30 p-4">

@@ -21,7 +21,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * jako zweryfikowanych. Przewodnik uczy zbudować własną tabelę z manuali obu
  * stron i stawia twardą bramkę: bez manuala dawcy nie przepinaj.
  * Ceny świadomie nie są pokazywane; ASIN tylko zweryfikowane (tu: brak,
- * więc wyłącznie wyszukiwanie Amazon po numerze/frazie, tag gmt400pl-20).
+ * więc wyłącznie wyszukiwanie Amazon po numerze/frazie, centralny helper affiliate).
  */
 
 export const PCM_CHECKED = '22.12.2026';

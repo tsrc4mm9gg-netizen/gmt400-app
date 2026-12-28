@@ -6,7 +6,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * Bez Allegro/OLX/grup FB (decyzja Pawła 2026-12-09 — na później).
  * Ceny świadomie nie są pokazywane. Sklepy podajemy z nazwy i miasta, bez
  * linków (decyzja Pawła 22.12.2026) — klikalne są linki afiliacyjne Amazon
- * z tagiem gmt400pl-20 przy numerach części, bez niezweryfikowanych ASIN.
+ * przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono) przy numerach części, bez niezweryfikowanych ASIN.
  */
 
 export const GDZIE_CHECKED = '19.12.2026';
@@ -382,10 +382,10 @@ export const GDZIE_NODES: Record<string, GuideNode> = {
     sources: [S('Summit Racing Help: opcje wysyłki do Europy, landed/DDP, kontrola celna i należności')],
   },
   T10: {
-    id: 'T10', kind: 'check', level: 'każdy', title: 'Amazon po numerze części (linki afiliacyjne)',
+    id: 'T10', kind: 'check', level: 'każdy', title: 'Amazon.de po numerze części (Szukaj na Amazon.de)',
     short: 'Szybkie wyszukiwanie po numerze OE. Sprawdzaj sprzedawcę, kraj wysyłki i zwrot.',
     sections: [{ heading: 'Jak kupować na Amazonie bez wpadki', bullets: [
-      'W przewodnikach gmt400.pl numery części są klikalne do wyszukiwania Amazon.de z tagiem gmt400pl-20 — nie płacisz więcej.',
+      'W przewodnikach gmt400.pl numery części są klikalne do wyszukiwania Amazon.de przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono) — gdy tag jest aktywny, nie płacisz więcej.',
       'Wynik wyszukiwania to nie gwarancja dopasowania: porównaj numer producenta, zdjęcia i złącza.',
       'Sprzedawca spoza UE = te same zasady importu co sklep USA; sprzedawca EU = prostszy zwrot.',
       'Forum gmt400.com: użytkownicy ostrzegają przed częściami bez znanego producenta i radzą oceniać jakość po marce i opiniach (streszczenie własne, link w I2).',
@@ -397,7 +397,7 @@ export const GDZIE_NODES: Record<string, GuideNode> = {
       { label: 'Czerwone flagi sprzedawcy', next: 'T12' },
       { label: 'Eksploatacyjne gdzie brać', next: 'R8' },
     ],
-    sources: ['Zasada afiliacji gmt400.pl (tag gmt400pl-20)', S('Forum gmt400.com — wątek o źródłach lamp/grilla')],
+    sources: ['Zasada afiliacji gmt400.pl (centralny helper affiliate)', S('Forum gmt400.com — wątek o źródłach lamp/grilla')],
   },
   T11: {
     id: 'T11', kind: 'check', level: 'każdy', title: 'Zwroty i reklamacja: ustal przed zakupem',

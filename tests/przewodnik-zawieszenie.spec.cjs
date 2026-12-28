@@ -12,8 +12,8 @@ test('przewodnik /poradniki/zawieszenie-geometria: hero, drzewko, grafiki, czę�
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('zawieszenie-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
-  await expect(page.getByTestId('zawieszenie-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(7);
+  await expect(page.getByTestId('zawieszenie-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
+  await expect(page.getByTestId('zawieszenie-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(7);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/8600 GVW/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: crank → granice → plan 33 cale', async ({ page }) => {
   await answer(page, 'C1', 'Plan: lekki crank');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-sworznie-ttx');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

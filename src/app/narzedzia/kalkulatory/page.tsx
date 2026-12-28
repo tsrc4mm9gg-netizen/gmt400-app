@@ -52,27 +52,27 @@ export default function Calculators() {
  <div className="rounded-lg border border-white/10 bg-[#10243e] p-4">
  <h2 className="text-sm font-semibold text-neutral-200">Obecne opony</h2>
  <div className="mt-3 grid grid-cols-3 gap-3">
- <label className="text-sm">Szerokość, mm<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={width} onChange={event => setWidth(event.target.value)} /></label>
- <label className="text-sm">Profil, %<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={aspect} onChange={event => setAspect(event.target.value)} /></label>
- <label className="text-sm">Felga, cal<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={rim} onChange={event => setRim(event.target.value)} /></label>
+ <label className="text-sm">Szerokość, mm<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="numeric" value={width} onChange={event => setWidth(event.target.value)} /></label>
+ <label className="text-sm">Profil, %<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="numeric" value={aspect} onChange={event => setAspect(event.target.value)} /></label>
+ <label className="text-sm">Felga, cal<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="decimal" value={rim} onChange={event => setRim(event.target.value)} /></label>
  </div>
  </div>
 
  <div className="rounded-lg border border-white/10 bg-[#10243e] p-4">
  <h2 className="text-sm font-semibold text-silver-100">Planowane opony</h2>
  <div className="mt-3 grid grid-cols-3 gap-3">
- <label className="text-sm">Szerokość, mm<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={newWidth} onChange={event => setNewWidth(event.target.value)} /></label>
- <label className="text-sm">Profil, %<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={newAspect} onChange={event => setNewAspect(event.target.value)} /></label>
- <label className="text-sm">Felga, cal<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={newRim} onChange={event => setNewRim(event.target.value)} /></label>
+ <label className="text-sm">Szerokość, mm<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="numeric" value={newWidth} onChange={event => setNewWidth(event.target.value)} /></label>
+ <label className="text-sm">Profil, %<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="numeric" value={newAspect} onChange={event => setNewAspect(event.target.value)} /></label>
+ <label className="text-sm">Felga, cal<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="decimal" value={newRim} onChange={event => setNewRim(event.target.value)} /></label>
  </div>
  </div>
 
  <div className="grid gap-3 sm:grid-cols-2">
  <label className="text-sm">Przełożenie tylnej osi
-            <input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={axleRatio} onChange={event => setAxleRatio(event.target.value)} />
+            <input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="decimal" value={axleRatio} onChange={event => setAxleRatio(event.target.value)} />
             <span className="mt-1 block text-xs text-neutral-500">Typowe GMT400: 3.42 (GU6), 3.73 (GT4), 4.10 (GT5)</span>
           </label>
- <label className="text-sm">Wskazanie licznika, km/h<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" value={speed} onChange={event => setSpeed(event.target.value)} /></label>
+ <label className="text-sm">Wskazanie licznika, km/h<input className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-white/20 bg-[#0c1b30] px-3 py-2 text-neutral-100" inputMode="decimal" value={speed} onChange={event => setSpeed(event.target.value)} /></label>
  </div>
 
  <button type="submit" disabled={loading} className="w-full rounded-lg bg-silver-600 px-4 py-3 font-semibold text-neutral-950 hover:bg-silver-500 disabled:opacity-50">

@@ -11,7 +11,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * forów i baz wiedzy producentów akcesoriów). Rozbieżności źródeł
  * i rzeczy niezweryfikowane oznaczamy wprost jako NIEPEWNOŚĆ.
  * Bez wymyślonych ASIN i cen: linki afiliacyjne do wyszukiwania Amazon
- * po numerze/nazwie części (tag gmt400pl-20).
+ * po numerze/nazwie części (centralny helper affiliate).
  */
 
 export const SKRZYNIE_GRAPHICS: Record<string, GuideGraphic> = {

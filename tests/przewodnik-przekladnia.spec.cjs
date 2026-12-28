@@ -12,8 +12,8 @@ test('przewodnik /poradniki/przekladnia-kierownicza: hero, drzewko, grafiki, cz�
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('przekladnia-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('przekladnia-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
+  await expect(page.getByTestId('przekladnia-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('przekladnia-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/9985010/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: ciężko → płyn → plan płynu i odpowietrzenia', async ({ pa
   await answer(page, 'R1', 'Plan: płyn, odpowietrzenie, kontrola po jeździe');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-plyn-psf');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

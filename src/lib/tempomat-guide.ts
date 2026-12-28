@@ -11,7 +11,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * (tabela objawów i testy próbnikiem, opis własnymi słowami), katalog
  * części 1988–1991 (grupy 3.880–3.887, RPO K34) oraz forum gmt400.com
  * (opinie właścicieli, streszczone własnymi słowami, z linkami na stronie).
- * Części: wyłącznie wyszukiwanie Amazon z tagiem gmt400pl-20, bez ASIN
+ * Części: wyłącznie wyszukiwanie Amazon przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono), bez ASIN
  * i bez cen (nie zweryfikowano konkretnych produktów w tej sesji).
  * Numery GM podano tylko tam, gdzie widnieją w otwartych źródłach.
  */

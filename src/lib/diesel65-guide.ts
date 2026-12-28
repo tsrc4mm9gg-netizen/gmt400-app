@@ -10,7 +10,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * Fakty: źródła otwarte w sesji budowy 25.12.2026 (DieselHub: PMD, świece,
  * wastegate; The Diesel Page: podwójne termostaty; materiały o lift pump/OPS
  * i kodach DS4 z tej samej sesji). Fora streszczone własnymi słowami.
- * Części: wyłącznie wyszukiwanie Amazon z tagiem gmt400pl-20,
+ * Części: wyłącznie wyszukiwanie Amazon przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono),
  * bez ASIN i bez cen (nie zweryfikowano konkretnych produktów).
  */
 

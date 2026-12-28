@@ -15,7 +15,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * płyn 1052884/1050017 w Maintenance), karta RAVENOL PSF-Y otwarta
  * w sesji (deklaruje GM 9985010, 1050017, 89020661), forum gmt400.com
  * streszczone własnymi słowami. Części: wyłącznie wyszukiwanie Amazon
- * z tagiem gmt400pl-20, bez ASIN i bez cen.
+ * przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono), bez ASIN i bez cen.
  */
 
 export const PRZEKLADNIA_GRAPHICS: Record<string, GuideGraphic> = {

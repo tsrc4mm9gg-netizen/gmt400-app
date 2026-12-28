@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   SKRZYNIA_GRAPHICS,
@@ -25,7 +26,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Skrzynia 4L60-E GMT400 — ślizganie, P1870, solenoidy, płyn i filtr',
   description:
-    'Drzewko decyzyjne skrzyni 4L60-E (RPO M30) GMT400: ślizganie, kod P1870 i poślizg TCC, solenoidy A/B/PC/TCC, płyn DEXRON-III i filtr, brak biegów i tryb awaryjny, test ciśnienia liniowego i elektryki, różnice 4L80-E. Wartości z manuala GM 1999 tom 3.',
+    'Skrzynia 4L60-E (RPO M30) GMT400: ślizganie, P1870 i poślizg TCC, solenoidy A/B/PC/TCC, DEXRON-III i filtr, brak biegów, tryb awaryjny, ciśnienie liniowe.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/skrzynia-4l60e' },
   openGraph: {
     type: 'website',
@@ -179,7 +180,7 @@ export default function SkrzyniaGuidePage() {
       <section aria-labelledby="czesci-skrzynia" className="mt-10">
         <h2 id="czesci-skrzynia" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">
-          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) —
+          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) —
           nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich
           zweryfikować w tej sesji; numery filtra, uszczelki, solenoidu A/B, czujnika i uszczelki
           konwertera pochodzą z katalogu części strony, pozostałe dobieraj po VIN.
@@ -191,10 +192,10 @@ export default function SkrzyniaGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -212,11 +213,11 @@ export default function SkrzyniaGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

@@ -11,7 +11,7 @@ test('przewodnik /poradniki/pcm-0411: hero, drzewko, grafiki, części', async (
   await expect(page.getByRole('heading', { level: 1, name: /Swap PCM 0411/ })).toBeVisible();
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
-  await expect(page.getByTestId('pcm-0411-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('pcm-0411-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByText(/12200411/).first()).toBeVisible();
   await expect(page.getByText(/NIEZWERYFIKOWANE/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);

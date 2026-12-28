@@ -12,8 +12,8 @@ test('przewodnik /poradniki/hvac: hero, drzewko, grafiki, części', async ({ pa
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('hvac-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('hvac-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('hvac-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('hvac-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości i momenty z manuala GM 1999 tom 1' })).toBeVisible();
   await expect(page.getByText(/604-107/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -27,7 +27,7 @@ test('drzewko: klikanie → test siłownika → wymiana finał', async ({ page }
   await answer(page, 'R1', 'siłownik trybu/temperatury wymieniony');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-silownik-604107');
-  await expect(part).toHaveAttribute('href', 'https://www.amazon.de/dp/B001C6OYF8?tag=gmt400pl-20');
+  await expect(part).toHaveAttribute('href', 'https://www.amazon.de/dp/B001C6OYF8');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

@@ -18,7 +18,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Diagnoza objawów GMT400 — nie odpala, szarpie, Check Engine | Tahoe, Suburban',
-  description: 'Wybierz objaw (nie odpala, szarpie, wycieki, skrzynia 4L60-E, hamulce, klima, przegrzewanie). Odpowiedz na 1–2 pytania i zobacz możliwe przyczyny z linkami do usterek i DIY dla GMT400.',
+  description: 'Wybierz objaw GMT400: nie odpala, szarpie, wycieki, skrzynia 4L60-E, hamulce, klima, przegrzewanie. Odpowiedz na 1–2 pytania: możliwe przyczyny i DIY.',
   alternates: { canonical: 'https://www.gmt400.pl/diagnoza' },
   openGraph: {
     type: 'website',

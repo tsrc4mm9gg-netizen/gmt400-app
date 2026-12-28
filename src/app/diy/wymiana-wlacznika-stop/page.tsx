@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import JsonLd from '../../ui/JsonLd';
+import { faqPageJsonLd, howToJsonLdFromMetadata } from '../../../lib/structured-data';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonRel } from '../../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Wymiana włącznika świateł stop GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić włącznik świateł stop w GMT400. Procedura, lokalizacja, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-wlacznika-stop' },
 }, { path: '/diy/wymiana-wlacznika-stop', type: 'article' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
 
 const STEPS = [
   { step: 1, title: 'Przygotowanie', desc: 'Odłącz minus akumulatora. Włącznik jest przy pedale hamulca.' },
@@ -39,7 +40,10 @@ const faqItems = [
 export default function WymianaWlacznikaStopPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 pb-28 text-white">
-      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { label: 'Wymiana włącznika świateł stop' }]} />
+      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { href: '/diy/wymiana-wlacznika-stop', label: 'Wymiana włącznika świateł stop' }]} />
+      {/* JSON-LD 1:1 z istniejących kroków (STEPS) i pytań (faqItems) tej procedury. */}
+      <JsonLd data={howToJsonLdFromMetadata(metadata, '/diy/wymiana-wlacznika-stop', STEPS)} />
+      <JsonLd data={faqPageJsonLd(faqItems)} />
       <header className="mt-4">
         <p className="text-sm uppercase tracking-wide text-silver-400">DIY</p>
         <h1 className="mt-1 text-3xl font-bold">Wymiana włącznika świateł stop</h1>
@@ -102,9 +106,9 @@ Włącznik jest na wsporniku pedału hamulca.
               <li>Włącznik świateł stop</li>
             </ul>
             <a
-              href={`https://www.amazon.de/s?k=GMT400+brake+light+switch&tag=${AFFILIATE_TAG}`}
+              href={amazonSearchHref('GMT400 brake light switch')}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel={amazonRel('de')}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500"
             >
               Szukaj włącznika na Amazon.de ↗

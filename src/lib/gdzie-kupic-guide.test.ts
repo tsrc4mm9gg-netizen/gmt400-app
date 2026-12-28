@@ -43,10 +43,10 @@ describe('przewodnik Gdzie kupić części — drzewko decyzyjne', () => {
     expect(GDZIE_PARTS).toHaveLength(9);
     for (const part of GDZIE_PARTS) {
       expect(partHref(part)).toContain('amazon.de/');
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       if (!part.asin) expect(partHref(part)).toContain('amazon.de/s?k=');
     }
-    for (const tool of GDZIE_TOOLS) expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+    for (const tool of GDZIE_TOOLS) expect(toolHref(tool)).not.toContain('tag=');
   });
 
   it('linki wewnętrzne: przewodniki, silniki, skrzynie, kody, RPO/VIN', () => {

@@ -17,7 +17,7 @@ type Status = { status: 'pending' | 'approved' | 'rejected'; id: string; vin: st
 
 const fmtTime = (iso: string) => { try { return new Date(iso).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Warsaw' }); } catch { return iso; } };
 const post = (url: string, body: unknown) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' });
-const btn = 'inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-5 py-3 text-base font-semibold text-white transition hover:border-silver-400 hover:bg-white/5';
+const btn = 'inline-flex min-h-12 items-center justify-center rounded-lg border border-white/20 px-5 py-3 text-base font-semibold text-white transition hover:border-silver-400 hover:bg-white/5';
 
 export default function VinHistoryTool() {
   const [input, setInput] = useState('');

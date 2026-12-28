@@ -13,8 +13,8 @@ test('przewodnik /poradniki/konwersja-mpfi: hero, drzewko, grafiki, części', a
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('mpfi-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(13);
-  await expect(page.getByTestId('mpfi-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
+  await expect(page.getByTestId('mpfi-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(13);
+  await expect(page.getByTestId('mpfi-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
   await expect(page.getByText('5 N·m → 10 N·m (44 → 89 lb-in)').first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
@@ -33,7 +33,7 @@ test('drzewko: objawy → kody → ciśnienie → bilans → TSB → zestaw V8',
   await answer(page, 'D2');
   await answer(page, 'Z1');
   const part = page.getByTestId('guide-part-mpfi-v8');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B000NW8EU8\?tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B000NW8EU8$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

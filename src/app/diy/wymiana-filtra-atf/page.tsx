@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import JsonLd from '../../ui/JsonLd';
+import { faqPageJsonLd, howToJsonLdFromMetadata } from '../../../lib/structured-data';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonRel } from '../../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Wymiana filtra ATF i płynu skrzyni GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić filtr ATF i płyn w skrzyni 4L60E/4L80E w GMT400. Procedura, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-filtra-atf' },
 }, { path: '/diy/wymiana-filtra-atf', type: 'article' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
 
 const STEPS = [
   { step: 1, title: 'Przygotowanie', desc: 'Podnieś auto na podpory. Przygotuj pojemnik na ATF (ok. 5–7 litrów). Odłącz minus akumulatora.' },
@@ -39,7 +40,10 @@ const faqItems = [
 export default function WymianaFiltraATFPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 pb-28 text-white">
-      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { label: 'Wymiana filtra ATF' }]} />
+      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { href: '/diy/wymiana-filtra-atf', label: 'Wymiana filtra ATF' }]} />
+      {/* JSON-LD 1:1 z istniejących kroków (STEPS) i pytań (faqItems) tej procedury. */}
+      <JsonLd data={howToJsonLdFromMetadata(metadata, '/diy/wymiana-filtra-atf', STEPS)} />
+      <JsonLd data={faqPageJsonLd(faqItems)} />
       <header className="mt-4">
         <p className="text-sm uppercase tracking-wide text-silver-400">DIY</p>
         <h1 className="mt-1 text-3xl font-bold">Wymiana filtra ATF i płynu skrzyni</h1>
@@ -101,9 +105,9 @@ Filtr jest wewnątrz miski, wciśnięty w pompę.
               <li>Płyn ATF Dexron III (5–7 litrów)</li>
             </ul>
             <a
-              href={`https://www.amazon.de/s?k=GMT400+4L60E+filter+kit&tag=${AFFILIATE_TAG}`}
+              href={amazonSearchHref('GMT400 4L60E filter kit')}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel={amazonRel('de')}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500"
             >
               Szukaj filtra ATF na Amazon.de ↗

@@ -8,7 +8,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * Skyjacker i Summit/Performance Accessories, forum gmt400.com (opinie
  * właścicieli oznaczone jako opinie) oraz strony otwarte w sesji budowy
  * 2026-12-25. Kopie serwisowe osób trzecich to nie potwierdzenie producenta.
- * Bez wymyślonych ASIN i cen: afiliacja = wyszukiwanie Amazon, tag gmt400pl-20.
+ * Bez wymyślonych ASIN i cen: afiliacja = wyszukiwanie Amazon, centralny helper affiliate.
  * Przewodnik NIE dubluje diagnostyki luzów z Kierownica i zawieszenie:
  * tam objawy i testy, tutaj wysokość, modyfikacje i geometria po nich.
  */

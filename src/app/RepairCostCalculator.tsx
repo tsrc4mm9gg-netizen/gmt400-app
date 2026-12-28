@@ -40,7 +40,7 @@ export default function RepairCostCalculator() {
       <label htmlFor="repair-choice" className="block">Wybierz naprawę ({REPAIRS.length} możliwości):</label>
       <select id="repair-choice" value={id} onChange={e => setId(e.target.value)} className="w-full min-w-0 bg-neutral-900 border border-white/20 p-3">{REPAIRS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
       <label htmlFor="repair-rate" className="block">Stawka robocizny (PLN/h)</label>
-      <input id="repair-rate" type="number" min="0" step="10" value={rate} onChange={e => { const n = Number(e.target.value); setRate(Number.isFinite(n) ? Math.min(10000, Math.max(0, n)) : 0); }} className="w-full bg-neutral-900 border border-white/20 p-3" />
+      <input id="repair-rate" type="number" inputMode="decimal" min="0" step="10" value={rate} onChange={e => { const n = Number(e.target.value); setRate(Number.isFinite(n) ? Math.min(10000, Math.max(0, n)) : 0); }} className="w-full bg-neutral-900 border border-white/20 p-3" />
     </div>
     <div aria-live="polite" className="bg-neutral-950 border border-silver-600/30 p-4 space-y-4">
       <h3 className="text-xl">{repair.name}</h3>

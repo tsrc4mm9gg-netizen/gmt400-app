@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   AFFILIATE_DISCLOSURE,
-  AFFILIATE_TAG,
   CHECKLIST_SHORTCUT,
   COFFEE,
   PROJECT_TILES,
@@ -15,12 +14,12 @@ describe('strona /o-projekcie — wsparcie i afiliacja', () => {
     expect(COFFEE.text).toContain('darmowe');
   });
 
-  it('afiliacja jawna: tag, prowizja i „nie płacisz więcej” wprost', () => {
+  it('afiliacja jawna: tag tylko per rynek (US domyślnie, DE/PL bez), prowizja wprost', () => {
     const text = AFFILIATE_DISCLOSURE.paragraphs.join(' ');
-    expect(AFFILIATE_TAG).toBe('gmt400pl-20');
-    expect(text).toContain('gmt400pl-20');
+    expect(text).toContain('Amazon.com, tag gmt400pl-20');
+    expect(text).toContain('dla Amazon.de i Amazon.pl tagu domyślnie nie ma');
     expect(text).toContain('prowizj');
-    expect(text).toContain('Nie płacisz więcej');
+    expect(text).toContain('nie płacisz więcej');
     expect(text).toContain('VIN');
     for (const link of AFFILIATE_DISCLOSURE.links) {
       expect(link.href.startsWith('/')).toBe(true);

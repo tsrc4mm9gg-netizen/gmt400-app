@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import { GENERACJE_GRAPHICS, GENERACJE_NODES, GENERACJE_PARTS, GENERACJE_START, GENERACJE_TOOLS, GENERACJE_VALUES } from '../../../lib/generacje-elektryki-guide';
 
@@ -17,9 +18,9 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Generacje elektryki GMT400 — 1988–1994, 1995 i 1996–2000',
-  description: 'Porównanie trzech epok GMT400: ALDL 12-pin, przejściowy 1995 z gniazdem 16-pin i danymi na pinie 9, OBD-II J1850 VPW od 1996, deska 1995, TBI kontra Vortec, poduszki, Passlock i pułapki zamienności części.',
+  description: 'Trzy epoki elektryki GMT400: ALDL 12-pin, przejściowy 1995 (16-pin, pin 9), OBD-II J1850 VPW od 1996, TBI kontra Vortec, Passlock, zamienność.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/generacje-elektryki' },
-  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/generacje-elektryki', title: 'Generacje elektryki GMT400 — 1988–1994, 1995 i 1996–2000', description: 'Porównanie trzech epok GMT400: ALDL 12-pin, przejściowy 1995 z gniazdem 16-pin i danymi na pinie 9, OBD-II J1850 VPW od 1996, deska 1995, TBI kontra Vortec, poduszki, Passlock i pułapki zamienności części.' },
+  openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', url: 'https://www.gmt400.pl/poradniki/generacje-elektryki', title: 'Generacje elektryki GMT400 — 1988–1994, 1995 i 1996–2000', description: 'Trzy epoki elektryki GMT400: ALDL 12-pin, przejściowy 1995 (16-pin, pin 9), OBD-II J1850 VPW od 1996, TBI kontra Vortec, Passlock, zamienność.' },
 }, { path: '/poradniki/generacje-elektryki', type: 'article' });
 
 const faqItems = [
@@ -84,12 +85,12 @@ export default function Page() {
       </section>
       <section aria-labelledby="czesci-generacje-elektryki" className="mt-10">
         <h2 id="czesci-generacje-elektryki" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki afiliacyjne (tag gmt400pl-20) do wyszukiwania na Amazonie; konkretnych produktów i cen nie pokazujemy bez weryfikacji. Dobór potwierdź po VIN i roczniku.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) do wyszukiwania na Amazonie; konkretnych produktów i cen nie pokazujemy bez weryfikacji. Dobór potwierdź po VIN i roczniku.</p>
         <ul className="mt-4 space-y-2.5" data-testid="generacje-elektryki-parts-all">
-          {GENERACJE_PARTS.map(part => (<li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300"><a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{part.number} <span aria-hidden="true" className="opacity-60">↗</span></a><span>{part.name} — {part.fitment}{part.note ? <span className="block text-xs text-neutral-400">{part.note}</span> : null}</span></li>))}
+          {GENERACJE_PARTS.map(part => (<li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300"><a href={partHref(part)} target="_blank" rel={amazonRel('de')} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span></a><span>{part.name} — {part.fitment}{part.note ? <span className="block text-xs text-neutral-400">{part.note}</span> : null}</span></li>))}
         </ul>
         <ul className="mt-4 flex flex-wrap gap-2" data-testid="generacje-elektryki-tools-all">
-          {GENERACJE_TOOLS.map(tool => (<li key={tool.name}><a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{tool.name} <span aria-hidden="true" className="opacity-60">↗</span></a></li>))}
+          {GENERACJE_TOOLS.map(tool => (<li key={tool.name}><a href={toolHref(tool)} target="_blank" rel={amazonRel('de')} title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300">{tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span></a></li>))}
         </ul>
       </section>
       <section aria-labelledby="mapa-generacje-elektryki" className="mt-10">

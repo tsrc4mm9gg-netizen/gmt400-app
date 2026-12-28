@@ -12,8 +12,8 @@ test('przewodnik /poradniki/tylny-most: hero, drzewko, grafiki, części', async
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('tylny-most-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
-  await expect(page.getByTestId('tylny-most-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('tylny-most-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
+  await expect(page.getByTestId('tylny-most-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText(/1052271/).first()).toBeVisible();
   await expect(page.getByText(/friction modifier/).first()).toBeVisible();
@@ -28,7 +28,7 @@ test('drzewko: jedno koło → test blokady → olej', async ({ page }) => {
   await answer(page, 'R1', 'Wymiana oleju i uszczelki pokrywy');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-olej-80w90');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page, 'Olej mostu: 80W-90 bez friction modifier');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

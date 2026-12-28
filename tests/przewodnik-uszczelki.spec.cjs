@@ -13,8 +13,8 @@ test('przewodnik /poradniki/uszczelki-kolektora: hero, drzewko, grafiki, częśc
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('uszczelki-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(13);
-  await expect(page.getByTestId('uszczelki-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
+  await expect(page.getByTestId('uszczelki-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(13);
+  await expect(page.getByTestId('uszczelki-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText('3 N·m → 12 N·m → 15 N·m').first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -28,7 +28,7 @@ test('drzewko: ubytek → test ciśnieniowy → kolektor → wymiana uszczelek',
   await answer(page, 'R1', 'Wymiana uszczelek');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-ms98000t');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('Wybór uszczelek');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);

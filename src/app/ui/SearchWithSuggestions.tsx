@@ -206,7 +206,7 @@ export default function SearchWithSuggestions() {
                     type="button"
                     data-testid="home-search-empty-suggestion"
                     onClick={() => { setQuery(item); filterSuggestions(item); setShowSuggestions(true); setSelectedIndex(-1); inputRef.current?.focus(); }}
-                    className={`min-h-11 rounded-full border border-silver-500/50 bg-neutral-900 px-4 text-sm font-medium text-silver-100 transition hover:border-silver-300 ${focusRing}`}
+                    className={`min-h-11 rounded-lg border border-silver-500/50 bg-neutral-900 px-4 text-sm font-medium text-silver-100 transition hover:border-silver-300 ${focusRing}`}
                   >
                     {item}
                   </button>
@@ -235,7 +235,7 @@ export default function SearchWithSuggestions() {
                       onClick={() => openSuggestion(s)}
                       className={`flex min-h-11 w-full items-center gap-3 border-l-2 px-4 py-2 text-left transition hover:bg-neutral-800 ${index === selectedIndex ? 'border-silver-400 bg-neutral-800' : 'border-transparent'} ${focusRing}`}
                     >
-                      <span className="shrink-0 rounded-full border border-white/15 bg-neutral-900 px-2 py-0.5 text-xs text-neutral-300">
+                      <span className="shrink-0 rounded-lg border border-white/15 bg-neutral-900 px-2 py-0.5 text-xs text-neutral-300">
                         {TYPE_LABELS[s.type]}
                       </span>
                       <span className="min-w-0 text-white">{s.title}</span>

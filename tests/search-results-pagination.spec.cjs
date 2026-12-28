@@ -87,7 +87,7 @@ test('grupuje wyniki wg typu z nagłówkami grup i odznakami, ranking na czele',
     ['obd', 'Kody OBD', 'Wspólna fraza — kod testowy'],
     ['modele', 'Modele', 'Wspólna fraza — model testowy'],
     ['poradniki', 'Przewodniki', 'Wspólna fraza — poradnik testowy'],
-    ['pozostale', 'Pozostałe', 'Wspólna fraza — wpis testowy'],
+    ['pozostale', 'Przewodniki i strony', 'Wspólna fraza — wpis testowy'],
   ];
   for (const [id, label, name] of groups) {
     const group = page.getByTestId(`search-group-${id}`);

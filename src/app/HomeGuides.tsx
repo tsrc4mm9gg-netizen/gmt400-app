@@ -47,7 +47,7 @@ export default function HomeGuides({ obdCount }: { obdCount: number }) {
           <Link
             key={cat.id}
             href={`/poradniki#kategoria-${cat.id}`}
-            className="inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-3.5 text-sm font-semibold text-neutral-200 transition hover:border-silver-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+            className="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-white/5 px-3.5 text-sm font-semibold text-neutral-200 transition hover:border-silver-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
           >
             {cat.label} · {guidesInCategory(cat.id).length}
           </Link>
@@ -57,13 +57,13 @@ export default function HomeGuides({ obdCount }: { obdCount: number }) {
       <div className="mt-5 flex flex-wrap gap-2.5">
         <Link
           href="/poradniki"
-          className="inline-flex min-h-11 items-center rounded-full bg-silver-500 px-5 text-sm font-bold text-neutral-950 transition hover:bg-silver-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-300"
+          className="inline-flex min-h-11 items-center rounded-lg bg-silver-500 px-5 text-sm font-bold text-neutral-950 transition hover:bg-silver-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-300"
         >
           Wszystkie {DECISION_GUIDES.length} przewodników <span aria-hidden="true" className="ml-1.5">→</span>
         </Link>
         <Link
           href="/kody-obd"
-          className="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/5 px-5 text-sm font-bold text-neutral-100 transition hover:border-silver-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+          className="inline-flex min-h-11 items-center rounded-lg border border-white/25 bg-white/5 px-5 text-sm font-bold text-neutral-100 transition hover:border-silver-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
         >
           {obdCount} kart kodów OBD <span aria-hidden="true" className="ml-1.5">→</span>
         </Link>

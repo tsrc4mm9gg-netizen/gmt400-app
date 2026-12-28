@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   SWIATLA_GRAPHICS,
@@ -24,7 +25,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Światła 4-Hi GMT400 — mijania z drogowymi, wiązka przekaźnikowa',
-  description: 'Drzewko decyzyjne 4-Hi: jeden przekaźnik (30 z akumulatora przez bezpiecznik, 87 na mijania obwód 12 tan, 86 z drogowych obwód 11 jasnozielony, 85 masa) albo pełna wiązka 2 przekaźników. Pomiary napięcia, masy G112/G113, żarówki HB4/9006 i HB3/9005, DRL, ustawianie na ekranie 7,62 m oraz zastrzeżenie o homologacji i przeglądzie w Polsce.',
+  description: 'Światła 4-Hi GMT400: przekaźnik 30/87/86/85 albo wiązka 2 przekaźników, masy G112/G113, żarówki HB4/9006 i HB3/9005, DRL, ustawianie świateł.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/swiatla-4hi' },
   openGraph: {
     type: 'website',
@@ -149,7 +150,7 @@ export default function Swiatla4HiGuidePage() {
 
       <section aria-labelledby="czesci-swiatla" className="mt-10">
         <h2 id="czesci-swiatla" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; dobór bezpiecznika i przewodu jest obliczeniem warsztatowym z przewodnika.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; dobór bezpiecznika i przewodu jest obliczeniem warsztatowym z przewodnika.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="swiatla-parts-all">
             {SWIATLA_PARTS.map(part => (
@@ -157,10 +158,10 @@ export default function Swiatla4HiGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -178,11 +179,11 @@ export default function Swiatla4HiGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}
