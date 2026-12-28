@@ -10,8 +10,8 @@ test('przewodnik /poradniki/evap-wydech: hero, drzewko, grafiki, części', asyn
   await expect(page.getByRole('heading', { level: 1, name: /EVAP, wydech, katalizator i sondy/ })).toBeVisible();
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
-  await expect(page.getByTestId('evap-wydech-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('evap-wydech-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
+  await expect(page.getByTestId('evap-wydech-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('evap-wydech-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
   await expect(page.getByText(/P0446/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
@@ -22,7 +22,7 @@ test('drzewko: kod EVAP → korek/przewody → plan', async ({ page }) => {
   await answer(page, 'B2', 'Korek wlewu, przewody, kanister');
   await answer(page, 'R1', 'Plan: EVAP P0440–P0446');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
-  await expect(page.getByTestId('guide-part-korek-wlewu')).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(page.getByTestId('guide-part-korek-wlewu')).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

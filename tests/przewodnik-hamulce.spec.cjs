@@ -12,8 +12,8 @@ test('przewodnik /poradniki/hamulce-abs: hero, drzewko, grafiki, części', asyn
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('hamulce-abs-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(13);
-  await expect(page.getByTestId('hamulce-abs-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('hamulce-abs-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(13);
+  await expect(page.getByTestId('hamulce-abs-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText(/12377967/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: miękki pedał → odpowietrzanie ręczne → weryfikacja', async
   await answer(page, 'R9', 'Bezpieczeństwo i weryfikacja');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-plyn-dot3');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page, 'Odpowietrzanie ręczne');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

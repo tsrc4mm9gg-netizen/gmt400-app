@@ -19,7 +19,7 @@ test('strona /o-projekcie: projekt, kawa aktywna, afiliacja, checklista', async 
 
   const affiliate = page.getByTestId('affiliate-disclosure');
   await expect(affiliate).toContainText('gmt400pl-20');
-  await expect(affiliate).toContainText('Nie płacisz więcej');
+  await expect(affiliate).toContainText('nie płacisz więcej');
   await expect(affiliate.getByRole('link', { name: /Gdzie kupić części/ })).toHaveAttribute(
     'href',
     '/poradniki/gdzie-kupic',

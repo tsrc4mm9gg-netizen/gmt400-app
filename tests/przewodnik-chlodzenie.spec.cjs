@@ -13,8 +13,8 @@ test('przewodnik /poradniki/chlodzenie: hero, drzewko, grafiki, części', async
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('chlodzenie-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
-  await expect(page.getByTestId('chlodzenie-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('chlodzenie-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
+  await expect(page.getByTestId('chlodzenie-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText('103 kPa (15 psi); wrzenie ok. 125 °C').first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -28,7 +28,7 @@ test('drzewko: korek → podstawy → sprzęgło → wymiana sprzęgła', async 
   await answer(page, 'R3', 'Wymiana sprzęgła');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-sprzeglo-wentylatora');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('Test sprzęgła');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);

@@ -12,8 +12,8 @@ test('przewodnik /poradniki/tempomat: hero, drzewko, grafiki, części', async (
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('tempomat-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
-  await expect(page.getByTestId('tempomat-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('tempomat-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
+  await expect(page.getByTestId('tempomat-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/4000 PPM/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -34,7 +34,7 @@ test('drzewko: diesel → kody PCM → plan diesla', async ({ page }) => {
   await answer(page, 'C9', 'Diesel 6.5: diagnostyka PCM');
   await answer(page, 'R6', 'Plan: diesel 6.5 i kody PCM');
   const part = page.getByTestId('guide-part-manetka-cruise');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

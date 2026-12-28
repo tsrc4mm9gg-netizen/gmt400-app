@@ -14,7 +14,7 @@ test('przewodnik /poradniki/zaplon: hero, drzewko, grafiki, części', async ({ 
   await expect(page.getByTestId('guide-node-title')).toContainText('Co dzieje się z Twoim autem?');
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('zaplon-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(13);
+  await expect(page.getByTestId('zaplon-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(13);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualach GM' })).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
@@ -30,7 +30,7 @@ test('drzewko: objaw → kod P0300 → kopułka i palec z linkiem afiliacyjnym',
   await expect(page.getByTestId('guide-node-title')).toContainText('Wymień kopułkę i palec');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-zestaw-kopulka-palec');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B01BGY73HQ\?tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B01BGY73HQ$/);
   await expect(page.getByTestId('guide-links').getByRole('link', { name: 'Kod P0300' })).toHaveAttribute('href', '/kody-obd/p0300');
   await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('P0300');

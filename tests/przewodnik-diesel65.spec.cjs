@@ -12,8 +12,8 @@ test('przewodnik /poradniki/diesel-65: hero, drzewko, grafiki, części', async 
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('diesel65-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('diesel65-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(7);
+  await expect(page.getByTestId('diesel65-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('diesel65-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(7);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/0,8–1,8 Ω/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: gaśnie na ciepło → PMD → plan', async ({ page }) => {
   await answer(page, 'R1', 'Plan: PMD raz a dobrze');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-pmd-czarny');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

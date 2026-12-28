@@ -12,8 +12,8 @@ test('przewodnik /poradniki/drzwi: hero, drzewko, grafiki, części', async ({ p
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('drzwi-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(13);
-  await expect(page.getByTestId('drzwi-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
+  await expect(page.getByTestId('drzwi-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(13);
+  await expect(page.getByTestId('drzwi-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
   await expect(page.getByRole('heading', { name: 'Wartości i momenty z manuala GM 1999 tom 4' })).toBeVisible();
   await expect(page.getByText(/63 N·m/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: opadają → test luzu → zestaw sworzni finał', async ({ page 
   await answer(page, 'R1', 'zestaw sworzni i tulei');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-zestaw-dorman-38416');
-  await expect(part).toHaveAttribute('href', 'https://www.amazon.de/dp/B0002JMRXC?tag=gmt400pl-20');
+  await expect(part).toHaveAttribute('href', 'https://www.amazon.de/dp/B0002JMRXC');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

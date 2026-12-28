@@ -13,8 +13,8 @@ test('przewodnik /poradniki/paliwo-csfi: hero, drzewko, grafiki, części', asyn
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('paliwo-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(13);
-  await expect(page.getByTestId('paliwo-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
+  await expect(page.getByTestId('paliwo-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(13);
+  await expect(page.getByTestId('paliwo-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM i biuletynie' })).toBeVisible();
   await expect(page.getByText('60–66 psi (415–455 kPa)').first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -30,7 +30,7 @@ test('drzewko: trudny rozruch → dobijanie → spadek ciśnienia → regulator 
   await expect(page.getByTestId('guide-node-title')).toContainText('regulator ciśnienia');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-regulator');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B005OVBYH8\?tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/dp\/B005OVBYH8$/);
   await back(page);
   await expect(page.getByTestId('guide-node-title')).toContainText('spada po wyłączeniu');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -50,7 +50,7 @@ test('drzewko: kody P0171+P0174 → bilans wtrysków → poppet TSB → konwersj
   await answer(page, 'R5');
   await expect(page.getByTestId('guide-node-title')).toContainText('Konwersja CSFI');
   const mfi = page.getByTestId('guide-part-mfi-v8');
-  await expect(mfi).toHaveAttribute('href', /amazon\.de\/dp\/B000NW8EU8\?tag=gmt400pl-20/);
+  await expect(mfi).toHaveAttribute('href', /amazon\.de\/dp\/B000NW8EU8$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

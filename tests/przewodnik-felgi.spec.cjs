@@ -12,8 +12,8 @@ test('przewodnik /poradniki/felgi-opony: hero, drzewko, grafiki, części', asyn
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('felgi-opony-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
-  await expect(page.getByTestId('felgi-opony-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(7);
+  await expect(page.getByTestId('felgi-opony-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
+  await expect(page.getByTestId('felgi-opony-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(7);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText(/170 N·m/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -37,7 +37,7 @@ test('drzewko: montaż → momenty → finał z nakrętkami Dorman', async ({ pa
   await answer(page, 'R7', 'montaż końcowy');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-nakretki-dorman');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

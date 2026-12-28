@@ -12,8 +12,8 @@ test('przewodnik /poradniki/holowanie-14-bolt: hero, drzewko, grafiki, części'
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('holowanie-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(12);
-  await expect(page.getByTestId('holowanie-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
+  await expect(page.getByTestId('holowanie-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(12);
+  await expect(page.getByTestId('holowanie-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/GCWR/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -34,7 +34,7 @@ test('drzewko: swap → checklista dawcy → plan SF', async ({ page }) => {
   await answer(page, 'R3', 'Plan: swap na 14-bolt SF 6-śrubowy');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-uszczelka-14sf');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

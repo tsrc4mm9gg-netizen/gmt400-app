@@ -12,8 +12,8 @@ test('przewodnik /poradniki/zamiennosc: hero, drzewko, grafiki, części', async
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('zamiennosc-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(4);
-  await expect(page.getByTestId('zamiennosc-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('zamiennosc-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(4);
+  await expect(page.getByTestId('zamiennosc-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Kryteria i wartości ze źródeł' })).toBeVisible();
   await expect(page.getByText('ZWERYFIKUJ NUMER — bez danych nie kupuj')).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);

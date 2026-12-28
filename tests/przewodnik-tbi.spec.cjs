@@ -12,8 +12,8 @@ test('przewodnik /poradniki/tbi: hero, drzewko, grafiki, części', async ({ pag
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('tbi-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(8);
-  await expect(page.getByTestId('tbi-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(7);
+  await expect(page.getByTestId('tbi-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(8);
+  await expect(page.getByTestId('tbi-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(7);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/9–13 psi/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -34,7 +34,7 @@ test('drzewko: nie odpala → ciśnienie paliwa → plan', async ({ page }) => {
   await answer(page, 'C1', 'Pompa, przekaźnik i ciśnienie 9–13 psi');
   await answer(page, 'R3', 'Plan: paliwo i ciśnienie 9–13 psi');
   const part = page.getByTestId('guide-part-filtr-paliwa-tbi');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

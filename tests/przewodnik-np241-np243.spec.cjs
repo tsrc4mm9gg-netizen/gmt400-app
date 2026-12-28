@@ -12,8 +12,8 @@ test('przewodnik /poradniki/naped-4x4-np241-np243: hero, drzewko, grafiki, czę�
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('np241-np243-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
-  await expect(page.getByTestId('np241-np243-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('np241-np243-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
+  await expect(page.getByTestId('np241-np243-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/76-43-01A/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: zima → thermal actuator → upgrade', async ({ page }) => {
   await answer(page, 'R1', 'Plan: siłownik mostu');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-zestaw-upgrade-silownika');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

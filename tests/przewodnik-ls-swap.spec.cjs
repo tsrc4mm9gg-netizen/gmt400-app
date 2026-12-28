@@ -12,8 +12,8 @@ test('przewodnik /poradniki/ls-swap: hero, drzewko, grafiki, części', async ({
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('ls-swap-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(15);
-  await expect(page.getByTestId('ls-swap-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(7);
+  await expect(page.getByTestId('ls-swap-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(15);
+  await expect(page.getByTestId('ls-swap-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(7);
   await expect(page.getByRole('heading', { name: /Wartości, koszty i niepewności/ })).toBeVisible();
   await expect(page.getByText(/58 psi/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: silnik → identyfikacja dawcy → checklista zakupu', async ({ p
   await answer(page, 'R5', 'Checklista zakupu kompletnego dawcy');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-mocowania-2wd');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 

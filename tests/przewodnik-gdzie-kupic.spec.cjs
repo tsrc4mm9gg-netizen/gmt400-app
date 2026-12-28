@@ -16,7 +16,7 @@ test('przewodnik /poradniki/gdzie-kupic: hero, drzewko, sklepy, grafiki, częśc
   await expect(page.getByTestId('gdzie-kupic-shops-eu').locator('li')).toHaveCount(3);
   await expect(page.getByTestId('gdzie-kupic-shops-usa').locator('li')).toHaveCount(3);
   await expect(page.locator('a[href*="partusa.pl"], a[href*="usauta.pl"], a[href*="amerpolczesci.pl"], a[href*="czesci-usa.com.pl"], a[href*="us-partscenter.de"], a[href*="american-parts.eu"], a[href*="autodoc.pl"], a[href*="summitracing.com"], a[href*="lmctruck.com"], a[href*="gmpartsdirect.com"]')).toHaveCount(0);
-  await expect(page.getByTestId('gdzie-kupic-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(9);
+  await expect(page.getByTestId('gdzie-kupic-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(9);
   await expect(page.getByText(/RockAuto/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

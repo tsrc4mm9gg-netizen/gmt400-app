@@ -12,8 +12,8 @@ test('przewodnik /poradniki/naped-4x4: hero, drzewko, grafiki, części', async 
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('naped-4x4-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(10);
-  await expect(page.getByTestId('naped-4x4-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('naped-4x4-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(10);
+  await expect(page.getByTestId('naped-4x4-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Wartości zweryfikowane w manualu GM 1999' })).toBeVisible();
   await expect(page.getByText(/12378396/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: brak napędu → siłownik mostu → naprawa siłownika', async (
   await answer(page, 'R3', 'Siłownik przedniego mostu, przekaźnik');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-silownik-mostu');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   await back(page, 'Siłownik przedniego mostu i wyłącznik Locked');
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

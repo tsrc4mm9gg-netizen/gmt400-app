@@ -10,8 +10,8 @@ test('przewodnik /poradniki/skaner-diagnostyczny: hero, drzewko, grafiki, sprzę
   await expect(page.getByRole('heading', { level: 1, name: /Skaner diagnostyczny do GMT400/ })).toBeVisible();
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
-  await expect(page.getByTestId('skaner-diagnostyczny-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(7);
-  await expect(page.getByTestId('skaner-diagnostyczny-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(4);
+  await expect(page.getByTestId('skaner-diagnostyczny-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(7);
+  await expect(page.getByTestId('skaner-diagnostyczny-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(4);
   await expect(page.getByText(/J1850 VPW/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });

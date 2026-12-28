@@ -12,8 +12,8 @@ test('przewodnik /poradniki/klimatyzacja-r12-r134a: hero, drzewko, grafiki, czę
   await expect(page.getByTestId('guide-tree')).toBeVisible();
   await expect(page.getByTestId('guide-graphic').first()).toBeVisible();
   await expect(page.getByText('Schemat poglądowy (ilustracja techniczna, nie zdjęcie).').first()).toBeVisible();
-  await expect(page.getByTestId('klima-r12-parts-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(9);
-  await expect(page.getByTestId('klima-r12-tools-all').locator('a[href*="tag=gmt400pl-20"]')).toHaveCount(6);
+  await expect(page.getByTestId('klima-r12-parts-all').locator('a[href*="amazon.de"]')).toHaveCount(9);
+  await expect(page.getByTestId('klima-r12-tools-all').locator('a[href*="amazon.de"]')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Wartości i procedury ze źródłami' })).toBeVisible();
   await expect(page.getByText(/80–90%/).first()).toBeVisible();
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('drzewko: mam R12 → części → pełny retrofit', async ({ page }) => {
   await answer(page, 'R1', 'Plan: pełny retrofit R12→R134a');
   await expect(page.getByTestId('guide-node-kind')).toContainText('Rozwiązanie');
   const part = page.getByTestId('guide-part-akumulator-2724689');
-  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=.*tag=gmt400pl-20/);
+  await expect(part).toHaveAttribute('href', /amazon\.de\/s\?k=[^&]+$/);
   expect(await noHScroll(page)).toBeLessThanOrEqual(1);
 });
 
