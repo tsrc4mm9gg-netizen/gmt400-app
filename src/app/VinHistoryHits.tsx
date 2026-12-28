@@ -53,7 +53,7 @@ export default function VinHistoryHits({ vin, variant = 'section', preloaded }: 
           const badge = loading
             ? <span className="inline-flex h-7 w-16 shrink-0 animate-pulse items-center justify-center border border-white/10 bg-white/10 text-xs text-neutral-400" aria-label="liczę…">…</span>
             : text !== null
-              ? <span className={`inline-flex h-7 w-16 shrink-0 items-center justify-center rounded-full border text-sm font-bold tabular-nums ${zero ? 'border-white/15 text-neutral-400' : 'border-silver-500 bg-silver-600 text-neutral-950'}`} aria-label={`${text} ${zero ? '— brak rekordów' : 'rekordów'}`} data-testid={`vin-hit-${l.id}`}>{text}</span>
+              ? <span className={`inline-flex h-7 w-16 shrink-0 items-center justify-center rounded-lg border text-sm font-bold tabular-nums ${zero ? 'border-white/15 text-neutral-400' : 'border-silver-500 bg-silver-600 text-neutral-950'}`} aria-label={`${text} ${zero ? '— brak rekordów' : 'rekordów'}`} data-testid={`vin-hit-${l.id}`}>{text}</span>
               : <span className="inline-flex h-7 w-16 shrink-0 items-center justify-center border border-dashed border-white/20 text-[11px] uppercase tracking-wide text-neutral-400" aria-label="liczba niedostępna — sprawdź w serwisie" data-testid={`vin-hit-${l.id}`}>{l.count && hits.state !== 'idle' ? '?' : 'sprawdź'}</span>;
           return (
             <li key={l.id} className={`flex min-w-0 items-center gap-3 ${zero ? 'opacity-60' : ''}`}>

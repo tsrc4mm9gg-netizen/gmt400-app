@@ -25,12 +25,12 @@ describe('przewodnik konwersji grille i deski — drzewko decyzyjne', () => {
 
   it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez niezweryfikowanych ASIN i cen', () => {
     for (const part of KONWERSJE_PARTS) {
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(partHref(part)).toContain('amazon.de/s?k=');
     }
     for (const tool of KONWERSJE_TOOLS) {
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     const text = JSON.stringify(KONWERSJE_NODES) + JSON.stringify(KONWERSJE_PARTS);
     expect(text).not.toMatch(/\d+\s*zł/);

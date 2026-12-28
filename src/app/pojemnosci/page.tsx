@@ -10,18 +10,13 @@ import {
 } from '@/lib/gm-capacities';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonLinkLabel, amazonRel } from '../../lib/affiliate';
 
 export const metadata = buildMetadata({
   title: 'Pojemności i płyny GMT400 1988–1999 — z dokumentów GM',
-  description: 'Pojemności układu chłodzenia, oleju, zbiorników, skrzyń, skrzyń rozdzielczych, mostów i klimatyzacji GMT400 1988–1999 oraz specyfikacje płynów i numery filtrów — z instrukcji GM, z podaniem strony.',
+  description: 'Pojemności GMT400 1988–1999: chłodzenie, olej, zbiorniki, skrzynie, reduktory, mosty i klimatyzacja oraz specyfikacje płynów i numery filtrów z instrukcji GM.',
   alternates: { canonical: 'https://www.gmt400.pl/pojemnosci' },
 }, { path: '/pojemnosci', type: 'website' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
-
-function amazonSearch(query: string) {
-  return `https://www.amazon.de/s?k=${encodeURIComponent(query)}&tag=${AFFILIATE_TAG}`;
-}
 
 function Sources({ src, dark = false }: { src: Cite[]; dark?: boolean }) {
   return (
@@ -165,12 +160,12 @@ export default function PojemnosciPage() {
               {FLUID_PRODUCTS.map(item => (
                 <li key={item.name} className="flex items-center justify-between rounded-lg border border-white/10 bg-neutral-800 px-3 py-2">
                   <a
-                    href={amazonSearch(item.search)}
+                    href={amazonSearchHref(item.search)}
                     target="_blank"
-                    rel="noopener noreferrer sponsored"
+                    rel={amazonRel('de')}
                     className="inline-flex min-h-11 items-center gap-1 font-medium text-amber-400 hover:text-amber-300 hover:underline"
                   >
-                    {item.name} <span className="text-xs opacity-50">↗</span>
+                    {item.name} <span className="text-xs font-normal opacity-70">{amazonLinkLabel({ search: item.search })}</span> <span className="text-xs opacity-50">↗</span>
                   </a>
                   <span className="text-xs text-neutral-400">{item.note}</span>
                 </li>

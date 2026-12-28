@@ -14,7 +14,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'O projekcie GMT400.pl — wsparcie, afiliacja i checklista',
   description:
-    'Czym jest GMT400.pl, jak powstaje polska baza wiedzy o Tahoe, Suburban i Silverado 1988–2000, jak możesz wesprzeć projekt, jawne zasady linków afiliacyjnych Amazon oraz skrót do checklisty kupującego.',
+    'Czym jest GMT400.pl: polska baza wiedzy o Tahoe, Suburban i Silverado 1988–2000, wsparcie projektu, zasady linków afiliacyjnych Amazon, checklista kupującego.',
   alternates: { canonical: 'https://www.gmt400.pl/o-projekcie' },
   openGraph: {
     type: 'website',

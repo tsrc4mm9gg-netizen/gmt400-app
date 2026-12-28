@@ -12,7 +12,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: 'Momenty dokręcania GMT400 (C/K, Suburban, Tahoe, Yukon) — z instrukcji GM',
-  description: 'Momenty dokręcania śrub i nakrętek GMT400 1988–2000 według układów: silnik, paliwo, skrzynia, mosty, układ kierowniczy, hamulce, elektryka, klimatyzacja i nadwozie — w Nm i lb-ft, z silnikiem, rocznikiem i stroną instrukcji GM.',
+  description: 'Momenty dokręcania GMT400 1988–2000: silnik, paliwo, skrzynia, mosty, kierownica, hamulce, elektryka, klima i nadwozie — Nm i lb-ft, silnik, rocznik, strona GM.',
   alternates: { canonical: 'https://www.gmt400.pl/momenty-dokrecania' },
 }, { path: '/momenty-dokrecania', type: 'website' });
 

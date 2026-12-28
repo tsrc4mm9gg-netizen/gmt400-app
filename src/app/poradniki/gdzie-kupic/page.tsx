@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   GDZIE_CHECKED,
@@ -26,7 +27,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Gdzie kupić części do GMT400 — Polska, Europa, USA, RockAuto',
-  description: 'Drzewko decyzyjne zakupu części GMT400: numer OE, VIN i RPO, OE vs zamiennik vs używana, sklepy PL (PartUSA, USAuta, Amerpol), EU i USA (Summit, LMC), status RockAuto po 12.08.2026, cło/VAT ogólnie, zwroty i czerwone flagi. Sklepy sprawdzone 19.12.2026.',
+  description: 'Zakup części GMT400: numer OE, VIN i RPO, OE kontra zamiennik, sklepy PL/EU/USA (Summit, LMC), status RockAuto, cło/VAT, zwroty, czerwone flagi.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/gdzie-kupic' },
   openGraph: {
     type: 'website',
@@ -123,13 +124,13 @@ export default function GdzieKupicGuidePage() {
 
       <section aria-labelledby="czesci-gdzie-kupic" className="mt-10">
         <h2 id="czesci-gdzie-kupic" className="text-2xl font-semibold">Przykładowe numery części — klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. To przykłady numerów z przewodników, nie lista zakupów dla każdego auta: dopasowanie potwierdź po VIN/RPO.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. To przykłady numerów z przewodników, nie lista zakupów dla każdego auta: dopasowanie potwierdź po VIN/RPO.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="gdzie-kupic-parts-all">
             {GDZIE_PARTS.map(part => (
               <li key={part.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-300">
-                <a href={partHref(part)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                <a href={partHref(part)} target="_blank" rel={amazonRel('de')} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -144,8 +145,8 @@ export default function GdzieKupicGuidePage() {
           <ul className="mt-2 flex flex-wrap gap-2" data-testid="gdzie-kupic-tools-all">
             {GDZIE_TOOLS.map(tool => (
               <li key={tool.name}>
-                <a href={toolHref(tool)} target="_blank" rel="noopener noreferrer sponsored" title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                <a href={toolHref(tool)} target="_blank" rel={amazonRel('de')} title={tool.note} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

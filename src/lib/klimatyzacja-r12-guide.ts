@@ -13,7 +13,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * (kopia wtórna, streszczona własnymi słowami), forum gmt400.com (opinie
  * właścicieli, streszczone, linki na stronie) oraz polskie źródła o ustawie
  * z 15.05.2015 r. i zaświadczeniu szkolenia (UDT) — ogólnie, nie porada prawna.
- * Części: wyłącznie wyszukiwanie Amazon z tagiem gmt400pl-20, bez ASIN i cen.
+ * Części: wyłącznie wyszukiwanie Amazon przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono), bez ASIN i cen.
  * Numery GM tylko z katalogu 1992–1993 otwartego w tej sesji.
  */
 

@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import JsonLd from '../../ui/JsonLd';
+import { faqPageJsonLd, howToJsonLdFromMetadata } from '../../../lib/structured-data';
 import AccordionSection from '../../ui/AccordionSection';
 import AffiliateBox from '../../ui/AffiliateBox';
 import FAQ from '../../ui/FAQ';
 import DiyGuideShortcut from '../../ui/DiyGuideShortcut';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonRel } from '../../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Wymiana świec zapłonowych GMT400 — instrukcja krok po kroku',
   description: 'Jak wymienić świece zapłonowe w GMT400 (Tahoe, Suburban, Silverado). Procedura, odstęp elektrod, lista części.',
   alternates: { canonical: 'https://www.gmt400.pl/diy/wymiana-swiec-zaplonowych' },
 }, { path: '/diy/wymiana-swiec-zaplonowych', type: 'article' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
 
 const STEPS = [
   { step: 1, title: 'Przygotowanie', desc: 'Poczekaj aż silnik ostygnie. Odłącz minus akumulatora. Przygotuj klucz do świec i szczelinomierz.' },
@@ -39,7 +40,10 @@ const faqItems = [
 export default function WymianaSwiecPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 pb-28 text-white">
-      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { label: 'Wymiana świec zapłonowych' }]} />
+      <Breadcrumbs items={[{ href: '/diy', label: 'DIY' }, { href: '/diy/wymiana-swiec-zaplonowych', label: 'Wymiana świec zapłonowych' }]} />
+      {/* JSON-LD 1:1 z istniejących kroków (STEPS) i pytań (faqItems) tej procedury. */}
+      <JsonLd data={howToJsonLdFromMetadata(metadata, '/diy/wymiana-swiec-zaplonowych', STEPS)} />
+      <JsonLd data={faqPageJsonLd(faqItems)} />
       <header className="mt-4">
         <p className="text-sm uppercase tracking-wide text-silver-400">DIY</p>
         <h1 className="mt-1 text-3xl font-bold">Wymiana świec zapłonowych</h1>
@@ -100,9 +104,9 @@ Sprawdź odstęp szczelinomierzem przed montażem!
               <li>Przewody zapłonowe (opcjonalnie)</li>
             </ul>
             <a
-              href={`https://www.amazon.de/s?k=AC+Delco+41-932+spark+plugs&tag=${AFFILIATE_TAG}`}
+              href={amazonSearchHref('AC Delco 41-932 spark plugs')}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel={amazonRel('de')}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500"
             >
               Szukaj świec na Amazon.de ↗

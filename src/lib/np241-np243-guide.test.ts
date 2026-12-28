@@ -25,12 +25,12 @@ describe('przewodnik Napęd 4x4 NP241/NP243 — drzewko decyzyjne', () => {
 
   it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez niezweryfikowanych ASIN i cen', () => {
     for (const part of NP24_PARTS) {
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(partHref(part)).toContain('amazon.de/s?k=');
     }
     for (const tool of NP24_TOOLS) {
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     const text = JSON.stringify(NP24_NODES) + JSON.stringify(NP24_PARTS);
     expect(text).not.toMatch(/\d+\s*zł(?![a-ząćęłńóśźż])/u);

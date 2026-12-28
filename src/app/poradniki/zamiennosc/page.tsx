@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   ZAMIENNOSC_GRAPHICS,
@@ -24,7 +25,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Zamienność części GMT400 między rocznikami — czy pasuje?',
-  description: 'Drzewko decyzyjne zamienności części GMT400 1988–2000: VIN i SPID/RPO dawcy i biorcy, numery OE i supersesje, TBI vs Vortec, przejściowy 1995, skrzynie 4L60-E/NV3500/NV4500, reduktory NP241/243/246, mosty, hamulce JB/JD, zawieszenie 2WD/4WD, blachy, wnętrze, PCM i koła 5/6/8 śrub. Werdykty: pasuje, z przeróbką, nie pasuje, zweryfikuj numer.',
+  description: 'Zamienność części GMT400 1988–2000: VIN i SPID/RPO dawcy/biorcy, numery OE, supersesje, TBI kontra Vortec, 1995, skrzynie, NP241/243/246, hamulce JB/JD.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zamiennosc' },
   openGraph: {
     type: 'website',
@@ -158,7 +159,7 @@ export default function ZamiennoscGuidePage() {
 
       <section aria-labelledby="czesci-zamiennosc" className="mt-10">
         <h2 id="czesci-zamiennosc" className="text-2xl font-semibold">Przykłady numerów i narzędzia weryfikacji</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">To przewodnik wiedzy, nie zakupowy: afiliacja jest ograniczona do narzędzi pomiarowych i katalogów oraz przykładowych numerów OE z katalogu GM. Linki afiliacyjne Amazon (tag gmt400pl-20) — nie płacisz więcej. Bez wymyślonych ASIN i cen; część zawsze dobieraj po numerze OE i RPO.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">To przewodnik wiedzy, nie zakupowy: afiliacja jest ograniczona do narzędzi pomiarowych i katalogów oraz przykładowych numerów OE z katalogu GM. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Bez wymyślonych ASIN i cen; część zawsze dobieraj po numerze OE i RPO.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="zamiennosc-parts-all">
             {ZAMIENNOSC_PARTS.map(part => (
@@ -166,10 +167,10 @@ export default function ZamiennoscGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -187,11 +188,11 @@ export default function ZamiennoscGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

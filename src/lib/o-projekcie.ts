@@ -6,8 +6,6 @@
  * buymeacoffee.com/gmt400 należy do niego, więc przycisk jest aktywny.
  */
 
-export const AFFILIATE_TAG = 'gmt400pl-20';
-
 export const COFFEE = {
   title: 'Postaw kawę',
   badge: 'Dobrowolnie',
@@ -19,8 +17,8 @@ export const COFFEE = {
 export const AFFILIATE_DISCLOSURE = {
   title: 'Linki afiliacyjne — jawnie',
   paragraphs: [
-    `Przy numerach części, płynów i narzędzi w przewodnikach znajdziesz klikalne linki do Amazon z tagiem ${AFFILIATE_TAG}. To linki afiliacyjne: jeśli kupisz po kliknięciu, GMT400.pl może dostać prowizję od sklepu.`,
-    'Nie płacisz więcej — cena dla Ciebie jest taka sama jak bez kliknięcia. Prowizja pomaga utrzymać stronę i rozwijać bazę wiedzy.',
+    'Przy numerach części, płynów i narzędzi w przewodnikach znajdziesz klikalne linki do Amazon.de. Tag afiliacyjny jest dokładany tylko dla rynku, dla którego został ustawiony (domyślnie wyłącznie Amazon.com, tag gmt400pl-20; dla Amazon.de i Amazon.pl tagu domyślnie nie ma), więc link bez tagu nie jest linkiem afiliacyjnym. Gdy tag jest aktywny i kupisz po kliknięciu, GMT400.pl może dostać prowizję od sklepu.',
+    'Gdy link ma aktywny tag, nie płacisz więcej — cena dla Ciebie jest taka sama jak bez kliknięcia. Prowizja pomaga utrzymać stronę i rozwijać bazę wiedzy.',
     'Afiliacja nie zmienia treści: część dobieraj zawsze po VIN, kodach RPO i numerze OE ze swojego auta, a nie po tym, co akurat jest w sklepie. Tam, gdzie nie udało się zweryfikować konkretnego produktu, link prowadzi tylko do wyszukiwania po numerze — bez wymyślonych cen i produktów.',
   ],
   links: [

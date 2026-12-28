@@ -713,7 +713,7 @@ export const ZBIORNIK_POMPA_NODES: Record<string, GuideNode> = {
     graphic: 'bak-modul',
     sections: [
       { heading: 'Realia PL', bullets: [
-        'Części do baku zamawiaj po VIN/RPO i pojemności zbiornika, nie po samym „Suburban 5.7" — moduły różnią się nadwoziem i rocznikiem. Linki przy częściach prowadzą do wyszukiwania Amazon z tagiem afiliacyjnym; konkretnych ofert i cen tu nie pokazujemy, bo ich nie zweryfikowaliśmy.',
+        'Części do baku zamawiaj po VIN/RPO i pojemności zbiornika, nie po samym „Suburban 5.7" — moduły różnią się nadwoziem i rocznikiem. Linki przy częściach prowadzą do wyszukiwania na Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE); konkretnych ofert i cen tu nie pokazujemy, bo ich nie zweryfikowaliśmy.',
         'Sól drogowa zjada pasy baku, osłonę, śruby paki i masę na ramie. Przy wymianie pompy zaplanuj penetrant, nowe śruby pasów i czas na urwane mocowania.',
         'Stare paliwo, wodę po płukaniu baku i zanieczyszczone filtry oddaj do punktu selektywnej zbiórki odpadów niebezpiecznych. Nie wylewaj benzyny do kanalizacji ani na grunt.',
         'Auto z LPG: prace przy baku benzynowym nie zwalniają z ostrożności przy instalacji gazowej — przy wątpliwościach zleć demontaż baku warsztatowi z uprawnieniami LPG.',

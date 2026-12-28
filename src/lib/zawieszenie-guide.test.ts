@@ -25,12 +25,12 @@ describe('przewodnik Zawieszenie i geometria — drzewko decyzyjne', () => {
 
   it('afiliacje: wyszukiwanie Amazon z tagiem, bez ASIN i cen', () => {
     for (const part of ZAWIESZENIE_PARTS) {
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(partHref(part)).toContain('amazon.de/s?k=');
     }
     for (const tool of ZAWIESZENIE_TOOLS) {
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     const text = JSON.stringify(ZAWIESZENIE_NODES) + JSON.stringify(ZAWIESZENIE_PARTS);
     expect(text).not.toMatch(/\d+\s*zł/);

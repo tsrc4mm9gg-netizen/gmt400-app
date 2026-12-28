@@ -14,7 +14,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Mode $06 GMT400 — progi monitorów OBD-II (1999 5.7 L31)',
   description:
-    'Mode $06 i kryteria monitorów GM dla GMT400: przy jakim progu PCM uznaje test za niezaliczony (MAF, MAP, sondy O2, EGR, katalizator, EVAP, misfire), typ DTC A/B i lista kodów z dokumentu 1999 5.7 L31.',
+    'Mode $06 i progi monitorów GM GMT400: kiedy PCM uznaje test za niezaliczony (MAF, MAP, O2, EGR, katalizator, EVAP, misfire), typ DTC A/B, dokument 1999 5.7 L31.',
   alternates: { canonical: 'https://www.gmt400.pl/kody-obd/mode-06' },
   openGraph: {
     type: 'website',
@@ -51,7 +51,7 @@ const faqItems = [
 
 export default function Mode06Page() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 pb-28">
+    <div className="mx-auto w-full min-w-0 max-w-5xl px-4 py-8 pb-28">
       <Breadcrumbs className="mb-2" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { label: 'Mode $06' }]} />
       <header className="mb-6">
         <p className="text-sm uppercase tracking-wide text-silver-400">Diagnostyka OBD-II</p>
@@ -86,9 +86,9 @@ export default function Mode06Page() {
         </ul>
       </AccordionSection>
 
-      <section className="mt-8" data-testid="mode06-table">
+      <section className="mt-8 min-w-0 max-w-full" data-testid="mode06-table">
         <h2 className="text-xl text-silver-400">Progi kluczowych monitorów — 1999 5.7 L31 LD</h2>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+        <div className="mt-4 max-w-full overflow-x-auto rounded-2xl border border-white/10">
           <table className="w-full min-w-[640px] text-left text-sm">
             <caption className="px-4 py-2 text-left font-semibold text-neutral-100">
               Kryteria niezaliczenia testu wg dokumentu GM (streszczenie)
@@ -110,7 +110,7 @@ export default function Mode06Page() {
                     </Link>
                   </th>
                   <td className="px-4 py-2 text-neutral-200">{m.monitor}</td>
-                  <td className="px-4 py-2 text-neutral-300">{m.threshold}</td>
+                  <td className="break-words px-4 py-2 text-neutral-300">{m.threshold}</td>
                   <td className="px-4 py-2 font-semibold text-amber-200">{m.milType}</td>
                 </tr>
               ))}
@@ -140,7 +140,7 @@ export default function Mode06Page() {
 
       <section className="mt-8 rounded-xl border border-white/10 bg-neutral-900/60 p-4" data-testid="mode06-source">
         <h2 className="text-lg text-silver-400">Źródło</h2>
-        <p className="mt-2 text-sm text-neutral-300">{MODE06_SOURCE}</p>
+        <p className="mt-2 break-words text-sm text-neutral-300">{MODE06_SOURCE}</p>
         <p className="mt-2 text-sm text-neutral-400">
           Wartości streszczone własnymi słowami; pełne warunki włączenia testów (temperatury, obroty, kody blokujące)
           są w dokumencie GM dla konkretnego rocznika i silnika.

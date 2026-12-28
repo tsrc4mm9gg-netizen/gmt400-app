@@ -10,11 +10,11 @@
  * - numery historyczne/zastąpione (GF626) i błędne dla GMT400 (131-122)
  *   są opisane w SUPERSEDED_OR_WRONG i nie wolno ich linkować jako zakupu.
  */
+import { AFFILIATE_DISCLOSURE, amazonHref } from './affiliate';
 import type { GuidePart } from './guide-tree';
 
-export const AFFILIATE_TAG = 'gmt400pl-20';
-export const AFFILIATE_DISCLOSURE =
-  'Linki afiliacyjne Amazon (tag gmt400pl-20) — nie płacisz więcej, a prowizja wspiera gmt400.pl. Cen nie pokazujemy.';
+export { AFFILIATE_DISCLOSURE };
+
 
 export type CanonicalPart = {
   id: string;
@@ -154,9 +154,7 @@ export function canonicalPart(id: CanonicalPartId): CanonicalPart {
 }
 
 export function affiliateHref(part: Pick<CanonicalPart, 'asin' | 'search'>): string {
-  return part.asin
-    ? `https://www.amazon.de/dp/${part.asin}?tag=${AFFILIATE_TAG}`
-    : `https://www.amazon.de/s?k=${encodeURIComponent(part.search)}&tag=${AFFILIATE_TAG}`;
+  return amazonHref(part);
 }
 
 /** Wpis przewodnika budowany z rejestru — przewodnik może dopisać tylko id/notatkę kontekstową. */

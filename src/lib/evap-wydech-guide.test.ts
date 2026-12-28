@@ -25,12 +25,12 @@ describe('przewodnik EVAP/wydech — drzewko decyzyjne', () => {
 
   it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez ASIN i cen', () => {
     for (const part of EVAP_WYDECH_PARTS) {
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(partHref(part)).toContain('amazon.de/s?k=');
     }
     for (const tool of EVAP_WYDECH_TOOLS) {
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     const text = JSON.stringify(EVAP_WYDECH_NODES) + JSON.stringify(EVAP_WYDECH_PARTS);
     expect(text).not.toMatch(/\d+\s*zł/);

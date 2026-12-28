@@ -138,7 +138,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
     <div className="min-h-screen bg-neutral-950 px-5 py-8 pb-28 text-white">
       {guideJsonLd(guide).map((d, i) => <JsonLd key={i} data={d} />)}
       <article className="mx-auto max-w-3xl" data-testid="guide-article">
-        <Breadcrumbs items={[{ href: '/dla-wlasciciela', label: 'Dla właściciela' }, { label: guide.short }]} />
+        <Breadcrumbs items={[{ href: '/dla-wlasciciela', label: 'Dla właściciela' }, { label: guide.short }]} jsonLd={false} />
         <header className="premium-card my-6 p-5 sm:p-6">
           <p className="text-sm uppercase tracking-widest text-silver-300">Najważniejsze dla właściciela w PL</p>
           <h1 className="mt-3 break-words text-3xl font-semibold leading-tight sm:text-4xl">{guide.title}</h1>

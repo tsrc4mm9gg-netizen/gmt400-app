@@ -7,6 +7,8 @@
  * i afiliacyjne przy częściach, produktach i narzędziach.
  */
 
+import { amazonHref, amazonSearchHref } from './affiliate';
+
 export type GuidePart = {
   id: string;
   name: string;
@@ -70,16 +72,12 @@ export type GuideGraphic = {
   legend: string[];
 };
 
-export const AFFILIATE_TAG = 'gmt400pl-20';
-
 export function partHref(part: GuidePart): string {
-  return part.asin
-    ? `https://www.amazon.de/dp/${part.asin}?tag=${AFFILIATE_TAG}`
-    : `https://www.amazon.de/s?k=${encodeURIComponent(part.search)}&tag=${AFFILIATE_TAG}`;
+  return amazonHref(part);
 }
 
 export function toolHref(tool: GuideTool): string {
-  return `https://www.amazon.de/s?k=${encodeURIComponent(tool.search)}&tag=${AFFILIATE_TAG}`;
+  return amazonSearchHref(tool.search);
 }
 
 /** Walidacja drzewka: osiągalność, brak pętli, kompletność odnośników. */

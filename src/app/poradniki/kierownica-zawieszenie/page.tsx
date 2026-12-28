@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   KIEROWNICA_GRAPHICS,
@@ -24,7 +25,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400',
-  description: 'Drzewko decyzyjne luzu kierownicy GMT400 1988–2000: test dry park, pitman i idler (limit 2 mm), końcówki drążków, sworznie wahaczy (limit 3,18 mm, trzy warianty dolnego), rag joint i wałek Jeep XJ, przekładnia, tuleje, geometria kół i momenty dokręcania z manuala GM 1999.',
+  description: 'Luz kierownicy GMT400 1988–2000: test dry park, pitman/idler (limit 2 mm), końcówki drążków, sworznie (3,18 mm), rag joint, przekładnia, geometria.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/kierownica-zawieszenie' },
   openGraph: {
     type: 'website',
@@ -161,7 +162,7 @@ export default function KierownicaGuidePage() {
 
       <section aria-labelledby="czesci-kierownica" className="mt-10">
         <h2 id="czesci-kierownica" className="text-2xl font-semibold">Części i narzędzia</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki afiliacyjne Amazon (tag gmt400pl-20) — nie płacisz więcej. Cen nie pokazujemy. Konkretny produkt (ASIN) tylko dla amortyzatora skrętu Rancho RS77401 z rejestru kanonicznego; pozostałe linki prowadzą do wyszukiwania po numerze/nazwie. Numery Mevotech/Moog/Rancho/Bilstein pochodzą z wątków forum — dopasowanie zawsze potwierdź po VIN, GVW, liczbie śrub koła i typie wahacza.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Cen nie pokazujemy. Konkretny produkt (ASIN) tylko dla amortyzatora skrętu Rancho RS77401 z rejestru kanonicznego; pozostałe linki prowadzą do wyszukiwania po numerze/nazwie. Numery Mevotech/Moog/Rancho/Bilstein pochodzą z wątków forum — dopasowanie zawsze potwierdź po VIN, GVW, liczbie śrub koła i typie wahacza.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="kierownica-parts-all">
             {KIEROWNICA_PARTS.map(part => (
@@ -169,10 +170,10 @@ export default function KierownicaGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -190,11 +191,11 @@ export default function KierownicaGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

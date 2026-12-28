@@ -39,7 +39,7 @@ export default function HomeSearch() {
             key={example.query}
             href={`/szukaj?q=${encodeURIComponent(example.query)}`}
             data-testid="home-search-example"
-            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-neutral-900 px-4 text-sm text-silver-100 transition hover:border-silver-400 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
+            className="inline-flex min-h-11 items-center rounded-lg border border-white/15 bg-neutral-900 px-4 text-sm text-silver-100 transition hover:border-silver-400 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400"
           >
             {example.label}
           </Link>

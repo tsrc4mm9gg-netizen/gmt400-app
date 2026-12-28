@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '../../ui/Breadcrumbs';
+import JsonLd from '../../ui/JsonLd';
+import { faqPageJsonLd, techArticleJsonLd } from '../../../lib/structured-data';
+import { obdMetaDescription } from '../../../lib/meta-description';
 import EntryBadges, { type EntryBadge } from '../../ui/EntryBadges';
 import { CodeGraphic } from '../../ui/CodeGraphic';
 import AffiliateBox from '../../ui/AffiliateBox';
@@ -46,21 +49,24 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
   const item = findObdCode(code);
   if (!item) return { title: VALID_CODE.test(code) ? `${code.toUpperCase()} — brak karty kodu` : 'Nie znaleziono kodu OBD', robots: { index: false } };
   const url = `/kody-obd/${item.code.toLowerCase()}`;
+  // Meta 130–160 znaków z kodu/tytułu/układu karty; widoczna „Krótka
+  // odpowiedź” na stronie (item.description) zostaje bez zmian.
+  const description = obdMetaDescription(item);
   return buildMetadata({
     title: `${item.code} — ${item.title}`,
-    description: item.description,
+    description,
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
       locale: 'pl_PL',
       url,
       title: `${item.code} — ${item.title} | GMT400`,
-      description: item.description,
+      description,
     },
     twitter: {
       card: 'summary',
       title: `${item.code} — ${item.title} | GMT400`,
-      description: item.description,
+      description,
     },
   }, { path: url, type: 'article' });
 }
@@ -73,7 +79,7 @@ function MissingCode({ code, entryHref }: { code: string; entryHref?: string }) 
   const isP0335 = code === 'P0335';
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Breadcrumbs className="mb-4" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { label: code }]} />
+      <Breadcrumbs className="mb-4" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { href: `/kody-obd/${code.toLowerCase()}`, label: code }]} />
       <p className="text-sm uppercase tracking-wide text-silver-400">Kod OBD-II</p>
       <h1 className="mt-1 text-3xl font-bold text-white">{code}</h1>
       <section className="mt-6 rounded-lg border border-white/10 bg-[#0c1b30] p-5" data-testid="obd-missing">
@@ -141,9 +147,29 @@ export default async function ObdCodePage({ params }: { params: Promise<{ code: 
     ...(compatibility?.drivetrains?.length ? [{ label: `Napęd: ${compatibility.drivetrains.join(', ')}`, testId: 'obd-badge-drivetrains' }] : []),
   ];
 
+  // JSON-LD wyłącznie z pól karty widocznych na tej stronie:
+  // opis („Krótka odpowiedź”), objawy, przyczyny i kolejność diagnostyki.
+  const faqItems = [
+    { question: `Co oznacza kod ${item.code} w GMT400?`, answer: item.description },
+    ...(item.symptoms?.length
+      ? [{ question: `Jakie objawy daje kod ${item.code}?`, answer: `${item.symptoms.join('; ')}.` }]
+      : []),
+    { question: `Jakie są typowe przyczyny kodu ${item.code}?`, answer: `${item.commonCauses.join('; ')}.` },
+    {
+      question: `W jakiej kolejności diagnozować kod ${item.code}?`,
+      answer: item.diagnosticSteps.map((step, index) => `${index + 1}. ${step}`).join(' '),
+    },
+  ];
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Breadcrumbs className="mb-4" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { label: item.code }]} />
+      <JsonLd data={techArticleJsonLd({
+        headline: `${item.code} — ${item.title}`,
+        description: item.description,
+        url: `/kody-obd/${item.code.toLowerCase()}`,
+        keywords: [item.code, ...item.systems, 'GMT400'],
+      })} />
+      <JsonLd data={faqPageJsonLd(faqItems)} />
+      <Breadcrumbs className="mb-4" items={[{ href: '/kody-obd', label: 'Kody OBD' }, { href: `/kody-obd/${item.code.toLowerCase()}`, label: item.code }]} />
       <header>
         <p className="text-sm uppercase tracking-wide text-silver-400">Kod OBD-II</p>
         <div className="mt-1 flex flex-wrap items-center gap-3"><h1 className="text-3xl font-bold text-white"><Badge variant="accent" className="tech-num mr-2 align-middle text-xl font-bold">{item.code}</Badge>— {item.title}</h1><CopyButton text={item.code} label="Kopiuj kod" /></div>

@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   ZAPLON_GRAPHICS,
@@ -25,7 +26,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Zapłon Vortec 5.7 L31 — przewodnik krok po kroku',
   description:
-    'Drzewko decyzyjne zapłonu Vortec 5.7 L31 (1996–2000): nie odpala, wypadanie zapłonów P0300–P0308, gaśnięcie po nagrzaniu, P1345 i cam retard. Testy iskry, kopułka, palec, cewka, ICM, CKP/CMP, wartości z manuali GM i numery części.',
+    'Zapłon Vortec 5.7 L31 (1996–2000): nie odpala, misfire P0300–P0308, gaśnięcie po nagrzaniu, P1345/cam retard, testy iskry, kopułka, cewka, ICM, CKP/CMP.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zaplon' },
   openGraph: {
     type: 'website',
@@ -166,8 +167,7 @@ export default function ZaplonGuidePage() {
       <section aria-labelledby="czesci-zaplon" className="mt-10">
         <h2 id="czesci-zaplon" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">
-          Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki afiliacyjne
-          (tag gmt400pl-20) — nie płacisz więcej. Cen nie pokazujemy, bo nie udało się ich zweryfikować na Amazon.de.
+          Kliknij numer części, aby otworzyć produkt albo wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Cen nie pokazujemy, bo nie udało się ich zweryfikować na Amazon.de.
         </p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="zaplon-parts-all">
@@ -176,10 +176,10 @@ export default function ZaplonGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -197,11 +197,11 @@ export default function ZaplonGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

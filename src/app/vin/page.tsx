@@ -11,7 +11,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Sprawdź swój VIN — dekoder GMT400 1988–2000',
-  description: 'Wpisz 17-znakowy VIN Chevroleta lub GMC C/K, Suburbana, Tahoe albo Yukona 1988–2000: rocznik, silnik, nadwozie i fabryka ze źródłami GM, a do tego kody RPO z naklejki.',
+  description: 'Wpisz VIN Chevroleta/GMC C/K, Suburbana, Tahoe, Yukona 1988–2000: rocznik, silnik, nadwozie, fabryka (źródła GM), kody RPO z naklejki SPID.',
   alternates: { canonical: 'https://www.gmt400.pl/vin' },
 }, { path: '/vin', type: 'website' });
 

@@ -11,6 +11,7 @@ const description = 'Dekoder kodów RPO, wyszukiwarka kodów błędów OBD, kalk
 const url = 'https://www.gmt400.pl/narzedzia';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonLinkLabel, amazonRel } from '../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title,
@@ -19,12 +20,6 @@ export const metadata: Metadata = buildMetadata({
   openGraph: { type: 'website', locale: 'pl_PL', siteName: 'GMT400', title, description, url },
   twitter: { card: 'summary', title, description },
 }, { path: '/narzedzia', type: 'website' });
-
-const AFFILIATE_TAG = 'gmt400pl-20';
-
-function amazonSearch(query: string) {
-  return `https://www.amazon.de/s?k=${encodeURIComponent(query)}&tag=${AFFILIATE_TAG}`;
-}
 
 const TOOLS = [
  { href: '/narzedzia/rpo', title: 'Kody RPO', tag: 'Wyposażenie pojazdu', description: 'Odczytaj kody z tabliczki i sprawdź ich znaczenie po polsku. Możesz wpisać kilka kodów naraz.', example: 'Na przykład: G80, Z71, GU6', icon: 'M9 5H6a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8M8 16h6' },
@@ -115,12 +110,12 @@ export default function ToolsPage() {
  {DIAGNOSTIC_TOOLS.map(item => (
  <div key={item.title} style={{ padding: 12, border: '1px solid rgba(255,255,255,.16)', borderRadius: 8, background: '#10243e' }}>
  <a
- href={amazonSearch(item.search)}
+ href={amazonSearchHref(item.search)}
  target="_blank"
- rel="noopener noreferrer sponsored"
+ rel={amazonRel('de')}
  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, minHeight: 44, color: '#f59e0b', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
  >
- {item.title} <span style={{ fontSize: 12, opacity: 0.6 }}>↗</span>
+ {item.title} <span style={{ fontSize: 12, fontWeight: 400, opacity: 0.7 }}>{amazonLinkLabel({ search: item.search })}</span> <span style={{ fontSize: 12, opacity: 0.6 }}>↗</span>
  </a>
  <p style={{ margin: '6px 0 0', color: '#c7ccd3', fontSize: 13, lineHeight: 1.5 }}>{item.desc}</p>
  </div>
@@ -141,8 +136,8 @@ export default function ToolsPage() {
  <section className="premium-paper" style={{ margin:'18px 0 0', padding:'18px 20px', borderRadius:12 }} aria-label="Ważne informacje">
  <p style={{ margin:'0 0 12px', fontSize:14, color:'#c7d5e8' }} data-tools-data-links>Dane z dokumentów GM:</p>
  <p style={{ display:'flex', flexWrap:'wrap', gap:8, margin:'0 0 16px' }}>
- <Link href="/pojemnosci" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:999, fontSize:14, fontWeight:650, textDecoration:'none' }}>Pojemności i płyny</Link>
- <Link href="/momenty-dokrecania" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:999, fontSize:14, fontWeight:650, textDecoration:'none' }}>Momenty dokręcania</Link>
+ <Link href="/pojemnosci" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:8, fontSize:14, fontWeight:650, textDecoration:'none' }}>Pojemności i płyny</Link>
+ <Link href="/momenty-dokrecania" className="paper-link" style={{ display:'inline-flex', alignItems:'center', minHeight:44, padding:'8px 16px', borderRadius:8, fontSize:14, fontWeight:650, textDecoration:'none' }}>Momenty dokręcania</Link>
  </p>
  <h2 style={{ margin:'0 0 6px', fontSize:15, fontWeight:700 }}>Informacje pomocnicze, nie instrukcja naprawy</h2>
  <p style={{ margin:0, fontSize:13, lineHeight:1.65, color:'#c7d5e8' }}>Przed zakupem części lub serwisem potwierdź dane dla konkretnego auta, rocznika i zamontowanych podzespołów. Brak wyniku nie oznacza braku usterki ani niezgodności części.</p>

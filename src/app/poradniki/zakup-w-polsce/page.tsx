@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   ZAKUP_GRAPHICS,
@@ -24,7 +25,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: "Zakup GMT400 w Polsce — budżet, oględziny, PCC, rejestracja, akcyza",
-  description: "Drzewko decyzyjne zakupu GMT400 w Polsce: auto zarejestrowane w kraju, sprowadzenie z UE i import z USA, budżet całkowity, Historia Pojazdu, oględziny korozji i mechaniki, umowa oraz formalności ogólnie — PCC-3 w 14 dni, rejestracja w 30 dni, OC i akcyza 18,6%.",
+  description: 'Zakup GMT400 w Polsce: auto zarejestrowane, sprowadzenie z UE/USA, budżet, Historia Pojazdu, oględziny korozji/mechaniki, PCC-3, akcyza 18,6%.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/zakup-w-polsce' },
   openGraph: {
     type: 'website',
@@ -153,7 +154,7 @@ export default function ZakupGuidePage() {
 
       <section aria-labelledby="czesci-zakup-w-polsce" className="mt-10">
         <h2 id="czesci-zakup-w-polsce" className="text-2xl font-semibold">Sprzęt na oględziny — nazwy klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij nazwę, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Konkretnych produktów (ASIN) i cen nie pokazujemy, bo nie zweryfikowaliśmy ich w tej sesji.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij nazwę, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Konkretnych produktów (ASIN) i cen nie pokazujemy, bo nie zweryfikowaliśmy ich w tej sesji.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="zakup-w-polsce-parts-all">
             {ZAKUP_PARTS.map(part => (
@@ -161,10 +162,10 @@ export default function ZakupGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -182,11 +183,11 @@ export default function ZakupGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

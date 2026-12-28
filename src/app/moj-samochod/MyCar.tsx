@@ -26,8 +26,8 @@ const PLATFORM_LABEL: Record<VehiclePlatform, string> = { 'C/K': 'C/K (pickup)',
 const TRANSMISSION_BY_RPO: Record<string, string> = { M30: '4L60E', MT1: '4L80E' };
 const RPO_BY_TRANSMISSION: Record<string, string> = { '4L60E': 'M30', '4L80E': 'MT1' };
 const field = 'mt-1 block min-h-11 w-full min-w-0 rounded-xl border border-white/15 bg-neutral-950 px-3 text-base text-white focus:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
-const btn = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
-const chip = 'inline-flex max-w-full items-center rounded-full border px-3 py-1 text-xs';
+const btn = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:border-silver-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
+const chip = 'inline-flex max-w-full items-center rounded-lg border px-3 py-1 text-xs';
 const CHECK = 'sprawdź w swoim aucie / manualu';
 
 const yearNum = (profile: VehicleProfile | null) => (profile?.year ? Number(profile.year) : null);
@@ -280,8 +280,8 @@ export default function MyCar() {
             <h2 className="text-xl font-semibold">Dodaj swoje auto</h2>
             <p className="mt-1 text-neutral-300">Nie masz jeszcze zapisanego auta. Wystarczy model i rocznik – VIN jest opcjonalny. Uzupełnij formularz poniżej, a materiały dopasujemy do Twojego auta.</p>
             <p className="mt-3 flex flex-wrap gap-2">
-              <Link href="/modele" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Przeglądaj modele</Link>
-              <Link href="/schematy" className="paper-link inline-flex min-h-11 items-center rounded-full px-4 py-2 font-medium">Zobacz schematy</Link>
+              <Link href="/modele" className="paper-link inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-medium">Przeglądaj modele</Link>
+              <Link href="/schematy" className="paper-link inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-medium">Zobacz schematy</Link>
             </p>
           </div>
         )}
@@ -403,7 +403,7 @@ function CarView({ profile, notice, storageNote, onEdit, confirmForget, setConfi
       </section>
       {garage}
       <nav aria-label="Sekcje dla Twojego auta" className="mt-4">
-        <ul className="flex flex-wrap gap-2">{nav.map(([id, label]) => <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-neutral-950 px-4 py-2 text-sm text-neutral-200 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{label}</a></li>)}</ul>
+        <ul className="flex flex-wrap gap-2">{nav.map(([id, label]) => <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-lg border border-white/15 bg-neutral-950 px-4 py-2 text-sm text-neutral-200 hover:border-silver-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">{label}</a></li>)}</ul>
       </nav>
 
       <Section id="bezpieczniki" title={`Bezpieczniki — ${year}`}>
@@ -441,7 +441,7 @@ function CarView({ profile, notice, storageNote, onEdit, confirmForget, setConfi
 
       <Section id="porady" title="Porady ilustrowane" lead="Z Owner’s Manual 1999 Suburban/Tahoe.">
         <Rows rows={tips} testId="my-car-tip" empty="Te porady dotyczą Tahoe/Suburban 1999 – dla Twojego auta brak pasujących." emptyHref="/porady-wlasciciela" emptyLabel="Zobacz porady właściciela" />
-        <Link href="/porady-wlasciciela" className="mt-3 flex min-h-11 items-center justify-center rounded-full border border-silver-600/50 px-4 py-2 text-center text-sm font-semibold text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400" data-testid="my-car-owner-tips">Wszystkie porady właściciela (z filtrem wg Twojego auta) →</Link>
+        <Link href="/porady-wlasciciela" className="mt-3 flex min-h-11 items-center justify-center rounded-lg border border-silver-600/50 px-4 py-2 text-center text-sm font-semibold text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400" data-testid="my-car-owner-tips">Wszystkie porady właściciela (z filtrem wg Twojego auta) →</Link>
         <p className="mt-2 text-sm text-neutral-300"><a href={ILLUSTRATED_TIPS_MANUAL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-silver-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">Instrukcja (PDF, GM)</a></p>
       </Section>
 

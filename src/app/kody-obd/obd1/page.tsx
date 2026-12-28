@@ -23,7 +23,7 @@ export default function Obd1Page() {
  <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-zinc-400"><span className="font-semibold text-zinc-200">Schemat poglądowy (ilustracja techniczna, nie zdjęcie).</span> Złącze ALDL 12-pin ze zworką A–B, sterownik ECM i kontrolka Service Engine Soon, która miga kody.</figcaption>
  </figure>
  <nav aria-label="Listy kodów" className="mt-4 flex flex-wrap gap-2 text-sm">
- {OBD1_GROUPS.map(group => <a key={group.id} href={`#${group.id}`} className="rounded-full border border-zinc-700 px-3 py-1 text-silver-300 hover:border-zinc-500">{group.title.split(' — ')[0]}</a>)}
+ {OBD1_GROUPS.map(group => <a key={group.id} href={`#${group.id}`} className="rounded-lg border border-zinc-700 px-3 py-1 text-silver-300 hover:border-zinc-500">{group.title.split(' — ')[0]}</a>)}
  </nav>
  <section className="mt-6 rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
  <h2 className="text-xl font-semibold text-silver-300">Jak odczytać kody</h2>

@@ -29,12 +29,12 @@ describe('przewodnik Zbiornik i pompa paliwa — drzewko decyzyjne', () => {
 
   it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez ASIN i cen', () => {
     for (const part of ZBIORNIK_POMPA_PARTS) {
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(partHref(part)).toContain('amazon.de/s?k=');
     }
     for (const tool of ZBIORNIK_POMPA_TOOLS) {
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     const text = JSON.stringify(ZBIORNIK_POMPA_NODES) + JSON.stringify(ZBIORNIK_POMPA_PARTS);
     expect(text).not.toMatch(/\d+\s*zł/);

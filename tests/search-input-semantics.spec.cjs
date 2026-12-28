@@ -40,22 +40,22 @@ test('submits with the keyboard and announces status politely', async ({ page })
   await expect(status).toHaveAttribute('role', 'status');
   await expect(status).toHaveAttribute('aria-live', 'polite');
   await expect(status).toContainText('Materiały Notion załadowane.');
-  await expect(status).toContainText('Wyświetlanie 3 wyników dla: wspolna');
+  await expect(status).toContainText('Wyświetlanie 3 wyniki dla: wspolna');
 });
 test('removes duplicate materials with the same id', async ({ page }) => {
   await open(page, 'wspolna');
-  await expect(page.getByTestId('search-status')).toContainText('Wyświetlanie 3 wyników');
+  await expect(page.getByTestId('search-status')).toContainText('Wyświetlanie 3 wyniki');
   await expect(link(page, 'Materiał z duplikatem')).toHaveCount(1);
   await expect(link(page, 'Wpis odrębny A')).toBeVisible();
   await expect(link(page, 'Wpis odrębny B')).toBeVisible();
 });
 test('keeps distinct materials apart when filtering', async ({ page }) => {
   await open(page, 'testowa alfa');
-  await expect(page.getByTestId('search-status')).toContainText('Wyświetlanie 1 wyników');
+  await expect(page.getByTestId('search-status')).toContainText('Wyświetlanie 1 wynik');
   await expect(link(page, 'Wpis odrębny A')).toBeVisible();
   await expect(link(page, 'Wpis odrębny B')).toHaveCount(0);
   await open(page, 'testowa beta');
-  await expect(page.getByTestId('search-status')).toContainText('Wyświetlanie 1 wyników');
+  await expect(page.getByTestId('search-status')).toContainText('Wyświetlanie 1 wynik');
   await expect(link(page, 'Wpis odrębny B')).toBeVisible();
   await expect(link(page, 'Wpis odrębny A')).toHaveCount(0);
 });

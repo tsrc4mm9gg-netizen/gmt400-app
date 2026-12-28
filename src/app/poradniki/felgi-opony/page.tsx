@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   FELGI_GRAPHICS,
@@ -24,7 +25,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Felgi i opony GMT400 — rozmiar fabryczny, ET, 285 bez lifta, momenty',
-  description: 'Drzewko decyzyjne felg i opon GMT400: rozmiar fabryczny ze SPID i naklejki drzwi, rozstaw 6×139,7, M14×1,5, ET i backspacing, dobór opony AT/MT/zimowej, największa opona bez lifta, klucze skrętne, skutki większych kół, moment nakrętek 170 N·m, ciśnienia, rotacja i zapas. Wartości z manuala GM 1999 tom 1.',
+  description: 'Felgi i opony GMT400: rozmiar ze SPID, rozstaw 6×139,7, M14×1,5, ET/backspacing, opona AT/MT/zimowa, największa bez lifta, moment 170 N·m, rotacja, zapas.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/felgi-opony' },
   openGraph: {
     type: 'website',
@@ -152,7 +153,7 @@ export default function FelgiGuidePage() {
 
       <section aria-labelledby="czesci-felgi-opony" className="mt-10">
         <h2 id="czesci-felgi-opony" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
-        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) — nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery Dorman pochodzą z planu poradnika i wymagają porównania z częścią z auta.</p>
+        <p className="mt-1 max-w-prose text-sm text-neutral-300">Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) — gdy tag jest aktywny, nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich zweryfikować w tej sesji; numery Dorman pochodzą z planu poradnika i wymagają porównania z częścią z auta.</p>
         <div className="mt-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-neutral-900 to-neutral-950 px-4 py-3">
           <ul className="space-y-2.5" data-testid="felgi-opony-parts-all">
             {FELGI_PARTS.map(part => (
@@ -160,10 +161,10 @@ export default function FelgiGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name} — {part.fitment}
@@ -181,11 +182,11 @@ export default function FelgiGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

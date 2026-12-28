@@ -12,7 +12,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * lamp narożnych, front clip Escalade/Denali, wymiana deski 95+),
  * źródła PL o tabliczce znamionowej/VIN otwarte w sesji (informacje
  * ogólne, nie porada prawna). Części: wyłącznie wyszukiwanie Amazon
- * z tagiem gmt400pl-20, bez ASIN i bez cen. Niepewności oznaczone wprost.
+ * przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono), bez ASIN i bez cen. Niepewności oznaczone wprost.
  */
 
 export const KONWERSJE_GRAPHICS: Record<string, GuideGraphic> = {

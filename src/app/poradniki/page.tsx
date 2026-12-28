@@ -12,7 +12,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: `Przewodniki GMT400 — ${DECISION_GUIDES.length} drzewek decyzyjnych: skrzynia, zapłon, hamulce, chłodzenie | Tahoe, Suburban`,
-  description: 'Wszystkie przewodniki decyzyjne GMT400 w jednym miejscu: od objawu, przez pomiary z manuali GM, do rozwiązania. Skrzynia 4L60-E, zapłon Vortec, paliwo CSFI, hamulce i ABS, napęd 4x4, LS swap i więcej — plus wpisy z bazy wiedzy.',
+  description: 'Przewodniki GMT400: od objawu, przez pomiary z manuali GM, do rozwiązania. Skrzynia 4L60-E, zapłon Vortec, paliwo CSFI, hamulce ABS, napęd 4x4, LS swap.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki' },
   openGraph: {
     type: 'website',

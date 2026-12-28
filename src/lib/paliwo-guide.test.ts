@@ -33,13 +33,13 @@ describe('przewodnik Paliwo CSFI — drzewko decyzyjne', () => {
   it('linki afiliacyjne: ASIN = konkretny produkt, reszta wyszukiwanie, zawsze tag', () => {
     for (const part of PALIWO_PARTS) {
       const href = partHref(part);
-      expect(href).toContain('tag=gmt400pl-20');
-      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}?tag=gmt400pl-20`);
+      expect(href).not.toContain('tag=');
+      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}`);
       else expect(href).toContain('amazon.de/s?k=');
     }
     for (const tool of PALIWO_TOOLS) {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     // Konkretne produkty zweryfikowane w indeksie: filtr, regulator, MFI V8/V6, moduł i pompa.
     expect(PALIWO_PARTS.filter(p => p.asin).map(p => p.id).sort()).toEqual(

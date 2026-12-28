@@ -244,7 +244,7 @@ export default function CzyTaCzescPasujePage() {
             </svg>
             Wszystkie narzędzia
           </Link>
-          <span className="text-xs px-2.5 py-1 rounded-full bg-amber-950/50 border border-amber-500/30 text-amber-300 font-mono">
+          <span className="text-xs px-2.5 py-1 rounded-lg bg-amber-950/50 border border-amber-500/30 text-amber-300 font-mono">
             Zamienność części GMT400
           </span>
         </div>
@@ -253,7 +253,7 @@ export default function CzyTaCzescPasujePage() {
       <main className="max-w-6xl mx-auto px-4 py-8">
         {/* Nagłówek narzędzia */}
         <header className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-3">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             Kreator tabel zamienności
           </div>
@@ -325,7 +325,7 @@ export default function CzyTaCzescPasujePage() {
                   key={scenario.ruleId}
                   type="button"
                   onClick={() => handleApplyScenario(scenario)}
-                  className={`inline-flex min-h-11 px-3 py-1.5 rounded-full border bg-neutral-900/90 text-xs font-medium transition cursor-pointer items-center gap-1.5 ${badgeColor}`}
+                  className={`inline-flex min-h-11 px-3 py-1.5 rounded-lg border bg-neutral-900/90 text-xs font-medium transition cursor-pointer items-center gap-1.5 ${badgeColor}`}
                 >
                   <span className="font-bold">[{badgeText}]</span>
                   <span>{scenario.label}</span>
@@ -554,7 +554,7 @@ export default function CzyTaCzescPasujePage() {
               <div className="flex items-center gap-2">
                 <span className="text-xs text-neutral-400">Status źródła:</span>
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-semibold border ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold border ${
                     computedResult.sourceStatus === 'Potwierdzone (2+ źródła)'
                       ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300'
                       : computedResult.sourceStatus === 'Opinia (forum)'
@@ -648,7 +648,7 @@ export default function CzyTaCzescPasujePage() {
               </div>
               <Link
                 href={computedResult.sourceHref}
-                className="inline-flex min-h-11 items-center gap-1.5 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-semibold transition"
+                className="inline-flex min-h-11 items-center gap-1.5 px-4 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-semibold transition"
               >
                 Otwórz wpis źródłowy ↗
               </Link>
@@ -671,7 +671,7 @@ export default function CzyTaCzescPasujePage() {
             <button
               type="button"
               onClick={() => setShowCatalog(!showCatalog)}
-              className="inline-flex min-h-11 items-center px-4 py-1.5 rounded-full border border-white/20 bg-neutral-900 text-xs text-neutral-300 hover:text-white transition cursor-pointer"
+              className="inline-flex min-h-11 items-center px-4 py-1.5 rounded-lg border border-white/20 bg-neutral-900 text-xs text-neutral-300 hover:text-white transition cursor-pointer"
             >
               {showCatalog ? 'Zwiń tabelę' : 'Rozwiń tabelę'}
             </button>
@@ -825,7 +825,7 @@ export default function CzyTaCzescPasujePage() {
                             setEvaluated(true);
                             window.scrollTo({ top: 150, behavior: 'smooth' });
                           }}
-                          className="inline-flex min-h-11 items-center px-3.5 py-1 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs transition cursor-pointer"
+                          className="inline-flex min-h-11 items-center px-3.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs transition cursor-pointer"
                         >
                           Sprawdź w kreatorze ↑
                         </button>

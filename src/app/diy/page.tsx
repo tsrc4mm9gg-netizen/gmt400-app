@@ -12,6 +12,7 @@ import { DECISION_GUIDES, guideHref } from '../../lib/guide-index';
 import { diyShortcutBySlug } from '../../lib/diy-shortcuts';
 
 import { buildMetadata } from '@/lib/seo';
+import { amazonSearchHref, amazonLinkLabel, amazonRel } from '../../lib/affiliate';
 
 export const metadata: Metadata = buildMetadata({
   title: 'DIY GMT400 — naprawy Tahoe, Suburban, Silverado krok po kroku',
@@ -29,12 +30,6 @@ export const metadata: Metadata = buildMetadata({
 
 export const dynamic = 'force-static';
 export const revalidate = false;
-
-const AFFILIATE_TAG = 'gmt400pl-20';
-
-function amazonSearch(query: string) {
-  return `https://www.amazon.de/s?k=${encodeURIComponent(query)}&tag=${AFFILIATE_TAG}`;
-}
 
 const FEATURED_GUIDES = [
   { href: '/diy/kodowanie-pilota', title: 'Kodowanie pilota centralnego zamka', desc: 'Jak zaprogramować pilot do GMT400 — procedura z gniazdem OBD2' },
@@ -176,12 +171,12 @@ export default async function Page() {
                 {cat.items.map((item, i) => (
                   <li key={i}>
                     <a
-                      href={amazonSearch(item.search)}
+                      href={amazonSearchHref(item.search)}
                       target="_blank"
-                      rel="noopener noreferrer sponsored"
+                      rel={amazonRel('de')}
                       className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 hover:underline"
                     >
-                      {item.name} <span className="text-xs opacity-50">↗</span>
+                      {item.name} <span className="text-xs font-normal opacity-70">{amazonLinkLabel({ search: item.search })}</span> <span className="text-xs opacity-50">↗</span>
                     </a>
                   </li>
                 ))}

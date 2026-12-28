@@ -30,7 +30,7 @@ export default function Diagnostics() {
         </div>
         <button type="submit" disabled={loading} className="rounded-lg bg-silver-600 px-4 py-2 font-medium text-neutral-950 hover:bg-silver-500 disabled:opacity-50">{loading ? 'Szukam…' : 'Sprawdź kod'}</button>
       </form>
-      <div className="mt-3 flex flex-wrap gap-2">{EXAMPLES.map(example => <button key={example} type="button" onClick={() => setQuery(example)} className="inline-flex min-h-11 items-center rounded-full bg-white/5 px-4 py-1 text-xs text-neutral-300 hover:bg-white/10">{example}</button>)}</div>
+      <div className="mt-3 flex flex-wrap gap-2">{EXAMPLES.map(example => <button key={example} type="button" onClick={() => setQuery(example)} className="inline-flex min-h-11 items-center rounded-lg bg-white/5 px-4 py-1 text-xs text-neutral-300 hover:bg-white/10">{example}</button>)}</div>
       {error && <p className="mt-3 rounded bg-danger-950/60 p-3 text-sm text-danger-300">{error}</p>}
       {searched && !loading && results.length === 0 && !error && <p className="mt-3 rounded bg-white/5 p-3 text-sm text-neutral-300">Nie znaleziono kodu. Sprawdź pisownię albo wyszukaj objaw, np. „misfire”.</p>}
     </section>

@@ -8,7 +8,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * przewodnik /poradniki/rozruch-ladowanie — tu tylko ich obwody i masy.
  * Fakty: źródła otwarte w sesji budowy 25.12.2026 (patrz sources węzłów
  * i sekcja Źródła na stronie). Forum streszczone własnymi słowami.
- * Części: wyłącznie wyszukiwanie Amazon z tagiem gmt400pl-20,
+ * Części: wyłącznie wyszukiwanie Amazon przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono),
  * bez ASIN i bez cen (nie zweryfikowano konkretnych produktów).
  */
 

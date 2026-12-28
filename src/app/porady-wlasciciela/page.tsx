@@ -11,7 +11,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Porady właściciela GMT400 — z instrukcji GM 1988–1999',
-  description: 'Praktyczne porady dla właściciela Chevrolet/GMC C/K, Tahoe, Yukon i Suburban 1988–1999: 4×4, przyczepa, opony, łańcuchy, pilot, PassLock, bezpieczniki, kody ALDL i test kompresji — każda ze stroną instrukcji GM.',
+  description: 'Porady: Chevrolet/GMC C/K, Tahoe, Yukon, Suburban 1988–1999 — 4×4, przyczepa, opony, pilot, PassLock, bezpieczniki, kody ALDL, test kompresji.',
   alternates: { canonical: 'https://www.gmt400.pl/porady-wlasciciela' },
 }, { path: '/porady-wlasciciela', type: 'website' });
 

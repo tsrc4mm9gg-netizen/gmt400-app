@@ -1,4 +1,9 @@
 import Image from 'next/image';
+import {
+  amazonHrefFromUrl,
+  amazonLinkLabelFromUrl,
+  amazonRel,
+} from '../lib/affiliate';
 
 type ArticleImage = {
   src: string;
@@ -50,13 +55,17 @@ export default function ArticleExtras({
       {hasProducts && (
         <>
           <p>
-            Poniższe odnośniki są linkami afiliacyjnymi. Jeśli dokonasz
-            zakupu, możemy otrzymać prowizję.
+            Poniższe odnośniki prowadzą do Amazon; tag afiliacyjny jest
+            dokładany tylko dla rynku, dla którego został ustawiony. Jeśli
+            link ma tag i dokonasz zakupu, możemy otrzymać prowizję.
           </p>
           <ul>
             {affiliateProducts.map((product) => (
               <li key={product.url}>
-                <a href={product.url}>{product.name}</a>
+                <a href={amazonHrefFromUrl(product.url)} target="_blank" rel={amazonRel(amazonHrefFromUrl(product.url))}>
+                  {product.name}{' '}
+                  <span className="text-xs opacity-70">{amazonLinkLabelFromUrl(product.url)}</span>
+                </a>
                 <span> — {product.compatibilityNote}</span>
               </li>
             ))}

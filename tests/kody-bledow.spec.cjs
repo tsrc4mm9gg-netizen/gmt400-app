@@ -46,7 +46,7 @@ test('Mode $06: progi monitorów, typ DTC i lista kodów dokumentu GM', async ({
   await expect(page.getByTestId('mode06-table')).toContainText('P0171');
   await expect(page.getByTestId('mode06-table')).toContainText('1,20');
   await expect(page.getByTestId('mode06-source')).toContainText('99t57R_LD_tE.doc');
-  expect(await noHScroll(page)).toBeLessThanOrEqual(1);
+  expect(await noHScroll(page), 'mode-06: document overflow = 0').toBe(0);
 });
 
 test('karta P0171: polski tytuł, linki ?krok= do przewodników i próg Mode $06', async ({ page }) => {

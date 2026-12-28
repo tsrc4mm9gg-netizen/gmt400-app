@@ -27,7 +27,7 @@ function parseKm(value: string): number | null {
   return validKm(number) ? number : null;
 }
 const field = 'min-h-11 w-full min-w-0 rounded-xl border border-white/30 bg-neutral-950 px-3 py-2 text-base text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400';
-const button = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/30 px-4 py-2 text-sm font-medium text-white hover:border-silver-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 disabled:opacity-50';
+const button = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/30 px-4 py-2 text-sm font-medium text-white hover:border-silver-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 disabled:opacity-50';
 
 export default function MaintenanceReminders() {
   const id = useId();

@@ -10,7 +10,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Katalog części GMT400 — filtry, płyny, hamulce, narzędzia i diagnostyka',
-  description: 'Jeden katalog części GMT400 (dawniej Eksploatacja i Polecane): filtry, płyny, zapłon, chłodzenie, hamulce, zawieszenie, oświetlenie, diagnostyka i narzędzia. Linki do produktów lub wyszukiwania po numerze części.',
+  description: 'Katalog części GMT400: filtry, płyny, zapłon, chłodzenie, hamulce, zawieszenie, oświetlenie, diagnostyka, narzędzia. Linki do produktów, szukanie po numerze.',
   alternates: { canonical: 'https://www.gmt400.pl/katalog-czesci' },
   openGraph: {
     type: 'website',
@@ -57,16 +57,16 @@ export default function KatalogCzesciPage() {
         <p className="mt-2 text-sm leading-6 text-neutral-300">
           {CATALOG_PRODUCT_COUNT} produktów w {CATALOG_CATEGORIES.length} kategoriach — dawne strony
           „Eksploatacja” i „Polecane” połączone w jedno miejsce, bez duplikatów. Linki prowadzą do
-          produktów lub wyszukiwania po numerze części na Amazon.de i mogą być afiliacyjne — nie płacisz więcej.
+          produktów lub wyszukiwania po numerze części na Amazon.de i mogą być afiliacyjne — gdy tag jest aktywny, nie płacisz więcej.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/narzedzia/czesci" className="inline-flex min-h-11 items-center rounded-full bg-amber-600 px-4 text-sm font-semibold text-white transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+          <Link href="/narzedzia/czesci" className="inline-flex min-h-11 items-center rounded-lg bg-amber-600 px-4 text-sm font-semibold text-[#0B1120] transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
             Sprawdź pasowanie do swojego auta →
           </Link>
-          <Link href="/poradniki/zamiennosc" className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 text-sm font-medium text-silver-200 transition hover:border-silver-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+          <Link href="/poradniki/zamiennosc" className="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-4 text-sm font-medium text-silver-200 transition hover:border-silver-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
             Zamienność części — drzewko
           </Link>
-          <Link href="/poradniki/gdzie-kupic" className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 text-sm font-medium text-silver-200 transition hover:border-silver-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+          <Link href="/poradniki/gdzie-kupic" className="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-4 text-sm font-medium text-silver-200 transition hover:border-silver-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
             Gdzie kupić — drzewko
           </Link>
         </div>

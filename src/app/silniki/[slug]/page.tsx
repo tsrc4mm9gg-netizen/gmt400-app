@@ -30,12 +30,14 @@ export function generateStaticParams() {
 }
 
 import { buildMetadata } from '@/lib/seo';
+import { engineMetaDescription } from '../../../lib/meta-description';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const card = findEngineCard((await params).slug);
   if (!card) return { title: 'Nie znaleziono silnika', robots: { index: false, follow: false } };
   const title = `Silnik ${card.spec.name} (RPO ${card.spec.rpo}) GMT400 ${card.spec.years} — moc, modele, usterki, części`;
-  const description = `${card.verdict} Moc: ${card.spec.output}. Zasilanie: ${card.feed}. Modele, typowe usterki, płyny, zweryfikowane części i rozpoznanie po RPO/VIN.`;
+  // Meta 130–160 znaków z pól karty; werdykt na stronie zostaje bez zmian.
+  const description = engineMetaDescription(card);
   return buildMetadata({
     title,
     description,

@@ -8,6 +8,7 @@ import {
   catalogProductLink,
   searchCatalog,
 } from '../../lib/katalog-czesci';
+import { amazonLinkLabel, amazonRel } from '../../lib/affiliate';
 
 /**
  * Katalog części: wyszukiwarka + filtry kategorii nad połączonymi dawnymi
@@ -39,7 +40,7 @@ export default function KatalogCzesciClient() {
             type="button"
             onClick={() => setCategory('wszystkie')}
             aria-pressed={category === 'wszystkie'}
-            className={`inline-flex min-h-11 items-center rounded-full border px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ${category === 'wszystkie' ? 'border-amber-500 bg-amber-600 font-semibold text-white' : 'border-white/20 text-neutral-200 hover:border-silver-400'}`}
+            className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ${category === 'wszystkie' ? 'border-amber-500 bg-amber-600 font-semibold text-[#0B1120]' : 'border-white/20 text-neutral-200 hover:border-silver-400'}`}
           >
             Wszystkie · {CATALOG_PRODUCT_COUNT}
           </button>
@@ -49,7 +50,7 @@ export default function KatalogCzesciClient() {
               type="button"
               onClick={() => setCategory(cat.id)}
               aria-pressed={category === cat.id}
-              className={`inline-flex min-h-11 items-center rounded-full border px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ${category === cat.id ? 'border-amber-500 bg-amber-600 font-semibold text-white' : 'border-white/20 text-neutral-200 hover:border-silver-400'}`}
+              className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400 ${category === cat.id ? 'border-amber-500 bg-amber-600 font-semibold text-[#0B1120]' : 'border-white/20 text-neutral-200 hover:border-silver-400'}`}
             >
               {cat.name} · {cat.items.length}
             </button>
@@ -66,7 +67,7 @@ export default function KatalogCzesciClient() {
           <button
             type="button"
             onClick={() => { setQuery(''); setCategory('wszystkie'); }}
-            className="mt-3 inline-flex min-h-11 items-center rounded-full bg-amber-600 px-4 text-sm font-semibold text-white transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-amber-600 px-4 text-sm font-semibold text-[#0B1120] transition hover:bg-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
           >
             Pokaż wszystkie produkty
           </button>
@@ -83,10 +84,10 @@ export default function KatalogCzesciClient() {
                 <a
                   href={catalogProductLink(item)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 break-words font-medium text-amber-400 hover:text-amber-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500"
                 >
-                  {item.name} <span aria-hidden="true" className="text-xs opacity-50">↗</span>
+                  {item.name} <span className="text-xs font-normal opacity-70">{amazonLinkLabel(item)}</span> <span aria-hidden="true" className="text-xs opacity-50">↗</span>
                 </a>
                 <p className="mt-1 text-sm leading-6 text-neutral-300">{item.note}</p>
                 <div className="mt-2">
@@ -95,7 +96,6 @@ export default function KatalogCzesciClient() {
                     badges={[
                       { label: cat.name, tone: 'accent' },
                       ...(item.fitment ? [{ label: item.fitment }] : []),
-                      { label: item.asin ? 'Link do produktu' : 'Wyszukiwanie po numerze' },
                     ]}
                   />
                 </div>

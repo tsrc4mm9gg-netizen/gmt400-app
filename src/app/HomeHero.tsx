@@ -83,7 +83,7 @@ function HomeHowTo() {
             <span aria-hidden="true" className="text-3xl font-extrabold tracking-tight text-[#b96f04]">{i + 1}</span>
             <h3 className="mt-1 text-base font-bold" style={{ margin: '0.25rem 0 0' }}>{step.title}</h3>
             <p className="mt-1 flex-1 text-sm leading-snug text-neutral-300" style={{ margin: '0.25rem 0 0' }}>{step.text}</p>
-            <a href={step.href} className="paper-link mt-3 inline-flex min-h-11 items-center self-start rounded-full px-4 text-sm font-bold no-underline transition">
+            <a href={step.href} className="paper-link mt-3 inline-flex min-h-11 items-center self-start rounded-lg px-4 text-sm font-bold no-underline transition">
               {step.label} <span aria-hidden="true" className="ml-1">→</span>
             </a>
           </li>
@@ -106,14 +106,14 @@ export default function HomeHero({ obdCount, rpoCount, torqueCount }: { obdCount
         <div data-testid="active-filters" role="region" aria-label="Aktywne filtry" className="mb-3 rounded-lg border border-silver-600/30 bg-silver-950/30 px-3 py-2 text-sm text-neutral-300">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-neutral-400">Filtr:</span>
-            <span className="inline-flex min-h-9 items-center rounded-full bg-silver-600 px-3 font-semibold text-neutral-950">{body.name}</span>
+            <span className="inline-flex min-h-9 items-center rounded-lg bg-silver-600 px-3 font-semibold text-neutral-950">{body.name}</span>
             {(['year', 'engine', 'drivetrain'] as const).map(key => filters[key] && (
               <button
                 key={key}
                 type="button"
                 onClick={() => setSelection({ bodyId, filters: { ...filters, [key]: undefined } })}
                 aria-label={`Usuń filtr ${key === 'year' ? 'rocznik' : key === 'engine' ? 'silnik' : 'napęd'}: ${filters[key]}`}
-                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 text-white hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500"
+                className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-white/20 bg-white/5 px-3 text-white hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500"
               >
                 {key === 'drivetrain' ? filters[key]!.toUpperCase() : filters[key]} <span aria-hidden="true" className="text-silver-300">×</span>
               </button>
@@ -158,7 +158,7 @@ export default function HomeHero({ obdCount, rpoCount, torqueCount }: { obdCount
           href="https://www.buymeacoffee.com/gmt400"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center gap-2 rounded-full border border-amber-500/60 bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-amber-500 hover:border-amber-400"
+          className="mt-2 inline-flex items-center gap-2 rounded-lg border border-amber-500/60 bg-amber-600 px-4 py-2 text-sm font-semibold text-[#0B1120] transition hover:bg-amber-500 hover:border-amber-400"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1" /><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /><line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" /></svg>
           Postaw kawę

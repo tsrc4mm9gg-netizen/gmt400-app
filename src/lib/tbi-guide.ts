@@ -13,7 +13,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * oznaczamy jako opinie, a niepewności wprost jako NIEPEWNOŚĆ.
  * Kopie serwisowe osób trzecich to nie potwierdzenie producenta.
  * Bez wymyślonych ASIN i cen: linki afiliacyjne do wyszukiwania
- * Amazon po nazwie/numerze (tag gmt400pl-20).
+ * Amazon po nazwie/numerze (centralny helper affiliate).
  */
 
 export const TBI_GRAPHICS: Record<string, GuideGraphic> = {

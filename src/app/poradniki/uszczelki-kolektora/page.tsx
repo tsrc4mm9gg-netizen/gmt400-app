@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   USZCZELKI_GRAPHICS,
@@ -25,7 +26,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Uszczelki kolektora dolotowego Vortec — przewodnik krok po kroku',
   description:
-    'Drzewko decyzyjne uszczelek kolektora dolotowego Vortec 5.0 L30 / 5.7 L31 (1996–2000): ubytek płynu, wyciek w narożnikach kolektora, płyn w oleju, misfire, przegrzewanie. Test ciśnieniowy, block test, kompresja, DEX-COOL, momenty 3→12→15 N·m i kolejność 1–8 z manuala GM 1999.',
+    'Uszczelki kolektora dolotowego Vortec 5.0 L30 / 5.7 L31 (1996–2000): ubytek płynu, wyciek w narożnikach, płyn w oleju, misfire, DEX-COOL, momenty 3→12→15 N·m.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/uszczelki-kolektora' },
   openGraph: {
     type: 'website',
@@ -170,7 +171,7 @@ export default function UszczelkiGuidePage() {
       <section aria-labelledby="czesci-uszczelki" className="mt-10">
         <h2 id="czesci-uszczelki" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">
-          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) —
+          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) —
           nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich
           zweryfikować w tej sesji; numery części pochodzą z manuala GM i katalogu części na stronie.
         </p>
@@ -181,10 +182,10 @@ export default function UszczelkiGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -202,11 +203,11 @@ export default function UszczelkiGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

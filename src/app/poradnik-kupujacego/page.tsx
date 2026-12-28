@@ -7,7 +7,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Poradnik kupującego GMT400 — co sprawdzić przed zakupem Tahoe / Suburban / Silverado',
-  description: 'Lista kontrolna przed zakupem Chevrolet Tahoe, Suburban, Silverado lub GMC GMT400 (1988–2000). Rdza, rama, silnik, skrzynia 4L60-E, 4WD, VIN i dokumenty. Punkty z instrukcji GM.',
+  description: 'Checklista przed zakupem Chevrolet Tahoe, Suburban, Silverado lub GMC GMT400 1988–2000: rdza, rama, silnik, skrzynia 4L60-E, 4WD, VIN, dokumenty, punkty GM.',
   alternates: { canonical: 'https://www.gmt400.pl/poradnik-kupujacego' },
   openGraph: {
     type: 'website',

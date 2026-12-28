@@ -7,6 +7,7 @@ import FAQ from '../../ui/FAQ';
 import GuideGraphic from '../../ui/GuideGraphic';
 import GuideTree from '../../ui/GuideTree';
 import JsonLd from '../../ui/JsonLd';
+import { amazonLinkLabel, amazonRel } from '../../../lib/affiliate';
 import { partHref, toolHref } from '../../../lib/guide-tree';
 import {
   CHLODZENIE_GRAPHICS,
@@ -25,7 +26,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Chłodzenie i przegrzewanie GMT400 — termostat, pompa, sprzęgło, DEX-COOL',
   description:
-    'Drzewko decyzyjne chłodzenia GMT400 Vortec 5.0 L30 / 5.7 L31 / 7.4 L29 (1996–2000): przegrzewanie w korku i na autostradzie, brak ogrzewania, termostat 87–97 °C, pompa wody, sprzęgło wentylatora, chłodnica, korek 103 kPa, odpowietrzanie i DEX-COOL. Wartości z manuala GM 1999 tom 2.',
+    'Chłodzenie GMT400 Vortec 5.0 L30 / 5.7 L31 / 7.4 L29 (1996–2000): przegrzewanie, brak ogrzewania, termostat 87–97 °C, pompa wody, sprzęgło, korek 103 kPa.',
   alternates: { canonical: 'https://www.gmt400.pl/poradniki/chlodzenie' },
   openGraph: {
     type: 'website',
@@ -176,7 +177,7 @@ export default function ChlodzenieGuidePage() {
       <section aria-labelledby="czesci-chlodzenie" className="mt-10">
         <h2 id="czesci-chlodzenie" className="text-2xl font-semibold">Części i narzędzia — numery klikalne</h2>
         <p className="mt-1 max-w-prose text-sm text-neutral-300">
-          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki afiliacyjne (tag gmt400pl-20) —
+          Kliknij numer części, aby otworzyć wyszukiwanie na Amazonie. Linki do Amazon.de (tag afiliacyjny tylko po ustawieniu go dla rynku DE) —
           nie płacisz więcej. Cen i konkretnych produktów (ASIN) nie pokazujemy, bo nie udało się ich
           zweryfikować w tej sesji; numery termostatu, pompy i korka pochodzą z katalogu części strony, pozostałe dobieraj po VIN.
         </p>
@@ -187,10 +188,10 @@ export default function ChlodzenieGuidePage() {
                 <a
                   href={partHref(part)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {part.number} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {part.number} <span className="font-normal opacity-70">{amazonLinkLabel(part)}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
                 <span>
                   {part.name}{part.gmNumber ? ` (GM ${part.gmNumber})` : ''} — {part.fitment}
@@ -208,11 +209,11 @@ export default function ChlodzenieGuidePage() {
                 <a
                   href={toolHref(tool)}
                   target="_blank"
-                  rel="noopener noreferrer sponsored"
+                  rel={amazonRel('de')}
                   title={tool.note}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-600/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  {tool.name} <span aria-hidden="true" className="opacity-60">↗</span>
+                  {tool.name} <span className="font-normal opacity-70">{amazonLinkLabel({ search: tool.search })}</span> <span aria-hidden="true" className="opacity-60">↗</span>
                 </a>
               </li>
             ))}

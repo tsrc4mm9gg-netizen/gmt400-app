@@ -8,7 +8,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * jako opinie właścicieli). Przyrosty podajemy jako przedziały
  * z oznaczeniem źródła i niepewności — bez obietnic „+30 KM”.
  * Bez wymyślonych ASIN i cen: linki afiliacyjne do wyszukiwania
- * Amazon po numerze części (tag gmt400pl-20). Koszty tylko jako
+ * Amazon po numerze części (centralny helper affiliate). Koszty tylko jako
  * składniki i rzędy wielkości, bo cen nie zweryfikowano w sesji.
  */
 

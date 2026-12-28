@@ -4,6 +4,8 @@
 //         'niezweryfikowane' — brak potwierdzenia (często katalogi przypisują numer innemu autu).
 // Zawsze: sprawdź w swoim aucie / manualu (VIN, RPO, rocznik).
 
+import { amazonProductHref } from './affiliate';
+
 export type PartStatus = 'potwierdzone' | 'poprawione' | 'niezweryfikowane';
 export type PartSource = { label: string; url: string };
 
@@ -21,7 +23,7 @@ export const PART_SOURCES = {
   TF289: { label: 'Katalog ACDelco (PartsHawk) — TF289', url: 'https://partshawk.com/acdelco-tf289-transmission-filter-kit.html' },
   T131113: { label: 'Katalog ACDelco (KBUSA) — 131-113', url: 'https://www.kbusaparts.nl/en/131-113' },
   WP252711: { label: 'Katalog ACDelco — 252-711 (GM 88926225)', url: 'https://newparts.com/acdelco-252-711-engine-water-pump' },
-  WP252611: { label: 'Amazon/ACDelco — 252-611 (Corvette LT1)', url: 'https://www.amazon.com/ACDelco-252-611-Professional-Water-Pump/dp/B000C9IJFM' },
+  WP252611: { label: 'Amazon/ACDelco — 252-611 (Corvette LT1)', url: amazonProductHref('B000C9IJFM', 'us') },
   WP252707: { label: 'Katalog ACDelco (PartsHawk) — 252-707 (Cadillac 4.6)', url: 'https://partshawk.com/acdelco-252-707-engine-water-pump.html' },
   TOS18663: { label: 'Fel-Pro TOS18663 — 4L60/4L60E (Winners Circle)', url: 'https://www.winnerscircle.com/products/feltos18663' },
   TOS18722: { label: 'Fel-Pro TOS18722 — zastosowania (4T80-E)', url: 'https://autofactsdb.com/part/fel-pro/tos18722/' },
@@ -54,7 +56,7 @@ export const PART_SOURCES = {
   IAT_DEALER: { label: 'Folsom Chevrolet (katalog GM) — 1996 K1500 5.0, czujniki', url: 'https://parts.folsomchevy.com/v-1996-chevrolet-k1500-pickup--wt--5-0l-v8-gas/engine--sensors' },
   BJ45D2279: { label: 'AutoFactsDB — ACDelco 45D2279 (sworzeń dolny, Dodge/Plymouth Neon)', url: 'https://autofactsdb.com/part/acdelco/45d2279/' },
   WC18E660: { label: 'Parts Mart — ACDelco 18E660 (GM 19109381)', url: 'https://www.partsmartaz.net/parts/acdelco-rear-passenger-side-brake-wheel-cylinder-18e660' },
-  CS45H0065: { label: 'Amazon — ACDelco 45H0065 (GM 88913378)', url: 'https://www.amazon.com/ACDelco-45H0065-Professional-Front-Spring/dp/B000C9RW96' },
+  CS45H0065: { label: 'Amazon — ACDelco 45H0065 (GM 88913378)', url: amazonProductHref('B000C9RW96', 'us') },
   MS98016T: { label: 'Fel-Pro — uszczelki kolektora (MS 98016 T = LS Gen III)', url: 'https://www.felpro.com/technical/tecblogs/gm-trucks-intake-manifold-gasket-issues.html' },
 } satisfies Record<string, PartSource>;
 
@@ -236,7 +238,6 @@ export const STATUS_LABEL: Record<PartStatus, string> = {
 
 // Rejestr kanoniczny numerów zakupowych i afiliacji — jedno źródło prawdy.
 export {
-  AFFILIATE_TAG,
   AFFILIATE_DISCLOSURE,
   CANONICAL_PARTS,
   SUPERSEDED_OR_WRONG,

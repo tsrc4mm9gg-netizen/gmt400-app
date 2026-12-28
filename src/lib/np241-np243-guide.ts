@@ -10,7 +10,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * 2,72:1, part-time bez dyferencjału międzyosiowego), diagnostyka enkodera
  * TCCM (DTC 2) oraz wątek forum gmt400.com streszczony własnymi słowami.
  * Ceny świadomie nie są pokazywane. ASIN-ów nie podano — linki afiliacyjne
- * prowadzą do wyszukiwania Amazon po nazwie/numerze (tag gmt400pl-20);
+ * prowadzą do wyszukiwania Amazon po nazwie/numerze (centralny helper affiliate);
  * części dobieraj po RPO NP2/NP1, tabliczce skrzynki i VIN.
  * Płyn 241/243 to Dexron III GM 12346143 — NIE AutoTrak II z 246.
  */

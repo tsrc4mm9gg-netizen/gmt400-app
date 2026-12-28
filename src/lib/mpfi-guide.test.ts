@@ -33,13 +33,13 @@ describe('przewodnik Konwersja CSFI→MPFI — drzewko decyzyjne', () => {
   it('linki afiliacyjne: ASIN = konkretny produkt, reszta wyszukiwanie, zawsze tag', () => {
     for (const part of MPFI_PARTS) {
       const href = partHref(part);
-      expect(href).toContain('tag=gmt400pl-20');
-      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}?tag=gmt400pl-20`);
+      expect(href).not.toContain('tag=');
+      if (part.asin) expect(href).toBe(`https://www.amazon.de/dp/${part.asin}`);
       else expect(href).toContain('amazon.de/s?k=');
     }
     for (const tool of MPFI_TOOLS) {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
     // ASIN tylko zweryfikowane (wcześniej zestawy ACDelco i filtr; 20.12.2026 FJ503 i MS90131).
     expect(MPFI_PARTS.filter(p => p.asin).map(p => p.id).sort()).toEqual(

@@ -7,7 +7,8 @@
 // Duplikaty z obu dawnych stron (np. PF52, TF289, EP381) mają jeden wpis
 // z polem `sources`. ASIN tylko zweryfikowany; reszta to wyszukiwanie po
 // numerze części — bez wymyślania ASIN i cen.
-import { AFFILIATE_TAG, CANONICAL_PARTS } from './parts-canonical';
+import { amazonHref } from './affiliate';
+import { CANONICAL_PARTS } from './parts-canonical';
 
 export type CatalogSource = 'eksploatacja' | 'polecane';
 
@@ -172,8 +173,7 @@ export const CATALOG_PRODUCT_COUNT = CATALOG_CATEGORIES.reduce((sum, cat) => sum
 
 /** Link produktu: ASIN tylko zweryfikowany wcześniej, inaczej wyszukiwanie po numerze. */
 export function catalogProductLink(item: CatalogProduct): string {
-  if (item.asin) return `https://www.amazon.de/dp/${item.asin}?tag=${AFFILIATE_TAG}`;
-  return `https://www.amazon.de/s?k=${encodeURIComponent(item.search || item.name)}&tag=${AFFILIATE_TAG}`;
+  return amazonHref({ asin: item.asin, search: item.search || item.name });
 }
 
 const normalize = (text: string) =>

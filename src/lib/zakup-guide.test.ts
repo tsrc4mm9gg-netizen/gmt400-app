@@ -13,11 +13,11 @@ describe('przewodnik zakupu GMT400 w Polsce — drzewko decyzyjne', () => {
   });
   it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez ASIN', () => {
     for (const part of ZAKUP_PARTS) {
-      expect(partHref(part)).toContain('tag=gmt400pl-20');
+      expect(partHref(part)).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(partHref(part)).toContain('amazon.de/s?k=');
     }
-    for (const tool of ZAKUP_TOOLS) expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+    for (const tool of ZAKUP_TOOLS) expect(toolHref(tool)).not.toContain('tag=');
   });
   it('formalności ogólnie ze źródłami i zastrzeżeniem', () => {
     const text = JSON.stringify(ZAKUP_NODES) + JSON.stringify(ZAKUP_VALUES);

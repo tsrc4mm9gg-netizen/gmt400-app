@@ -8,7 +8,7 @@ import type { GuideGraphic, GuideNode, GuidePart, GuideTool, GuideValue } from '
  * ręczny, warsztatowy, Tech 2/Tech2Win, PC) i pułapki marketingowe.
  * Fakty ze źródeł otwartych w sesji budowy 25.12.2026. Bez wymyślonych
  * ASIN i cen: linki afiliacyjne do wyszukiwania Amazon po nazwie
- * produktu (tag gmt400pl-20); pokrycie rocznika potwierdź u producenta.
+ * produktu (centralny helper affiliate); pokrycie rocznika potwierdź u producenta.
  */
 
 export const SKANER_GRAPHICS: Record<string, GuideGraphic> = {
@@ -208,7 +208,7 @@ export const SKANER_NODES: Record<string, GuideNode> = {
         "bullets": [
           "GMT400 obejmuje trzy światy diagnostyki: ALDL 12-pin (do 1994), przejściowy 1995 z gniazdem 16-pin i danymi ALDL oraz OBD-II od 1996 na protokole J1850 VPW / Class 2.",
           "Najczęstszy błąd zakupowy: dongle „z ABS i skrzynią” kupiony pod hasło SW-CAN, które GMT400 w ogóle nie dotyczy, albo czytnik kodów, gdy potrzebna jest funkcja dwukierunkowa.",
-          "Ten przewodnik prowadzi od rocznika i zadania do konkretnej klasy sprzętu. Ceny i ASIN celowo pomijamy — linki prowadzą do wyszukiwania Amazon z tagiem gmt400pl-20, a pokrycie potwierdź u producenta dla swojego rocznika."
+          "Ten przewodnik prowadzi od rocznika i zadania do konkretnej klasy sprzętu. Ceny i ASIN celowo pomijamy — linki prowadzą do wyszukiwania Amazon przez centralny helper affiliate (tag tylko dla rynku, dla którego go ustawiono), a pokrycie potwierdź u producenta dla swojego rocznika."
         ]
       }
     ],

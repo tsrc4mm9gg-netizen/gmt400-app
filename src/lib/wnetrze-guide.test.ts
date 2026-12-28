@@ -33,13 +33,13 @@ describe('przewodnik Wnętrze — drzewko decyzyjne', () => {
   it('linki afiliacyjne: wyszukiwanie Amazon z tagiem, bez niezweryfikowanych ASIN', () => {
     for (const part of WNETRZE_PARTS) {
       const href = partHref(part);
-      expect(href).toContain('tag=gmt400pl-20');
+      expect(href).not.toContain('tag=');
       expect(part.asin, part.id).toBeUndefined();
       expect(href).toContain('amazon.de/s?k=');
     }
     for (const tool of WNETRZE_TOOLS) {
       expect(toolHref(tool)).toContain('amazon.de/s?k=');
-      expect(toolHref(tool)).toContain('tag=gmt400pl-20');
+      expect(toolHref(tool)).not.toContain('tag=');
     }
   });
 

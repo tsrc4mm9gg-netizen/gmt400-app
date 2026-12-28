@@ -28,12 +28,14 @@ export function generateStaticParams() {
 }
 
 import { buildMetadata } from '@/lib/seo';
+import { gearboxMetaDescription } from '../../../lib/meta-description';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const card = findGearboxCard((await params).slug);
   if (!card) return { title: 'Nie znaleziono skrzyni', robots: { index: false, follow: false } };
   const title = `Skrzynia ${card.name} (RPO ${card.rpo}) GMT400 ${card.years} — przełożenia, płyn, diagnoza`;
-  const description = `${card.verdict} Przełożenia, płyn (${card.fluid}), rozpoznanie po RPO i misce, zweryfikowane części i diagnoza.`;
+  // Meta 130–160 znaków z pól karty; werdykt i pełny opis płynu na stronie bez zmian.
+  const description = gearboxMetaDescription(card);
   return buildMetadata({
     title,
     description,
