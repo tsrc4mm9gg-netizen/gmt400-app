@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Stare linki /?tab=... (dawniej searchParams w app/page.tsx — wymuszało dynamiczny render strony głównej).
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'vin' }], destination: '/vin', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'modele' }], destination: '/modele', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'diy' }], destination: '/diy', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'diy_content' }], destination: '/diy', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'diycontent' }], destination: '/diy', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'usterki' }], destination: '/usterki', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'kody' }], destination: '/kody-obd', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: 'schematy' }], destination: '/schematy', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'tab', value: '(?<tab>.+)' }], destination: '/baza?tab=:tab', permanent: false },
       { source: '/tips', destination: '/porady-wlasciciela', permanent: true },
       // Audyt pkt 4: Eksploatacja + Polecane połączone w katalog części — stare adresy żyją jako przekierowania.
       { source: '/eksploatacja', destination: '/katalog-czesci', permanent: true },
@@ -28,6 +38,26 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: '/:path*', headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        // Tylko raportowanie — nic nie blokuje; zbieramy naruszenia w konsoli przed ewentualnym wymuszeniem CSP.
+        { key: 'Content-Security-Policy-Report-Only', value: [
+          "default-src 'self'",
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.clarity.ms https://va.vercel-scripts.com",
+          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+          "font-src 'self' data: https://fonts.gstatic.com",
+          "img-src 'self' data: blob: https:",
+          "connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io https://www.google-analytics.com https://www.googletagmanager.com https://www.clarity.ms https://va.vercel-scripts.com",
+          "worker-src 'self' blob:",
+          "form-action 'self' https://buttondown.com",
+          "frame-ancestors 'self'",
+          "object-src 'none'",
+          "base-uri 'self'",
+        ].join('; ') },
+      ] },
       { source: '/sw.js', headers: [
         { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
         { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },

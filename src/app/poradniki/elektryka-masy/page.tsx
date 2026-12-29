@@ -46,7 +46,7 @@ const faqItems = [
 export default function ElektrykaGuidePage() {
   const nodeCount = Object.keys(ELEKTRYKA_NODES).length;
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'HowTo',
+    '@context': 'https://schema.org', '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Elektryka i masy GMT400',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/elektryka-masy',

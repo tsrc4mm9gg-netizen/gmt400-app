@@ -32,7 +32,7 @@ export default async function DiagGuidePage({ params }: { params: Promise<{ slug
   const others = DIAG_GUIDES.filter(x => x.slug !== g.slug);
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'TechArticle',
+    '@type': 'TechArticle', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     headline: g.title,
     description: g.summary,
     inLanguage: 'pl-PL',

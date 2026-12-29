@@ -61,7 +61,7 @@ export default function NapedGuidePage() {
   const nodeCount = Object.keys(NAPED_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Diagnostyka napędu 4x4 NVG 246 GMT400',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/naped-4x4',

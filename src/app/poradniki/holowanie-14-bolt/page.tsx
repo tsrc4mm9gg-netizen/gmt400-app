@@ -47,7 +47,7 @@ const faqItems = [
 export default function HolowanieGuidePage() {
   const nodeCount = Object.keys(HOLOWANIE_NODES).length;
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'HowTo',
+    '@context': 'https://schema.org', '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Holowanie i tylny most 14-bolt GMT400',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/holowanie-14-bolt',

@@ -60,7 +60,7 @@ export default function Swiatla4HiGuidePage() {
   const nodeCount = Object.keys(SWIATLA_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Światła 4-Hi GMT400: mijania razem z drogowymi',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/swiatla-4hi',

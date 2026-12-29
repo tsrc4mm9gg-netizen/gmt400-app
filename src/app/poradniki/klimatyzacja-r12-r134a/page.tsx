@@ -47,7 +47,7 @@ const faqItems = [
 export default function KlimatyzacjaR12GuidePage() {
   const nodeCount = Object.keys(KLIMA_R12_NODES).length;
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'HowTo',
+    '@context': 'https://schema.org', '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Klimatyzacja GMT400 retrofit R12→R134a',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/klimatyzacja-r12-r134a',
