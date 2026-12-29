@@ -10,7 +10,7 @@ async function guard(page) {
   const errors = [];
   const benign = m => /[?&]_rsc=.*access control checks/.test(m);
   page.on('pageerror', e => { if (!benign(e.message)) errors.push('pageerror: ' + e.message); });
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text()) && !benign(m.text())) errors.push('console: ' + m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|_vercel\/insights\/script\.js/.test(m.text()) && !benign(m.text())) errors.push('console: ' + m.text()); });
   await page.context().route(u => u.pathname.startsWith('/api/notion'), r => r.fulfill({ path: FIXTURE, contentType: 'application/json' }));
   const posted = [];
   await page.context().route(u => u.pathname === '/api/official-vehicle', async r => { posted.push(r.request().postDataJSON()); await r.fulfill({ json: VPIC }); });

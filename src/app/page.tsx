@@ -19,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
   alternates: { canonical: 'https://www.gmt400.pl/' },
 }, { path: '/', type: 'website' });
 
-// Stare linki /?tab=... obsługują przekierowania w next.config.ts — strona główna jest statyczna.
+// Stare linki /?tab=... obsługuje proxy.ts — strona główna jest statyczna.
 export const dynamic = 'force-static';
 
 export default function Page() {

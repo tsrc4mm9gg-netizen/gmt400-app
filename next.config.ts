@@ -16,16 +16,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Stare linki /?tab=... (dawniej searchParams w app/page.tsx — wymuszało dynamiczny render strony głównej).
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'vin' }], destination: '/vin', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'modele' }], destination: '/modele', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'diy' }], destination: '/diy', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'diy_content' }], destination: '/diy', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'diycontent' }], destination: '/diy', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'usterki' }], destination: '/usterki', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'kody' }], destination: '/kody-obd', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: 'schematy' }], destination: '/schematy', permanent: false },
-      { source: '/', has: [{ type: 'query', key: 'tab', value: '(?<tab>.+)' }], destination: '/baza?tab=:tab', permanent: false },
       { source: '/tips', destination: '/porady-wlasciciela', permanent: true },
       // Audyt pkt 4: Eksploatacja + Polecane połączone w katalog części — stare adresy żyją jako przekierowania.
       { source: '/eksploatacja', destination: '/katalog-czesci', permanent: true },

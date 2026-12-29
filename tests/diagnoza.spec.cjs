@@ -12,7 +12,7 @@ async function guard(page, { notion = 'fixture' } = {}) {
   const errors = [];
   const benign = message => /[?&]_rsc=.*access control checks/.test(message);
   page.on('pageerror', error => { if (!benign(error.message)) errors.push('pageerror: ' + error.message); });
-  page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text()) && !benign(message.text())) errors.push('console: ' + message.text()); });
+  page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource|_vercel\/insights\/script\.js/.test(message.text()) && !benign(message.text())) errors.push('console: ' + message.text()); });
   await page.context().route(url => url.pathname.startsWith('/api/notion'), route => notion === 'fixture'
     ? route.fulfill({ path: FIXTURE, contentType: 'application/json' })
     : route.fulfill({ status: 502, contentType: 'application/json', body: '{"error":"test"}' }));

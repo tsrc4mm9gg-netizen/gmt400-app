@@ -34,8 +34,8 @@ describe('PR21: autorstwo, nagłówki, sitemap, strona główna', () => {
     const home = read('../app/page.tsx');
     expect(home).not.toContain('searchParams');
     expect(home).toContain("export const dynamic = 'force-static'");
-    const config = read('../../next.config.ts');
-    expect(config).toContain("key: 'tab', value: 'vin'");
-    expect(config).toContain("destination: '/baza?tab=:tab'");
+    const proxy = read('../proxy.ts');
+    expect(proxy).toContain("vin: '/vin'");
+    expect(proxy).toContain("url.pathname = '/baza'");
   });
 });
