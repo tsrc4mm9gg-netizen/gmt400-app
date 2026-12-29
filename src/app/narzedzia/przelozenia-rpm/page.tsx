@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buildMetadata } from '@/lib/seo';
 import { SITE_ORGANIZATION } from '../../../lib/structured-data';
+import JsonLd from '../../ui/JsonLd';
 import GearRatioCalculator from './GearRatioCalculator';
 
 const title = 'Kalkulator przełożeń i RPM — prędkość z opony, biegu i mostu';
@@ -36,7 +37,7 @@ const jsonLd = {
 export default function GearRatioPage() {
   return (
     <div className="mx-auto w-full max-w-4xl min-w-0 space-y-4 p-4">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <section className="rounded-lg border border-white/10 bg-[#0c1b30] p-5">
         <Link href="/narzedzia" className="inline-flex min-h-11 items-center text-sm font-semibold text-amber-300 underline underline-offset-2">
           ← Narzędzia GMT400
