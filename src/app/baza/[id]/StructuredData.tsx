@@ -1,4 +1,5 @@
 import type { Crumb } from '../../ui/Breadcrumbs';
+import { SITE_ORGANIZATION } from '../../../lib/structured-data';
 
 type StructuredDataProps = {
   title: string;
@@ -20,6 +21,8 @@ export default function StructuredData({ title, description, url, edited, breadc
     description,
     url: canonicalUrl,
     inLanguage: 'pl-PL',
+    author: SITE_ORGANIZATION,
+    publisher: SITE_ORGANIZATION,
     isPartOf: { '@type': 'WebSite', name: 'GMT400', url: SITE_URL },
   };
   if (edited) article.dateModified = edited;

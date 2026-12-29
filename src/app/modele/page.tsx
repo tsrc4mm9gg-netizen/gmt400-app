@@ -55,7 +55,7 @@ export default async function Page() {
   const items = await getListEntries();
   const list = (items ?? []).filter(entry => entry.Typ === 'Model');
   return <>
-    <Encyclopedia initialTab="modele" initialItems={items} />
+    <Encyclopedia initialTab="modele" initialItems={items} pageHeading="Modele GMT400" />
     {/* Ciemna sekcja wg DESIGN.md (bez białej wstawki --paper). */}
     <section aria-label="Wskazówki, części i częste pytania o modelach" className="rounded-xl border border-white/10 bg-[var(--surface)] mx-auto mt-6 max-w-3xl px-4 py-5 sm:px-5">
       <div className="mb-4">

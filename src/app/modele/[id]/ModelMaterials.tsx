@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { knowledgeHref } from '../../../lib/knowledge-slugs';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useModelSelection } from '../../ModelSelectionContext';
@@ -62,7 +63,7 @@ export default function ModelMaterials({ bodyId, bodyName }: { bodyId: string; b
           <ul className="mt-2 divide-y divide-white/10">
             {[...profiles, ...groups.flatMap(g => g.specific)].slice(0, 12).map(item => (
               <li key={item.id}>
-                <Link href={`/baza/${encodeURIComponent(item.id)}`} className="flex min-h-11 items-center justify-between gap-3 rounded-lg py-2.5 text-neutral-100 hover:text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
+                <Link href={knowledgeHref(item)} className="flex min-h-11 items-center justify-between gap-3 rounded-lg py-2.5 text-neutral-100 hover:text-silver-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-400">
                   <span className="min-w-0">{item.Nazwa}
                     <span className="mt-1.5 block"><EntryBadges label={`Dane wpisu ${item.Nazwa}`} badges={[{ label: item.Typ, tone: 'accent' }, ...(item.Lata ? [{ label: item.Lata }] : []), ...(item.Model ? [{ label: item.Model }] : [])]} /></span>
                   </span>

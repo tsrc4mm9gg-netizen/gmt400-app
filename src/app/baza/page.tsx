@@ -70,7 +70,7 @@ export default async function BazaPage() {
   const entries = await getListEntries();
   return (
     <>
-      <Encyclopedia initialItems={entries} />
+      <Encyclopedia initialItems={entries} pageHeading="Baza wiedzy GMT400" pageIntro="Pełny indeks materiałów encyklopedii GMT400: modele, usterki, kody błędów, porady DIY, części i serwis. Każdy wpis ma własny adres i treść widoczną bez JavaScriptu." />
       {entries && entries.length > 0 && <BazaSsrIndex entries={entries} />}
     </>
   );

@@ -117,7 +117,7 @@ export default async function Page() {
   const items = await getListEntries();
   const list = (items ?? []).filter(entry => entry.Typ === 'Porada');
   return <>
-    <Encyclopedia initialTab="diy" initialItems={items} />
+    <Encyclopedia initialTab="diy" initialItems={items} pageHeading="DIY GMT400" />
     <div className="mx-auto max-w-3xl px-4">
       <AccordionSection title="Jak korzystać: najpierw drzewko, potem skrót" defaultOpen>
         <p className="text-sm leading-6 text-neutral-300">

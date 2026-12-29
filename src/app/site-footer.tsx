@@ -58,9 +58,9 @@ export default function SiteFooter({ showCookieSettings = false }: { showCookieS
           <div className="grid gap-x-8 gap-y-6 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {groups.map(group => (
               <section key={group.id} aria-labelledby={group.id}>
-                <h2 id={group.id} className="footer-group-heading">
+                <p id={group.id} className="footer-group-heading">
                   {group.heading}
-                </h2>
+                </p>
                 <ul className="flex flex-col items-start">
                   {group.links.map(({ href, label }) => (
                     <li key={href}>

@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { knowledgeHref } from '../lib/knowledge-slugs';
 import Link from 'next/link';
 import { buildSymptomIndex, searchSymptoms, termLabels, type SymptomEntry } from '../lib/symptom-search.mjs';
 import { useStoredVehicleProfile } from '../lib/vehicle-profile-store';
@@ -141,7 +142,7 @@ function ResultList({ title, items, testId }: { title: string; items: Entry[]; t
       <ul className="mt-1 space-y-1.5" data-testid={testId}>
         {items.map(e => (
           <li key={e.id} style={{ maxWidth: 'none' }}>
-            <Link href={`/baza/${encodeURIComponent(e.id)}`} className="flex min-h-11 items-center rounded-xl border border-white/10 bg-neutral-900 px-3 py-2 text-sm leading-snug text-white hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
+            <Link href={knowledgeHref(e)} className="flex min-h-11 items-center rounded-xl border border-white/10 bg-neutral-900 px-3 py-2 text-sm leading-snug text-white hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">
               <span className="line-clamp-2">{e.Nazwa}</span>
             </Link>
           </li>
