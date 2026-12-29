@@ -95,6 +95,7 @@ export default function DracGuidePage() {
           {[
             ['#kalkulator-dip', 'Kalkulator DIP'],
             ['/narzedzia/kalkulatory', 'Kalkulator opon'],
+            ['/narzedzia/przelozenia-rpm', 'Kalkulator przełożeń i RPM'],
             ['/narzedzia/rpo', 'Dekoder kodów RPO (przełożenie mostu)'],
             ['/poradniki/skrzynia-4l60e', 'Przewodnik: skrzynia 4L60-E'],
             ['/poradniki/naped-4x4', 'Przewodnik: napęd 4x4'],

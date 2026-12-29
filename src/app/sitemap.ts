@@ -75,6 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/narzedzia/czesci`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/narzedzia/historia-vin`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/narzedzia/kalkulatory`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/narzedzia/przelozenia-rpm`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/narzedzia/czy-ta-czesc-pasuje`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/narzedzia/dane-pojazdu`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/katalog-czesci`, changeFrequency: 'monthly', priority: 0.8 },

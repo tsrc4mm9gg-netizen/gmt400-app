@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-const DARK_PAGES = new Set(['/narzedzia/rpo','/narzedzia/diagnostyka','/narzedzia/kalkulatory']);
+const DARK_PAGES = new Set(['/narzedzia/rpo','/narzedzia/diagnostyka','/narzedzia/kalkulatory','/narzedzia/przelozenia-rpm']);
 const THEME = `
 [data-tool-theme="dark-v1"] main { box-sizing:border-box; width:100%; max-width:1000px; min-width:0; margin:0 auto; padding:20px 16px 120px; background:transparent !important; color:#f2f6fc !important; }
 [data-tool-theme="dark-v1"] main *, [data-tool-theme="dark-v1"] main *::before, [data-tool-theme="dark-v1"] main *::after { box-sizing:border-box; min-width:0; }

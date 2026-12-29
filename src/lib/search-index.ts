@@ -50,6 +50,7 @@ export const SEARCH_PAGES: { u: string; t: string; s: string; w: string }[] = [
   { u: '/diy', t: 'DIY / Porady — lista', s: 'Naprawy i porady krok po kroku do zrobienia samemu.', w: 'diy porady naprawa samemu krok po kroku' },
   { u: '/narzedzia', t: 'Narzędzia', s: 'RPO, kody OBD, kalkulator opon, historia VIN, dobór części.', w: 'narzedzia kalkulator dekoder' },
   { u: '/narzedzia/kalkulatory', t: 'Kalkulator opon', s: 'Porównaj opony: średnica, prędkościomierz, przełożenie osi.', w: 'kalkulator opon opony rozmiar srednica predkosciomierz przelozenie felgi kola' },
+  { u: '/narzedzia/przelozenia-rpm', t: 'Kalkulator przełożeń i RPM', s: 'Prędkość z obrotów, średnicy opony, biegu i mostu; porównanie konfiguracji.', w: 'kalkulator przelozen rpm obroty predkosc most bieg skrzynia gear ratio' },
   { u: '/narzedzia/czesci', t: 'Dobór części', s: 'Referencyjne informacje o częściach według modelu, rocznika i silnika.', w: 'czesci dobor czesci numer czesci zamienniki parts' },
   { u: '/narzedzia/dane-pojazdu', t: 'Dane pojazdu', s: 'Oficjalne dane pojazdu i specyfikacje.', w: 'dane pojazdu specyfikacja parametry dane techniczne' },
   { u: '/narzedzia/diagnostyka', t: 'Kody błędów — wyszukiwarka', s: 'Sprawdź znaczenie kodu ze skanera i pierwsze czynności.', w: 'diagnostyka kody bledow obd skaner p0300 p0171' },
