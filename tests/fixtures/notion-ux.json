@@ -26,31 +26,6 @@
    ]
   },
   {
-   "Nazwa": "GMC Suburban (1992–1999)",
-   "Typ": "Model",
-   "Model": "Suburban",
-   "Opis": "GMC Suburban — nie Yukon XL (to nazwa GMT800).",
-   "Objawy": "",
-   "Rozwiązanie": "",
-   "Lata": "1992–1999",
-   "id": "401d7bf1-c139-819d-937c-e6ad234c38e8",
-   "applicability": {
-    "brand": [],
-    "model": [
-     "Suburban"
-    ],
-    "years": [
-     "1992–1999"
-    ],
-    "engine": [],
-    "drive": [],
-    "transmission": []
-   },
-   "Modele": [
-    "Suburban"
-   ]
-  },
-  {
    "Nazwa": "C3500HD",
    "Typ": "Model",
    "Model": "C/K",
@@ -243,27 +218,6 @@
    "Modele": []
   },
   {
-   "Nazwa": "Wymiana pompy paliwa — instrukcja",
-   "Typ": "Porada",
-   "Model": "Wszystkie",
-   "Opis": "",
-   "Objawy": "",
-   "Rozwiązanie": "Wymiana pompy paliwa GMT400\n\nObjawy:\n- Trudny rozruch\n- Gaśnięcie silnika\n- Brak mocy\n- Hałas z tyłu auta\n\nDostęp:\n- Zdejmij pakę (szybsze) lub spuść zbiornik\n- Pompa jest w zbiorniku\n\nKroki:\n1. Odłącz akumulator\n2. Spuść paliwo lub jedź na rezerwie\n3. Zdejmij pakę lub spuść zbiornik\n4. Odłącz przewody paliwowe\n5. Odkręć pierścień blokujący\n6. Wyjmij pompę z czujnikiem poziomu\n7. Wymień pompę i uszczelkę\n8. Złóż w odwrotnej kolejności\n9. Sprawdź szczelność\n\nTip: Wymieniaj uszczelkę i pierścień blokujący. Stare często przeciekają.",
-   "Lata": "",
-   "id": "3fad7bf1-c139-817a-8229-cad960681fab",
-   "applicability": {
-    "brand": [],
-    "model": [
-     "Wszystkie"
-    ],
-    "years": [],
-    "engine": [],
-    "drive": [],
-    "transmission": []
-   },
-   "Modele": []
-  },
-  {
    "Nazwa": "Problemy z 4L60E — diagnostyka",
    "Typ": "Porada",
    "Model": "Wszystkie",
@@ -390,6 +344,6 @@
    "Modele": []
   }
  ],
- "count": 17,
+ "count": 15,
  "complete": true
 }
