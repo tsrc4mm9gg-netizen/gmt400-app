@@ -28,6 +28,10 @@ describe('PR21: autorstwo, nagłówki, sitemap, strona główna', () => {
     }
     expect(config).not.toContain("'Content-Security-Policy',");
     expect(config).toContain('camera=(), microphone=(), geolocation=()');
+    // Bez report-to/report-uri WebKit loguje błąd konsoli na każdej stronie.
+    expect(config).toContain('report-to csp-endpoint');
+    expect(config).toContain('report-uri /api/csp-report');
+    expect(config).toContain('Reporting-Endpoints');
   });
 
   it('strona główna nie używa searchParams (statyczny render), stare ?tab= w redirectach', () => {

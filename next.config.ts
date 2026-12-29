@@ -46,7 +46,13 @@ const nextConfig: NextConfig = {
           "frame-ancestors 'self'",
           "object-src 'none'",
           "base-uri 'self'",
+          // Bez report-to/report-uri WebKit loguje błąd konsoli na każdej stronie
+          // („report-only mode, but does not specify a 'report-to'”) — raporty
+          // trafiają do /api/csp-report (204, bez zapisywania treści).
+          "report-to csp-endpoint",
+          "report-uri /api/csp-report",
         ].join('; ') },
+        { key: 'Reporting-Endpoints', value: 'csp-endpoint="/api/csp-report"' },
       ] },
       { source: '/sw.js', headers: [
         { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
