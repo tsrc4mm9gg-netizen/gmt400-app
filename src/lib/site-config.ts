@@ -7,5 +7,5 @@ export const SITE_CONFIG = {
     contactEmail: 'kontakt@gmt400.pl',
     contactPath: '/kontakt',
   },
-  privacyPolicyUpdatedAt: '26.11.2026',
+  privacyPolicyUpdatedAt: '29.12.2026',
 } as const;

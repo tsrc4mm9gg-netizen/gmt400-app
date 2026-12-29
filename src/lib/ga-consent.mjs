@@ -1,8 +1,12 @@
 export const DEFAULT_GA_MEASUREMENT_ID = 'G-JCYS68EBHD';
-export const GA_CONSENT_STORAGE_KEY = 'gmt400-consent-v1';
+// v2: zakres zgody rozszerzony o Microsoft Clarity — wcześniejsza zgoda tylko na GA4 nie wystarcza,
+// więc baner pokazuje się ponownie i użytkownik decyduje świadomie o obu narzędziach.
+export const GA_CONSENT_STORAGE_KEY = 'gmt400-consent-v2';
 export const GA_CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 export const GA_SCRIPT_ID = 'ga4-gtag-script';
 export const GA_SETTINGS_OPEN_EVENT = 'gmt400:open-cookie-settings';
+export const CLARITY_SCRIPT_ID = 'microsoft-clarity-script';
+export const CLARITY_COOKIE_NAMES = ['_clck', '_clsk'];
 
 const KNOWN_COOKIE_DOMAINS = [undefined, 'gmt400.pl', '.gmt400.pl', 'www.gmt400.pl'];
 
@@ -430,4 +434,84 @@ export function revokeGoogleAnalytics({
   }
 
   return true;
+}
+
+/**
+ * Microsoft Clarity: Project ID pochodzi wyłącznie ze zmiennej środowiskowej
+ * NEXT_PUBLIC_CLARITY_PROJECT_ID. Pusta lub nieprawidłowa wartość = brak skryptu
+ * i brak żądań do clarity.ms (wdrożenie może wejść przed utworzeniem projektu).
+ */
+export function getClarityProjectId(envId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID) {
+  if (typeof envId !== 'string') return null;
+  const trimmed = envId.trim();
+  if (!trimmed || !/^[A-Za-z0-9_-]+$/.test(trimmed)) return null;
+  return trimmed;
+}
+
+export function clearClarityCookies(
+  doc = typeof document !== 'undefined' ? document : null,
+  loc = typeof location !== 'undefined' ? location : null,
+) {
+  if (!doc) return [];
+  const currentPath = loc && typeof loc.pathname === 'string' ? loc.pathname : '/';
+  const hostname = loc && typeof loc.hostname === 'string' ? loc.hostname : '';
+  const deletions = buildCookieDeletionStrings(CLARITY_COOKIE_NAMES, currentPath, hostname);
+  for (const cookieStr of deletions) {
+    doc.cookie = cookieStr;
+  }
+  return deletions;
+}
+
+/**
+ * Ładuje skrypt Clarity wyłącznie po zgodzie analitycznej (wywołujący odpowiada za bramkę).
+ * Sygnał consentv2 kolejkujemy przed wstawieniem skryptu: analityka granted, reklamy denied
+ * (brak Microsoft Ads i brak udostępniania danych reklamowo). Uwaga: klucze ad_Storage /
+ * analytics_Storage mają wielkie S — tak wymaga API Microsoftu.
+ * Clarity samo wykrywa zmiany trasy SPA przez History API, więc nie trzeba hooków routingu.
+ */
+export function activateMicrosoftClarity({
+  projectId = getClarityProjectId(),
+  win = typeof window !== 'undefined' ? window : null,
+  doc = typeof document !== 'undefined' ? document : null,
+} = {}) {
+  const id = getClarityProjectId(projectId);
+  if (!id || !win || !doc) return false;
+
+  if (typeof win.clarity !== 'function') {
+    win.clarity = function clarity() {
+      (win.clarity.q = win.clarity.q || []).push(arguments);
+    };
+  }
+  win.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+
+  const src = `https://www.clarity.ms/tag/${encodeURIComponent(id)}`;
+  const existing =
+    (typeof doc.getElementById === 'function' ? doc.getElementById(CLARITY_SCRIPT_ID) : null) ||
+    (typeof doc.querySelector === 'function' ? doc.querySelector(`script[src="${src}"]`) : null);
+  if (!existing) {
+    const script = doc.createElement('script');
+    script.id = CLARITY_SCRIPT_ID;
+    script.async = true;
+    script.src = src;
+    const container = doc.head || doc.documentElement || doc.body;
+    if (container && typeof container.appendChild === 'function') {
+      container.appendChild(script);
+    }
+  }
+  return true;
+}
+
+/**
+ * Wycofanie zgody: sygnał denied/denied (Clarity kasuje cookies, kończy sesję i przechodzi
+ * w tryb bez zgody) oraz jawne usunięcie _clck i _clsk na wypadek, gdyby skrypt się nie załadował.
+ */
+export function revokeMicrosoftClarity({
+  win = typeof window !== 'undefined' ? window : null,
+  doc = typeof document !== 'undefined' ? document : null,
+  loc = typeof location !== 'undefined' ? location : null,
+} = {}) {
+  if (win && typeof win.clarity === 'function') {
+    win.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+  }
+  return clearClarityCookies(doc, loc);
 }

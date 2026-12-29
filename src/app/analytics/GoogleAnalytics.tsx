@@ -6,11 +6,14 @@ import {
   GA_CONSENT_STORAGE_KEY,
   GA_SETTINGS_OPEN_EVENT,
   activateGoogleAnalytics,
+  activateMicrosoftClarity,
+  getClarityProjectId,
   getGaCookieNames,
   getGaMeasurementId,
   parseStoredConsent,
   redactUrl,
   revokeGoogleAnalytics,
+  revokeMicrosoftClarity,
   serializeConsent,
   writeStoredConsent,
 } from '@/lib/ga-consent.mjs';
@@ -27,6 +30,7 @@ const ACTION_BTN_CLASS =
 interface GoogleAnalyticsProps {
   enabled: boolean;
   measurementId?: string;
+  clarityProjectId?: string;
 }
 
 const GA_CONSENT_CHANGE_EVENT = 'gmt400:ga-consent-change';
@@ -66,8 +70,9 @@ function notifyConsentChange() {
 
 const noopSubscribe = () => () => {};
 
-export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyticsProps) {
+export default function GoogleAnalytics({ enabled, measurementId, clarityProjectId }: GoogleAnalyticsProps) {
   const resolvedId = getGaMeasurementId(measurementId);
+  const resolvedClarityId = getClarityProjectId(clarityProjectId);
   const cookieNames = useMemo(() => getGaCookieNames(resolvedId), [resolvedId]);
   const [, streamCookieName] = cookieNames;
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
@@ -85,8 +90,9 @@ export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyt
     if (!enabled || !hydrated) return;
     if (consent?.choice === 'granted') {
       activateGoogleAnalytics({ measurementId: resolvedId, redact: redactUrl });
+      activateMicrosoftClarity({ projectId: resolvedClarityId });
     }
-  }, [enabled, hydrated, consent?.choice, resolvedId]);
+  }, [enabled, hydrated, consent?.choice, resolvedId, resolvedClarityId]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -140,6 +146,7 @@ export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyt
   const handleAccept = () => {
     persistChoice('granted');
     activateGoogleAnalytics({ measurementId: resolvedId, redact: redactUrl });
+    activateMicrosoftClarity({ projectId: resolvedClarityId });
     if (settingsOpen) {
       closeSettings();
     }
@@ -153,6 +160,7 @@ export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyt
     const now = Date.now();
     memoryConsentActive = false;
     memoryConsentRaw = null;
+    revokeMicrosoftClarity();
     revokeGoogleAnalytics({
       measurementId: resolvedId,
       now,
@@ -166,9 +174,9 @@ export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyt
   if (settingsOpen) {
     const statusLabel =
       consent?.choice === 'granted'
-        ? 'Aktualny stan: wyrażono zgodę na pomiar Google Analytics.'
+        ? 'Aktualny stan: wyrażono zgodę na pomiar Google Analytics i Microsoft Clarity.'
         : consent?.choice === 'rejected'
-          ? 'Aktualny stan: pomiar Google Analytics wyłączony (zgoda odrzucona lub wycofana).'
+          ? 'Aktualny stan: pomiar Google Analytics i Microsoft Clarity wyłączony (zgoda odrzucona lub wycofana).'
           : 'Aktualny stan: brak zapisanej decyzji (pomiar wyłączony).';
 
     return (
@@ -189,7 +197,7 @@ export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyt
       >
         <div className="flex items-center justify-between gap-2">
           <h2 id="ga-settings-title" className="m-0 text-sm font-semibold text-white">
-            Ustawienia cookies (Google Analytics)
+            Ustawienia cookies (Google Analytics i Microsoft Clarity)
           </h2>
           <button
             type="button"
@@ -203,7 +211,8 @@ export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyt
         </div>
         <p id="ga-settings-desc" className="mt-1.5 mb-2.5 text-xs leading-relaxed text-neutral-300">
           {statusLabel} Pomiar używa cookies <code>_ga</code> oraz <code>{streamCookieName}</code>{' '}
-          ważnych do 2 lat.{' '}
+          ważnych do 2 lat, a Microsoft Clarity cookies <code>_clck</code> (ok. 1 rok) i{' '}
+          <code>_clsk</code> (ok. 1 doba) do heatmap i nagrań sesji.{' '}
           <Link
             href="/polityka-prywatnosci"
             onClick={() => setSettingsOpen(false)}
@@ -249,10 +258,10 @@ export default function GoogleAnalytics({ enabled, measurementId }: GoogleAnalyt
     >
       <div className="min-w-0">
         <h2 id="ga-consent-banner-title" className="sr-only">
-          Statystyka odwiedzin (Google Analytics)
+          Statystyka odwiedzin (Google Analytics i Microsoft Clarity)
         </h2>
         <p id="ga-consent-banner-desc" className="m-0 leading-snug text-neutral-300">
-          Statystyka odwiedzin (Google Analytics) włącza się dopiero po Twojej zgodzie. Szczegóły:{' '}
+          Statystyka odwiedzin (Google Analytics i Microsoft Clarity — heatmapy i nagrania sesji) włącza się dopiero po Twojej zgodzie. Szczegóły:{' '}
           <Link
             href="/polityka-prywatnosci"
             className="font-medium text-silver-200 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-silver-400"

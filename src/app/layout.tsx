@@ -107,6 +107,7 @@ export default function RootLayout({
           <GoogleAnalytics
             enabled={enableGaConsent}
             measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
+            clarityProjectId={process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID}
           />
           <ServiceWorkerRegister />
         </ModelSelectionProvider>

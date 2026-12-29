@@ -45,7 +45,7 @@ export default function CookieSettingsButton({
       </button>
       {!available && disabledNotice ? (
         <span className="ml-2 text-xs text-neutral-400" role="status">
-          Pomiar Google Analytics jest wyłączony w tej konfiguracji serwisu.
+          Pomiar statystyczny (Google Analytics i Microsoft Clarity) jest wyłączony w tej konfiguracji serwisu.
         </span>
       ) : null}
     </>
