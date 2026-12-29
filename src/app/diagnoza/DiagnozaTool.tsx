@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { knowledgeHref } from '../../lib/knowledge-slugs';
 import Link from 'next/link';
 import { IconTile } from '../ui/CategoryIcon';
 import EntryBadges from '../ui/EntryBadges';
@@ -55,7 +56,7 @@ function LinkRow({ link, meta, metaState, withSteps = false }: { link: DiagLink;
     const steps = withSteps ? entry.steps ?? [] : [];
     return (
       <li style={{ maxWidth: 'none' }} className={steps.length ? 'sm:col-span-2' : undefined} data-testid={steps.length ? 'step-card' : undefined}>
-        <Link href={`/baza/${link.id}`} data-testid="cause-link" className={base}>
+        <Link href={knowledgeHref({ id: link.id, Nazwa: '' })} data-testid="cause-link" className={base}>
           <span className="text-[11px] font-semibold uppercase tracking-wider text-silver-300">{TYPE_LABEL[entry.type] ?? entry.type}</span>
           <span className="text-sm font-semibold leading-snug text-white [overflow-wrap:anywhere]">{entry.title}</span>
           <span className="mt-1.5 block">
@@ -74,14 +75,14 @@ function LinkRow({ link, meta, metaState, withSteps = false }: { link: DiagLink;
               ))}
             </ol>
             {entry.tools && <p className="mt-2 !mb-0 text-xs leading-relaxed text-neutral-300" data-testid="step-tools"><span className="font-semibold text-silver-200">Narzędzia wg wpisu:</span> {entry.tools}</p>}
-            <Link href={`/baza/${link.id}`} data-testid="step-full-link" className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3 text-sm font-semibold text-silver-100 hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Pełny wpis i procedura →</Link>
+            <Link href={knowledgeHref({ id: link.id, Nazwa: '' })} data-testid="step-full-link" className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3 text-sm font-semibold text-silver-100 hover:border-silver-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver-500">Pełny wpis i procedura →</Link>
           </div>
         )}
       </li>
     );
   }
   if (metaState === 'loading') return <li style={{ maxWidth: 'none' }} className=" min-h-11 rounded-xl border border-dashed border-white/12 px-3 py-2 text-sm text-neutral-400" aria-busy="true">Ładowanie wpisu…</li>;
-  if (metaState === 'error') return <li style={{ maxWidth: 'none' }}><Link href={`/baza/${link.id}`} data-testid="cause-link" className={base}><span className="text-sm font-semibold text-white">Wpis w bazie wiedzy</span></Link></li>;
+  if (metaState === 'error') return <li style={{ maxWidth: 'none' }}><Link href={knowledgeHref({ id: link.id, Nazwa: '' })} data-testid="cause-link" className={base}><span className="text-sm font-semibold text-white">Wpis w bazie wiedzy</span></Link></li>;
   return null; // wpis usunięty lub zastąpiony nowszym — nie linkujemy do nieistniejącej strony
 }
 

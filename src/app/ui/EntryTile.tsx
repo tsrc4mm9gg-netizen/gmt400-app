@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { knowledgeHref } from '../../lib/knowledge-slugs';
 import type { ReactNode } from 'react';
 import { CategoryIcon, type CategoryIconName } from './CategoryIcon';
 import { modelLabel, yearsLabel, type TileEntry } from '../../lib/entry-tile';
@@ -29,7 +30,7 @@ export default function EntryTile({ item, icon, image, excerpt, headingLevel = 3
   const years = yearsLabel(item.Lata);
   const credit = image ? creditForSrc(image) : undefined;
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
-  const href = item.id ? '/baza/' + encodeURIComponent(item.id) : null;
+  const href = item.id ? knowledgeHref({ id: item.id, Nazwa: item.Nazwa }) : null;
   const titleClass = '!m-0 !text-[15px] !leading-snug !font-semibold text-neutral-100 line-clamp-2 break-words';
   return (
     <div

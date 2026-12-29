@@ -71,7 +71,8 @@ test('/diagnoza: nie odpala → diesel → rozrusznik: lista przyczyn, dopasowan
   await expect(firstCause).toContainText(/sprawdź w swoim aucie \/ manualu/i);
   const hrefs = await page.getByTestId('cause-link').evaluateAll(as => as.map(a => a.getAttribute('href')));
   expect(hrefs.length).toBeGreaterThan(3);
-  expect(hrefs.some(h => /^\/baza\/[0-9a-f-]{36}$/.test(h))).toBe(true);
+  // Etap 22: linki wewnętrzne prowadzą pod kanoniczny slug, nie pod UUID Notion.
+  expect(hrefs.every(h => /^\/baza\/[a-z0-9-]+$/.test(h) && !/^\/baza\/[0-9a-f-]{36}$/.test(h))).toBe(true);
   // tytuły wpisów z Notion i tagi model/lata są widoczne w wierszach linków
   await expect(firstCause.getByTestId('cause-link').first()).toContainText(/Model:/);
   await expect(page.getByText('Ładowanie wpisu…')).toHaveCount(0);
@@ -96,11 +97,9 @@ test('/diagnoza: link do wpisu otwiera /baza/[id]; „Zmień” i przycisk wstec
   const href = await link.getAttribute('href');
   const linkText = await link.innerText();
   await link.click();
-  // Link prowadzi pod UUID, a strona wpisu przekierowuje stare adresy /baza/<uuid> na czytelny
-  // slug (permanentRedirect w src/app/baza/[id]/page.tsx). Czy przekierowanie nastąpi, zależy
-  // od tego, czy przeglądarka zdążyła pobrać link z wyprzedzeniem (prefetch) przed kliknięciem:
-  // pobranie z wyprzedzeniem zwraca sam wpis, a zwykłe przejście — przekierowanie na slug.
-  // Oba końcowe adresy są poprawne, więc akceptujemy UUID z linku albo slug z canonical.
+  // Etap 22: link prowadzi wprost pod kanoniczny slug (stare adresy /baza/<uuid> nadal
+  // przekierowuje permanentRedirect w src/app/baza/[id]/page.tsx). Końcowy adres ma być
+  // adresem z linku albo slugiem z canonical.
   await expect(page).toHaveURL(/\/baza\//);
   const canonical = await page.locator('link[rel=canonical]').getAttribute('href');
   const expected = [BASE + href, canonical?.replace('https://www.gmt400.pl', BASE)];
@@ -229,7 +228,7 @@ test('/diagnoza: „karta kroku” — przyczyna rozwija się po kliknięciu, 2�
   for (const text of await list.locator('ol > li').allInnerTexts()) { expect(text.trim().length).toBeGreaterThan(7); expect(text.length).toBeLessThanOrEqual(140); }
   const full = list.getByTestId('step-full-link');
   await expect(full).toContainText('Pełny wpis');
-  expect(await full.getAttribute('href')).toMatch(/^\/baza\/[0-9a-f-]{36}$/);
+  expect(await full.getAttribute('href')).toMatch(/^\/baza\/(?![0-9a-f-]{36}$)[a-z0-9-]+$/);
   await noHorizontalScroll(page);
   await card.getByTestId('cause-toggle').click();
   await expect(list).toBeHidden();

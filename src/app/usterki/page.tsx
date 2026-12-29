@@ -129,7 +129,7 @@ export default async function Page() {
   const items = await getListEntries();
   const list = (items ?? []).filter(entry => entry.Typ === 'Usterka');
   return <>
-    <Encyclopedia initialTab="usterki" initialItems={items} />
+    <Encyclopedia initialTab="usterki" initialItems={items} pageHeading="Usterki GMT400" />
     <div className="mx-auto max-w-3xl px-4">
       <AccordionSection title="Szybka diagnoza — co sprawdzić najpierw" defaultOpen>
         <p className="mb-3 text-sm text-neutral-400">Wybierz objaw i sprawdź najczęstsze przyczyny przed wymianą części. Kliknij numer części, aby wyszukać na Amazonie.</p>

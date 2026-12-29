@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { knowledgeHref } from '../../lib/knowledge-slugs';
 import Link from 'next/link';
 import { useVehicleProfile } from '../VehicleProfileProvider';
 import VinDecoder from '../VinDecoder';
@@ -230,7 +231,7 @@ function KnowledgeRows({ items, type, profile, testId, empty, emptyHref, emptyLa
     const liters = profile.engine ? findRpo(profile.engine)?.original.match(/(\d\.\d)L/)?.[1] : undefined;
     return items.filter(e => e.Typ === type).map<Row>(e => {
       const f = knowledgeFit(e, profile, liters);
-      return { key: e.id, href: `/baza/${encodeURIComponent(e.id)}`, title: e.Nazwa, scope: knowledgeScope(e), fit: f.fit, extra: f.engines.length ? `Silnik w tytule: ${f.engines.join(', ')}` : undefined };
+      return { key: e.id, href: knowledgeHref(e), title: e.Nazwa, scope: knowledgeScope(e), fit: f.fit, extra: f.engines.length ? `Silnik w tytule: ${f.engines.join(', ')}` : undefined };
     });
   }, [items, type, profile]);
   return <Rows rows={rows} testId={testId} empty={empty} emptyHref={emptyHref} emptyLabel={emptyLabel} />;

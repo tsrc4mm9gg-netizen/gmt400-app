@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { knowledgeHref } from '../../lib/knowledge-slugs';
 import Link from 'next/link';
 import { buildKnowledgeIndex, getKnowledgeEntries, searchKnowledge, type KnowledgeEntry } from '../../lib/knowledge-index';
 import { prepareQuery } from '../../lib/search-aliases.mjs';
@@ -208,7 +209,7 @@ export default function SearchPage({ query }: { query: string }) {
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-lg">
                             <Link
-                              href={result.href || (result.id ? `/baza/${encodeURIComponent(result.id)}` : '/')}
+                              href={result.href || (result.id ? knowledgeHref({ id: result.id, Nazwa: '' }) : '/')}
                               className="inline-flex min-h-11 items-center text-silver-300 hover:text-white"
                             >
                               {result.Nazwa}

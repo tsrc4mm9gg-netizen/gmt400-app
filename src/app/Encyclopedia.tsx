@@ -106,7 +106,7 @@ function playGong(): void {
   }
 }
 
-export default function Encyclopedia({ initialTab, initialItems }: { initialTab?: string; initialItems?: Item[] | null } = {}) {
+export default function Encyclopedia({ initialTab, initialItems, pageHeading, pageIntro }: { initialTab?: string; initialItems?: Item[] | null; pageHeading?: string; pageIntro?: string } = {}) {
   // initialItems: lista wyrenderowana na serwerze (ISR) — trafia do HTML dla wyszukiwarek, a użytkownik nie widzi ekranu ładowania.
   // Po montażu i tak pobieramy świeże dane z /api/notion (cache 5 min), więc nowe wpisy pojawiają się bez czekania na ISR.
   const [items, setItems] = useState<Item[]>(initialItems ?? []);
@@ -395,7 +395,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
   if (loading) {
     return (
       <div className="min-h-screen bg-transparent text-white flex flex-col items-center justify-center gap-4">
-        <div className="text-4xl font-bold tracking-widest" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>GMT400</div>
+        <h1 className="text-3xl font-bold tracking-wide">{pageHeading ?? `${CATEGORIES.find(c => c.id === tab)?.label || tab} — GMT400`}</h1>
         <div className="w-8 h-8 border-2 border-silver-600 border-t-transparent rounded-full animate-spin"></div>
         <p className="text-sm text-neutral-500">Ładowanie...</p>
       </div>
@@ -409,7 +409,7 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
       <meta name="mobile-web-app-capable" content="yes" />
       <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
       <link rel="manifest" href="/manifest.json" />
-      <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"GMT400.pl\",\"description\":\"Encyklopedia Chevrolet/GMC GMT400 1988-2000\",\"url\":\"https://gmt400.pl\"}"}</script>
+      <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"GMT400.pl\",\"description\":\"Encyklopedia Chevrolet/GMC GMT400 1988-2000\",\"url\":\"https://www.gmt400.pl\"}"}</script>
       
       {lightbox && (
         <ImageLightbox src={lightbox} onClose={() => setLightbox(null)} />
@@ -421,7 +421,10 @@ export default function Encyclopedia({ initialTab, initialItems }: { initialTab?
         <span className="mx-2">›</span>
         <span className="text-silver-400">{CATEGORIES.find(c => c.id === tab)?.label || tab}</span>
       </div>
-      <h1 className="sr-only">{CATEGORIES.find(c => c.id === tab)?.label || tab} — GMT400</h1>
+      <div className="mx-auto max-w-7xl px-4 pt-6">
+        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{pageHeading ?? `${CATEGORIES.find(c => c.id === tab)?.label || tab} — GMT400`}</h1>
+        {pageIntro && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-300">{pageIntro}</p>}
+      </div>
 
 
 
