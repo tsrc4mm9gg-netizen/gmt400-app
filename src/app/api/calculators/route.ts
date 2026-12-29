@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { calculateGearRatio, GEAR_RATIO_ERROR } from '../../../lib/gear-ratio';
 export const dynamic = 'force-dynamic';
 const numeric = /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i;
 function num(value:string | null, fallback?:number) { if (value === null) return fallback ?? NaN; const text = value.trim(); return numeric.test(text) ? Number(text.replace(',', '.')) : NaN; }
@@ -17,10 +18,10 @@ export async function GET(request:Request) {
   return reply({ tool, input:{ width, aspect, rim, oldWidth, oldAspect, oldRim, speed, axleRatio }, newTireDiameterMm:Number(newDiameter.toFixed(1)), oldTireDiameterMm:Number(oldDiameter.toFixed(1)), diameterChangePercent:Number(((ratio - 1) * 100).toFixed(2)), effectiveAxleRatio:axleRatio > 0 ? Number((axleRatio / ratio).toFixed(3)) : null, actualSpeedAtIndicatedSpeed:Number((speed * ratio).toFixed(1)), note:'Obliczenie geometryczne. Efektywne przełożenie maleje przy większej oponie. Nie zastępuje kontroli prześwitu, nośności opon, ET, rozstawu śrub ani homologacji.' });
  }
  if (tool === 'gear-ratio') {
-  const tireDiameterInches = num(p.get('tireDiameterInches')), engineRpm = num(p.get('engineRpm')), transmissionRatio = num(p.get('transmissionRatio')), axleRatio = num(p.get('axleRatio'));
-  if (![tireDiameterInches, engineRpm, transmissionRatio, axleRatio].every(value => Number.isFinite(value) && value > 0)) return NextResponse.json({ error:'Podaj dodatnie wartości: tireDiameterInches, engineRpm, transmissionRatio, axleRatio.' }, { status:400 });
-  const speedMph = engineRpm * tireDiameterInches / (transmissionRatio * axleRatio * 336.13);
-  return reply({ tool, input:{ tireDiameterInches, engineRpm, transmissionRatio, axleRatio }, speedMph:Number(speedMph.toFixed(1)), speedKmh:Number((speedMph * 1.609344).toFixed(1)), note:'Obliczenie teoretyczne bez poślizgu konwertera i rzeczywistej średnicy opony pod obciążeniem.' });
+  const input = { tireDiameterInches:num(p.get('tireDiameterInches')), engineRpm:num(p.get('engineRpm')), transmissionRatio:num(p.get('transmissionRatio')), axleRatio:num(p.get('axleRatio')) };
+  const result = calculateGearRatio(input);
+  if (!result) return NextResponse.json({ error:GEAR_RATIO_ERROR }, { status:400 });
+  return reply({ tool, ...result });
  }
  if (tool === 'compression-ratio') {
   const cylinderVolumeCc = num(p.get('cylinderVolumeCc')), combustionChamberCc = num(p.get('combustionChamberCc')), pistonDomeCc = num(p.get('pistonDomeCc'), 0), gasketVolumeCc = num(p.get('gasketVolumeCc'), 0);

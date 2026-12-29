@@ -110,6 +110,7 @@ export default function Calculators() {
  <p className="mt-3 text-xs text-neutral-400">{result.note}</p>
  </div>
  )}
+ <p className="mt-4 text-sm text-neutral-300">Chcesz sprawdzić prędkość przy danych obrotach po zmianie opony lub mostu? <a href="/narzedzia/przelozenia-rpm" className="font-semibold text-amber-300 underline underline-offset-2">Kalkulator przełożeń i RPM</a> porówna konfigurację obecną z planowaną.</p>
  </section>
  </div>
  );
