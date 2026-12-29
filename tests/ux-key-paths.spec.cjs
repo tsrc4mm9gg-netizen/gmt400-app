@@ -10,10 +10,14 @@ async function guard(page) {
   // WebKit zgłasza przerwane w trakcie nawigacji prefetche Next.js (?_rsc=) jako „access control checks” — to nie jest błąd strony.
   const benign = message => /[?&]_rsc=.*access control checks/.test(message);
   page.on('pageerror', error => { if (!benign(error.message)) errors.push('pageerror: ' + error.message); });
-  page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource|_vercel\/insights\/script\.js/.test(message.text()) && !benign(message.text())) errors.push('console: ' + message.text()); });
+  page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource|_vercel\/insights\/script\.js|Refused to execute as script because "X-Content-Type-Options: nosniff"/.test(message.text()) && !benign(message.text())) errors.push('console: ' + message.text()); });
   // /api/notion jest podmieniane fixture'em; w CI nie ma tokenu Notion, a WebKit potrafi puścić pojedyncze żądanie obok mocka — treść Notion sprawdzają osobne testy.
   // Lokalny i CI `next start` bez edge proxy Vercel zwraca 404 dla /_vercel/insights/script.js;
   // z nagłówkiem nosniff (etap 21) ten sam 404 zgłasza się w konsoli jako odmowa wykonania skryptu (MIME text/plain).
+  // Chromium podaje w tym komunikacie URL skryptu, WebKit dla skryptu wstrzykniętego dynamicznie
+  // (next/script afterInteractive) pomija URL: 'Refused to execute as script because
+  // "X-Content-Type-Options: nosniff" was given...' — stąd druga, dokładna fraza w filtrze powyżej
+  // (ten sam znany 404 poza Vercel; na produkcji Vercel serwuje skrypt z poprawnym MIME).
   page.on('response', response => {
     const url = response.url();
     if (!url.startsWith(BASE) || response.status() < 400 || url.includes('/_next/image')) return;

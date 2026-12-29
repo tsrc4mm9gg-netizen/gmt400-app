@@ -8,7 +8,7 @@ test('pr17: rysunki CAD elektryczne, dane bez zmian, bez overflow', async ({ pag
   const errors = [];
   // Jak ux-key-paths: „Failed to load resource” to m.in. /_vercel/insights/script.js
   // (404 poza Vercel, także w CI) — nie błąd strony.
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|_vercel\/insights\/script\.js/.test(m.text())) errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|_vercel\/insights\/script\.js|Refused to execute as script because "X-Content-Type-Options: nosniff"/.test(m.text())) errors.push(m.text()); });
   page.on('pageerror', e => errors.push(String(e)));
   const resp = await page.goto(BASE + '/schematy');
   expect(resp.status()).toBe(200);
