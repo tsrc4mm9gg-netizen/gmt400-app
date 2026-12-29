@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 const { hydrated } = require('./helpers/hydration.cjs');
 
 const MEASUREMENT_ID = 'G-JCYS68EBHD';
-const STORAGE_KEY = 'gmt400-consent-v1';
+const STORAGE_KEY = 'gmt400-consent-v2';
 const DISABLE_MODE = process.env.GA_EXPECT_DISABLED === '1';
 const SCREENSHOT_DIR = process.env.GA_SCREENSHOT_DIR || '';
 
@@ -142,7 +142,7 @@ test.describe('GA4 Basic Consent Mode i Polityka prywatności', () => {
       return {
         gaDisable: window[`ga-disable-${id}`],
         mockLoaded: window.__mockGtagJsLoaded || 0,
-        consentValue: JSON.parse(localStorage.getItem('gmt400-consent-v1') || 'null'),
+        consentValue: JSON.parse(localStorage.getItem('gmt400-consent-v2') || 'null'),
         allArguments: dl.every(
           (entry) => !Array.isArray(entry) && Object.prototype.toString.call(entry) === '[object Arguments]',
         ),
@@ -205,7 +205,7 @@ test.describe('GA4 Basic Consent Mode i Polityka prywatności', () => {
     guards.assertClean();
   });
 
-  test('7(d) wygasły wpis gmt400-consent-v1 (starszy niż 12 miesięcy) ponownie pokazuje baner bez ładowania GA', async ({
+  test('7(d) wygasły wpis gmt400-consent-v2 (starszy niż 12 miesięcy) ponownie pokazuje baner bez ładowania GA', async ({
     context,
     page,
   }) => {
@@ -263,7 +263,7 @@ test.describe('GA4 Basic Consent Mode i Polityka prywatności', () => {
     expect(guards.gaRequests.length).toBe(1);
 
     const afterRevoke = await page.evaluate(() => ({
-      consent: JSON.parse(localStorage.getItem('gmt400-consent-v1') || 'null'),
+      consent: JSON.parse(localStorage.getItem('gmt400-consent-v2') || 'null'),
       profile: localStorage.getItem('gmt400-vehicle-profile'),
       cookies: document.cookie,
     }));

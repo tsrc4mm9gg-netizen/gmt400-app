@@ -8,16 +8,21 @@ import {
   GA_CONSENT_STORAGE_KEY,
   GA_REDACT_QUERY_KEYS,
   GA_SCRIPT_ID,
+  CLARITY_COOKIE_NAMES,
+  CLARITY_SCRIPT_ID,
   activateGoogleAnalytics,
+  activateMicrosoftClarity,
   buildCookieDeletionStrings,
   getGaCookieNames,
   getGaDisableFlagName,
+  getClarityProjectId,
   getGaMeasurementId,
   isConsentExpired,
   parseStoredConsent,
   readStoredConsent,
   redactUrl,
   revokeGoogleAnalytics,
+  revokeMicrosoftClarity,
   sanitizeGaParams,
   shouldEnableGaConsent,
   writeStoredConsent,
@@ -488,5 +493,63 @@ describe('redactUrl — ochrona danych osobowych w adresach URL (dane syntetyczn
     assert.equal(updateConfigCalls[0][2].page_location.includes('TEST00000000000X'), false);
     // Zwykła fraza wyszukiwania q na /szukaj zachowana dla Enhanced Measurement Site Search:
     assert.ok(updateConfigCalls[0][2].page_location.includes('testowa'));
+  });
+});
+
+describe('microsoft-clarity consent helpers', () => {
+  it('puste lub nieprawidłowe Project ID oznacza brak skryptu Clarity', () => {
+    assert.equal(getClarityProjectId(undefined), null);
+    assert.equal(getClarityProjectId(''), null);
+    assert.equal(getClarityProjectId('   '), null);
+    assert.equal(getClarityProjectId('zły/id?x=1'), null);
+    assert.equal(getClarityProjectId(' abc123XYZ '), 'abc123XYZ');
+
+    const { doc, headChildren } = createFakeDom();
+    const win = {};
+    assert.equal(activateMicrosoftClarity({ projectId: '', win, doc }), false);
+    assert.equal(activateMicrosoftClarity({ projectId: null, win, doc }), false);
+    assert.equal(headChildren.length, 0);
+    assert.equal(win.clarity, undefined);
+  });
+
+  it('po zgodzie ładuje skrypt Clarity raz i kolejkuje consentv2 granted/denied z wielkim S', () => {
+    const { doc, headChildren } = createFakeDom();
+    const win = {};
+    assert.equal(activateMicrosoftClarity({ projectId: 'testproj1', win, doc }), true);
+    assert.equal(activateMicrosoftClarity({ projectId: 'testproj1', win, doc }), true);
+
+    const scripts = headChildren.filter((el) => el.id === CLARITY_SCRIPT_ID);
+    assert.equal(scripts.length, 1);
+    assert.equal(scripts[0].src, 'https://www.clarity.ms/tag/testproj1');
+    assert.equal(scripts[0].async, true);
+
+    const queued = win.clarity.q.map((entry) => Array.from(entry));
+    assert.ok(queued.length >= 1);
+    assert.equal(queued[0][0], 'consentv2');
+    assert.deepEqual(queued[0][1], { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  });
+
+  it('wycofanie zgody wysyła consentv2 denied/denied i kasuje cookies _clck oraz _clsk', () => {
+    const { doc, cookieMap, cookieWrites } = createFakeDom('_clck=abc; _clsk=def; _ga=keep');
+    const calls = [];
+    const win = { clarity: (...args) => calls.push(args) };
+    const loc = { pathname: '/poradniki/hamulce-abs', hostname: 'www.gmt400.pl' };
+
+    const deletions = revokeMicrosoftClarity({ win, doc, loc });
+
+    assert.deepEqual(calls, [
+      ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }],
+    ]);
+    assert.deepEqual(CLARITY_COOKIE_NAMES, ['_clck', '_clsk']);
+    assert.equal(cookieMap.has('_clck'), false);
+    assert.equal(cookieMap.has('_clsk'), false);
+    assert.equal(cookieMap.get('_ga'), 'keep');
+    assert.ok(deletions.some((d) => d.startsWith('_clck=;') && d.includes('domain=.gmt400.pl')));
+    assert.ok(deletions.some((d) => d.startsWith('_clsk=;') && d.includes('path=/')));
+    assert.equal(cookieWrites.length, deletions.length);
+  });
+
+  it('klucz zgody ma wersję v2, bo zakres obejmuje też Microsoft Clarity', () => {
+    assert.equal(GA_CONSENT_STORAGE_KEY, 'gmt400-consent-v2');
   });
 });

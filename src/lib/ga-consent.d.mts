@@ -3,6 +3,8 @@ export const GA_CONSENT_STORAGE_KEY: string;
 export const GA_CONSENT_MAX_AGE_MS: number;
 export const GA_SCRIPT_ID: string;
 export const GA_SETTINGS_OPEN_EVENT: string;
+export const CLARITY_SCRIPT_ID: string;
+export const CLARITY_COOKIE_NAMES: string[];
 
 export type GaConsentChoice = 'granted' | 'rejected';
 
@@ -68,3 +70,15 @@ export function revokeGoogleAnalytics(options?: {
   reloadFn?: false | (() => void);
   now?: number;
 }): boolean;
+export function getClarityProjectId(envId?: string): string | null;
+export function clearClarityCookies(doc?: Document | null, loc?: Location | null): string[];
+export function activateMicrosoftClarity(options?: {
+  projectId?: string | null;
+  win?: Window | null;
+  doc?: Document | null;
+}): boolean;
+export function revokeMicrosoftClarity(options?: {
+  win?: Window | null;
+  doc?: Document | null;
+  loc?: Location | null;
+}): string[];

@@ -10,7 +10,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Polityka prywatności',
   description:
-    'Informacje o przetwarzaniu danych osobowych i plikach cookies Google Analytics 4 w serwisie GMT400.pl (art. 13 RODO i art. 399 PKE).',
+    'Informacje o przetwarzaniu danych osobowych i plikach cookies Google Analytics 4 oraz Microsoft Clarity w serwisie GMT400.pl (art. 13 RODO i art. 399 PKE).',
   alternates: { canonical: `${SITE_CONFIG.siteUrl}/polityka-prywatnosci` },
 }, { path: '/polityka-prywatnosci', type: 'website' });
 
@@ -68,8 +68,11 @@ export default function PolitykaPrywatnosciPage() {
             2. Cele i podstawy prawne przetwarzania
           </h2>
           <p className="mt-2 mb-0 text-sm leading-relaxed text-neutral-300">
-            Dane ze statystyki Google Analytics 4 są przetwarzane w celu prowadzenia statystyki
-            odwiedzin oraz ulepszania działania i treści serwisu. Podstawą prawną jest Twoja
+            Dane ze statystyki Google Analytics 4 oraz z narzędzia Microsoft Clarity są przetwarzane w
+            celu prowadzenia statystyki odwiedzin, analizy sposobu korzystania z serwisu (heatmapy i
+            nagrania sesji) oraz ulepszania działania i treści serwisu. Jedna zgoda „Statystyka
+            odwiedzin” obejmuje oba narzędzia; nie wyrażasz zgody reklamowej i dane nie są
+            wykorzystywane do personalizacji reklam. Podstawą prawną jest Twoja
             dobrowolna zgoda na podstawie art. 6 ust. 1 lit. a RODO (Rozporządzenie Parlamentu
             Europejskiego i Rady (UE) 2016/679) oraz zgoda na przechowywanie informacji lub
             uzyskiwanie do niej dostępu w Twoim urządzeniu końcowym na podstawie art. 399 ustawy
@@ -129,12 +132,48 @@ export default function PolitykaPrywatnosciPage() {
           </p>
         </section>
 
+
         <section className="rounded-xl border border-white/10 bg-neutral-900 p-5">
           <h2 className="m-0 text-lg font-semibold text-white">
-            4. Odbiorcy danych i przekazanie poza EOG
+            4. Zakres danych i pliki cookies Microsoft Clarity
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-300">
-            Odbiorcą danych statystycznych jest Google jako dostawca usługi Google Analytics 4.
+            Po wyrażeniu tej samej zgody co na Google Analytics ładowany jest skrypt Microsoft
+            Clarity, który tworzy heatmapy (mapy kliknięć i przewinięć) oraz nagrania sesji, aby
+            było widać, w których miejscach serwisu użytkownicy się gubią. Do czasu wyrażenia zgody
+            skrypt Clarity nie jest ładowany, nie są wysyłane żądania do Microsoft i nie są
+            zapisywane pliki cookies Clarity. Po zgodzie zapisywane są:
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-300">
+            <li>
+              <code>_clck</code> — przechowuje identyfikator użytkownika Clarity dla tego serwisu
+              (ok. 1 rok);
+            </li>
+            <li>
+              <code>_clsk</code> — łączy odsłony stron w jedną sesję nagrania (ok. 1 doba).
+            </li>
+          </ul>
+          <p className="mt-3 text-sm leading-relaxed text-neutral-300">
+            Nagrania pokazują ruchy kursora, kliknięcia, przewinięcia i odwiedzone podstrony.
+            W projekcie Clarity włączone jest maskowanie w trybie Balanced: treść pól formularzy i
+            dane wrażliwe są maskowane w nagraniach. Prosimy mimo to, aby w formularzach i
+            wyszukiwarce serwisu nie wpisywać danych osobowych. Zgoda reklamowa pozostaje
+            odrzucona (<code>ad_Storage: denied</code>), więc dane z Clarity nie są udostępniane
+            systemom reklamowym Microsoft.
+          </p>
+          <p className="mt-2 mb-0 text-sm leading-relaxed text-neutral-300">
+            Wycofanie zgody wysyła do Clarity sygnał odmowy, kończy bieżącą sesję nagrania i usuwa
+            pliki cookies <code>_clck</code> oraz <code>_clsk</code>.
+          </p>
+        </section>
+
+        <section className="rounded-xl border border-white/10 bg-neutral-900 p-5">
+          <h2 className="m-0 text-lg font-semibold text-white">
+            5. Odbiorcy danych i przekazanie poza EOG
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+            Odbiorcami danych statystycznych są Google jako dostawca usługi Google Analytics 4 oraz
+            Microsoft jako dostawca usługi Microsoft Clarity.
             W relacji z administratorem serwisu Google pełni rolę podmiotu przetwarzającego dane na
             zlecenie zgodnie z Zasadami przetwarzania danych w usługach reklamowych Google
             zaakceptowanymi na koncie 5 listopada 2026 r. Wszystkie opcje udostępniania danych w
@@ -151,7 +190,7 @@ export default function PolitykaPrywatnosciPage() {
         </section>
 
         <section className="rounded-xl border border-white/10 bg-neutral-900 p-5">
-          <h2 className="m-0 text-lg font-semibold text-white">5. Okres przechowywania danych</h2>
+          <h2 className="m-0 text-lg font-semibold text-white">6. Okres przechowywania danych</h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-300">
             Pliki cookies Google Analytics (<code>{gaUserCookie}</code> oraz{' '}
             <code>{gaStreamCookie}</code>) mają według dokumentacji Google domyślny czas
@@ -166,7 +205,12 @@ export default function PolitykaPrywatnosciPage() {
             zbiorcze nie są tym okresem ograniczone.
           </p>
           <p className="mt-2 mb-0 text-sm leading-relaxed text-neutral-300">
-            Zapis wyboru zgody w pamięci przeglądarki (<code>gmt400-consent-v1</code> w{' '}
+            Pliki cookies Microsoft Clarity (<code>_clck</code> ok. 1 rok, <code>_clsk</code> ok. 1
+            doba) wygasają po tych okresach, o ile nie zostaną usunięte wcześniej ani nie wycofasz
+            zgody.
+          </p>
+          <p className="mt-2 mb-0 text-sm leading-relaxed text-neutral-300">
+            Zapis wyboru zgody w pamięci przeglądarki (<code>gmt400-consent-v2</code> w{' '}
             <code>localStorage</code>) jest przechowywany przez 12 miesięcy, po czym baner wyświetla
             się ponownie.
           </p>
@@ -174,10 +218,10 @@ export default function PolitykaPrywatnosciPage() {
 
         <section className="rounded-xl border border-white/10 bg-neutral-900 p-5">
           <h2 className="m-0 text-lg font-semibold text-white">
-            6. Twoje prawa i dobrowolność zgody
+            7. Twoje prawa i dobrowolność zgody
           </h2>
           <p className="mt-2 mb-0 text-sm leading-relaxed text-neutral-300">
-            Udzielenie zgody na Google Analytics jest całkowicie dobrowolne — brak zgody lub jej
+            Udzielenie zgody na Google Analytics i Microsoft Clarity jest całkowicie dobrowolne — brak zgody lub jej
             cofnięcie nie ogranicza dostępu do treści serwisu ani lokalnych narzędzi (takich jak
             zapisany profil samochodu). Na zasadach określonych w RODO przysługuje Ci prawo dostępu
             do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, wniesienia
@@ -189,13 +233,14 @@ export default function PolitykaPrywatnosciPage() {
 
         <section className="rounded-xl border border-white/10 bg-neutral-900 p-5">
           <h2 className="m-0 text-lg font-semibold text-white">
-            7. Jak zarządzać zgodą i jak ją cofnąć
+            8. Jak zarządzać zgodą i jak ją cofnąć
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-300">
             Swoją decyzję możesz zmienić lub cofnąć w dowolnym momencie za pomocą przycisku poniżej
             albo odnośnika „Ustawienia cookies” w stopce serwisu. Wycofanie zgody zapisuje
             odrzucenie w przeglądarce, blokuje dalszy pomiar, usuwa pliki cookies{' '}
-            <code>{gaUserCookie}</code> oraz <code>{gaStreamCookie}</code> i przeładowuje stronę.
+            <code>{gaUserCookie}</code>, <code>{gaStreamCookie}</code>, <code>_clck</code> oraz{' '}
+            <code>_clsk</code>, kończy sesję nagrania Clarity i przeładowuje stronę.
             Możesz też zarządzać plikami cookies bezpośrednio w ustawieniach swojej przeglądarki.
           </p>
           <div className="mt-3">
@@ -207,7 +252,7 @@ export default function PolitykaPrywatnosciPage() {
         </section>
 
         <section className="rounded-xl border border-white/10 bg-neutral-900 p-5">
-          <h2 className="m-0 text-lg font-semibold text-white">8. Vercel Web Analytics</h2>
+          <h2 className="m-0 text-lg font-semibold text-white">9. Vercel Web Analytics</h2>
           <p className="mt-2 mb-0 text-sm leading-relaxed text-neutral-300">
             Serwis korzysta dodatkowo z Vercel Web Analytics — statystyki odwiedzin bez plików
             cookies, która rejestruje podstawowe dane o odsłonach przy użyciu dziennego skrótu (hash)
@@ -217,7 +262,7 @@ export default function PolitykaPrywatnosciPage() {
         </section>
 
         <section className="rounded-xl border border-white/10 bg-neutral-900 p-5">
-          <h2 className="m-0 text-lg font-semibold text-white">9. Data ostatniej aktualizacji</h2>
+          <h2 className="m-0 text-lg font-semibold text-white">10. Data ostatniej aktualizacji</h2>
           <p className="mt-2 mb-0 text-sm text-neutral-300">
             Ostatnia aktualizacja: <strong className="text-white">{SITE_CONFIG.privacyPolicyUpdatedAt}</strong>
           </p>
