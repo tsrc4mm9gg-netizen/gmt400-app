@@ -60,7 +60,7 @@ export default function ZamiennoscGuidePage() {
   const nodeCount = Object.keys(ZAMIENNOSC_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Zamienność części GMT400 między rocznikami i modelami',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/zamiennosc',

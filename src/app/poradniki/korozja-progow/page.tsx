@@ -60,7 +60,7 @@ export default function KorozjaGuidePage() {
   const nodeCount = Object.keys(KOROZJA_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Korozja progów i narożników kabiny GMT400: ocena, naprawa, zabezpieczenie',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/korozja-progow',

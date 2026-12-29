@@ -60,7 +60,7 @@ export default function SkanerGuidePage() {
   const nodeCount = Object.keys(SKANER_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: "Skaner diagnostyczny do GMT400 — co kupić?",
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/skaner-diagnostyczny',

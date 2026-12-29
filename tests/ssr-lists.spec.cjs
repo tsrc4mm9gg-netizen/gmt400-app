@@ -65,7 +65,7 @@ test('SSR: hydratacja bez błędów/ostrzeżeń w konsoli i bez przesunięć uk�
   // na lokalnym originie testowym 127.0.0.1. To szum środowiska testowego,
   // nie błąd hydratacji treści; filtrujemy wyłącznie ten konkretny komunikat.
   const hydrationErrors = messages.filter(m =>
-    !/Failed to load resource|\/api\/notion|NOTION/i.test(m) &&
+    !/Failed to load resource|_vercel\/insights\/script\.js|Refused to execute .*X-Content-Type-Options: nosniff|\/api\/notion|NOTION/i.test(m) &&
     !/^pageerror: .*\?_rsc=[^ ]* due to access control checks\.?$/.test(m));
   expect(hydrationErrors).toEqual([]);
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);

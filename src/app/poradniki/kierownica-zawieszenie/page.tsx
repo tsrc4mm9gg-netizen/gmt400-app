@@ -60,7 +60,7 @@ export default function KierownicaGuidePage() {
   const nodeCount = Object.keys(KIEROWNICA_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Luz w układzie kierowniczym i przednim zawieszeniu GMT400',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/kierownica-zawieszenie',

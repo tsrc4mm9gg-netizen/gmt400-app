@@ -62,7 +62,7 @@ export default function Pcm0411GuidePage() {
   const nodeCount = Object.keys(PCM_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Swap PCM 0411 (12200411) zamiast Black Box w GMT400 1996–2000',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/pcm-0411',

@@ -60,7 +60,7 @@ export default function WycieraczkiGuidePage() {
   const nodeCount = Object.keys(WYCIERACZKI_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Diagnostyka wycieraczek GMT400: pulse board, zimne luty, spryskiwacz',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/wycieraczki',

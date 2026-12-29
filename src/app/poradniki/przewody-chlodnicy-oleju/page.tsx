@@ -60,7 +60,7 @@ export default function PrzewodyOlejuGuidePage() {
   const nodeCount = Object.keys(OLEJ_NODES).length;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
+    '@type': 'HowTo', author: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, publisher: { '@type': 'Organization', '@id': 'https://www.gmt400.pl/#organization', name: 'Redakcja GMT400.pl', url: 'https://www.gmt400.pl/o-projekcie' }, 
     name: 'Diagnostyka przewodów chłodnicy oleju GMT400: wycieki, AN/PTFE, delete',
     description: metadata.description,
     url: 'https://www.gmt400.pl/poradniki/przewody-chlodnicy-oleju',

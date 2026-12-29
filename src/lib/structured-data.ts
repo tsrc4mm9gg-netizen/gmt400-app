@@ -8,6 +8,14 @@ import type { Metadata } from 'next';
 
 export const STRUCTURED_DATA_SITE_URL = 'https://www.gmt400.pl';
 
+/** Jedna encja redakcyjna dla author/publisher we wszystkich szablonach. */
+export const SITE_ORGANIZATION = {
+  '@type': 'Organization',
+  '@id': 'https://www.gmt400.pl/#organization',
+  name: 'Redakcja GMT400.pl',
+  url: 'https://www.gmt400.pl/o-projekcie',
+} as const;
+
 export type BreadcrumbCrumb = { href?: string; label: string };
 
 const absoluteUrl = (path: string) => new URL(path, STRUCTURED_DATA_SITE_URL).toString();
@@ -51,7 +59,8 @@ export function techArticleJsonLd({
     url: absoluteUrl(url),
     inLanguage: 'pl-PL',
     isPartOf: { '@type': 'WebSite', name: 'GMT400', url: STRUCTURED_DATA_SITE_URL },
-    publisher: { '@type': 'Organization', name: 'GMT400.pl', url: STRUCTURED_DATA_SITE_URL },
+    author: SITE_ORGANIZATION,
+    publisher: SITE_ORGANIZATION,
     ...(keywords?.length ? { keywords } : {}),
   };
 }
@@ -92,6 +101,8 @@ export function howToJsonLd({
     description,
     url: absoluteUrl(url),
     inLanguage: 'pl-PL',
+    author: SITE_ORGANIZATION,
+    publisher: SITE_ORGANIZATION,
     step: steps.map((step, index) => ({
       '@type': 'HowToStep',
       position: index + 1,

@@ -8,6 +8,7 @@ import { getListEntries } from '@/lib/notion-entries'
 import { ENGINE_CARDS, GEARBOX_CARDS } from '../lib/powertrain-cards'
 import { DECISION_GUIDES, guideHref } from '../lib/guide-index'
 import { stories } from '../lib/gmt400-stories'
+import { getNewsletterSignupAction } from '../lib/monetyzacja'
 
 const BASE = 'https://www.gmt400.pl'
 // Bez lastModified tam, gdzie nie znamy prawdziwej daty edycji:
@@ -90,7 +91,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/kontakt`, changeFrequency: 'monthly', priority: 0.3 },
     { url: `${BASE}/o-projekcie`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/checklista`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE}/newsletter`, changeFrequency: 'monthly', priority: 0.5 },
+    // /newsletter tylko gdy zapisy aktywne — inaczej strona ma noindex i nie zgłaszamy jej w sitemap.
+    ...(getNewsletterSignupAction(process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME) !== null ? [{ url: `${BASE}/newsletter`, changeFrequency: 'monthly' as const, priority: 0.5 }] : []),
   ]
 
   const obdRoutes: MetadataRoute.Sitemap = OBD_CODES.map(code => ({

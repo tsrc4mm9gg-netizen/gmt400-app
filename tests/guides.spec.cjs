@@ -129,7 +129,7 @@ for (const slug of SLUGS) {
       let locPath = '';
       try { if (locUrl) locPath = new URL(locUrl).pathname; } catch {}
       if (locPath === '/_vercel/insights/script.js') return;
-      if (/Failed to load resource.*404/.test(m.text()) && vercelInsights404 > 0) {
+      if (/(Failed to load resource.*404|_vercel\/insights\/script\.js|Refused to execute .*X-Content-Type-Options: nosniff)/.test(m.text()) && vercelInsights404 > 0) {
         vercelInsights404 -= 1;
         return;
       }

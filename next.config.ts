@@ -28,6 +28,32 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: '/:path*', headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        // Tylko raportowanie — nic nie blokuje; zbieramy naruszenia w konsoli przed ewentualnym wymuszeniem CSP.
+        { key: 'Content-Security-Policy-Report-Only', value: [
+          "default-src 'self'",
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.clarity.ms https://va.vercel-scripts.com",
+          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+          "font-src 'self' data: https://fonts.gstatic.com",
+          "img-src 'self' data: blob: https:",
+          "connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io https://www.google-analytics.com https://www.googletagmanager.com https://www.clarity.ms https://va.vercel-scripts.com",
+          "worker-src 'self' blob:",
+          "form-action 'self' https://buttondown.com",
+          "frame-ancestors 'self'",
+          "object-src 'none'",
+          "base-uri 'self'",
+          // Bez report-to/report-uri WebKit loguje błąd konsoli na każdej stronie
+          // („report-only mode, but does not specify a 'report-to'”) — raporty
+          // trafiają do /api/csp-report (204, bez zapisywania treści).
+          "report-to csp-endpoint",
+          "report-uri /api/csp-report",
+        ].join('; ') },
+        { key: 'Reporting-Endpoints', value: 'csp-endpoint="/api/csp-report"' },
+      ] },
       { source: '/sw.js', headers: [
         { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
         { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
